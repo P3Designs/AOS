@@ -1,0 +1,5 @@
+# fontes descarregadas: têm textos de regras, não são para publicar
+dados/
+.DS_Store
+__pycache__/
+.claude/
