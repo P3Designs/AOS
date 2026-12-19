@@ -3,6 +3,8 @@ import * as R from '../../docs/js/regras.js';
 import { D, ix, perfil, ESTILOS, estilosDe, ficha } from './base.mjs';
 import { mudou } from './modelo.mjs';
 import { nm } from '../../docs/js/importar.js';
+import * as M from '../../docs/js/matchup.js';
+import * as C from '../../docs/js/tacticas.js';
 let sem = 1; export const semente = s => { sem = s; }; const rnd = () => (sem = (sem * 1103515245 + 12345) % 2147483648) / 2147483648, um = l => l[Math.floor(rnd() * l.length)];
 const copia = L => JSON.parse(JSON.stringify(L));
 const sorteia = (l, w) => { const t = l.reduce((s, x) => s + w(x), 0); let r = rnd() * t; for (const x of l) if ((r -= w(x)) <= 0) return x; return l.at(-1); };
@@ -22,8 +24,8 @@ export function acabar(m, L, estilo) {
   pares.sort((a, b) => b.s - a.s); const feitos = {}, vistos = new Set();
   for (const p of pares) { if (p.i[1] > resto() || (p.i[1] && p.s < .03)) continue; const id = p.t.t + '|' + p.i[0]; if (vistos.has(id) || (p.e.m || []).some(y => y[0].startsWith(p.t.t + '|')) || (!p.t.varias && (feitos[p.t.t] || 0) >= (p.t.max || 1))) continue; if (p.t.varias && p.s < .05) continue; (p.e.m ||= []).push([R.chaveTab(p.t), p.i[0]]); vistos.add(id); feitos[p.t.t] = (feitos[p.t.t] || 0) + 1; }
   if (tem('WIZARD') || tem('PRIEST')) L.man = escolhe(R.manifestacoes(ix, L), m.lo.man) || R.manifestacoes(ix, L).find(x => !x[1])?.[0] || null;
-  L.terr = escolhe(B.terr.filter(t => !t[2]), m.terr, -1); const ct = [...m.ct].sort((a, b) => b[1] - a[1])[0]?.[0]; L.cartas = ct ? ct.split('|') : ['Burning for Vengeance', 'Siege of Ashes'];
-  if (B.fases) L.fases = (L.terr ? B.fases : B.fases.filter(x => x !== 'Protect the Realmshaper')).slice(0, 3);
+  L.terr = escolhe(B.terr.filter(t => !t[2]), m.terr, -1); const us = M.deLista(ix, L); L.cartas = C.recomendar(ix, us, m.usoCartas);
+  if (B.fases) L.fases = C.fases(ix, us, !!L.terr).slice(0, 3).map(x => x.f);
   return L;
 }
 /** Para formações sem historial: keywords no texto que batem com a lista. */
