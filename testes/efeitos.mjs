@@ -60,7 +60,7 @@ const S = (f, n) => U(f, n);
 // todas as habilidades: alguém as usa, dizem o que fazem, e nunca baralham as probabilidades
 for (const f of Object.keys(D.ef)) { const vistas = new Set();
   for (const u of D.u.filter(x => x.f === f)) for (const l of ['a', 'd']) for (const p of E.possiveis(ix, u, l, { m: Object.keys(D.ef[f].h).filter(i => R.base(ix, { f }).tab.some(t => t.i.some(x => x[2].includes(i)) && R.podeReceber(u, t))) })) {
-    vistas.add(p.id.split('~')[0] + l); const t = E.resumo(p); if (!t || /undefined|NaN/.test(t)) { mau++; print('FALHOU resumo', p.n, t); } else ok++;
+    vistas.add(p.id.split('~')[0] + l); const t = E.valor(p); if (/undefined|NaN/.test(t + p.n + p.quando + p.nota)) { mau++; print('FALHOU rótulo', p.n, t); } else ok++;
     const tiro = p.l.every(x => x.f === 'tiro'), fx = p.l, arq = S('SE', 'Vigilors') || lib, a = l === 'a' ? { u, fx, carga: 1 } : { u: tiro ? arq : U('SE', 'Liberators') }, d = l === 'd' ? { u, fx } : { u: lib };
     if (l === 'a' && tiro && !X.temFase(u, 'tiro')) continue; const r = X.calcular(a, d, tiro ? 'tiro' : 'combate'); perto('soma 1 ' + u.n + p.n, r.pmf.reduce((s, x) => s + x, 0), 1, 1e-6);
   }

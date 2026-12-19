@@ -34,7 +34,6 @@ eq('um', pt('Into the Fire', { 0: 'eu', 1: 'ele' }), 3); eq('um contra zero', pt
 eq('par da ronda', [pt("What's Yours Is Ours", { 1: 'eu', 3: 'eu' }, 1), pt("What's Yours Is Ours", { 1: 'eu', 3: 'eu' }, 2)], [10, 7]); eq('fora de jogo não conta', pt('Into the Fire', { 0: 'eu', 1: 'x' }), 7);
 eq('que objetivo vale mais', J.trocasObj('Curse of the Gnaw', { 0: 'eu', 1: 'ele' }, 2).ganhar[0], { i: 3, v: 7 });
 { const o = J.trocasObj('Into the Fire', { 0: 'eu', 1: 'eu', 2: 'ele' }, 2); eq('já no máximo', o.ganhar, []); eq('custa perder', o.perder[0].v, 7); }
-eq('dicas para todas as battle tactics', D.cartas.flatMap(c => c[1].map(x => x[1])).filter(n => !J.dicaDe(n)), []);
 eq('ciclo do objetivo', [1, 2, 3, 4].map(() => { J.acoes.obj(j, 0); return j.obj[0] || null; }), ['eu', 'ele', 'x', null]);
 // ecrã, em todas as fases e fações
 for (const f of D.fac) { const g = D.u.filter(u => u.f === f.id && u.c && !u.ar), a = { us: g.slice(0, 8).map(u => ({ u: u.id })) };

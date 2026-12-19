@@ -30,16 +30,16 @@ const K = 'BoK', heroiK = e(K, 'Mighty Lord of Khorne'), bl = () => e(K, 'Blood 
 limpa('lista simples', L(K, [[heroiK, bl(), bl()]]));
 eq('regimento normal leva 3, general leva 4', [R.maxUnidades({ geral: 0 }, 0), R.maxUnidades({ geral: 0 }, 1)], [4, 3]);
 limpa('general com 4', L(K, [[heroiK, bl(), bl(), bl(), bl()]]));
-tem('5 é demais', L(K, [[heroiK, bl(), bl(), bl(), bl(), bl()]]), /máximo é 4/);
-tem('4 fora do general é demais', L(K, [[heroiK], [heroiK, bl(), bl(), bl(), bl()]]), /máximo é 3/);
-tem('lista vazia', L(K, []), /pelo menos um regimento/);
-tem('6 regimentos', L(K, Array(6).fill([heroiK])), /máximo é 5/);
-tem('daemon com herói mortal', L(K, [[e(K, 'Slaughterpriest'), e(K, 'Bloodletters')]]), /não cabe nas opções/);
+tem('5 é demais', L(K, [[heroiK, bl(), bl(), bl(), bl(), bl()]]), /maximum is 4/);
+tem('4 fora do general é demais', L(K, [[heroiK], [heroiK, bl(), bl(), bl(), bl()]]), /maximum is 3/);
+tem('lista vazia', L(K, []), /At least one regiment/);
+tem('6 regimentos', L(K, Array(6).fill([heroiK])), /maximum is 5/);
+tem('daemon com herói mortal', L(K, [[e(K, 'Slaughterpriest'), e(K, 'Bloodletters')]]), /not in the regiment options/);
 tem('UNIQUE repetido', L(K, [[e(K, 'Skarbrand')], [e(K, 'Skarbrand')]]), /UNIQUE/);
-tem('versões misturadas', L(K, [[heroiK, bl(), e(K, 'Scourge of Aqshy Blood Warriors')]]), /mesma versão/);
-tem('limite', { ...L(K, [[heroiK, bl()]]), limite: 100 }, /Passas o limite/);
-tem('metade dos pontos', { ...L(K, [[e(K, 'Skarbrand')]]), limite: 800 }, /metade/);
-tem('reforço proibido', L(K, [[{ ...heroiK, r: 1 }]]), /não pode ser reforçada/);
+tem('versões misturadas', L(K, [[heroiK, bl(), e(K, 'Scourge of Aqshy Blood Warriors')]]), /same version/);
+tem('limite', { ...L(K, [[heroiK, bl()]]), limite: 100 }, /Over the limit/);
+tem('metade dos pontos', { ...L(K, [[e(K, 'Skarbrand')]]), limite: 800 }, /half/);
+tem('reforço proibido', L(K, [[{ ...heroiK, r: 1 }]]), /cannot be reinforced/);
 
 // emparelhamento: dois papéis de 0-1 não podem ser ocupados pela mesma opção
 for (const h of D.u.filter(u => R.heroi(u) && u.o)) for (const l of h.o) if (l.m === 1 && l.u.length && !h.ks.has('x')) {
@@ -48,16 +48,16 @@ for (const h of D.u.filter(u => R.heroi(u) && u.o)) for (const l of h.o) if (l.m
 }
 
 // obrigatórios e presos
-tem('Morathi sem a Shadow Queen', L('DoK', [[e('DoK', 'Morathi-Khaine')]]), /tem de levar/);
+tem('Morathi sem a Shadow Queen', L('DoK', [[e('DoK', 'Morathi-Khaine')]]), /must include/);
 limpa('Morathi com a Shadow Queen', L('DoK', [[e('DoK', 'Morathi-Khaine'), e('DoK', 'The Shadow Queen')]]));
-tem('Morathi auxiliar', L('DoK', [[e('DoK', 'Hag Queen')]], { aux: [e('DoK', 'Morathi-Khaine')] }), /não pode ser auxiliar/);
-tem('Shadow Queen sozinha', L('DoK', [[e('DoK', 'Hag Queen')]], { aux: [e('DoK', 'The Shadow Queen')] }), /só pode ir no regimento/);
+tem('Morathi auxiliar', L('DoK', [[e('DoK', 'Hag Queen')]], { aux: [e('DoK', 'Morathi-Khaine')] }), /cannot be an auxiliary/);
+tem('Shadow Queen sozinha', L('DoK', [[e('DoK', 'Hag Queen')]], { aux: [e('DoK', 'The Shadow Queen')] }), /can only be in the regiment/);
 const adj = e('CoS', 'Freeguild Command Corps Adjutants'), aux = e('CoS', 'Freeguild Command Corps Auxiliaries'), wb = e('CoS', 'Freeguild Command Corps Whisperblade');
 limpa('Command Corps não gasta lugares', L('CoS', [[e('CoS', 'Freeguild Cavalier-Marshal'), adj, aux, wb]]));
-tem('Auxiliaries sem Adjutants', L('CoS', [[e('CoS', 'Freeguild Cavalier-Marshal'), aux]]), /só pode ir no regimento/);
-tem('porCada', L('FE', [[e('FE', 'Abhorrant Archregent'), e('FE', 'Crypt Horrors (2 models)')]]), /1 por cada/);
+tem('Auxiliaries sem Adjutants', L('CoS', [[e('CoS', 'Freeguild Cavalier-Marshal'), aux]]), /can only be in the regiment/);
+tem('porCada', L('FE', [[e('FE', 'Abhorrant Archregent'), e('FE', 'Crypt Horrors (2 models)')]]), /1 for each/);
 
-tem('Seraphon sem Great Plan', L('SN', [[e('SN', 'Saurus Scar-Veteran')]]), /3 fases do Great Plan/);
+tem('Seraphon sem Great Plan', L('SN', [[e('SN', 'Saurus Scar-Veteran')]]), /3 phases of the Great Plan/);
 limpa('Seraphon com Great Plan', L('SN', [[e('SN', 'Saurus Scar-Veteran')]], { fases: D.fac.find(f => f.id === 'SN').fases.slice(0, 3) }));
 // auxiliares
 eq('sobretaxa', [0, 1, 2, 3, 4].map(R.sobretaxa), [0, 0, 20, 60, 120]);
@@ -73,9 +73,9 @@ limpa('warmaster general', L('StD', [[e('StD', 'Chaos Lord')], [e('StD', 'Archao
 const tab = (f, t, aq) => D.fac.find(x => x.id === f).tab.find(x => x.t === t && !!x.aq === !!aq);
 const m = (f, t, i, aq) => { const x = tab(f, t, aq); return [R.chaveTab(x), x.i[i][0]]; };
 limpa('traço e artefacto', L(K, [[{ ...heroiK, m: [m(K, 'traço', 0), m(K, 'artefacto', 0)] }]]));
-tem('dois artefactos', L(K, [[{ ...heroiK, m: [m(K, 'artefacto', 0)] }], [{ ...e(K, 'Slaughterpriest'), m: [m(K, 'artefacto', 0, true)] }]]), /1 melhoria do tipo/);
-tem('UNIQUE com melhoria', L(K, [[{ ...e(K, 'Skarbrand'), m: [m(K, 'traço', 0)] }]]), /não pode receber/);
-tem('mutação num HERO', L(K, [[{ ...heroiK, m: [m(K, 'Brazen Mutations', 0, true)] }]]), /não pode receber/);
+tem('dois artefactos', L(K, [[{ ...heroiK, m: [m(K, 'artefacto', 0)] }], [{ ...e(K, 'Slaughterpriest'), m: [m(K, 'artefacto', 0, true)] }]]), /1 enhancement of this type/);
+tem('UNIQUE com melhoria', L(K, [[{ ...e(K, 'Skarbrand'), m: [m(K, 'traço', 0)] }]]), /cannot be given/);
+tem('mutação num HERO', L(K, [[{ ...heroiK, m: [m(K, 'Brazen Mutations', 0, true)] }]]), /cannot be given/);
 eq('custo da mutação', R.resumo(ix, L(K, [[heroiK, { ...bl(), m: [m(K, 'Brazen Mutations', 0, true)] }]])).melhorias, 20);
 eq('cada tabela especial tem quem a receba', D.fac.flatMap(f => f.tab.filter(t => !D.u.some(u => u.f === f.id && R.podeReceber(u, t))).map(t => f.n + ': ' + t.n)), []);
 const gg = D.u.filter(u => u.f === 'SoB' && u.ks.has('BIG') && !R.unico(u)), rs = tab('SoB', 'Realm-Shaking Rampages');
@@ -88,7 +88,7 @@ for (const h of D.u.filter(u => R.heroi(u) && !u.so && !u.ar)) {
   for (const c of R.candidatos(ix, l, 0)) {
     if (R.impedimento(ix, l, 0, c.id)) continue;
     const l2 = L(h.f, [[{ u: h.id }, { u: c.id }]], { limite: 4000 }); n++;
-    const x = erros(l2).filter(z => !/tem de levar|WARMASTER|Great Plan/.test(z));
+    const x = erros(l2).filter(z => !/must include|WARMASTER|Great Plan/.test(z));
     if (x.length) maus.push(h.n + ' + ' + c.n + ': ' + x[0]);
   }
 }
