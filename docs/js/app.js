@@ -2,11 +2,12 @@ import * as R from './regras.js';
 import * as T from './textos.js';
 import * as B from './batalha.js';
 import * as X from './dano.js';
+import * as M from './matchup.js';
 import { esc, ic, bIc, CORES, habilidade, warscroll, avisoTextos, formatar, caracteristicas, armas, ligaUnidade, WAHA } from './ui.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), folha = $('#folha'), AV = $('#aviso');
-const CHAVE = 'muster.listas', CHAVE_B = 'muster.batalhas', CHAVE_D = 'muster.dano', ALIANCAS = ['Order', 'Chaos', 'Death', 'Destruction'];
-let ix, listas = [], batalhas = {}, atual = null, jogo = null, anteriorL = null, dano = null, noDano = false;
+const CHAVE = 'muster.listas', CHAVE_B = 'muster.batalhas', CHAVE_D = 'muster.dano', CHAVE_A = 'muster.adversarios', ALIANCAS = ['Order', 'Chaos', 'Death', 'Destruction'];
+let ix, listas = [], batalhas = {}, atual = null, jogo = null, anteriorL = null, dano = null, noDano = false, advs = [], mu = null;
 
 // ---------- guardar ----------
 const lerJ = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
@@ -111,7 +112,7 @@ function editor() {
     ${F.terr.length || L.terr ? sec('Terreno', '', `<div class="grupo">${slot(L, F, 'terr')}</div>`) : ''}
     ${sec('Lores', '', `<div class="grupo">${['mag', 'ora', 'man'].map(c => slot(L, F, c)).join('')}</div>`)}
   </main>
-  <div class="base"><div><button class="est" data-a="estado" data-k="es"><b class="n">${r.total} / ${L.limite}</b><small class="${er.length ? 'mau' : 'bom'}">${er.length ? plErros(er.length) : 'Lista legal'}</small><small class="mut">${av ? `, ${av} por ver` : ''}</small></button><button class="b f" data-a="jogar">${ic('espadas')}Batalha</button></div></div>`;
+  <div class="base"><div><button class="est" data-a="estado" data-k="es"><b class="n">${r.total} / ${L.limite}</b><small class="${er.length ? 'mau' : 'bom'}">${er.length ? plErros(er.length) : 'Lista legal'}</small><small class="mut">${av ? `, ${av} por ver` : ''}</small></button><button class="b" data-a="matchup">Match-up</button><button class="b f" data-a="jogar">${ic('espadas')}Batalha</button></div></div>`;
   if (foco) app.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
 }
 const compor = r => r.comp.map(c => (c[1] > 1 ? c[1] + '× ' : '') + c[0] + (c[3] > 1 ? ` (${c[3]})` : '')).join(', ');
@@ -224,7 +225,29 @@ function calculadora() {
 }
 function contaD(fn) { fn(dano); escrever(CHAVE_D, dano); if (noDano) calculadora(); }
 let escD = { l: 'a', q: '', f: '' };
-const fEscolherD = () => ({ t: escD.l === 'a' ? 'Quem ataca' : 'Quem leva', fil: `<input class="proc" id="qd" type="search" value="${esc(escD.q)}" placeholder="Procurar unidade" aria-label="Procurar unidade" autocomplete="off" data-1p-ignore data-lpignore="true"><div class="tiras">${X.filtros(ix, listas, escD.f)}</div>`, c: `<div class="grupo" id="escolhaD">${X.escolhas(ix, listas, escD.q, escD.f)}</div>` });
+const fEscolherD = () => ({ t: escD.l === 'm' ? 'Juntar unidade' : escD.l === 'a' ? 'Quem ataca' : 'Quem leva', fil: `<input class="proc" id="qd" type="search" value="${esc(escD.q)}" placeholder="Procurar unidade" aria-label="Procurar unidade" autocomplete="off" data-1p-ignore data-lpignore="true"><div class="tiras">${X.filtros(ix, listas, escD.f)}</div>`, c: `<div class="grupo" id="escolhaD">${X.escolhas(ix, listas, escD.q, escD.f)}</div>` });
+
+// ---------- match-up ----------
+// advs: adversários guardados. Em cada um, "de" diz contra que listas minhas foi usado pela última vez.
+const guardarA = () => escrever(CHAVE_A, advs);
+const advDe = () => { const v = mu.adv; if (!v) return null; if (v.startsWith('l:')) { const l = porId(v.slice(2)); return l ? { id: v, minha: 1, nome: l.nome, f: l.f, us: M.deLista(ix, l) } : null; } return advs.find(a => a.id === v) || null; };
+let muR = null;
+function matchup() {
+  const y = scrollY, gx = app.querySelector('.grelha')?.scrollLeft || 0, foco = document.activeElement?.dataset?.k, a = advDe(), m = M.deLista(ix, atual);
+  document.title = `Match-up: ${atual.nome || 'Lista'} · Muster`; app.style.setProperty('--f', CORES[atual.f]);
+  muR = a && m.length && a.us.length ? M.analisar(ix, m, a.us) : null;
+  app.innerHTML = M.ecra(ix, atual, a, muR, mu.vista); scrollTo(0, y); const g = app.querySelector('.grelha'); if (g) g.scrollLeft = gx;
+  if (foco) app.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
+}
+function porAdv(id) { mu.adv = id; const o = lerJ('muster.mu', {}); escrever('muster.mu', { ...o, [atual.id]: id }); matchup(); }
+let colado = '', falhasA = [];
+const fAdv = () => { const os = listas.filter(l => l !== atual), li = (v, n, s, p) => `<button class="linha" data-a="mu-por" data-v="${esc(v)}"><span><b>${esc(n)}</b><small>${esc(s)}</small></span><span class="n">${p}</span></button>`;
+  return { t: 'Adversário', c: `<h3 class="sub">Colar uma lista</h3><textarea id="colar" class="proc" rows="6" placeholder="Cola aqui o texto da lista, ou um link do Muster" aria-label="Texto da lista do adversário">${esc(colado)}</textarea><div class="acoes"><button class="b f" data-a="mu-ler">Ler lista</button><button class="b" data-a="mu-vazia">Escolher à mão</button></div>`
+    + (advs.length ? `<h3 class="sub">Adversários guardados</h3><div class="grupo">${[...advs].reverse().map(a => li(a.id, a.nome || 'Sem nome', a.f ? ix.f.get(a.f).n : 'Fação por identificar', M.total(ix, a.us))).join('')}</div>` : '')
+    + (os.length ? `<h3 class="sub">As tuas outras listas</h3><div class="grupo">${os.map(l => li('l:' + l.id, l.nome || 'Lista sem nome', ix.f.get(l.f).n, M.total(ix, M.deLista(ix, l)))).join('')}</div>` : '') }; };
+const fAdvEd = () => { const a = advs.find(x => x.id === mu?.adv); return a ? { t: 'Lista do adversário', d: `<span class="n">${M.total(ix, a.us)}</span>`, c: M.folhaAdv(ix, a, falhasA) } : null; };
+function novoAdv(x, falhas) { const a = { id: 'a' + R.novaLista('StD').id, nome: x.nome || (x.f ? ix.f.get(x.f).n : 'Adversário'), f: x.f || null, us: x.us }; advs.push(a); guardarA(); falhasA = falhas || []; colado = ''; porAdv(a.id); pilha = []; abrir(fAdvEd); }
+function mudarAdv(fn) { const a = advs.find(x => x.id === mu.adv); if (!a) return; fn(a); guardarA(); matchup(); folhaRender(); }
 
 // ---------- ações ----------
 let apagada = null;
@@ -283,7 +306,7 @@ const A = {
   'dano-de': b => { const { u, r } = b.dataset; contaD(C => { X.por(ix, C, 'a', u, r); if (atual) C.lista = atual.id; }); ir('#dano', { d: 1 }); },
   'dano-escolher': b => { const l = b.dataset.l, L = porId(dano.lista); escD = { l, q: '', f: l === 'a' ? (L || listas[0] ? 'l:' + (L || listas[0]).id : '') : ix.u.get(dano.d.u)?.f || '' }; abrir(fEscolherD); const t = folha.querySelector('.tiras'), s = t.querySelector('[aria-pressed=true]'); if (s) t.scrollLeft = s.offsetLeft - t.offsetLeft - 16; },
   'dano-filtro': b => { const p = b.dataset.p, t = folha.querySelector('.tiras').scrollLeft; escD.f = escD.f === p ? '' : p; folhaRender(); folha.querySelector('.tiras').scrollLeft = t; },
-  'dano-por': b => { const { u, r, t } = b.dataset, l = escD.f.startsWith('l:') && escD.l === 'a' ? escD.f.slice(2) : null; fechar(); contaD(C => { X.por(ix, C, escD.l, u, r, +t); if (l) C.lista = l; }); },
+  'dano-por': b => { const { u, r, t } = b.dataset, l = escD.f.startsWith('l:') && escD.l === 'a' ? escD.f.slice(2) : null; if (escD.l === 'm') { const a = advs.find(x => x.id === mu.adv); a.us.push({ u, ...(r ? { r: 1 } : {}), ...(+t ? { tot: +t } : {}) }); a.f ||= ix.u.get(u).f; guardarA(); matchup(); return voltarFolha(); } fechar(); contaD(C => { X.por(ix, C, escD.l, u, r, +t); if (l) C.lista = l; }); },
   'dano-usar': b => { contaD(C => X.por(ix, C, 'a', b.dataset.u, b.dataset.r, +b.dataset.t)); scrollTo(0, 0); },
   'dano-trocar': () => contaD(C => X.trocar(ix, C)), 'dano-fase': b => contaD(C => { C.fase = b.dataset.v; }),
   'dano-alt': b => contaD(C => { C.a.alt = +b.dataset.v; }), 'dano-crit': b => contaD(C => { C.a.crit = b.dataset.v; }),
@@ -293,6 +316,18 @@ const A = {
     else if (c === 'n') { x.n = Math.min(tot, Math.max(1, (x.n ?? tot) + +n)); }
     else if (l === 'd' && c === 'dano') x.dano = Math.max(0, (x.dano || 0) + +n);
     else { const [a, z] = X.LIMITES[c]; x[c] = Math.min(z, Math.max(a, (x[c] || 0) + +n)); } }),
+  // match-up
+  matchup: () => ir(`#${atual.id}/matchup`, { m: 1 }), 'mu-sair': () => recuar('#' + atual.id), 'mu-escolher': () => abrir(fAdv), 'mu-por': b => { falhasA = []; fechar(); porAdv(b.dataset.v); },
+  'mu-vista': b => { mu.vista = b.dataset.v; matchup(); }, 'mu-editar': () => abrir(fAdvEd), 'mu-vazia': () => novoAdv({ us: [] }),
+  'mu-ler': () => { const t = $('#colar').value, k = t.match(/#l=([\w-]+)/); if (!t.trim()) return aviso('Cola primeiro o texto da lista.');
+    if (k) { let l = null; try { l = sanear(JSON.parse(deb64(k[1]))); } catch { /* link estragado */ } return l ? novoAdv({ nome: l.nome, f: l.f, us: M.deLista(ix, l) }) : aviso('Esse link não tem uma lista válida.'); }
+    const r = M.ler(ix, t); if (!r.us.length) return aviso('Não encontrei unidades nesse texto.'); novoAdv(r, r.falhas); },
+  'mu-reforcar': b => mudarAdv(a => { const x = a.us[+b.dataset.i]; if (x.r) delete x.r; else x.r = 1; delete x.pts; }), 'mu-tirar': b => mudarAdv(a => { a.us.splice(+b.dataset.i, 1); }),
+  'mu-juntar': () => { const a = advDe(); escD = { l: 'm', q: '', f: a?.f || '' }; abrir(fEscolherD); },
+  'mu-apagar': () => { const a = advs.find(x => x.id === mu.adv); advs = advs.filter(x => x !== a); guardarA(); fechar(); porAdv(null); A['repor-adv'] = () => { advs.push(a); guardarA(); if (mu) porAdv(a.id); aviso('Adversário reposto'); }; aviso('Adversário apagado', 'repor-adv'); },
+  'mu-par': b => { const { i, j, l } = b.dataset, m = muR.M[+i], y = muR.E[+j], g = l === 'ele' ? muR.ele[+j][+i] : muR.eu[+i][+j], [a, d] = l === 'ele' ? [y, m] : [m, y];
+    contaD(C => { C.fase = g.fase; X.por(ix, C, 'a', a.u.id, a.r, a.tot); X.por(ix, C, 'd', d.u.id, d.r, d.tot); if (g.fase === 'combate') { C.a.carga = 1; if (g.alt) C.a.alt = g.alt; } C.lista = l === 'ele' ? null : atual.id; });
+    mu.y = scrollY; mu.x = app.querySelector('.grelha')?.scrollLeft; ir('#dano', { d: 1 }); },
   // batalha
   vista: b => jogada(j => { j.vista = b.dataset.p; }, true), fase: b => jogada(j => { j.fase = +b.dataset.i; }, true), seguinte: () => jogada(j => B.seguinte(j, R.resumo(ix, atual).pcExtra ? 5 : 4), true), anterior: () => jogada(j => B.anterior(j), true),
   lado: b => jogada(j => { j.meu = !!b.dataset.p; }), primeiro: b => jogada(j => { j.primeiro = b.dataset.p; }), passivas: () => jogada(j => { j.passivas = !j.passivas; }),
@@ -312,6 +347,8 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'q') { busca.q = t.value; const g = $('#escolha'), r = g.dataset.reg; g.innerHTML = candidatos(r === 'heroi' ? r : +r); folha.querySelector('.fc').scrollTop = 0; }
   if (t.id === 'qd') { escD.q = t.value; if (t.value.trim().length > 1 && escD.f && !X.escolhas(ix, listas, escD.q, escD.f).includes('data-u')) { escD.f = ''; folha.querySelectorAll('[data-a=dano-filtro]').forEach(x => x.setAttribute('aria-pressed', 'false')); } $('#escolhaD').innerHTML = X.escolhas(ix, listas, escD.q, escD.f); folha.querySelector('.fc').scrollTop = 0; }
+  if (t.id === 'colar') colado = t.value;
+  if (t.id === 'adv-nome') { const a = advs.find(x => x.id === mu.adv); if (a) { a.nome = t.value; guardarA(); matchup(); } }
   if (t.id === 'qr') { procuraQ = t.value; $('#achadas').innerHTML = B.procurar(ix, atual, jogo, procuraQ); }
   if (t.id === 'nome') { atual.nome = t.value; atual.mod = Date.now(); guardar(); document.title = `${atual.nome || 'Lista sem nome'} · Muster`; }
 });
@@ -321,7 +358,7 @@ document.addEventListener('toggle', e => { const d = e.target.dataset?.d; if (d 
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'nome') e.target.blur(); });
 
 // ---------- rotas ----------
-const redesenhar = () => noDano ? calculadora() : jogo ? batalha() : atual ? editor() : inicio();
+const redesenhar = () => noDano ? calculadora() : mu ? matchup() : jogo ? batalha() : atual ? editor() : inicio();
 function rota() {
   if (folha.open) fechar(); pilha = []; AV.innerHTML = '';
   const h = location.hash.slice(1);
@@ -331,9 +368,10 @@ function rota() {
     if (!l) { inicio(); return aviso('Esse link não tem uma lista válida.'); }
     l.id = R.novaLista(l.f).id; l.mod = Date.now(); listas.push(l); guardar(); ir('#' + l.id, { l: 1 }); return aviso('Lista recebida e guardada aqui');
   }
-  const [id, modo] = h.split('/'), l = porId(id); anteriorL = null; jogo = null; atual = l || null; noDano = h === 'dano';
+  const [id, modo] = h.split('/'), l = porId(id); anteriorL = null; jogo = null; atual = l || null; noDano = h === 'dano'; const mv = mu; if (!noDano) mu = null;
   if (noDano) return calculadora();
   if (!l) return inicio();
+  if (modo === 'matchup') { const volta = mv?.id === id && mv.y !== undefined; mu = { id, adv: lerJ('muster.mu', {})[id] || null, vista: volta ? mv.vista : 'eu' }; matchup(); if (volta) { scrollTo(0, mv.y); const g = app.querySelector('.grelha'); if (g) g.scrollLeft = mv.x || 0; } return; }
   if (modo !== 'batalha') return editor();
   jogo = batalhas[id] ||= B.nova(l); escrever(CHAVE_B, batalhas); batalha();
 }
@@ -352,7 +390,7 @@ function vigiarVersao(reg) {
 try {
   const [r] = await Promise.all([fetch('dados.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }), T.iniciar()]);
   ix = R.indexar(r); listas = ler(); batalhas = lerJ(CHAVE_B, {}) || {}; for (const k in batalhas) if (batalhas[k]?.v !== 1 || !porId(k)) delete batalhas[k];
-  dano = X.sanear(ix, lerJ(CHAVE_D, null));
+  advs = M.sanear(ix, lerJ(CHAVE_A, [])); dano = X.sanear(ix, lerJ(CHAVE_D, null));
   rota();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(vigiarVersao).catch(() => {});
   navigator.storage?.persist?.();

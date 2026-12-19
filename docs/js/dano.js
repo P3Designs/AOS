@@ -15,7 +15,7 @@ export function dados(t) {
 export const media = p => p.reduce((s, x, i) => s + x * i, 0);
 const desvia = (p, k, min = 0) => { if (!k) return p; const n = []; p.forEach((x, i) => { const j = x || i ? Math.max(min, i + k) : i + k; if (j >= 0) n[j] = (n[j] || 0) + x; }); return Array.from(n, x => x || 0); };
 /** Soma de duas distribuições. Tudo o que passa de max fica em max. */
-function soma(a, b, max) {
+export function soma(a, b, max) {
   const r = Array(Math.min(max, a.length + b.length - 2) + 1).fill(0);
   a.forEach((x, i) => { if (x) b.forEach((y, j) => { if (y) r[Math.min(max, i + j)] += x * y; }); });
   return r;
