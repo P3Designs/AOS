@@ -5,6 +5,7 @@ export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;'
 const I = {
   volta: 'M15 5l-7 7 7 7', seta: 'M9 5l7 7-7 7', mais: 'M12 5v14M5 12h14', menu: 'M5 12h.01M12 12h.01M19 12h.01', fechar: 'M6 6l12 12M18 6L6 18',
   certo: 'M5 13l4 4L19 7', espadas: 'M4 4l11 11M20 4L9 15M4 20l3-3M20 20l-3-3M5.5 14.5l4 4M18.5 14.5l-4 4', partilhar: 'M12 15V4M8 8l4-4 4 4M5 13v6h14v-6',
+  troca: 'M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7',
   lupa: 'M10.5 17a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM20 20l-4.6-4.6', livro: 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13', coroa: 'M4 8l4 4 4-7 4 7 4-4-2 10H6z',
 };
 export const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"${n === 'menu' ? ' stroke-width="3"' : ''}/></svg>`;

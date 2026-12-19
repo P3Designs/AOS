@@ -1,0 +1,195 @@
+// Calculadora de dano: probabilidades exatas da sequência de ataque (Core Rules 17.0 a 20.0).
+// As habilidades das unidades não entram sozinhas: são os modificadores que o jogador liga.
+import * as R from './regras.js';
+import * as B from './batalha.js';
+import { esc, ic, bIc, habilidade, ligaUnidade, avisoTextos, CORES } from './ui.js';
+
+// ---------- contas ----------
+/** "2D6+1" → probabilidades: índice = valor. */
+export function dados(t) {
+  const m = String(t || '').trim().match(/^(?:(\d*)D(\d+))?\+?(\d+)?$/i); if (!m || !t) return [1];
+  let p = [1];
+  for (let i = 0; m[2] && i < (+m[1] || 1); i++) { const n = Array(p.length + +m[2]).fill(0); p.forEach((x, a) => { for (let f = 1; f <= +m[2]; f++) n[a + f] += x / +m[2]; }); p = n; }
+  return [...Array(+m[3] || 0).fill(0), ...p];
+}
+export const media = p => p.reduce((s, x, i) => s + x * i, 0);
+const desvia = (p, k, min = 0) => { if (!k) return p; const n = []; p.forEach((x, i) => { const j = x || i ? Math.max(min, i + k) : i + k; if (j >= 0) n[j] = (n[j] || 0) + x; }); return Array.from(n, x => x || 0); };
+/** Soma de duas distribuições. Tudo o que passa de max fica em max. */
+function soma(a, b, max) {
+  const r = Array(Math.min(max, a.length + b.length - 2) + 1).fill(0);
+  a.forEach((x, i) => { if (x) b.forEach((y, j) => { if (y) r[Math.min(max, i + j)] += x * y; }); });
+  return r;
+}
+function vezes(p, n, max) { let r = [1], b = p; while (n) { if (n & 1) r = soma(r, b, max); n >>= 1; if (n) b = soma(b, b, max); } return r; }
+const junta = (...l) => { const r = []; for (const [p, w] of l) p.forEach((x, i) => { r[i] = (r[i] || 0) + x * w; }); return Array.from(r, x => x || 0); };
+/** Tira de cada ponto de dano a hipótese de ward. */
+function comWard(p, w) {
+  if (!w || w > 6) return p;
+  const passa = (w - 1) / 6, um = [1 - passa, passa]; let b = [1], r = [];
+  p.forEach((x, i) => { if (i) b = soma(b, um, 1e9); r = junta([r, 1], [b, x]); }); return r;
+}
+const entre = (v, a, b) => Math.min(b, Math.max(a, v));
+const alvoDe = s => parseInt(s) || 7;
+
+/** Habilidades da arma que contam, já com o que foi acrescentado. */
+export function habilidadesArma(w) { return (w[7] || '').split(/, (?![^(]*\))/).filter(Boolean); }
+
+/**
+ * Distribuição do dano de 1 ataque.
+ * a: {acerto, ferir, rend, dano, carga, aoa, crit5, crit}; d: {acerto, ferir, salvar, aod, ward, semRend, carga, ks, save}
+ */
+export function ataque(w, a, d) {
+  const hs = habilidadesArma(w), comp = hs.includes('Companion'), m = k => comp ? Math.min(0, a[k] || 0) : a[k] || 0;
+  const acerto = entre(m('acerto') + (a.aoa ? 1 : 0) + (d.acerto || 0), -1, 1), ferir = entre(m('ferir') + (d.ferir || 0), -1, 1);
+  const H = alvoDe(w[3]), W = alvoDe(w[4]), especial = !w[6];
+  let dano = especial ? dados('D3') : desvia(dados(w[6]), m('dano') + (a.carga && hs.includes('Charge (+1 Damage)') ? 1 : 0), 1);
+  dano = comWard(dano, d.ward);
+  let rend = (parseInt(w[5]) || 0) + m('rend');
+  for (const h of hs) { const x = h.match(/^Anti-(.+) \(\+1 Rend\)$/i); if (x && (/^charge$/i.test(x[1]) ? d.carga : d.ks.has(x[1].toUpperCase()))) rend++; }
+  if (d.semRend) rend = 0;
+  const ms = Math.min(1, (d.salvar || 0) + (d.aod ? 1 : 0) - rend), S = alvoDe(d.save);
+  let salva = 0, fere = 0; for (let f = 2; f <= 6; f++) { if (f + ms >= S) salva++; if (f + ferir >= W) fere++; }
+  const falha = 1 - salva / 6, pf = fere / 6, golpe = q => junta([[1], 1 - q], [dano, q]);
+  const normal = especial ? dano : golpe(pf * falha);
+  const tipos = new Set(hs.filter(h => h.startsWith('Crit '))); if (a.crit && !comp) tipos.add(a.crit);
+  // com várias habilidades de crítico escolhe-se 1: aqui, a que dá mais dano
+  const opcoes = especial ? [] : [...tipos].map(t => t === 'Crit (Mortal)' ? { mortal: 1, p: dano } : t === 'Crit (2 Hits)' ? { p: soma(normal, normal, 1e9) } : t === 'Crit (Auto-wound)' ? { p: golpe(falha) } : null).filter(Boolean);
+  const cmin = a.crit5 && !comp ? 5 : 6, calc = o => {
+    const partes = [];
+    for (let f = 1; f <= 6; f++) { const crit = f >= cmin, entra = f > 1 && f + acerto >= H; partes.push([crit && o && (entra || o.mortal) ? o.p : entra ? normal : [1], 1 / 6]); }
+    return junta(...partes);
+  };
+  return [null, ...opcoes].map(calc).reduce((x, y) => media(y) > media(x) + 1e-12 ? y : x);
+}
+
+const campeoes = u => { const c = u.k.find(k => /^CHAMPION/.test(k)), m = c?.match(/\(1\/(\d+)\)/); return !c ? 0 : m ? x => Math.max(1, Math.floor(x / m[1])) : () => 1; };
+export const tamanho = (u, r) => u.t * (r ? 2 : 1);
+/** Quantas miniaturas usam cada arma, com n miniaturas a atacar. As baixas saem primeiro das armas normais. */
+export function equipamento(u, A) {
+  const tot = A.tot || tamanho(u, A.r), n = Math.min(tot, A.n ?? tot), k = tot / u.t, falta = tot - n, esp = new Set(u.nc || []);
+  return u.w.map((w, i) => {
+    if (u.alt && u.alt.some(o => o.includes(i)) && !u.alt[A.alt || 0]?.includes(i)) return 0;
+    if (A.q?.[i] !== undefined) return Math.min(n, A.q[i]);
+    const b = Math.round((u.q ? u.q[i] : u.t) * k);
+    return esp.has(i) ? Math.min(n, b) : Math.min(n, Math.max(b ? 1 : 0, b - falta));
+  });
+}
+
+/** Resultado de um ataque completo. A: {u, r, n, alt, q, carga, ferida…}; D: {u, r, n, …}. */
+export function calcular(A, D, fase) {
+  const u = A.u, v = D.u, hp = parseInt(v.s[3]) || 1, totD = D.tot || tamanho(v, D.r), nD = Math.min(totD, D.n ?? totD), max = hp * nD - (D.dano || 0);
+  const d = { ...D, save: v.s[1], ks: v.ks, ward: D.ward === 0 ? 0 : D.ward || parseInt(v.s[4]) || 0 }, q = equipamento(u, A), c = campeoes(u), besta = u.ks.has('BEAST');
+  const armas = []; let pmf = [1], med = 0;
+  u.w.forEach((w, i) => {
+    if (!!w[1] !== (fase === 'tiro') || !q[i]) return;
+    const comp = habilidadesArma(w).includes('Companion'), nc = c && (!comp || besta) && !u.nc?.includes(i) ? Math.min(q[i], c(A.tot || tamanho(u, A.r))) : 0;
+    const bd = A.ferida && u.bd?.[1].find(x => x[0] === i), base = desvia(dados(bd ? bd[1] : w[2]), comp ? Math.min(0, A.ataques || 0) : A.ataques || 0, 1);
+    const um = ataque(w, A, d), porMini = extra => { let r = [], pot = [1]; desvia(base, extra).forEach((x, k) => { if (k) pot = soma(pot, um, max); if (x) r = junta([r, 1], [pot, x]); }); return r; };
+    const atq = media(base) * q[i] + nc, p = soma(vezes(porMini(0), q[i] - nc, max), nc ? vezes(porMini(1), nc, max) : [1], max);
+    pmf = soma(pmf, p, max); med += atq * media(um); armas.push({ i, n: w[0], q: q[i], atq, dano: atq * media(um) });
+  });
+  const pelo = x => x > max ? 0 : pmf.slice(Math.max(0, x)).reduce((a, b) => a + b, 0), feito = D.dano || 0;
+  return { armas, media: med, max, hp, n: nD, pmf, pelo, destroi: pelo(max), mortes: pmf.reduce((s, x, i) => s + x * Math.floor((i + feito) / hp), 0), minis: k => pelo(k * hp - feito) };
+}
+
+// ---------- estado ----------
+export const novo = () => ({ v: 1, fase: 'combate', lista: null, a: { u: null }, d: { u: null } });
+const TIPOS = ['Crit (2 Hits)', 'Crit (Auto-wound)', 'Crit (Mortal)'];
+/** Aceita só a forma esperada: vem do armazenamento do browser. */
+export function sanear(ix, C) {
+  if (C?.v !== 1 || !C.a || !C.d) return novo();
+  for (const l of ['a', 'd']) if (!ix.u.has(C[l].u)) C[l] = { u: null };
+  return C;
+}
+export const temFase = (u, f) => u.w.some(w => !!w[1] === (f === 'tiro'));
+/** Muda a unidade de um lado. As condições da unidade anterior não passam para a nova. */
+export function por(ix, C, lado, uid, r, tot) {
+  const u = ix.u.get(uid); C[lado] = { u: uid, ...(r ? { r: 1 } : {}), ...(tot && tot !== u.t ? { tot } : {}) };
+  if (lado === 'a' && !temFase(u, C.fase)) C.fase = C.fase === 'tiro' ? 'combate' : 'tiro';
+}
+export function trocar(ix, C) {
+  const p = x => ({ u: x.u, ...(x.r ? { r: 1 } : {}), ...(x.tot ? { tot: x.tot } : {}), ...(x.n !== undefined ? { n: x.n } : {}), ...(x.carga ? { carga: 1 } : {}) }), a = p(C.d), d = p(C.a);
+  if (C.a.aoa) d.salvar = -1; // All-out Attack tira 1 aos saves até ao fim do turno
+  C.a = a; C.d = d; const u = ix.u.get(a.u); if (u && !temFase(u, C.fase)) C.fase = C.fase === 'tiro' ? 'combate' : 'tiro';
+}
+export const LIMITES = { acerto: [-1, 1], ferir: [-1, 1], rend: [-2, 3], ataques: [-1, 4], dano: [-1, 3], salvar: [-3, 2] };
+const obj = (ix, x) => ({ ...x, u: ix.u.get(x.u) });
+export const resultado = (ix, C) => C.a.u && C.d.u ? calcular(obj(ix, C.a), obj(ix, C.d), C.fase) : null;
+
+/** Todas as unidades da lista contra o mesmo alvo, sem modificadores próprios. */
+export function comparar(ix, L, C) {
+  const D = obj(ix, C.d), vistas = new Set();
+  return B.emJogo(ix, L).filter(x => { const k = `${x.u.id}|${x.e.r || ''}|${x.ror ? x.m : ''}`; return temFase(x.u, C.fase) && !vistas.has(k) && vistas.add(k); })
+    .map(x => { const tot = x.ror ? x.m : undefined, pts = x.ror ? 0 : R.custoUnidade(ix, x.e), r = calcular({ u: x.u, r: x.e.r, tot, carga: C.a.carga, aoa: C.a.aoa }, D, C.fase); return { u: x.u, r: x.e.r, tot, pts, media: r.media, destroi: r.destroi }; })
+    .sort((a, b) => b.media - a.media);
+}
+
+// ---------- ecrã ----------
+export const num = x => x.toLocaleString('pt-PT', { maximumFractionDigits: x >= 100 ? 0 : 1, minimumFractionDigits: x >= 100 ? 0 : 1 });
+export const pct = x => x > 0 && x < .01 ? '<1%' : x < 1 && x > .99 ? '>99%' : `${Math.round(x * 100)}%`;
+const sinal = v => v > 0 ? `+${v}` : `${v}`.replace('-', '−');
+const troca = (l, k, v, t, s = '') => `<label class="troca"><span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span><input type="checkbox" data-dano="${l}.${k}" data-k="${l}${k}"${v ? ' checked' : ''}></label>`;
+const passo = (l, k, v, t, min, max, mostra = sinal) => `<div class="troca"><span><b>${t}</b></span><div class="passo"><button data-a="dano-mais" data-l="${l}" data-c="${k}" data-n="-1" data-k="${l}${k}-" aria-label="Menos 1, ${esc(t)}"${v <= min ? ' disabled' : ''}>−</button><b>${mostra(v)}</b><button data-a="dano-mais" data-l="${l}" data-c="${k}" data-n="1" data-k="${l}${k}+" aria-label="Mais 1, ${esc(t)}"${v >= max ? ' disabled' : ''}>+</button></div></div>`;
+const tiras = (a, l, sel) => `<div class="acoes">${l.map(([v, n]) => `<button class="tira" data-a="${a}" data-v="${esc(v)}" data-k="${a}${esc(v)}" aria-pressed="${v === sel}">${esc(n)}</button>`).join('')}</div>`;
+
+function lado(ix, C, l) {
+  const x = C[l], u = ix.u.get(x.u), rot = l === 'a' ? 'Atacante' : 'Alvo';
+  if (!u) return `<div class="grupo"><button class="linha por" data-a="dano-escolher" data-l="${l}" data-k="esc${l}"><span><small>${rot}</small><b>Escolher unidade</b></span>${ic('seta')}</button></div>`;
+  const tot = x.tot || tamanho(u, x.r), n = x.n ?? tot, s = u.s;
+  return `<div class="grupo"><button class="linha" data-a="dano-escolher" data-l="${l}" data-k="esc${l}"><span><small>${rot}, ${esc(ix.f.get(u.f).n)}</small><b>${esc(u.n)}</b>${l === 'd' ? `<small>Save ${esc(s[1])}, Health ${esc(s[3])}${s[4] ? `, Ward ${esc(s[4])}` : ''}</small>` : ''}</span>${ic('seta')}</button>
+    ${u.ref && !x.tot ? troca(l, 'r', x.r, 'Reforçada', `${u.t * 2} miniaturas`) : ''}${tot > 1 ? passo(l, 'n', n, l === 'a' ? 'Miniaturas a atacar' : 'Miniaturas vivas', 1, tot, v => `${v}`) : ''}
+    ${l === 'd' && tot === 1 && parseInt(s[3]) > 1 ? passo('d', 'dano', x.dano || 0, 'Dano que já tem', 0, parseInt(s[3]) - 1, v => `${v}`) : ''}</div>`;
+}
+
+const barra = (t, p) => `<div class="prob"><span>${t}</span><i><u style="width:${p * 100}%"></u></i><b>${pct(p)}</b></div>`;
+function barras(r, v) {
+  const l = [];
+  if (r.n > 1) { // à volta do resultado provável, e sempre o "destruir"
+    const meio = Math.round(r.mortes), ks = new Set([1, meio - 2, meio - 1, meio, meio + 1, meio + 2].filter(k => k >= 1 && k < r.n));
+    for (const k of [...ks].sort((a, b) => a - b)) l.push(barra(`Matar ${k} ou mais`, r.minis(k)));
+  } else for (const f of [.25, .5, .75]) { const x = Math.ceil(r.max * f); if (x < r.max) l.push(barra(`${x} de dano ou mais`, r.pelo(x))); }
+  return [...new Set(l)].join('') + barra('<b>Destruir a unidade</b>', r.destroi);
+}
+
+const UTEIS = new Set(['combate', 'tiro', 'investida', 'defesa', 'geral', 'heroi']);
+function regrasQueMudam(ix, u, l) {
+  const ids = (u.h || []).filter(i => { const h = ix.D.hab[i]; return UTEIS.has(h[2]) && h[0] !== 'Battle Damaged'; });
+  return ids.length ? `<details><summary><span>Regras de ${esc(u.n)} <small class="mut">${ids.length}</small></span>${ic('seta')}</summary><div>${ids.map(i => habilidade(ix, i, { liga: ligaUnidade(ix, u) })).join('')}</div></details>` : '';
+}
+
+export function ecra(ix, C, listas) {
+  const a = ix.u.get(C.a.u), d = ix.u.get(C.d.u), r = resultado(ix, C), A = C.a, D = C.d, sec = (t, c, x = '') => `<section class="sec"><header><h2>${t}</h2>${x ? `<span>${x}</span>` : ''}</header>${c}</section>`;
+  const q = a && equipamento(a, obj(ix, A)), doLado = i => !!a.w[i][1] === (C.fase === 'tiro'), tot = a && (A.tot || tamanho(a, A.r));
+  const equip = a ? (a.alt ? `<div class="troca"><span><b>Arma</b></span>${tiras('dano-alt', a.alt.map((o, i) => [String(i), a.w[o[0]][0].split(': ').pop()]), String(A.alt || 0))}</div>` : '')
+    + (a.q ? a.w.map((w, i) => doLado(i) ? passo('a', `q${i}`, q[i], esc(w[0]), 0, Math.min(tot, A.n ?? tot), v => `${v}`) : '').join('') : '') : '';
+  const L = listas.find(l => l.id === C.lista) || null, cmp = L && d ? comparar(ix, L, C) : [];
+  const ward = D.ward === undefined ? '' : String(D.ward);
+  return `<header class="faixa"><div class="col"><div class="topo">${bIc('volta', 'Voltar', 'dano-sair')}<h1 class="tit">Calculadora de dano</h1>${a && d ? bIc('troca', 'Trocar atacante e alvo', 'dano-trocar') : ''}</div></div></header>
+  <main class="col editor">
+    <div>${lado(ix, C, 'a')}${lado(ix, C, 'd')}</div>
+    ${a ? `<div class="duplo claro" role="group" aria-label="Tipo de ataque">${[['combate', 'Combate'], ['tiro', 'Tiro']].map(([k, n]) => `<button data-a="dano-fase" data-v="${k}" data-k="f${k}" aria-pressed="${C.fase === k}"${temFase(a, k) ? '' : ' disabled'}>${n}</button>`).join('')}</div>` : '<p class="mut">Escolhe quem ataca e quem leva. A app calcula as probabilidades exatas, com as habilidades das armas já incluídas.</p>'}
+    ${r ? sec('Resultado', `<div class="grupo probs">${barras(r, d)}</div><div class="grupo"><table class="mini"><thead><tr><th>Arma</th><th>Minis</th><th>Ataques</th><th>Dano médio</th></tr></thead><tbody>${r.armas.map(x => `<tr><td><b>${esc(x.n)}</b>${a.w[x.i][7] ? `<small>${esc(a.w[x.i][7])}</small>` : ''}</td><td>${x.q}</td><td>${num(x.atq)}</td><td><b>${num(x.dano)}</b></td></tr>`).join('') || '<tr><td colspan="4">Nenhuma miniatura com armas desta fase.</td></tr>'}</tbody></table></div>`) : ''}
+    ${equip ? sec('Equipamento', `<div class="grupo">${equip}</div>`) : ''}
+    ${a ? sec('Atacante', `<div class="grupo">${troca('a', 'carga', A.carga, 'Fez charge neste turno')}${troca('a', 'aoa', A.aoa, 'All-out Attack', '+1 para acertar, também nas armas Companion')}${a.bd ? troca('a', 'ferida', A.ferida, 'Battle Damaged', `Tem ${a.bd[0]} ou mais de dano`) : ''}</div>
+      <details data-d="mod-a"${C.abertos?.['mod-a'] ? ' open' : ''}><summary><span>Outros bónus do atacante</span>${ic('seta')}</summary><div><div class="grupo">${passo('a', 'ataques', A.ataques || 0, 'Attacks', ...LIMITES.ataques)}${passo('a', 'acerto', A.acerto || 0, 'Hit roll', ...LIMITES.acerto)}${passo('a', 'ferir', A.ferir || 0, 'Wound roll', ...LIMITES.ferir)}${passo('a', 'rend', A.rend || 0, 'Rend', ...LIMITES.rend)}${passo('a', 'dano', A.dano || 0, 'Damage', ...LIMITES.dano)}${troca('a', 'crit5', A.crit5, 'Crítico com 5+')}
+        <div class="troca alta"><span><b>Dar às armas</b></span>${tiras('dano-crit', [['', 'Nada'], ...TIPOS.map(t => [t, t])], A.crit || '')}</div></div><p class="mut nt">Os bónus não contam para as armas Companion.</p></div></details>`) : ''}
+    ${d ? sec('Alvo', `<div class="grupo">${troca('d', 'carga', D.carga, 'Fez charge neste turno', 'Conta para Anti-charge')}${troca('d', 'aod', D.aod, 'All-out Defence', '+1 para salvar')}${troca('d', 'acerto', D.acerto, '−1 para acertar', 'Cover e habilidades semelhantes')}</div>
+      <details data-d="mod-d"${C.abertos?.['mod-d'] ? ' open' : ''}><summary><span>Outros bónus do alvo</span>${ic('seta')}</summary><div><div class="grupo">${passo('d', 'salvar', D.salvar || 0, 'Save roll', ...LIMITES.salvar)}${troca('d', 'ferir', D.ferir, '−1 para ferir')}${troca('d', 'semRend', D.semRend, 'Ignora Rend')}<div class="troca alta"><span><b>Ward</b></span>${tiras('dano-ward', [['', `Do perfil (${d.s[4] || 'nenhum'})`], ['0', 'Sem ward'], ...[6, 5, 4, 3].map(w => [String(w), `${w}+`])], ward)}</div></div></div></details>`) : ''}
+    ${r ? sec('A tua lista contra este alvo', listas.length ? `${tiras('dano-lista', listas.map(l => [l.id, l.nome || 'Lista sem nome']), C.lista)}${L ? `<div class="grupo"><table class="mini"><thead><tr><th>Unidade</th><th>Dano</th><th>Por 100 pts</th><th>Destruir</th></tr></thead><tbody>${cmp.map(x => `<tr><td><button data-a="dano-usar" data-u="${x.u.id}" data-r="${x.r || ''}" data-t="${x.tot || ''}"><b>${esc(x.u.n)}</b>${x.r ? '<small>Reforçada</small>' : ''}</button></td><td><b>${num(x.media)}</b></td><td>${x.pts ? num(x.media / x.pts * 100) : '-'}</td><td>${pct(x.destroi)}</td></tr>`).join('') || `<tr><td colspan="4">Ninguém nesta lista ataca de ${C.fase === 'tiro' ? 'longe' : 'perto'}.</td></tr>`}</tbody></table></div><p class="mut nt">Com todas as miniaturas a atacar. Usa o charge, o All-out Attack e as opções do alvo escolhidas em cima.</p>` : ''}` : '<p class="mut">Quando tiveres uma lista, podes comparar aqui todas as unidades contra o mesmo alvo.</p>') : ''}
+    ${r ? sec('Regras que podem mudar a conta', `<p class="mut nt">As armas, o champion e o Ward do perfil já contam. As habilidades das unidades não: lê-as e liga em cima os bónus que se aplicam.</p>${avisoTextos()}<div class="rq">${regrasQueMudam(ix, a)}${a === d ? '' : regrasQueMudam(ix, d)}</div>`) : ''}
+  </main>
+  ${r ? `<div class="base"><div class="res" aria-live="polite"><span><b class="n">${num(r.media)}</b><small>dano médio</small></span>${r.n > 1 ? `<span><b class="n">${num(r.mortes)}</b><small>mortes, de ${r.n}</small></span>` : `<span><b class="n">${r.max}</b><small>Health do alvo</small></span>`}<span><b class="n">${pct(r.destroi)}</b><small>destruir</small></span></div></div>` : ''}`;
+}
+
+/** Unidades para escolher: primeiro as das listas do jogador. */
+export function escolhas(ix, listas, q, f) {
+  const nm = s => s.toLowerCase().replace(/’/g, "'"), t = nm(q).trim(), L = listas.find(l => 'l:' + l.id === f);
+  const linha = (u, x = {}) => `<button class="linha" data-a="dano-por" data-u="${u.id}" data-r="${x.r || ''}" data-t="${x.tot || ''}"><span><b>${esc(u.n)}</b><small>${esc([x.r ? 'Reforçada' : '', L ? '' : ix.f.get(u.f).n, u.r].filter(Boolean).join(', '))}</small></span><span class="n">${u.c ? u.c * (x.r ? 2 : 1) : ''}</span></button>`;
+  const bate = u => !t || nm(u.n).includes(t) || u.k.some(k => k.toLowerCase().includes(t));
+  if (L) { const v = new Set(); return B.emJogo(ix, L).filter(x => { const k = x.u.id + (x.e.r || '') + (x.m || ''); return bate(x.u) && !v.has(k) && v.add(k); }).map(x => linha(x.u, { r: x.e.r, tot: x.ror && x.m !== x.u.t ? x.m : 0 })).join('') || '<p class="linha mut">Nada com essa procura nesta lista.</p>'; }
+  if (!f && t.length < 2) return '<p class="linha mut">Escreve o nome da unidade ou escolhe uma lista ou fação.</p>';
+  const r = ix.D.u.filter(u => (!f || u.f === f) && bate(u)).sort((x, y) => x.n.localeCompare(y.n));
+  return r.slice(0, 80).map(u => linha(u)).join('') + (r.length > 80 ? '<p class="linha mut">Há mais. Escreve o nome para encurtar.</p>' : '') || '<p class="linha mut">Nenhuma unidade com essa procura.</p>';
+}
+export const filtros = (ix, listas, f) => [...listas.map(l => ['l:' + l.id, l.nome || 'Lista sem nome']), ...ix.D.fac.map(x => [x.id, x.n])].map(([k, n]) => `<button class="tira" data-a="dano-filtro" data-p="${esc(k)}" aria-pressed="${k === f}">${esc(n)}</button>`).join('');
+export const cor = (ix, C) => CORES[ix.u.get(C.a.u)?.f] || '#3a3d47';

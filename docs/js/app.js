@@ -1,11 +1,12 @@
 import * as R from './regras.js';
 import * as T from './textos.js';
 import * as B from './batalha.js';
+import * as X from './dano.js';
 import { esc, ic, bIc, CORES, habilidade, warscroll, avisoTextos, formatar, caracteristicas, armas, ligaUnidade, WAHA } from './ui.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), folha = $('#folha'), AV = $('#aviso');
-const CHAVE = 'muster.listas', CHAVE_B = 'muster.batalhas', ALIANCAS = ['Order', 'Chaos', 'Death', 'Destruction'];
-let ix, listas = [], batalhas = {}, atual = null, jogo = null, anteriorL = null;
+const CHAVE = 'muster.listas', CHAVE_B = 'muster.batalhas', CHAVE_D = 'muster.dano', ALIANCAS = ['Order', 'Chaos', 'Death', 'Destruction'];
+let ix, listas = [], batalhas = {}, atual = null, jogo = null, anteriorL = null, dano = null, noDano = false;
 
 // ---------- guardar ----------
 const lerJ = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
@@ -69,7 +70,7 @@ function inicio() {
     }).join('')}</ul>` : '<div class="vazio"><h2>Cria a tua primeira lista</h2><p>Escolhe a fação e a app mostra só as unidades que cabem em cada regimento. Quando fores jogar, o modo de batalha dá-te as regras de cada fase.</p></div>'}
     <div class="rodape"><span>General's Handbook 2026-27. Pontos verificados a ${esc(dataPt(ix.D.versao.pontos))}. Inclui os Armies of Renown.</span>
     <span>Dados: <a href="${WAHA}" rel="noreferrer" target="_blank">powered by Wahapedia</a>. Projeto pessoal, sem ligação à Games Workshop.</span></div></main>
-    <div class="flut"><div><button class="b f l" data-a="nova">${ic('mais')}Nova lista</button></div></div>`;
+    <div class="flut"><div><button class="b" data-a="abrir-dano">Calcular dano</button><button class="b f l" data-a="nova">${ic('mais')}Nova lista</button></div></div>`;
 }
 
 // ---------- editor ----------
@@ -173,7 +174,7 @@ function fUnidade(o) {
     const op = (u.ref || e.r ? `<label class="troca"><span><b>Reforçar</b><small>${u.t * 2} miniaturas, ${u.c * 2} pts</small></span><input type="checkbox" data-reforco data-k="ref"${e.r ? ' checked' : ''}></label>` : '')
       + tipos.map(t => { const m = (e.m || []).find(y => y[0].startsWith(t + '|')); return `<button class="linha${m ? '' : ' por'}" data-a="melhoria" data-t="${esc(t)}" data-k="m${esc(t)}"><span><small>${esc(NT[t] || t)}</small><b>${esc(m ? m[1] : 'Escolher')}</b></span>${ic('seta')}</button>`; }).join('');
     return { t: u.n, d: `<span class="n">${R.custoUnidade(ix, e)}</span>`, c: (op ? `<div class="grupo">${op}</div>` : R.unico(u) ? '<p class="mut">As unidades UNIQUE não recebem melhorias.</p>' : '') + warscroll(ix, u, extras(e))
-      + `<div class="acoes">${dup ? '<button class="b" data-a="duplicar">Juntar outra igual</button>' : ''}<a class="b" target="_blank" rel="noreferrer" href="${ligaUnidade(ix, u)}">Ver na Wahapedia</a><button class="b p" data-a="remover">${x.j === 'h' ? 'Remover regimento' : 'Remover'}</button></div>` }; };
+      + `<div class="acoes">${dup ? '<button class="b" data-a="duplicar">Juntar outra igual</button>' : ''}<button class="b" data-a="dano-de" data-u="${u.id}" data-r="${e.r || ''}">Calcular dano</button><a class="b" target="_blank" rel="noreferrer" href="${ligaUnidade(ix, u)}">Ver na Wahapedia</a><button class="b p" data-a="remover">${x.j === 'h' ? 'Remover regimento' : 'Remover'}</button></div>` }; };
 }
 function fMelhoria(o, t) {
   return () => { const e = achar(o).e, u = e && ix.u.get(e.u); if (!u) return null;
@@ -182,7 +183,7 @@ function fMelhoria(o, t) {
     return { t: NT[t] || t, c: avisoTextos() + (outra ? `<div class="nota">Já tens uma destas em ${esc(ix.u.get(outra.e.u)?.n)}. Se escolheres aqui, sai de lá.</div>` : '') + (m ? '<button class="b p" data-a="por-melhoria" data-v="">Tirar esta melhoria</button>' : '')
       + tabs.map(y => `<h3 class="sub">${esc(y.n)}${y.aq ? ' (Scourge of Aqshy)' : ''}</h3>${y.i.map(i => opcao(m && m[0] === R.chaveTab(y) && m[1] === i[0], 'por-melhoria', `data-t="${esc(t)}" data-v="${esc(JSON.stringify([R.chaveTab(y), i[0]]))}"`, i[0], '', i[1], i[2])).join('')}`).join('') }; };
 }
-const fVer = id => () => { const u = ix.u.get(id); return u ? { t: u.n, c: warscroll(ix, u, jogo ? B.grupos(ix, atual).find(g => g.u === id)?.extra : []) } : null; };
+const fVer = id => () => { const u = ix.u.get(id); return u ? { t: u.n, c: warscroll(ix, u, jogo ? B.grupos(ix, atual).find(g => g.u === id)?.extra : []) + `<div class="acoes"><button class="b" data-a="dano-de" data-u="${u.id}">Calcular dano</button></div>` } : null; };
 const fMani = n => () => { const m = Object.values(ix.D.mani).find(x => x.n === n); return { t: n, c: caracteristicas(m.s, 'Banir') + armas(m.w) + avisoTextos() + `<div>${regrasDe(m.h, WAHA + m.lk)}</div><p class="mut">${esc(m.k.join(', '))}</p>` }; };
 
 // partilha e opções
@@ -212,6 +213,18 @@ function jogada(fn, topo) { fn(jogo); escrever(CHAVE_B, batalhas); batalha(topo)
 let procuraQ = '';
 const fProcurar = () => ({ t: 'Procurar regra', fil: `<input class="proc" id="qr" type="search" value="${esc(procuraQ)}" placeholder="Nome, keyword ou palavra da regra" aria-label="Procurar regra" autocomplete="off" data-1p-ignore data-lpignore="true">`, c: `<div id="achadas">${B.procurar(ix, atual, jogo, procuraQ)}</div>` });
 const fPlano = () => ({ t: 'Battleplan', c: avisoTextos() + ix.D.planos.map(([n, h], i) => opcao(jogo.plano === n, 'por-plano', `data-v="${esc(n)}"`, n, `Tabela ${i < 6 ? 1 : 2}, resultado ${i % 6 + 1}`, 0, jogo.plano === n ? h : [], WAHA + 'the-rules/general-s-handbook-2026-27/')).join('') });
+
+// ---------- calculadora de dano ----------
+function calculadora() {
+  const C = dano, foco = document.activeElement?.dataset?.k, y = scrollY, tx = [...app.querySelectorAll('.acoes')].map(x => x.scrollLeft);
+  document.title = 'Calculadora de dano · Muster'; app.style.setProperty('--f', X.cor(ix, C));
+  app.innerHTML = X.ecra(ix, C, listas); scrollTo(0, y);
+  app.querySelectorAll('.acoes').forEach((x, i) => { x.scrollLeft = tx[i] || 0; });
+  if (foco) app.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
+}
+function contaD(fn) { fn(dano); escrever(CHAVE_D, dano); if (noDano) calculadora(); }
+let escD = { l: 'a', q: '', f: '' };
+const fEscolherD = () => ({ t: escD.l === 'a' ? 'Quem ataca' : 'Quem leva', fil: `<input class="proc" id="qd" type="search" value="${esc(escD.q)}" placeholder="Procurar unidade" aria-label="Procurar unidade" autocomplete="off" data-1p-ignore data-lpignore="true"><div class="tiras">${X.filtros(ix, listas, escD.f)}</div>`, c: `<div class="grupo" id="escolhaD">${X.escolhas(ix, listas, escD.q, escD.f)}</div>` });
 
 // ---------- ações ----------
 let apagada = null;
@@ -265,6 +278,21 @@ const A = {
   backup: () => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify({ muster: 1, listas }, null, 1)], { type: 'application/json' })), download: `muster-${new Date().toISOString().slice(0, 10)}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); },
   importar: () => ficheiro(async f => { try { const n = JSON.parse(await f.text()).listas.map(sanear).filter(Boolean), ids = new Set(listas.map(l => l.id)), novas = n.filter(l => !ids.has(l.id)); listas.push(...novas); guardar(); fechar(); rota(); aviso(novas.length ? `${novas.length} ${novas.length === 1 ? 'lista aberta' : 'listas abertas'}` : 'Já tinhas todas estas listas'); } catch { aviso('Esse ficheiro não é uma cópia do Muster.'); } }),
   'carregar-regras': () => ficheiro(async f => { try { await T.carregar(f); folhaRender(); redesenhar(); aviso('Regras guardadas neste dispositivo'); } catch { aviso('Esse ficheiro não é o regras-muster.json.'); } }),
+  // dano
+  'abrir-dano': () => ir('#dano', { d: 1 }), 'dano-sair': () => recuar(),
+  'dano-de': b => { const { u, r } = b.dataset; contaD(C => { X.por(ix, C, 'a', u, r); if (atual) C.lista = atual.id; }); ir('#dano', { d: 1 }); },
+  'dano-escolher': b => { const l = b.dataset.l, L = porId(dano.lista); escD = { l, q: '', f: l === 'a' ? (L || listas[0] ? 'l:' + (L || listas[0]).id : '') : ix.u.get(dano.d.u)?.f || '' }; abrir(fEscolherD); const t = folha.querySelector('.tiras'), s = t.querySelector('[aria-pressed=true]'); if (s) t.scrollLeft = s.offsetLeft - t.offsetLeft - 16; },
+  'dano-filtro': b => { const p = b.dataset.p, t = folha.querySelector('.tiras').scrollLeft; escD.f = escD.f === p ? '' : p; folhaRender(); folha.querySelector('.tiras').scrollLeft = t; },
+  'dano-por': b => { const { u, r, t } = b.dataset, l = escD.f.startsWith('l:') && escD.l === 'a' ? escD.f.slice(2) : null; fechar(); contaD(C => { X.por(ix, C, escD.l, u, r, +t); if (l) C.lista = l; }); },
+  'dano-usar': b => { contaD(C => X.por(ix, C, 'a', b.dataset.u, b.dataset.r, +b.dataset.t)); scrollTo(0, 0); },
+  'dano-trocar': () => contaD(C => X.trocar(ix, C)), 'dano-fase': b => contaD(C => { C.fase = b.dataset.v; }),
+  'dano-alt': b => contaD(C => { C.a.alt = +b.dataset.v; }), 'dano-crit': b => contaD(C => { C.a.crit = b.dataset.v; }),
+  'dano-ward': b => contaD(C => { if (b.dataset.v === '') delete C.d.ward; else C.d.ward = +b.dataset.v; }), 'dano-lista': b => contaD(C => { C.lista = C.lista === b.dataset.v ? null : b.dataset.v; }),
+  'dano-mais': b => contaD(C => { const { l, c, n } = b.dataset, x = C[l], u = ix.u.get(x.u), tot = x.tot || X.tamanho(u, x.r);
+    if (c[0] === 'q') { const i = +c.slice(1), v = X.equipamento(u, { ...x, u })[i]; x.q = { ...x.q, [i]: Math.max(0, v + +n) }; }
+    else if (c === 'n') { x.n = Math.min(tot, Math.max(1, (x.n ?? tot) + +n)); }
+    else if (l === 'd' && c === 'dano') x.dano = Math.max(0, (x.dano || 0) + +n);
+    else { const [a, z] = X.LIMITES[c]; x[c] = Math.min(z, Math.max(a, (x[c] || 0) + +n)); } }),
   // batalha
   vista: b => jogada(j => { j.vista = b.dataset.p; }, true), fase: b => jogada(j => { j.fase = +b.dataset.i; }, true), seguinte: () => jogada(j => B.seguinte(j, R.resumo(ix, atual).pcExtra ? 5 : 4), true), anterior: () => jogada(j => B.anterior(j), true),
   lado: b => jogada(j => { j.meu = !!b.dataset.p; }), primeiro: b => jogada(j => { j.primeiro = b.dataset.p; }), passivas: () => jogada(j => { j.passivas = !j.passivas; }),
@@ -283,15 +311,17 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-a]')
 document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'q') { busca.q = t.value; const g = $('#escolha'), r = g.dataset.reg; g.innerHTML = candidatos(r === 'heroi' ? r : +r); folha.querySelector('.fc').scrollTop = 0; }
+  if (t.id === 'qd') { escD.q = t.value; if (t.value.trim().length > 1 && escD.f && !X.escolhas(ix, listas, escD.q, escD.f).includes('data-u')) { escD.f = ''; folha.querySelectorAll('[data-a=dano-filtro]').forEach(x => x.setAttribute('aria-pressed', 'false')); } $('#escolhaD').innerHTML = X.escolhas(ix, listas, escD.q, escD.f); folha.querySelector('.fc').scrollTop = 0; }
   if (t.id === 'qr') { procuraQ = t.value; $('#achadas').innerHTML = B.procurar(ix, atual, jogo, procuraQ); }
   if (t.id === 'nome') { atual.nome = t.value; atual.mod = Date.now(); guardar(); document.title = `${atual.nome || 'Lista sem nome'} · Muster`; }
 });
-document.addEventListener('change', e => { if ('reforco' in e.target.dataset) { const v = e.target.checked; mudar(() => { const x = achar(onde).e; if (v) x.r = 1; else delete x.r; }); } });
-document.addEventListener('toggle', e => { const d = e.target.dataset?.d; if (d && jogo) { jogo.abertos = { ...jogo.abertos, [d]: e.target.open }; escrever(CHAVE_B, batalhas); } }, true);
+document.addEventListener('change', e => { if ('reforco' in e.target.dataset) { const v = e.target.checked; mudar(() => { const x = achar(onde).e; if (v) x.r = 1; else delete x.r; }); }
+  if (e.target.dataset.dano) { const [l, k] = e.target.dataset.dano.split('.'), v = e.target.checked; contaD(C => { const x = C[l]; if (k === 'r') { delete x.n; delete x.q; } if (v) x[k] = l === 'd' && (k === 'acerto' || k === 'ferir') ? -1 : 1; else delete x[k]; }); } });
+document.addEventListener('toggle', e => { const d = e.target.dataset?.d; if (d && noDano) { dano.abertos = { ...dano.abertos, [d]: e.target.open }; escrever(CHAVE_D, dano); } else if (d && jogo) { jogo.abertos = { ...jogo.abertos, [d]: e.target.open }; escrever(CHAVE_B, batalhas); } }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'nome') e.target.blur(); });
 
 // ---------- rotas ----------
-const redesenhar = () => jogo ? batalha() : atual ? editor() : inicio();
+const redesenhar = () => noDano ? calculadora() : jogo ? batalha() : atual ? editor() : inicio();
 function rota() {
   if (folha.open) fechar(); pilha = []; AV.innerHTML = '';
   const h = location.hash.slice(1);
@@ -301,7 +331,8 @@ function rota() {
     if (!l) { inicio(); return aviso('Esse link não tem uma lista válida.'); }
     l.id = R.novaLista(l.f).id; l.mod = Date.now(); listas.push(l); guardar(); ir('#' + l.id, { l: 1 }); return aviso('Lista recebida e guardada aqui');
   }
-  const [id, modo] = h.split('/'), l = porId(id); anteriorL = null; jogo = null; atual = l || null;
+  const [id, modo] = h.split('/'), l = porId(id); anteriorL = null; jogo = null; atual = l || null; noDano = h === 'dano';
+  if (noDano) return calculadora();
   if (!l) return inicio();
   if (modo !== 'batalha') return editor();
   jogo = batalhas[id] ||= B.nova(l); escrever(CHAVE_B, batalhas); batalha();
@@ -321,6 +352,7 @@ function vigiarVersao(reg) {
 try {
   const [r] = await Promise.all([fetch('dados.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }), T.iniciar()]);
   ix = R.indexar(r); listas = ler(); batalhas = lerJ(CHAVE_B, {}) || {}; for (const k in batalhas) if (batalhas[k]?.v !== 1 || !porId(k)) delete batalhas[k];
+  dano = X.sanear(ix, lerJ(CHAVE_D, null));
   rota();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(vigiarVersao).catch(() => {});
   navigator.storage?.persist?.();
