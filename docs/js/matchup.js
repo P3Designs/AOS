@@ -3,6 +3,7 @@
 import * as R from './regras.js';
 import * as B from './batalha.js';
 import * as X from './dano.js';
+import * as E from './efeitos.js';
 import { importar } from './importar.js';
 import { esc, ic, bIc } from './ui.js';
 
@@ -12,28 +13,35 @@ function reparte(ix, r) {
   const l = r.comp.flatMap(([, q, id, m]) => ix.u.has(id) ? Array(q).fill({ u: id, m }) : []), peso = x => ix.u.get(x.u).c || 100, t = l.reduce((s, x) => s + peso(x), 0);
   return l.map(x => ({ u: x.u, ...(x.m !== ix.u.get(x.u).t ? { tot: x.m } : {}), pts: Math.round(r.c * peso(x) / t), ror: r.id }));
 }
-/** Unidades de uma lista do jogador, na forma simples {u, r, tot, pts}. */
+const melhor = (ix, L, e) => { const H = ix.D.ef?.[ix.u.get(e.u).f]?.h, m = H ? E.melhorias(ix, L, e).filter(i => H[i]) : []; return m.length ? { m } : {}; };
+/** Unidades de uma lista do jogador, na forma simples {u, r, tot, pts, m: melhorias que contam}. */
 export function deLista(ix, L) {
   const r = L.ror && ix.ror.get(L.ror);
-  return [...R.entradas(L).filter(x => ix.u.has(x.e.u)).map(x => ({ u: x.e.u, ...(x.e.r ? { r: 1 } : {}) })), ...(r ? reparte(ix, r) : [])];
+  return [...R.entradas(L).filter(x => ix.u.has(x.e.u)).map(x => ({ u: x.e.u, ...(x.e.r ? { r: 1 } : {}), ...melhor(ix, L, x.e) })), ...(r ? reparte(ix, r) : [])];
 }
 const custo = (ix, x) => x.pts ?? ix.u.get(x.u).c * (x.r ? 2 : 1);
 export const total = (ix, us) => us.reduce((s, x) => s + custo(ix, x), 0);
 /** Junta as unidades iguais. */
 export function agrupar(ix, us) {
   const m = new Map();
-  for (const x of us) { const k = `${x.u}|${x.r || ''}|${x.tot || ''}`; if (!m.has(k)) m.set(k, { k, u: ix.u.get(x.u), r: x.r, tot: x.tot, pts: custo(ix, x), q: 0 }); m.get(k).q++; }
-  return [...m.values()].sort((a, b) => b.pts - a.pts || a.u.n.localeCompare(b.u.n));
+  for (const x of us) { const k = `${x.u}|${x.r || ''}|${x.tot || ''}|${x.m || ''}`; if (!m.has(k)) m.set(k, { k, u: ix.u.get(x.u), r: x.r, tot: x.tot, m: x.m, pts: custo(ix, x), q: 0 }); m.get(k).q++; }
+  const l = [...m.values()].sort((a, b) => b.pts - a.pts || a.u.n.localeCompare(b.u.n));
+  // a mesma unidade em grupos diferentes: o nome diz o que muda
+  for (const x of l) { const d = l.some(y => y !== x && y.u === x.u) ? [x.r ? 'reforçada' : '', ...(x.m || []).map(i => ix.D.hab[i][0])].filter(Boolean) : []; x.n = x.u.n + (d.length ? ` (${d.join(', ')})` : ''); }
+  return l;
 }
 
 // ---------- ler uma lista colada ----------
 /** Lê texto de outra app. Devolve {f, us, falhas}. */
 export function ler(ix, texto) {
-  const r = importar(ix, texto); return r ? { f: r.L.f, nome: r.L.nome, us: deLista(ix, r.L).slice(0, 60), falhas: r.falhas.filter(x => !/lore:|Battle formation/.test(x)).slice(0, 12) } : { f: null, us: [], falhas: [] };
+  const r = importar(ix, texto); return r ? { f: r.L.f, ids: contexto(ix, r.L)?.ids, nome: r.L.nome, us: deLista(ix, r.L).slice(0, 60), falhas: r.falhas.filter(x => !/lore:|Battle formation/.test(x)).slice(0, 12) } : { f: null, us: [], falhas: [] };
 }
+/** Regras de uma lista que contam nas contas. Um adversário feito à mão tem só as da fação. */
+export const contexto = (ix, L) => E.contexto(ix, L, deLista(ix, L));
+export const contextoAdv = (ix, a) => { const c = a.f ? E.contexto(ix, { f: a.f }, a.us) : null; return c && a.ids ? { ...c, ids: a.ids } : c; };
 /** Aceita só a forma esperada: vem do armazenamento do browser. */
 export const sanear = (ix, l) => (Array.isArray(l) ? l : []).filter(a => a && typeof a.id === 'string' && Array.isArray(a.us)).slice(0, 60)
-  .map(a => ({ id: a.id, nome: String(a.nome || '').slice(0, 80), f: ix.f.has(a.f) ? a.f : null, us: a.us.filter(x => x && ix.u.has(x.u)).slice(0, 60).map(x => ({ u: x.u, ...(x.r ? { r: 1 } : {}), ...(x.tot > 0 ? { tot: +x.tot } : {}), ...(x.pts >= 0 ? { pts: +x.pts } : {}), ...(ix.ror.has(x.ror) ? { ror: x.ror } : {}) })) }));
+  .map(a => ({ id: a.id, nome: String(a.nome || '').slice(0, 80), f: ix.f.has(a.f) ? a.f : null, ...(Array.isArray(a.ids) ? { ids: a.ids.filter(i => ix.D.ef?.[a.f]?.h[i]) } : {}), us: a.us.filter(x => x && ix.u.has(x.u)).slice(0, 60).map(x => ({ u: x.u, ...(x.r ? { r: 1 } : {}), ...(x.tot > 0 ? { tot: +x.tot } : {}), ...(x.pts >= 0 ? { pts: +x.pts } : {}), ...(ix.ror.has(x.ror) ? { ror: x.ror } : {}), ...(Array.isArray(x.m) ? { m: x.m.filter(i => ix.D.ef?.[ix.u.get(x.u).f]?.h[i]) } : {}) })) }));
 
 // ---------- análise ----------
 const fracao = (p, max) => p.reduce((s, x, i) => s + x * i, 0) / max;
@@ -48,26 +56,30 @@ function turno(x, y) {
   const viva = p.reduce((s, v, i) => s + v * (c.max - i < 1 ? 0 : Math.ceil((c.max - i) / c.hp)), 0) / c.n; // parte das miniaturas que ainda pode responder
   return { frac: fracao(p, c.max), destroi: p[c.max] || 0, viva, fase: t && t.media > c.media ? 'tiro' : 'combate', alt: c.alt };
 }
-export function analisar(ix, meus, deles) {
-  const M = agrupar(ix, meus), E = agrupar(ix, deles);
-  const eu = M.map(x => E.map(y => turno(x, y))), ele = E.map(y => M.map(x => turno(y, x)));
-  const troca = (x, y, g, G) => { const volta = golpe(y, x, 'combate', 0); return G.frac * y.pts - fracao(volta.pmf, volta.max) * G.viva * x.pts; };
-  const saldo = M.map((x, i) => E.map((y, j) => troca(x, y, null, eu[i][j])));
-  const ptsE = E.reduce((s, y) => s + y.pts * y.q, 0), ptsM = M.reduce((s, x) => s + x.pts * x.q, 0);
+/** cm, ce: contextos das duas listas. Sem eles só contam os perfis. */
+export function analisar(ix, meus, deles, cm, ce) {
+  const fx = (l, ctx) => { if (ctx !== undefined) for (const x of l) x.fx = ['a', 'd'].flatMap(s => E.ligados(ix, x.u, s, { ctx, m: x.m })); return l; };
+  const M = fx(agrupar(ix, meus), cm), Ad = fx(agrupar(ix, deles), ce);
+  const eu = M.map(x => Ad.map(y => turno(x, y))), ele = Ad.map(y => M.map(x => turno(y, x)));
+  const troca = (x, y, g, G) => { const volta = golpe(y, { ...x, carga: 1 }, 'combate', 0); return G.frac * y.pts - fracao(volta.pmf, volta.max) * G.viva * x.pts; };
+  const saldo = M.map((x, i) => Ad.map((y, j) => troca(x, y, null, eu[i][j])));
+  const ptsE = Ad.reduce((s, y) => s + y.pts * y.q, 0), ptsM = M.reduce((s, x) => s + x.pts * x.q, 0);
   // pontos destruídos por cada 100 que atacam, contra um alvo médio da outra lista
-  const ritmo = (A, D, G, pA, pD) => pA && pD ? A.reduce((s, x, i) => s + x.q * D.reduce((z, y, j) => z + G[i][j].frac * y.pts * (y.pts * y.q / pD), 0), 0) / pA * 100 : 0;
-  const rm = ritmo(M, E, eu, ptsM, ptsE), re = ritmo(E, M, ele, ptsE, ptsM), razao = re ? rm / re : rm ? 9 : 1;
+  const ritmo = (Q, D, G, pA, pD) => pA && pD ? Q.reduce((s, x, i) => s + x.q * D.reduce((z, y, j) => z + G[i][j].frac * y.pts * (y.pts * y.q / pD), 0), 0) / pA * 100 : 0;
+  const rm = ritmo(M, Ad, eu, ptsM, ptsE), re = ritmo(Ad, M, ele, ptsE, ptsM), razao = re ? rm / re : rm ? 9 : 1;
   const melhor = (l, v) => l.map((_, i) => i).sort((a, b) => v(b) - v(a));
-  const ameacas = E.map((y, j) => ({ j, perigo: M.reduce((s, x, i) => s + x.q * ele[j][i].frac * x.pts, 0) / M.reduce((s, x) => s + x.q, 0),
+  const ameacas = Ad.map((y, j) => ({ j, perigo: M.reduce((s, x, i) => s + x.q * ele[j][i].frac * x.pts, 0) / M.reduce((s, x) => s + x.q, 0),
     resposta: melhor(M, i => saldo[i][j])[0], vitima: melhor(M, i => ele[j][i].frac)[0] })).sort((a, b) => b.perigo - a.perigo);
-  const minhas = M.map((x, i) => { const o = melhor(E, j => saldo[i][j]); return { i, alvos: o.slice(0, 2).filter((j, k) => !k || saldo[i][j] > 0), foge: melhor(E, j => ele[j][i].frac)[0] }; });
-  return { M, E, eu, ele, saldo, rm, re, razao, ameacas, minhas, ptsM, ptsE, nota: razao >= 1.25 ? 2 : razao > .8 ? 1 : 0 };
+  const minhas = M.map((x, i) => { const o = melhor(Ad, j => saldo[i][j]); return { i, alvos: o.slice(0, 2).filter((j, k) => !k || saldo[i][j] > 0), foge: melhor(Ad, j => ele[j][i].frac)[0] }; });
+  return { M, E: Ad, eu, ele, saldo, rm, re, razao, ameacas, minhas, ptsM, ptsE, nota: razao >= 1.25 ? 2 : razao > .8 ? 1 : 0 };
 }
 
 // ---------- ecrã ----------
 const sec = (t, c, x = '') => `<section class="sec"><header><h2>${t}</h2>${x ? `<span>${x}</span>` : ''}</header>${c}</section>`;
 const NOTA = [['Desfavorável no dano', 'mau'], ['Equilibrado no dano', ''], ['Favorável no dano', 'bom']];
-const nomeDe = x => `${x.q > 1 ? `${x.q}× ` : ''}${x.u.n}`;
+/** Que habilidades entraram na conta. */
+const nota = (ix, fs) => { const s = [...new Set(fs.filter(Boolean))], sem = s.filter(f => !E.tem(ix, f)).map(f => ix.f.get(f).n); return `${sem.length < s.length || !s.length ? 'Conta as habilidades sempre ativas e os bónus de heróis próximos, mas não as que dependem de uma escolha: essas ligas na calculadora. ' : ''}${sem.length ? `As habilidades de ${esc(sem.join(' e '))} ainda não contam. ` : ''}Não conta objetivos, alcance nem movimento.`; };
+const nomeDe = x => `${x.q > 1 ? `${x.q}× ` : ''}${x.n}`;
 const par = (i, j, lado, txt) => `<button class="par" data-a="mu-par" data-i="${i}" data-j="${j}" data-l="${lado}">${txt}</button>`;
 
 export function ecra(ix, L, adv, r, vista) {
@@ -76,9 +88,9 @@ export function ecra(ix, L, adv, r, vista) {
   if (!r) return `${topo}<main class="col editor">${quem}<p class="mut">${adv ? 'Uma das listas ainda não tem unidades.' : 'Escolhe uma das tuas listas ou cola o texto da lista do adversário. A app cruza as unidades todas e mostra ameaças, bons alvos e trocas a evitar.'}</p></main>`;
   const n = NOTA[r.nota], p = x => X.pct(x), v = vista === 'ele', mx = Math.max(r.rm, r.re, 1);
   return `${topo}<main class="col editor">${quem}
-    ${sec('Resumo', `<div class="grupo probs"><p class="nota-mu ${n[1]}">${n[0]}</p>${[['A tua lista', r.rm], ['Adversário', r.re]].map(([t, x]) => `<div class="prob"><span>${t}</span><i><u style="width:${x / mx * 100}%"></u></i><b>${Math.round(x)}</b></div>`).join('')}</div><p class="mut nt">Pontos destruídos, em média, por cada 100 pontos que atacam. Cada unidade dispara, faz charge e luta, com todas as miniaturas. Não conta objetivos, alcance, movimento, feitiços nem habilidades das unidades.</p>`)}
-    ${sec('Maiores ameaças', `<div class="grupo">${r.ameacas.slice(0, 5).map(a => { const y = r.E[a.j], s = r.saldo[a.resposta][a.j], G = r.eu[a.resposta][a.j]; return `<div class="cruz"><b>${esc(nomeDe(y))}</b><p>Quem mais arrisca: ${par(a.vitima, a.j, 'ele', esc(r.M[a.vitima].u.n))}, que perde ${p(r.ele[a.j][a.vitima].frac)} do Health${r.ele[a.j][a.vitima].destroi >= .05 ? ` e morre ${p(r.ele[a.j][a.vitima].destroi)} das vezes` : ''}.</p><p>${s > 0 ? 'Melhor resposta' : 'Resposta menos má'}: ${par(a.resposta, a.j, 'eu', esc(r.M[a.resposta].u.n))}, que tira ${p(G.frac)} do Health${G.destroi >= .05 ? ` e destrói ${p(G.destroi)} das vezes` : ''}.</p></div>`; }).join('')}</div>`)}
-    ${sec('As tuas unidades', `<div class="grupo">${r.minhas.map(m => `<div class="cruz"><b>${esc(nomeDe(r.M[m.i]))}</b><p>${r.saldo[m.i][m.alvos[0]] > 0 ? 'Ataca' : 'Sem trocas boas. A menos má é'} ${m.alvos.map(j => `${par(m.i, j, 'eu', esc(r.E[j].u.n))} (${p(r.eu[m.i][j].frac)})`).join(' ou ')}.</p><p>${r.ele[m.foge][m.i].frac >= .1 ? `Cuidado com ${par(m.i, m.foge, 'ele', esc(r.E[m.foge].u.n))} (${p(r.ele[m.foge][m.i].frac)}).` : 'Nenhuma unidade deles a ameaça a sério sozinha.'}</p></div>`).join('')}</div><p class="mut nt">Os alvos têm em conta os pontos que destróis e os que perdes na resposta. A percentagem é a parte do Health que se perde em média.</p>`)}
+    ${sec('Resumo', `<div class="grupo probs"><p class="nota-mu ${n[1]}">${n[0]}</p>${[['A tua lista', r.rm], ['Adversário', r.re]].map(([t, x]) => `<div class="prob"><span>${t}</span><i><u style="width:${x / mx * 100}%"></u></i><b>${Math.round(x)}</b></div>`).join('')}</div><p class="mut nt">Pontos destruídos, em média, por cada 100 pontos que atacam. Cada unidade dispara, faz charge e luta, com todas as miniaturas. ${nota(ix, [L.f, adv.f])}</p>`)}
+    ${sec('Maiores ameaças', `<div class="grupo">${r.ameacas.slice(0, 5).map(a => { const y = r.E[a.j], s = r.saldo[a.resposta][a.j], G = r.eu[a.resposta][a.j]; return `<div class="cruz"><b>${esc(nomeDe(y))}</b><p>Quem mais arrisca: ${par(a.vitima, a.j, 'ele', esc(r.M[a.vitima].n))}, que perde ${p(r.ele[a.j][a.vitima].frac)} do Health${r.ele[a.j][a.vitima].destroi >= .05 ? ` e morre ${p(r.ele[a.j][a.vitima].destroi)} das vezes` : ''}.</p><p>${s > 0 ? 'Melhor resposta' : 'Resposta menos má'}: ${par(a.resposta, a.j, 'eu', esc(r.M[a.resposta].n))}, que tira ${p(G.frac)} do Health${G.destroi >= .05 ? ` e destrói ${p(G.destroi)} das vezes` : ''}.</p></div>`; }).join('')}</div>`)}
+    ${sec('As tuas unidades', `<div class="grupo">${r.minhas.map(m => `<div class="cruz"><b>${esc(nomeDe(r.M[m.i]))}</b><p>${r.saldo[m.i][m.alvos[0]] > 0 ? 'Ataca' : 'Sem trocas boas. A menos má é'} ${m.alvos.map(j => `${par(m.i, j, 'eu', esc(r.E[j].n))} (${p(r.eu[m.i][j].frac)})`).join(' ou ')}.</p><p>${r.ele[m.foge][m.i].frac >= .1 ? `Cuidado com ${par(m.i, m.foge, 'ele', esc(r.E[m.foge].n))} (${p(r.ele[m.foge][m.i].frac)}).` : 'Nenhuma unidade deles a ameaça a sério sozinha.'}</p></div>`).join('')}</div><p class="mut nt">Os alvos têm em conta os pontos que destróis e os que perdes na resposta. A percentagem é a parte do Health que se perde em média.</p>`)}
     ${sec('Todos contra todos', `<div class="duplo claro" role="group" aria-label="Quem ataca">${[['eu', 'Eu ataco'], ['ele', 'Ele ataca']].map(([k, t]) => `<button data-a="mu-vista" data-v="${k}" data-k="mv${k}" aria-pressed="${(vista || 'eu') === k}">${t}</button>`).join('')}</div>
       <div class="grelha" tabindex="0" role="region" aria-label="Tabela de todas as unidades"><table><thead><tr><th>${v ? 'Quem leva' : 'Quem ataca'}</th>${r.E.map(y => `<th scope="col">${esc(nomeDe(y))}</th>`).join('')}</tr></thead><tbody>${r.M.map((x, i) => `<tr><th scope="row">${esc(nomeDe(x))}</th>${r.E.map((y, j) => { const g = v ? r.ele[j][i] : r.eu[i][j]; return `<td style="--q:${Math.round(g.frac * 60)}%;--t:var(--${v ? 'mau' : 'bom'})"><button data-a="mu-par" data-i="${i}" data-j="${j}" data-l="${v ? 'ele' : 'eu'}">${p(g.frac)}</button></td>`; }).join('')}</tr>`).join('')}</tbody></table></div><p class="mut nt">Parte do Health do alvo que se perde num turno. Toca num valor para o abrires na calculadora.</p>`)}
   </main>`;

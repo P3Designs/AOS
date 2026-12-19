@@ -1,5 +1,6 @@
 // Modo de batalha: que regras interessam agora. A parte de cima são funções puras, com testes.
 import * as R from './regras.js';
+import * as E from './efeitos.js';
 import { esc, ic, bIc, habilidade, avisoTextos, ligaUnidade, WAHA, formatar } from './ui.js';
 import * as T from './textos.js';
 
@@ -64,11 +65,14 @@ export function anterior(B) {
 /** Unidades em jogo, com chave própria para dano e baixas. */
 export function emJogo(ix, L) {
   const r = R.entradas(L).map(x => ({ c: `${x.reg}:${x.heroi ? 'h' : x.j}`, u: ix.u.get(x.e.u), e: x.e })).filter(x => x.u);
+  for (const x of r) if (x.e.m?.length) { x.ms = E.melhorias(ix, L, x.e); x.hv = E.vida(ix, x.u, x.ms); }
   const ror = L.ror && ix.ror.get(L.ror);
   if (ror) ror.comp.forEach(([, q, id, m], i) => { const u = ix.u.get(id); for (let k = 0; u && k < q; k++) r.push({ c: `r:${i}.${k}`, u, e: { u: u.id }, ror: 1, m }); });
   return r;
 }
-export const vidaMax = x => (parseInt(x.u.s[3]) || 1) * (x.ror ? x.m : x.u.t * (x.e.r ? 2 : 1));
+export const contexto = (ix, L) => E.contexto(ix, L, emJogo(ix, L).map(x => ({ u: x.u.id, ror: x.ror, m: x.ms })));
+export const vidaMini = x => (parseInt(x.u.s[3]) || 1) + (x.hv || 0);
+export const vidaMax = x => vidaMini(x) * (x.ror ? x.m : x.u.t * (x.e.r ? 2 : 1));
 export const estaMorta = (B, x) => { const v = B.vida[x.c]; return v?.u === x.u.id && v.d >= vidaMax(x); };
 
 
@@ -138,7 +142,7 @@ function vistaFases(ix, L, B) {
 function vistaUnidades(ix, L, B) {
   const es = emJogo(ix, L), man = [...new Map(grupos(ix, L, B).filter(g => g.mani).map(g => [g.mani.n, g.mani])).values()];
   return `<main class="col campo"><section><h2>Em jogo</h2><div class="grupo">${es.map(x => {
-    const mx = vidaMax(x), d = Math.min(mx, B.vida[x.c]?.u === x.u.id ? B.vida[x.c].d : 0), hp = parseInt(x.u.s[3]) || 1, n = Math.ceil((mx - d) / hp), tot = mx / hp, rest = (mx - d) % hp;
+    const mx = vidaMax(x), d = Math.min(mx, B.vida[x.c]?.u === x.u.id ? B.vida[x.c].d : 0), hp = vidaMini(x), n = Math.ceil((mx - d) / hp), tot = mx / hp, rest = (mx - d) % hp;
     return `<div class="vida${d >= mx ? ' morta' : ''}"><div class="t"><button data-a="ver-unidade" data-u="${x.u.id}">${esc(x.u.n)}</button></div><div class="m"><i style="width:${(mx - d) / mx * 100}%"></i></div>
       <div class="passo"><span>${d >= mx ? 'Destruída' : tot > 1 ? `${n} de ${tot} miniaturas${rest ? `, ${hp - rest} de dano` : ''}` : `${mx - d} de ${mx} de Health`}</span><button data-a="dano" data-c="${x.c}" data-u="${x.u.id}" data-n="-1" aria-label="Curar 1 em ${esc(x.u.n)}"${d ? '' : ' disabled'}>−</button><b aria-label="Dano">${d}</b><button data-a="dano" data-c="${x.c}" data-u="${x.u.id}" data-n="1" aria-label="1 de dano em ${esc(x.u.n)}"${d >= mx ? ' disabled' : ''}>+</button></div></div>`;
   }).join('')}</div></section>

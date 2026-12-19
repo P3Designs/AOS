@@ -188,7 +188,7 @@ function fUnidade(o) {
     const op = (u.ref || e.r ? `<label class="troca"><span><b>Reforçar</b><small>${u.t * 2} miniaturas, ${u.c * 2} pts</small></span><input type="checkbox" data-reforco data-k="ref"${e.r ? ' checked' : ''}></label>` : '')
       + tipos.map(t => { const m = (e.m || []).find(y => y[0].startsWith(t + '|')); return `<button class="linha${m ? '' : ' por'}" data-a="melhoria" data-t="${esc(t)}" data-k="m${esc(t)}"><span><small>${esc(NT[t] || t)}</small><b>${esc(m ? m[1] : 'Escolher')}</b></span>${ic('seta')}</button>`; }).join('');
     return { t: u.n, d: `<span class="n">${R.custoUnidade(ix, e)}</span>`, c: (op ? `<div class="grupo">${op}</div>` : R.unico(u) ? '<p class="mut">As unidades UNIQUE não recebem melhorias.</p>' : '') + warscroll(ix, u, extras(e))
-      + `<div class="acoes">${dup ? '<button class="b" data-a="duplicar">Juntar outra igual</button>' : ''}<button class="b" data-a="dano-de" data-u="${u.id}" data-r="${e.r || ''}">Calcular dano</button><a class="b" target="_blank" rel="noreferrer" href="${ligaUnidade(ix, u)}">Ver na Wahapedia</a><button class="b p" data-a="remover">${x.j === 'h' ? 'Remover regimento' : 'Remover'}</button></div>` }; };
+      + `<div class="acoes">${dup ? '<button class="b" data-a="duplicar">Juntar outra igual</button>' : ''}<button class="b" data-a="dano-de" data-u="${u.id}" data-r="${e.r || ''}" data-c="${o}">Calcular dano</button><a class="b" target="_blank" rel="noreferrer" href="${ligaUnidade(ix, u)}">Ver na Wahapedia</a><button class="b p" data-a="remover">${x.j === 'h' ? 'Remover regimento' : 'Remover'}</button></div>` }; };
 }
 function fMelhoria(o, t) {
   return () => { const e = achar(o).e, u = e && ix.u.get(e.u); if (!u) return null;
@@ -238,6 +238,8 @@ function calculadora() {
   app.querySelectorAll('.acoes').forEach((x, i) => { x.scrollLeft = tx[i] || 0; });
   if (foco) app.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
 }
+/** De que lista vem uma unidade: as regras em vigor e as melhorias que tem. */
+function deOnde(L, u, c) { if (!L) return {}; const l = B.emJogo(ix, L), x = l.find(y => y.c === c && y.u.id === u) || l.find(y => y.u.id === u); return x ? { cx: B.contexto(ix, L), m: x.ms } : {}; }
 function contaD(fn) { fn(dano); escrever(CHAVE_D, dano); if (noDano) calculadora(); }
 let escD = { l: 'a', q: '', f: '' };
 const fEscolherD = () => ({ t: escD.l === 'm' ? 'Juntar unidade' : escD.l === 'a' ? 'Quem ataca' : 'Quem leva', fil: `<input class="proc" id="qd" type="search" value="${esc(escD.q)}" placeholder="Procurar unidade" aria-label="Procurar unidade" autocomplete="off" data-1p-ignore data-lpignore="true"><div class="tiras">${X.filtros(ix, listas, escD.f)}</div>`, c: `<div class="grupo" id="escolhaD">${X.escolhas(ix, listas, escD.q, escD.f)}</div>` });
@@ -245,12 +247,12 @@ const fEscolherD = () => ({ t: escD.l === 'm' ? 'Juntar unidade' : escD.l === 'a
 // ---------- match-up ----------
 // advs: adversários guardados. Em cada um, "de" diz contra que listas minhas foi usado pela última vez.
 const guardarA = () => escrever(CHAVE_A, advs);
-const advDe = (v = mu.adv) => { if (!v) return null; if (v.startsWith('l:')) { const l = porId(v.slice(2)); return l ? { id: v, minha: 1, nome: l.nome, f: l.f, us: M.deLista(ix, l) } : null; } return advs.find(a => a.id === v) || null; };
+const advDe = (v = mu.adv) => { if (!v) return null; if (v.startsWith('l:')) { const l = porId(v.slice(2)); return l ? { id: v, minha: 1, nome: l.nome, f: l.f, ids: M.contexto(ix, l)?.ids, us: M.deLista(ix, l) } : null; } return advs.find(a => a.id === v) || null; };
 let muR = null;
 function matchup() {
   const y = scrollY, gx = app.querySelector('.grelha')?.scrollLeft || 0, foco = document.activeElement?.dataset?.k, a = advDe(), m = M.deLista(ix, atual);
   document.title = `Match-up: ${atual.nome || 'Lista'} · Muster`; app.style.setProperty('--f', CORES[atual.f]);
-  muR = a && m.length && a.us.length ? M.analisar(ix, m, a.us) : null;
+  muR = a && m.length && a.us.length ? M.analisar(ix, m, a.us, M.contexto(ix, atual), M.contextoAdv(ix, a)) : null;
   app.innerHTML = M.ecra(ix, atual, a, muR, mu.vista); scrollTo(0, y); const g = app.querySelector('.grelha'); if (g) g.scrollLeft = gx;
   if (foco) app.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
 }
@@ -286,7 +288,7 @@ const fAdv = () => { const os = listas.filter(l => l !== atual), li = (v, n, s, 
     + (advs.length ? `<h3 class="sub">Adversários guardados</h3><div class="grupo">${[...advs].reverse().map(a => li(a.id, a.nome || 'Sem nome', a.f ? ix.f.get(a.f).n : 'Fação por identificar', M.total(ix, a.us))).join('')}</div>` : '')
     + (os.length ? `<h3 class="sub">As tuas outras listas</h3><div class="grupo">${os.map(l => li('l:' + l.id, l.nome || 'Lista sem nome', ix.f.get(l.f).n, M.total(ix, M.deLista(ix, l)))).join('')}</div>` : '') }; };
 const fAdvEd = () => { const a = advs.find(x => x.id === mu?.adv); return a ? { t: 'Lista do adversário', d: `<span class="n">${M.total(ix, a.us)}</span>`, c: M.folhaAdv(ix, a, falhasA) } : null; };
-function novoAdv(x, falhas) { const a = { id: 'a' + R.novaLista('StD').id, nome: x.nome || (x.f ? ix.f.get(x.f).n : 'Adversário'), f: x.f || null, us: x.us }; advs.push(a); guardarA(); falhasA = falhas || []; colado = ''; porAdv(a.id); pilha = []; abrir(fAdvEd); }
+function novoAdv(x, falhas) { const a = { id: 'a' + R.novaLista('StD').id, nome: x.nome || (x.f ? ix.f.get(x.f).n : 'Adversário'), f: x.f || null, ...(x.ids ? { ids: x.ids } : {}), us: x.us }; advs.push(a); guardarA(); falhasA = falhas || []; colado = ''; porAdv(a.id); pilha = []; abrir(fAdvEd); }
 function mudarAdv(fn) { const a = advs.find(x => x.id === mu.adv); if (!a) return; fn(a); guardarA(); matchup(); folhaRender(); }
 
 // ---------- ações ----------
@@ -345,11 +347,11 @@ const A = {
   'carregar-regras': () => ficheiro(async f => { try { await T.carregar(f); folhaRender(); redesenhar(); aviso('Regras guardadas neste dispositivo'); } catch { aviso('Esse ficheiro não é o regras-muster.json.'); } }),
   // dano
   'abrir-dano': () => ir('#dano', { d: 1 }), 'dano-sair': () => recuar(),
-  'dano-de': b => { const { u, r } = b.dataset; contaD(C => { X.por(ix, C, 'a', u, r); if (atual) C.lista = atual.id; }); ir('#dano', { d: 1 }); },
+  'dano-de': b => { const { u, r, c } = b.dataset; contaD(C => { X.por(ix, C, 'a', u, r, 0, deOnde(atual, u, c)); if (atual) C.lista = atual.id; }); ir('#dano', { d: 1 }); },
   'dano-escolher': b => { const l = b.dataset.l, L = porId(dano.lista); escD = { l, q: '', f: l === 'a' ? (L || listas[0] ? 'l:' + (L || listas[0]).id : '') : ix.u.get(dano.d.u)?.f || '' }; abrir(fEscolherD); const t = folha.querySelector('.tiras'), s = t.querySelector('[aria-pressed=true]'); if (s) t.scrollLeft = s.offsetLeft - t.offsetLeft - 16; },
   'dano-filtro': b => { const p = b.dataset.p, t = folha.querySelector('.tiras').scrollLeft; escD.f = escD.f === p ? '' : p; folhaRender(); folha.querySelector('.tiras').scrollLeft = t; },
-  'dano-por': b => { const { u, r, t } = b.dataset, l = escD.f.startsWith('l:') && escD.l === 'a' ? escD.f.slice(2) : null; if (escD.l === 'm') { const a = advs.find(x => x.id === mu.adv); a.us.push({ u, ...(r ? { r: 1 } : {}), ...(+t ? { tot: +t } : {}) }); a.f ||= ix.u.get(u).f; guardarA(); matchup(); return voltarFolha(); } fechar(); contaD(C => { X.por(ix, C, escD.l, u, r, +t); if (l) C.lista = l; }); },
-  'dano-usar': b => { contaD(C => X.por(ix, C, 'a', b.dataset.u, b.dataset.r, +b.dataset.t)); scrollTo(0, 0); },
+  'dano-por': b => { const { u, r, t, c } = b.dataset, dl = escD.f.startsWith('l:') ? escD.f.slice(2) : null, l = escD.l === 'a' ? dl : null; if (escD.l === 'm') { const a = advs.find(x => x.id === mu.adv); a.us.push({ u, ...(r ? { r: 1 } : {}), ...(+t ? { tot: +t } : {}) }); a.f ||= ix.u.get(u).f; guardarA(); matchup(); return voltarFolha(); } fechar(); contaD(C => { X.por(ix, C, escD.l, u, r, +t, deOnde(porId(dl), u, c)); if (l) C.lista = l; }); },
+  'dano-usar': b => { contaD(C => X.por(ix, C, 'a', b.dataset.u, b.dataset.r, +b.dataset.t, deOnde(porId(C.lista), b.dataset.u, b.dataset.c))); scrollTo(0, 0); },
   'dano-trocar': () => contaD(C => X.trocar(ix, C)), 'dano-fase': b => contaD(C => { C.fase = b.dataset.v; }),
   'dano-alt': b => contaD(C => { C.a.alt = +b.dataset.v; }), 'dano-crit': b => contaD(C => { C.a.crit = b.dataset.v; }),
   'dano-ward': b => contaD(C => { if (b.dataset.v === '') delete C.d.ward; else C.d.ward = +b.dataset.v; }), 'dano-lista': b => contaD(C => { C.lista = C.lista === b.dataset.v ? null : b.dataset.v; }),
@@ -385,13 +387,14 @@ const A = {
   matchup: () => ir(`#${atual.id}/matchup`, { m: 1 }), 'mu-sair': () => recuar('#' + atual.id), 'mu-escolher': () => abrir(fAdv), 'mu-por': b => { falhasA = []; fechar(); porAdv(b.dataset.v); },
   'mu-vista': b => { mu.vista = b.dataset.v; matchup(); }, 'mu-editar': () => abrir(fAdvEd), 'mu-vazia': () => novoAdv({ us: [] }),
   'mu-ler': () => { const t = $('#colar').value, k = t.match(/#l=([\w-]+)/); if (!t.trim()) return aviso('Cola primeiro o texto da lista.');
-    if (k) { let l = null; try { l = sanear(JSON.parse(deb64(k[1]))); } catch { /* link estragado */ } return l ? novoAdv({ nome: l.nome, f: l.f, us: M.deLista(ix, l) }) : aviso('Esse link não tem uma lista válida.'); }
+    if (k) { let l = null; try { l = sanear(JSON.parse(deb64(k[1]))); } catch { /* link estragado */ } return l ? novoAdv({ nome: l.nome, f: l.f, ids: M.contexto(ix, l)?.ids, us: M.deLista(ix, l) }) : aviso('Esse link não tem uma lista válida.'); }
     const r = M.ler(ix, t); if (!r.us.length) return aviso('Não encontrei unidades nesse texto.'); novoAdv(r, r.falhas); },
   'mu-reforcar': b => mudarAdv(a => { const x = a.us[+b.dataset.i]; if (x.r) delete x.r; else x.r = 1; delete x.pts; }), 'mu-tirar': b => mudarAdv(a => { a.us.splice(+b.dataset.i, 1); }),
   'mu-juntar': () => { const a = advDe(); escD = { l: 'm', q: '', f: a?.f || '' }; abrir(fEscolherD); },
   'mu-apagar': () => { const a = advs.find(x => x.id === mu.adv); advs = advs.filter(x => x !== a); guardarA(); fechar(); porAdv(null); A['repor-adv'] = () => { advs.push(a); guardarA(); if (mu) porAdv(a.id); aviso('Adversário reposto'); }; aviso('Adversário apagado', 'repor-adv'); },
   'mu-par': b => { const { i, j, l } = b.dataset, m = muR.M[+i], y = muR.E[+j], g = l === 'ele' ? muR.ele[+j][+i] : muR.eu[+i][+j], [a, d] = l === 'ele' ? [y, m] : [m, y];
-    contaD(C => { C.fase = g.fase; X.por(ix, C, 'a', a.u.id, a.r, a.tot); X.por(ix, C, 'd', d.u.id, d.r, d.tot); if (g.fase === 'combate') { C.a.carga = 1; if (g.alt) C.a.alt = g.alt; } C.lista = l === 'ele' ? null : atual.id; });
+    const eu = M.contexto(ix, atual), dele = M.contextoAdv(ix, advDe()), [ca, cd] = l === 'ele' ? [dele, eu] : [eu, dele];
+    contaD(C => { C.fase = g.fase; X.por(ix, C, 'a', a.u.id, a.r, a.tot, { cx: ca, m: a.m }); X.por(ix, C, 'd', d.u.id, d.r, d.tot, { cx: cd, m: d.m }); if (g.fase === 'combate') { C.a.carga = 1; if (g.alt) C.a.alt = g.alt; } C.lista = l === 'ele' ? null : atual.id; });
     mu.y = scrollY; mu.x = app.querySelector('.grelha')?.scrollLeft; ir('#dano', { d: 1 }); },
   // batalha
   vista: b => jogada(j => { j.vista = b.dataset.p; }, true), fase: b => jogada(j => { j.fase = +b.dataset.i; }, true), seguinte: () => jogada(j => B.seguinte(j, R.resumo(ix, atual).pcExtra ? 5 : 4), true), anterior: () => jogada(j => B.anterior(j), true),
@@ -422,6 +425,8 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => { if ('reforco' in e.target.dataset) { const v = e.target.checked; mudar(() => { const x = achar(onde).e; if (v) x.r = 1; else delete x.r; }); }
   if (e.target.dataset.jgcarga) { const t = e.target; marca(j => J.acoes.carga(j, t.dataset.jgcarga, t.checked)); }
+  if (e.target.dataset.ef) { const { ef, i } = e.target.dataset, v = e.target.checked; contaD(C => X.ligar(ix, C[ef], ef, i, v)); }
+  if (e.target.dataset.jgef) { const { jgef, i } = e.target.dataset, v = e.target.checked; marca(j => J.acoes.hab(j, jgef, i, v, v ? J.mesmas(ix, atual, jgef, i) : [])); }
   if (e.target.dataset.dano) { const [l, k] = e.target.dataset.dano.split('.'), v = e.target.checked; contaD(C => { const x = C[l]; if (k === 'r') { delete x.n; delete x.q; } if (v) x[k] = l === 'd' && (k === 'acerto' || k === 'ferir') ? -1 : 1; else delete x[k]; }); } });
 document.addEventListener('toggle', e => { const d = e.target.dataset?.d; if (d && sg) sg.abertos[d] = e.target.open; else if (d && noDano) { dano.abertos = { ...dano.abertos, [d]: e.target.open }; escrever(CHAVE_D, dano); } else if (d && jogo) { jogo.abertos = { ...jogo.abertos, [d]: e.target.open }; escrever(CHAVE_B, batalhas); } }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'nome') e.target.blur(); });

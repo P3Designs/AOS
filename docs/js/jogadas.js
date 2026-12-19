@@ -3,6 +3,7 @@ import * as X from './dano.js';
 import * as B from './batalha.js';
 import * as M from './matchup.js';
 import * as P from './planos.js';
+import * as E from './efeitos.js';
 import * as T from './textos.js';
 import { esc, ic } from './ui.js';
 
@@ -12,9 +13,9 @@ const fase = j => B.FASES[j.fase][0], carimbo = j => `${j.ronda}.${j.metade}`;
 // ---------- estado da mesa ----------
 /** As unidades dos dois lados com o dano que já levaram. */
 export function mesa(ix, L, j, adv) {
-  const pts = M.deLista(ix, L), um = (c, x, d, lado) => {
-    const u = ix.u.get(x.u), tot = x.tot || X.tamanho(u, x.r), hp = parseInt(u.s[3]) || 1, max = hp * tot, rest = Math.max(0, max - d), n = Math.ceil(rest / hp), p = x.pts ?? u.c * (x.r ? 2 : 1);
-    return { c, u, r: x.r, tot, hp, max, d, rest, n, dano: n * hp - rest, pts: p, vale: p * rest / max, viva: rest > 0, lado, ferida: u.bd && d >= u.bd[0] ? 1 : 0 };
+  const pts = M.deLista(ix, L), cm = M.contexto(ix, L), ce = adv?.us.length ? M.contextoAdv(ix, adv) : null, um = (c, x, d, lado) => {
+    const u = ix.u.get(x.u), ctx = lado === 'eu' ? cm : ce, o = { ctx, m: x.m, esc: j.ef?.[c] }, fx = ['a', 'd'].flatMap(s => E.ligados(ix, u, s, o)), tot = x.tot || X.tamanho(u, x.r), hp = (parseInt(u.s[3]) || 1) + E.vida(ix, u, x.m), max = hp * tot, rest = Math.max(0, max - d), n = Math.ceil(rest / hp), p = x.pts ?? u.c * (x.r ? 2 : 1);
+    return { c, u, fx, o, r: x.r, tot, hp, max, d, rest, n, dano: n * hp - rest, pts: p, vale: p * rest / max, viva: rest > 0, lado, ferida: u.bd && d >= u.bd[0] ? 1 : 0 };
   };
   const eu = B.emJogo(ix, L).map((x, i) => um(`${x.c}|${x.u.id}`, pts[i], j.vida[x.c]?.u === x.u.id ? j.vida[x.c].d : 0, 'eu'));
   const ele = (adv?.us || []).map((x, i) => um(`${i}|${x.u}`, x, j.inim?.[`${i}|${x.u}`] || 0, 'ele'));
@@ -39,7 +40,7 @@ export function golpe(a, d, f, dist, o = {}) {
   const q = {}; a.u.w.forEach((w, i) => { if (!serve(w)) q[i] = 0; });
   let m = null;
   for (let alt = 0; alt < (a.u.alt?.length || 1); alt++) {
-    const r = X.calcular({ u: a.u, r: a.r, tot: a.tot, n: a.n, alt, q, carga: f === 'combate' && (o.carga ?? a.carga), aoa: o.aoa, acerto: o.acerto, ferida: a.ferida }, { u: d.u, r: d.r, tot: d.tot, n: d.n, dano: d.dano, aod: o.aod, carga: d.carga }, f);
+    const r = X.calcular({ u: a.u, r: a.r, tot: a.tot, n: a.n, alt, q, carga: f === 'combate' && (o.carga ?? a.carga), aoa: o.aoa, acerto: o.acerto, ferida: a.ferida, fx: a.fx, sofrido: a.d, jaEntrou: f === 'combate' && a.carga && o.carga === undefined }, { u: d.u, r: d.r, tot: d.tot, n: d.n, dano: d.dano, aod: o.aod, carga: d.carga, fx: d.fx }, f);
     if (!m || r.media > m.media) m = r;
   }
   const esp = m.pmf.reduce((s, p, i) => s + p * i, 0);
@@ -53,7 +54,7 @@ export const pCharge = d => p2d6(precisa(d));
 /** Pontos ganhos menos pontos perdidos se a fizer charge a d e o d responder com o que sobrar. */
 export function troca(a, d) {
   const g = golpe({ ...a, preso: true }, d, 'combate', 0, { carga: 1 }); if (!g) return null;
-  const v = golpe({ ...d, preso: true }, a, 'combate', 0, { carga: 0 }), perde = v ? v.pts * (1 - g.frac) : 0;
+  const v = golpe({ ...d, preso: true }, { ...a, carga: true }, 'combate', 0, { carga: 0 }), perde = v ? v.pts * (1 - g.frac) : 0;
   return { g, perde, saldo: g.pts - perde };
 }
 const fere = (d, esp, destroi) => { const x = destroi >= .5 ? d.rest : Math.floor(esp), rest = d.rest - x, n = Math.ceil(rest / d.hp); return { ...d, d: d.d + x, rest, n, dano: n * d.hp - rest, viva: rest > 0, vale: d.pts * rest / d.max }; };
@@ -223,17 +224,28 @@ export function vista(ix, L, j, adv) {
   return `<main class="col campo"><section><h2>${B.FASES[j.fase][1]}, ${j.fase > 1 ? (j.meu ? 'meu turno' : 'turno dele') : 'preparação da ronda'}</h2>${s.length ? grupo(s.filter(x => x.startsWith('<div'))) + s.filter(x => !x.startsWith('<div')).join('') : vazio ? `<p class="mut">${vazio}</p>` : p.length ? '' : '<p class="mut">Nesta fase não tenho sugestões de ataque. Vê os objetivos e as battle tactics.</p>'}
     ${feitos.length ? `<button class="mais" data-a="jg-refazer">Voltar a mostrar ${feitos.length === 1 ? esc(feitos[0].nome) : `${feitos.length} unidades já usadas`}</button>` : ''}</section>
     ${p.length ? sec('O que ele te pode fazer', grupo(p)) : ''}${posicoes(S)}${objetivos(j)}${taticas(L, j, ix)}${inimigos(S)}
-    <p class="mut nt">Os pts são o custo das unidades, não pontos de vitória. As contas usam os perfis, o dano marcado e as distâncias que disseste. Não contam terreno, linha de visão, feitiços nem habilidades das unidades.</p></main>`;
+    <p class="mut nt">Os pts são o custo das unidades, não pontos de vitória. As contas usam os perfis, o dano marcado e as distâncias que disseste. ${[L.f, adv.f].every(f => f && E.tem(ix, f)) ? 'Contam as habilidades sempre ativas; as que dependem de uma escolha ligam-se tocando na unidade, em Distâncias.' : 'As habilidades das unidades só contam nas fações já tratadas.'} Não contam terreno nem linha de visão.</p></main>`;
 }
 /** Folha para dizer as distâncias de uma unidade minha. */
+/** As outras do mesmo grupo: só uma Pledge de cada vez. */
+export function mesmas(ix, L, c, id) {
+  const x = B.emJogo(ix, L).find(y => `${y.c}|${y.u.id}` === c), p = x ? ['a', 'd'].flatMap(l => E.possiveis(ix, x.u, l, { ctx: B.contexto(ix, L), m: x.ms })) : [], g = p.find(y => y.id === id)?.g;
+  return g ? p.filter(y => y.g === g && y.id !== id).map(y => y.id) : [];
+}
+/** Habilidades desta unidade que dependem de uma escolha: o jogador liga-as quando as usa. */
+function habsDe(ix, x) {
+  const v = new Map(); for (const l of ['a', 'd']) for (const y of E.possiveis(ix, x.u, l, x.o)) if (!y.pad) v.set(y.id, v.has(y.id) ? { ...v.get(y.id), r: [...new Set([v.get(y.id).r, E.resumo(y)])].join('; ') } : { ...y, r: E.resumo(y) });
+  return v.size ? `<details><summary><span>Habilidades a usar <small class="mut">${[...v.values()].filter(y => y.on).length || v.size}${[...v.values()].some(y => y.on) ? ' ligadas' : ''}</small></span>${ic('seta')}</summary><div><div class="grupo">${[...v.values()].map(y => `<label class="troca"><span><b>${esc(y.n)}</b><small>${esc(y.r)}</small>${y.nota ? `<small class="onde">${esc(y.nota)}</small>` : ''}</span><input type="checkbox" data-jgef="${esc(x.c)}" data-i="${y.id}" data-k="ef${y.id}"${y.on ? ' checked' : ''}></label>`).join('')}</div><p class="mut nt">Ficam ligadas até as desligares.</p></div></details>` : '';
+}
 export function folhaDist(ix, L, j, adv, c) {
   const S = mesa(ix, L, j, adv), x = S.eu.find(y => y.c === c); if (!x) return null;
-  return { t: x.nome, c: `<div class="grupo"><label class="troca"><span><b>Fez charge neste turno</b></span><input type="checkbox" data-jgcarga="${esc(c)}" data-k="cg"${x.carga ? ' checked' : ''}></label></div><p class="mut">Distância a cada inimigo, arredondada para cima. Deixa em branco quem está longe.</p>${S.ele.map(y => `<div class="grupo"><div class="troca alta"><span><b>${esc(y.nome)}</b></span><div class="acoes">${DIST.map(([d, n]) => `<button class="tira" data-a="jg-por" data-c="${esc(c)}" data-e="${esc(y.c)}" data-d="${d}" data-k="${esc(y.c)}.${d}" aria-pressed="${S.dist(x, y) === d}">${n}</button>`).join('')}</div>${S.dist(x, y) === 0 ? `<label class="troca" style="padding:0"><span><small>${esc(y.nome)} fez charge neste turno</small></span><input type="checkbox" data-jgcarga="${esc(y.c)}" data-k="ce${esc(y.c)}"${y.carga ? ' checked' : ''}></label>` : ''}</div></div>`).join('')}<button class="b f" data-a="fechar">Pronto</button>` };
+  return { t: x.nome, c: `<div class="grupo"><label class="troca"><span><b>Fez charge neste turno</b></span><input type="checkbox" data-jgcarga="${esc(c)}" data-k="cg"${x.carga ? ' checked' : ''}></label></div>${habsDe(ix, x)}<p class="mut">Distância a cada inimigo, arredondada para cima. Deixa em branco quem está longe.</p>${S.ele.map(y => `<div class="grupo"><div class="troca alta"><span><b>${esc(y.nome)}</b></span><div class="acoes">${DIST.map(([d, n]) => `<button class="tira" data-a="jg-por" data-c="${esc(c)}" data-e="${esc(y.c)}" data-d="${d}" data-k="${esc(y.c)}.${d}" aria-pressed="${S.dist(x, y) === d}">${n}</button>`).join('')}</div>${S.dist(x, y) === 0 ? `<label class="troca" style="padding:0"><span><small>${esc(y.nome)} fez charge neste turno</small></span><input type="checkbox" data-jgcarga="${esc(y.c)}" data-k="ce${esc(y.c)}"${y.carga ? ' checked' : ''}></label>` : ''}</div></div>`).join('')}<button class="b f" data-a="fechar">Pronto</button>` };
 }
 /** Muda o que o jogador marca. Tudo fica dentro da batalha. */
 export const acoes = {
   obj(j, i) { const o = [undefined, 'eu', 'ele', 'x'], k = o[(o.indexOf(j.obj?.[i]) + 1) % 4]; j.obj = { ...j.obj }; if (k) j.obj[i] = k; else delete j.obj[i]; },
   dist(j, c, e, d) { j.dist = { ...j.dist, [c]: { ...j.dist?.[c] } }; if (j.dist[c][e] === d) delete j.dist[c][e]; else j.dist[c][e] = d; },
+  hab(j, c, i, v, tira = []) { const e = { ...j.ef?.[c] }; for (const t of tira) delete e[t]; if (v) e[i] = 1; else delete e[i]; j.ef = { ...j.ef, [c]: e }; },
   feito(j, c) { const k = `${carimbo(j)}.${fase(j)}`; j.feito = { [k]: [...(j.feito?.[k] || []), c] }; },
   entrou(j, c, e) { j.dist = { ...j.dist, [c]: { ...j.dist?.[c], [e]: 0 } }; acoes.carga(j, c, true); },
   refazer(j) { j.feito = {}; }, carga(j, c, v) { j.carga = { ...j.carga }; if (v) j.carga[c] = carimbo(j); else delete j.carga[c]; },
