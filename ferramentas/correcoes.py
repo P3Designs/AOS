@@ -19,6 +19,10 @@ FORA = {('SN', 'Saurus Oldblood'), ('SN', 'Hunters of Huanchi with Dartpipes'), 
         # na secção Legends do PDF oficial
         ('HS', 'Bladebringer, Herald on Hellflayer'), ('HS', 'Bladebringer, Herald on Seeker Chariot'), ('HS', 'Viceleader, Herald of Slaanesh')}
 # Regiments of Renown com pontos atrasados na Wahapedia.
+# Unidades com pontos atrasados na Wahapedia.
+PONTOS = {('CoS', 'Linebreaker Cogfort'): 430}
+# Só podem ir num Army of Renown, segundo os Battle Profiles oficiais (a Wahapedia não o diz).
+SO_AOR = {('StD', n): 'Legion of the First Prince' for n in ('Beasts of Nurgle', 'Bloodcrushers', 'Bloodletters', 'Fiends', 'Flamers of Tzeentch', 'Hellflayer', 'Plaguebearers', 'Screamers of Tzeentch')}
 PONTOS_ROR = {'Cogfort Raiders': 390, 'The Scarlet Jury': 290, 'Ven Denst’s Hounds': 210}
 # Não aparecem nos Battle Profiles de dezembro de 2026: a app avisa.
 POR_CONFIRMAR = {'Okar’s Torrbad', 'Urrgar’s Maulerguts'}

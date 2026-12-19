@@ -4,6 +4,7 @@ docs/dados.json    público: nomes, pontos, características, restrições e em 
 regras-muster.json privado: os textos das regras. Carrega-se à mão na app, em cada dispositivo. Não publicar.
 """
 import hashlib, json, os, re, sys, collections
+import armies as AR
 import correcoes as C
 import fontes as F
 import habilidades as H
@@ -66,6 +67,77 @@ def hab(dono, h):
 
 
 def lista(e): return [e['nome'], e['quando'], e['fase'], e['valor'], e['kw'], e['texto']]
+
+
+def manifs(f, ids, M):
+    """Manifestações que uma lore põe em jogo, pelo nome da magia ou pelo texto."""
+    out = []
+    for i in ids:
+        t = norm(PUB[i][0] + ' ' + TXT[i])
+        for k, m in M.items():
+            if k.split('|')[0] in (f, 'EnS') and norm(re.sub(r'^The ', '', m['n'])) in t and k not in out: out.append(k)
+    return out
+
+
+def armies(f, U, facs):
+    """Armies of Renown da fação: regras da página mais as restrições de armies.py."""
+    cfg, out, h2, h3, sec = AR.ARMIES.get(f, {}), [], None, None, {}
+    for e in H.eventos(F.ler('fac', f)):
+        if 'titulo' in e:
+            if e['n'] == 'h2': h2, h3 = e['titulo'], None
+            elif not re.match(r'(FAQ|Errata)', e['titulo']): h3 = e['titulo']
+        elif 'nome' in e and h3 and h2 in cfg and not e['fora']:
+            s = sec.setdefault(h2, collections.OrderedDict()).setdefault(h3, collections.OrderedDict())
+            if not any(norm(e['nome']) in map(norm, x) for x in sec[h2].values()): s[e['nome']] = e     # a errata repete habilidades
+    for n, c in cfg.items():
+        if n not in sec: sys.exit('Army of Renown sem página: %s %s' % (f, n))
+        us = [u for u in U if u['f'] in (f, c.get('junta'))]
+        def esc(cr):
+            if isinstance(cr, list): return sorted({i for x in cr for i in esc(x)})
+            if isinstance(cr, AR.K): r = [u for u in us if all(k in u['_k'] for k in map(norm, cr.tem)) and not any(k in u['_k'] for k in map(norm, cr.nao))]
+            elif cr.startswith('papel:'): r = [u for u in us if u.get('papel') == cr[6:]]
+            else:
+                b = base(cr); r = [u for u in us if base(u['n']) == b] or [u for u in us if base(u['n']).startswith(b + ',')]
+                if c.get('junta') and len({u['f'] for u in r}) > 1: r = [u for u in r if u['f'] == f]
+            if not r: avisos.append('AoR, critério sem unidades: %s / %s / %s' % (f, n, getattr(cr, 'tem', cr)))
+            return sorted(u['id'] for u in r)
+        nome = lambda cr: cr if isinstance(cr, str) else ' '.join(cr.tem)
+        ok = [i for i in esc(c['ok']) if i not in (esc(c['fora']) if 'fora' in c else [])]
+        # unidades presas a outro Army of Renown não entram neste
+        ok = [i for i in ok if not any(u['id'] == i and u.get('ar') and norm(u['ar']) not in norm(n) for u in us)]
+        # os acompanhantes obrigatórios vão sempre com quem os leva
+        ok = sorted(set(ok) | {i for u in us if u['id'] in ok for l in u.get('o', []) if l.get('req') for i in l['u']})
+        a = {'id': norm(n).replace("'", '').replace(' ', '-'), 'n': n, 'u': ok, 'h': [], 'mag': [], 'ora': [], 'man': [], 'tab': []}
+        if 'geral' in c: a['geral'] = [nome(c['geral']), esc(c['geral'])]
+        if 'geral_se' in c: a['geralSe'] = [c['geral_se'], esc(c['geral_se'])]
+        if 'req' in c: a['req'] = [[nome(x), esc(x)] for x in c['req']]
+        if 'max' in c: a['max'] = [[nome(x), esc(x), m] for x, m in c['max']]
+        if 'por' in c: a['por'] = [[nome(x), [i for i in esc(x) if i in ok], d, esc(de)] for x, de, d in c['por']]
+        if 'wm' in c: a['wm'] = esc(c['wm'])
+        if 'separados' in c: a['sep'] = esc(c['separados'])
+        if 'par' in c: a['par'] = c['par']
+        if 'junta' in c: a['junta'] = c['junta']
+        if c.get('ror'): a['ror'] = 1
+        if c.get('terr') == 0: a['semTerr'] = 1
+        if 'sem_terr' in c: a['foraTerr'] = c['sem_terr']
+        if 'op' in c: a['op'] = [ok if c['op'][0] == 'todas' else esc(c['op'][0]), esc(c['op'][1])]
+        if 'lead' in c:
+            a['lead'] = {'u': esc(c['lead']), 'o': ok if c['lead_op'] == 'todas' else [i for i in esc(c['lead_op']) if i in ok]}
+            if c.get('lead_geral'): a['lead']['geral'] = 1; a['lead']['sem'] = esc(c['lead_sem'])
+        for t, hs in sec[n].items():
+            ids = [hab(f + n, lista(e)) for e in hs.values()]
+            if t == 'Battle Traits': a['h'] += ids
+            elif t.endswith('Lore'):
+                a['mag' if 'Spell' in t else 'ora' if 'Prayer' in t else 'man'].append(['%s: %s' % (n, t.split(n)[-1].strip().lower()), 0, ids])
+            else:
+                tipo = {'Heroic Traits': 'traço', 'Artefacts of Power': 'artefacto'}.get(t, t); x = c.get('esp', {}).get(t)
+                if tipo == t and not x: sys.exit('Tabela especial sem regra: %s / %s / %s' % (f, n, t))
+                a['tab'].append({'t': tipo, 'n': n if tipo != t else t, 'q': x['q'] if x else dict(tem=['HERO']), 'i': [[titulo(e['nome']), 0, [i]] for e, i in zip(hs.values(), ids)],
+                                 **({'max': x['max']} if x and 'max' in x else {})})
+        for t in c.get('esp', {}):
+            if t not in sec[n]: sys.exit('Tabela em falta: %s / %s' % (n, t))
+        out.append(a)
+    return out
 
 
 def regras_da_facao(f):
@@ -138,15 +210,18 @@ def main():
     U = []
     for w in ws:
         if w['role'] in ('Regiment of Renown', 'Faction Terrain', 'Endless Spell', 'Manifestation', ''): continue
-        if not F.legal(w) or 'Army of Renown' in w['notes']: continue
+        if not F.legal(w): continue
         p = perfis.get(w['id']) or {}
         pg = H.pagina(pags[w['id']]) if w['id'] in pags else None
         if pg and 'part of the Warhammer Legends' in re.sub(r'<[^>]+>', '', pags[w['id']].split('wsKeywordLine2')[0]): continue
         notas = (p.get('notas') or w['notes']).strip()
         so = re.search(r'only be taken in (?:a regiment that contains an? )?(.+?)(?:[’\']s regiment| unit and no other)', notas)
-        pts = p['pts'] if p.get('pts') is not None else int(w['Cost'] or 0)
+        pts = C.PONTOS.get((w['faction_id'], w['name'])) or (p['pts'] if p.get('pts') is not None else int(w['Cost'] or 0))
+        aor = re.search(r'only be taken in an? (.+?) Army of Renown', notas + ' ' + w['notes'])
+        aor = C.SO_AOR.get((w['faction_id'], w['name'])) or (aor and aor[1])
+        if aor: so = None
         if not pts and not so: continue
-        if re.search(r'Legends on 1 June 202[56]|2025-26 battlepack|Army of Renown', notas): continue
+        if re.search(r'Legends on 1 June 202[56]|2025-26 battlepack', notas): continue
         ks = []
         for k in kw[w['id']]:
             n = k['keyword'].upper() + (' (%s)' % k['parameter'] if k['parameter'] else '')
@@ -158,6 +233,7 @@ def main():
              's': [a or b for a, b in zip(pg['s'], [w['Move'], '', '', '', ''])] if pg else [w['Move'], w['Save'], w['Control'], w['Health'], w['Ward']],
              'l': w['link'].rsplit('/', 1)[-1]}
         if p.get('base'): u['b'] = p['base']
+        if aor: u['ar'] = aor
         if not p and pts: u['antigo'] = 1; avisos.append('Sem página, pontos do CSV: %s %s' % (w['faction_id'], w['name']))
         ref = p.get('ref') or ('No' if w['no_reinforced'] == 'true' or (u['t'] == 1) else 'Yes')
         if ref.lower().startswith('y') and 'UNIQUE' not in nus: u['ref'] = 1
@@ -239,7 +315,6 @@ def main():
             if not m: mx = 1
             nome = nome.replace('(required)', '').strip()
             ids = []
-            if norm(nome) == 'allies of the free cities': continue   # só num Army of Renown
             for alt in alternativas(u['f'], nome):
                 r = resolver(u['f'], alt)
                 if not r: avisos.append('Opção sem unidades: %s / %s: "%s"' % (u['f'], u['n'], alt))
@@ -257,7 +332,6 @@ def main():
             dono = [x for x in porf[u['f']] if base(x['n']) == u['so'] or base(x['n']).split(',')[0] == u['so'].split(',')[0]]
             if not dono: avisos.append('Dono não encontrado: %s %s -> %s' % (u['f'], u['n'], u['so']))
             u['so'] = [x['id'] for x in dono]
-    for u in U: u.pop('_k', None)
 
     # fações
     LF = []
@@ -310,6 +384,7 @@ def main():
                     p = perfis.get(w['id']) or {}
                     c = p.get('pts'); g['terr'].append([w['name'], c if c is not None else int(w['Cost'] or 0), 1 if '2027' in w['notes'] else 0,
                                       [hab(w['id'], h) for h in H.pagina(pags[w['id']])['hab']] if w['id'] in pags else []])
+            g['aor'] = armies(f, U, facs)
             LF.append(g)
 
     # Regiments of Renown
@@ -355,6 +430,12 @@ def main():
             pg = H.pagina(pags[w['id']])
             M[w['faction_id'] + '|' + norm(w['name'])] = {'n': w['name'], 's': pg['s'], 'w': pg['w'], 'k': [k.upper() for k in pg['k']],
                                                           'h': [hab(w['id'], h) for h in pg['hab']], 'lk': w['link'].split('/aos4/')[-1]}
+
+    for g in LF:
+        for x in [x for l in [g['man']] + [a['man'] for a in g['aor']] for x in l]:
+            m = manifs(g['id'], x[2], M)
+            if not m: avisos.append('Lore sem manifestações: %s / %s' % (g['id'], x[0]))
+            x.append(m)
 
     # regras comuns: comandos, ações universais, magia e época
     def comuns(pagina, sec=None):
@@ -406,6 +487,8 @@ def main():
            'fac': LF, 'ror': sorted((r for r in R.values() if r['f']), key=lambda x: x['n']), 'u': sorted(U, key=lambda u: (u['f'], u['n']))}
     ru = regras_da_facao('EnS')
     out['universais'] = [[titulo(a), b, ru.get(('Manifestation Lore', norm(a)), [])] for t in T['EnS'] if t['tipo'] == 'Manifestation Lore' for a, b in t['itens']]
+    for x in out['universais']: x.append(manifs('EnS', x[2], M))
+    for u in U: u.pop('_k', None)
     usadas = set(re.findall(r'"([0-9a-f]{7})"', json.dumps(out)))
     out['hab'] = {k: v for k, v in PUB.items() if k in usadas}
     for nome, obj in (('docs/dados.json', out),

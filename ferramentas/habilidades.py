@@ -87,8 +87,8 @@ def arrumar(ab):
     m = re.match(r'\s*\*\*(.+?)\*\*\s*:?\s*', t, re.S)
     if m: nome, corpo = _limpo(m[1]).rstrip(':').strip(), t[m.end():]
     else: nome, corpo = '', t
-    m = re.match(r'^(.+?)\s*(Declare|Effect|Used By)$', nome)      # "NOMEDeclare": colados na fonte
-    if m: nome, corpo = m[1], '**%s:** %s' % (m[2], corpo.lstrip(': '))
+    m = re.match(r'^(.+?)\s*(Declare|Effect|Used By):?\s*(.*)$', nome)      # "NOMEDeclare": colados na fonte
+    if m and m[1].upper() == m[1]: nome, corpo = m[1], '**%s:** %s' % (m[2], (m[3] + ' ' + corpo.lstrip(': ')).strip())
     corpo = re.sub(r'\n\s*\n+', '\n', corpo).strip()
     corpo = re.sub(r'•\s*\n', '• ', corpo)
     return {'nome': nome, 'quando': _limpo(ab['quando']).strip('‘’ '), 'fase': FASES.get(ab['cor'], 'geral'), 'valor': _limpo(ab['valor']),
@@ -123,7 +123,7 @@ def pagina(html):
         armas.append([_txt(n)] + ([''] if len(cel) == 5 else []) + cel[:6] + [_txt(ab[1]) if ab else ''])
     kws = []
     for l in re.findall(r'<td[^>]*class="wsKeywordLine[12][^"]*"[^>]*>(.*?)</td>', corpo, re.S):
-        kws += [x.strip() for x in re.split(r',(?![^(]*\))', _txt(l)) if x.strip()]
+        kws += [x.strip() for x in re.split(r',(?![^(]*\))', _txt(l).replace('‑', '-').replace('‐', '-')) if x.strip()]
     hab = [e for e in eventos(corpo) if 'nome' in e]
     return {'s': [v('wsMove'), v('wsSave'), v('wsBravery'), v('wsWounds'), v('wsWard')], 'w': armas, 'k': kws,
             'hab': [[e['nome'], e['quando'], e['fase'], e['valor'], e['kw'], e['texto']] for e in hab if not e['fora']]}
