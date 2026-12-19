@@ -52,6 +52,8 @@ limpa('Command Corps não gasta lugares', L('CoS', [[e('CoS', 'Freeguild Cavalie
 tem('Auxiliaries sem Adjutants', L('CoS', [[e('CoS', 'Freeguild Cavalier-Marshal'), aux]]), /só pode ir no regimento/);
 tem('porCada', L('FE', [[e('FE', 'Abhorrant Archregent'), e('FE', 'Crypt Horrors (2 models)')]]), /1 por cada/);
 
+tem('Seraphon sem Great Plan', L('SN', [[e('SN', 'Saurus Oldblood')]]), /3 fases do Great Plan/);
+limpa('Seraphon com Great Plan', L('SN', [[e('SN', 'Saurus Oldblood')]], { fases: D.fac.find(f => f.id === 'SN').fases.slice(0, 3) }));
 // auxiliares
 eq('sobretaxa', [0, 1, 2, 3, 4].map(R.sobretaxa), [0, 0, 20, 60, 120]);
 const A = L(K, [[heroiK]], { aux: [bl(), bl(), bl()] });
@@ -81,7 +83,7 @@ for (const h of D.u.filter(u => R.heroi(u) && !u.so)) {
   for (const c of R.candidatos(ix, l, 0)) {
     if (R.impedimento(ix, l, 0, c.id)) continue;
     const l2 = L(h.f, [[{ u: h.id }, { u: c.id }]], { limite: 4000 }); n++;
-    const x = erros(l2).filter(z => !/tem de levar|WARMASTER/.test(z));
+    const x = erros(l2).filter(z => !/tem de levar|WARMASTER|Great Plan/.test(z));
     if (x.length) maus.push(h.n + ' + ' + c.n + ': ' + x[0]);
   }
 }

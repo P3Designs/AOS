@@ -1,2 +1,4 @@
 #!/bin/sh
-cd "$(dirname "$0")/.." && /System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc -m testes/regras.mjs
+cd "$(dirname "$0")/.." || exit 1
+J=/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc
+$J -m testes/regras.mjs && $J -m testes/batalha.mjs
