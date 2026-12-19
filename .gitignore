@@ -3,3 +3,4 @@ dados/
 .DS_Store
 __pycache__/
 .claude/
+regras-muster.json

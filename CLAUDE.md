@@ -3,9 +3,11 @@
 - Responder e escrever a interface em português europeu; termos do jogo em inglês.
 - Âmbito: só matched play competitivo, 2000 pts, General's Handbook 2026-27. Ignorar Spearhead, Legends e Path to Glory.
 - Plano do utilizador: listas primeiro; depois dano e match-ups, análise de battleplans e sugestões de jogadas.
-- Os pontos vêm das páginas de unidade da Wahapedia. O CSV exportado tem pontos mais antigos e corta alguns textos.
+- Pontos, características, armas, keywords e habilidades vêm das páginas da Wahapedia (`dados/html`). O CSV exportado fica para trás (em dezembro de 2026 tinha os Seraphon e os pontos antigos); serve só de índice.
 - Scourge of Ghyran é da época 2025-26 e não é legal. Scourge of Aqshy é a época atual.
 - Não ir buscar nada a warhammer-community.com: o robots.txt exclui o Claude. O utilizador descarrega os PDFs.
-- Não pôr textos de regras em `docs/`. Só nomes, números e restrições.
+- Não pôr textos de regras em `docs/` nem no GitHub. Vão só em `regras-muster.json`, que se carrega à mão em cada dispositivo.
+- Publicação: https://p3designs.github.io/AOS/, conta P3Designs, repositório AOS, ramo main, pasta /docs. Confirmar a conta antes de publicar.
+- Ao publicar, subir o número de `CACHE` em `docs/sw.js`.
 - Ainda não incluídos: Armies of Renown.
 - Não há Node nesta máquina. Testes: `testes/correr.sh`.
