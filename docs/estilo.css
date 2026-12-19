@@ -133,6 +133,13 @@ details > summary { list-style: none; cursor: pointer; display: flex; align-item
 .res { justify-content: space-between; } .res > span { flex: 1; text-align: center; line-height: 1.15; } .res b { display: block; font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; } .res small { font-size: .82rem; color: var(--mut); }
 .grupo + details { margin-top: 10px; } .nt { font-size: .9rem; margin: 10px 4px; } .rq { display: grid; gap: 10px; margin-top: 10px; } .sec > .acoes + .grupo { margin-top: 10px; }
 
+/* match-up */
+@media (max-width: 480px) { .base .est .mut { display: none; } .base .est b { font-size: 1rem; } .base .b:has(+ .b), .base .b + .b { padding: 0 .8rem; } }
+textarea.proc { background: var(--card); padding: 12px 14px; font: inherit; color: inherit; resize: vertical; } .nota-mu { font-size: 1.3rem; font-weight: 800; letter-spacing: -.02em; padding: 4px 0 6px; }
+.cruz { padding: 12px 14px; } .cruz + .cruz { border-top: 1px solid var(--line); } .cruz > b { font-size: 1.05rem; } .cruz p { margin-top: 4px; font-size: .95rem; } .par { font-weight: 650; text-decoration: underline; text-decoration-color: var(--mut); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.grelha { overflow: auto; background: var(--card); border-radius: var(--r); margin-top: 10px; } .grelha table { border-collapse: separate; border-spacing: 2px; font-size: .84rem; } .grelha th { font-weight: 600; text-align: left; line-height: 1.2; padding: 8px; vertical-align: bottom; width: min-content; min-width: 84px; } .grelha th:first-child { position: sticky; left: 0; z-index: 1; background: var(--card); width: 118px; min-width: 118px; } .grelha tbody th { vertical-align: middle; }
+.grelha td { padding: 0; background: color-mix(in oklab, var(--t) var(--q), var(--card2)); border-radius: 8px; } .grelha td button { width: 100%; min-height: 44px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+
 #aviso { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); z-index: 10; }
 #aviso > div { display: flex; align-items: center; gap: 14px; background: #15161a; color: #fff; padding: 8px 16px; min-height: 48px; border-radius: 14px; box-shadow: 0 8px 30px rgb(0 0 0 / .35); } #aviso button { font-weight: 750; min-height: 36px; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) { dialog { margin: auto 0 0; border-radius: 22px 22px 0 0; max-height: 92dvh; } dialog[open] { animation: sobe .18s ease-out; } @keyframes sobe { from { transform: translateY(32px); } } }
