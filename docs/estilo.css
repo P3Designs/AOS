@@ -146,6 +146,12 @@ textarea.proc { background: var(--card); padding: 12px 14px; font: inherit; colo
 .leg { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin: 0 5px 0 0; vertical-align: -1px; } .leg:not(:first-child) { margin-left: 10px; }
 .duo i { position: relative; overflow: visible; } .duo u.fr { background: var(--mau); } .duo s { position: absolute; left: 62.5%; top: -4px; bottom: -4px; width: 2px; background: var(--ink); } .duo { grid-template-columns: minmax(0, 7rem) 1fr 3.6rem; } .probs .nt { margin: 6px 0; } .linha > .n.mau { color: var(--mau); } .linha > .n.bom { color: var(--bom); }
 
+/* jogadas */
+.jog .usar { display: inline-flex; vertical-align: top; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; padding: 0 .9rem; border-radius: 10px; background: var(--card2); font-weight: 650; font-size: .92rem; } .jog.forte { box-shadow: inset 4px 0 var(--bom); }
+.objs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 10px; } .objs button { background: var(--card); border-radius: 12px; padding: 10px 12px; min-height: 60px; box-shadow: inset 0 0 0 2px transparent; } .objs b { display: block; font-size: .94rem; line-height: 1.25; } .objs span { font-size: .86rem; color: var(--mut); } .objs .eu { box-shadow: inset 0 0 0 2px var(--bom); } .objs .eu span { color: var(--bom); font-weight: 650; } .objs .ele { box-shadow: inset 0 0 0 2px var(--mau); } .objs .ele span { color: var(--mau); font-weight: 650; } .objs .x { opacity: .5; }
+.lista-pt p { display: flex; align-items: center; gap: 8px; } .lista-pt span { width: 18px; flex: none; } .lista-pt svg { width: 18px; height: 18px; } .lista-pt b { margin-left: auto; }
+@media (max-width: 400px) { .abas button { font-size: .92rem; } }
+
 #aviso { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); z-index: 10; }
 #aviso > div { display: flex; align-items: center; gap: 14px; background: #15161a; color: #fff; padding: 8px 16px; min-height: 48px; border-radius: 14px; box-shadow: 0 8px 30px rgb(0 0 0 / .35); } #aviso button { font-weight: 750; min-height: 36px; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) { dialog { margin: auto 0 0; border-radius: 22px 22px 0 0; max-height: 92dvh; } dialog[open] { animation: sobe .18s ease-out; } @keyframes sobe { from { transform: translateY(32px); } } }
