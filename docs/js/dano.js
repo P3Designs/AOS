@@ -42,8 +42,8 @@ export function habilidadesArma(w) { return (w[7] || '').split(/, (?![^(]*\))/).
 export function ataque(w, a, d) {
   const e = a.e || {}, da = habilidadesArma(w), comp = da.includes('Companion'), hs = d.semhab ? da.filter(h => h === 'Companion') : [...new Set([...da, ...(e.habs || [])])], m = k => (comp && !e.semcomp ? Math.min(0, a[k] || 0) : a[k] || 0) + (e[k] || 0), nd = v => e.semneg ? Math.max(0, v || 0) : v || 0;
   const acerto = entre(m('acerto') + (a.aoa ? 1 : 0) + nd((d.acerto || 0) + (e.dacerto || 0)), -1, 1), ferir = entre(m('ferir') + nd((d.ferir || 0) + (e.dferir || 0)), -1, 1);
-  const H = alvoDe(w[3]), W = alvoDe(w[4]), especial = !w[6];
-  let dano = especial ? dados('D3') : desvia(dados(e.danofixo ? String(e.danofixo) : w[6]), m('dano') + (a.carga && hs.includes('Charge (+1 Damage)') ? 1 : 0), 1);
+  const H = alvoDe(w[3]), W = alvoDe(w[4]), especial = !w[6] || w[4] === '*'; // cada acerto faz dano mortal: D3, ou o Damage do perfil
+  let dano = especial ? dados(w[6] || 'D3') : desvia(dados(e.danofixo ? String(e.danofixo) : w[6]), m('dano') + (a.carga && hs.includes('Charge (+1 Damage)') ? 1 : 0), 1);
   if (e.x2dano && !especial) dano = desvia(dados(w[6]).reduce((r, x, k) => { r[2 * k] = x; return r; }, Array(dados(w[6]).length * 2 - 1).fill(0)), m('dano') + (a.carga && hs.includes('Charge (+1 Damage)') ? 1 : 0), 1);
   if (d.menosdano) dano = desvia(dano, -d.menosdano, 1);
   dano = comWard(dano, d.ward);
