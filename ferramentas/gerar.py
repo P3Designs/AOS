@@ -496,6 +496,7 @@ def main():
         Q.equipar(u, avisos)
         for i in u['h']:
             if PUB[i][0] == 'Battle Damaged': Q.ferida(u, TXT[i], avisos)
+            if 'Deployment' in PUB[i][1] and re.search(r'(?i)set up (?:this unit|th(?:ose|e target) units?|the targets?) in reserve', TXT[i]): u['res'] = 1
     usadas = set(re.findall(r'"([0-9a-f]{7})"', json.dumps(out)))
     out['hab'] = {k: v for k, v in PUB.items() if k in usadas}
     for nome, obj in (('docs/dados.json', out),
