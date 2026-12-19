@@ -158,6 +158,8 @@ textarea.proc { background: var(--card); padding: 12px 14px; font: inherit; colo
 .selos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px !important; } .selos span { padding: 3px 10px; border-radius: 8px; font-size: .84rem; font-weight: 650; background: var(--card2); } .selos .c2 { background: var(--bom); color: light-dark(#fff, #0e0f12); } .selos .c0 { background: var(--avi-f); color: var(--avi); }
 .reg span { display: block; padding-left: 14px; } .reg + .reg { margin-top: 10px; } .reg b { font-weight: 700; }
 
+/* escolha de battle tactics */
+.rz { margin: 4px 0 8px; color: var(--ink) !important; } .rz > b { font-size: .86rem; } .rz > .bom { color: var(--bom); } .rz > .mau { color: var(--mau); } .cruz > .usar { display: inline-flex; align-items: center; min-height: 44px; margin: 10px 0 4px; padding: 0 1rem; border-radius: 10px; background: var(--f); color: #fff; font-weight: 650; }
 /* partidas */
 .placar { display: flex; align-items: center; padding: 14px 8px; gap: 6px; } .placar .nota-mu { font-size: 1.1rem; padding: 0; } .placar .nota-mu.bom { color: var(--bom); } .placar .nota-mu.mau { color: var(--mau); } .placar + .cruz { border-top: 1px solid var(--line); }
 .ana p { padding-left: 12px; border-left: 3px solid var(--line); margin-top: 10px !important; color: var(--ink); } .ana p.bom { border-color: var(--bom); } .ana p.mau { border-color: var(--mau); } .mini td.bom { color: var(--bom); } .mini td.mau { color: var(--mau); }
