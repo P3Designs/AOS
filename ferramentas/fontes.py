@@ -1,10 +1,10 @@
 """Leitura das fontes Wahapedia: CSV exportado, páginas de unidade e páginas de fação."""
-import html, os, re
+import gzip, html, json, os, re
 from html.parser import HTMLParser
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSV = os.path.join(RAIZ, 'dados', 'wahapedia-csv')
-FONTES = os.path.join(RAIZ, 'dados', 'fontes')
+HTML = os.path.join(RAIZ, 'dados', 'html')
 FORA = {'BoC', 'BS', 'EnS'}            # Legends e magias universais
 LEGENDS = {'000000138', '000000181'}   # livros de Legends
 
@@ -42,19 +42,39 @@ def links_ror(ws):
             and w['faction_id'] not in FORA}
 
 
+MANIF = ('Endless Spell', 'Manifestation', 'Aetherwrought Machineries', 'Forbidden Power', 'Krondspine Incarnate',
+         'Morbid Conjuration', 'Primal Energy', 'Twilit Sorceries')
+
+
+def manifestacao(w):
+    return (w['role'] in MANIF and w['virtual'] == 'false' and w['source_id'] not in LEGENDS
+            and w['faction_id'] not in ('BoC', 'BS') and '2025-26' not in w['notes'] and not w['notes'].startswith('Spearhead'))
+
+
 def ids_necessarios(ws):
-    """Páginas que é preciso ter: unidades, Regiments of Renown com custo e terreno."""
+    """Páginas que é preciso ter: unidades, acompanhantes, Regiments of Renown, terreno e manifestações."""
     ror = links_ror(ws)
     for w in ws:
         c = int(w['Cost'] or 0)
-        if w['source_id'] in LEGENDS or w['faction_id'] in FORA or not w['link']:
-            continue
-        if w['role'] == 'Regiment of Renown':
+        if not w['link'] or w['source_id'] in LEGENDS: continue
+        if manifestacao(w): yield w
+        elif w['faction_id'] in FORA or w['role'] in MANIF: continue
+        elif w['role'] == 'Regiment of Renown':
             if c > 0: yield dict(w, link=ror.get(w['name'], w['link']))
-        elif w['role'] == 'Faction Terrain':
-            yield w
-        elif w['role'] not in ('Endless Spell', 'Manifestation') and legal(w) and c > 0:
-            yield w
+        elif w['role'] == 'Faction Terrain': yield w
+        elif legal(w) and (c > 0 or 'only be taken in' in w['notes']): yield w
+
+
+def ler(tipo, nome):
+    p = os.path.join(HTML, tipo, nome + '.html.gz')
+    return gzip.open(p, 'rt', encoding='utf8').read() if os.path.exists(p) else None
+
+
+def escrever(tipo, nome, t):
+    os.makedirs(os.path.join(HTML, tipo), exist_ok=True)
+    p = os.path.join(HTML, tipo, nome + '.html.gz')
+    with gzip.open(p + '.tmp', 'wt', encoding='utf8') as f: f.write(t)
+    os.replace(p + '.tmp', p)
 
 
 def perfil(t):

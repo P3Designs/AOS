@@ -1,9 +1,11 @@
-"""Junta as fontes e escreve docs/dados.json, o único ficheiro de dados que a app usa.
+"""Junta as fontes e escreve dois ficheiros:
 
-Só entram nomes, pontos, características e restrições. Os textos das regras ficam de fora.
+docs/dados.json    público: nomes, pontos, características, restrições e em que fase se usa cada habilidade.
+regras-muster.json privado: os textos das regras. Carrega-se à mão na app, em cada dispositivo. Não publicar.
 """
-import json, os, re, sys, collections
+import hashlib, json, os, re, sys, collections
 import fontes as F
+import habilidades as H
 
 ALIANCA = {'Order': 'CoS DoK ID KH KO LRL SE SN SY', 'Chaos': 'BoK DoT HS HoH MoN ST StD',
            'Death': 'FE NT OB SG', 'Destruction': 'GG IJ KB OM SoB'}
@@ -40,8 +42,50 @@ ESPECIAIS = {
     'Ensorcelled Banners': dict(tem=['STANDARD BEARER'], um=['INFANTRY', 'CAVALRY']),
     'Brands of the Dark Gods': dict(tem=['INFANTRY'], nao=['HERO']),
 }
+CSVF = {'Hero Phase': 'heroi', 'Movement Phase': 'movimento', 'Shooting Phase': 'tiro', 'Charge Phase': 'investida', 'Combat Phase': 'combate',
+        'Defensive reaction': 'defesa', 'End of Turn': 'fim'}
 VARIAS = {'Realm-Shaking Rampages'}
 avisos = []
+INTRO = {}
+PUB, TXT = {}, {}                 # habilidades: índice público e textos privados
+FIXAS = {'Battle Traits', 'Battle Formations', 'Heroic Traits', 'Artefacts of Power', 'Spell Lore', 'Prayer Lore', 'Manifestation Lore',
+         'Other Enhancements'}
+
+
+def hab(dono, h):
+    """Regista uma habilidade e devolve o seu código, estável entre atualizações."""
+    nome, quando, fase, valor, kw, texto = h
+    i = hashlib.md5('|'.join((dono, nome, quando)).encode()).hexdigest()[:7]
+    if i in TXT and TXT[i] != texto: i = hashlib.md5('|'.join((dono, nome, quando, texto)).encode()).hexdigest()[:7]
+    PUB[i] = [titulo(nome), quando, fase] + ([valor, kw] if kw else [valor] if valor else [])
+    TXT[i] = texto
+    return i
+
+
+def lista(e): return [e['nome'], e['quando'], e['fase'], e['valor'], e['kw'], e['texto']]
+
+
+def regras_da_facao(f):
+    """Habilidades da página da fação, arrumadas por secção e por nome."""
+    g = collections.defaultdict(list); h2 = h3 = None; esp = FIXAS | set(ESPECIAIS)
+    for e in H.eventos(F.ler('fac', f)):
+        if 'titulo' in e:
+            if e['n'] == 'h2': h2, h3 = e, None
+            elif not re.match(r'(FAQ|Errata)', e['titulo']): h3 = e
+            continue
+        if not h2 or h2['titulo'] not in esp: continue
+        if 'solto' in e:
+            if h2['titulo'] == 'Battle Traits' and not (h3 and 'Ghyran' in h3['img']): g['intro'].append(e['solto'])
+            continue
+        ref = h3 or h2
+        if 'Ghyran' in ref['img'] or (e['fora'] and 'Aqshy' not in ref['img']): continue
+        sec = h2['titulo']
+        if sec == 'Battle Traits': g['bt'].append(hab(f, lista(e)))
+        elif sec in ('Battle Formations', 'Spell Lore', 'Prayer Lore', 'Manifestation Lore'):
+            g[sec, norm(ref['titulo'])].append(hab(f + ref['titulo'], lista(e)))
+        else:
+            g['mel', sec, 'Aqshy' in ref['img'] or ref['titulo'] == 'Sparks of Aqshy', norm(e['nome'])].append(hab(f + sec, lista(e)))
+    return g
 
 
 def norm(s):
@@ -68,13 +112,20 @@ def titulo(n):
 
 def main():
     ws = F.tabela('Warscrolls')
-    P = json.load(open(os.path.join(F.FONTES, 'perfis.json'), encoding='utf8'))
-    T = json.load(open(os.path.join(F.FONTES, 'tabelas.json'), encoding='utf8'))
-    perfis = P['perfis']
+    quando = json.load(open(os.path.join(F.HTML, 'data.json')))['data']
+    necessarias = list(F.ids_necessarios(ws)); perfis, pags = {}, {}
+    for w in necessarias:
+        t = F.ler('ws', w['id'])
+        if not t: continue
+        pags[w['id']] = t; pr = F.perfil(t)
+        if pr: perfis[w['id']] = pr
+    T = {f: F.tabelas_de_custos(F.ler('fac', f)) for f in [x['id'] for x in F.tabela('Factions')] if f not in ('BoC', 'BS')}
     kw = collections.defaultdict(list)
     for k in F.tabela('Warscrolls_keywords'): kw[k['warscroll_id']].append(k)
     armas = collections.defaultdict(list)
     for a in F.tabela('Warscrolls_weapons'): armas[a['warscroll_id']].append(a)
+    habcsv = collections.defaultdict(list)
+    for a in F.tabela('Warscrolls_abilities'): habcsv[a['warscroll_id']].append(a)
     org = collections.defaultdict(list)
     for o in F.tabela('Warscrolls_organisation'): org[o['warscroll_id']].append([o['unit'], o['size']])
     facs = {f['id']: f for f in F.tabela('Factions') if f['id'] not in F.FORA}
@@ -84,6 +135,8 @@ def main():
         if w['role'] in ('Regiment of Renown', 'Faction Terrain', 'Endless Spell', 'Manifestation', ''): continue
         if not F.legal(w) or 'Army of Renown' in w['notes']: continue
         p = perfis.get(w['id']) or {}
+        pg = H.pagina(pags[w['id']]) if w['id'] in pags else None
+        if pg and 'part of the Warhammer Legends' in re.sub(r'<[^>]+>', '', pags[w['id']].split('wsKeywordLine2')[0]): continue
         notas = (p.get('notas') or w['notes']).strip()
         so = re.search(r'only be taken in (?:a regiment that contains an? )?(.+?)(?:[’\']s regiment| unit and no other)', notas)
         pts = p['pts'] if p.get('pts') is not None else int(w['Cost'] or 0)
@@ -93,10 +146,11 @@ def main():
         for k in kw[w['id']]:
             n = k['keyword'].upper() + (' (%s)' % k['parameter'] if k['parameter'] else '')
             if n not in ks: ks.append(n)
+        if pg and pg['k']: ks = [k.upper() for k in pg['k']]
         nus = {re.sub(r' \(.*', '', k) for k in ks}
         u = {'id': w['id'], 'f': w['faction_id'], 'n': w['name'], 'c': pts, 't': p.get('tam') or int(w['UnitSize'] or 1),
              'k': ks, 'r': w['role'].replace(' Hero', ''),
-             's': [w['Move'], w['Save'], w['Control'], w['Health'], w['Ward']],
+             's': [a or b for a, b in zip(pg['s'], [w['Move'], '', '', '', ''])] if pg else [w['Move'], w['Save'], w['Control'], w['Health'], w['Ward']],
              'l': w['link'].rsplit('/', 1)[-1]}
         if p.get('base'): u['b'] = p['base']
         if not p and pts: u['antigo'] = 1; avisos.append('Sem página, pontos do CSV: %s %s' % (w['faction_id'], w['name']))
@@ -116,7 +170,10 @@ def main():
         if m: u['sem'] = base(m[1])
         m = re.search(r'more than 1 (Skryre War Machine|Skryre Weapon Team) in a regiment', notas)
         if m: u['skryre'] = m[1]
-        u['w'] = [[a['name'], a['Rng'], a['Atk'], a['Hit'], a['Wnd'], a['Rnd'], a['Dmg'], a['abilities']] for a in armas[w['id']]]
+        u['w'] = pg['w'] if pg else [[a['name'], a['Rng'], a['Atk'], a['Hit'], a['Wnd'], a['Rnd'], a['Dmg'], a['abilities']] for a in armas[w['id']]]
+        if pg: u['h'] = [hab(w['id'], h) for h in pg['hab']]
+        else: u['h'] = [hab(w['id'], [a['name'], a['condition'], CSVF.get(a['ability_phase'], 'geral'), '', a['keywords'],
+                                      re.sub(r'\s*<[^<]*$', '…', a['description']).replace(' / ', '\n')]) for a in habcsv[w['id']]]
         u['_o'] = p.get('opt') if p.get('opt') is not None else re.sub(r'%\d{9}([^%]*)%', r'\1', w['regiment_options'])
         u['_k'] = {norm(x) for x in nus}
         U.append(u)
@@ -203,13 +260,30 @@ def main():
         for f in l.split():
             g = {'id': f, 'n': facs[f]['name'], 'a': al, 'slug': facs[f]['link'].rstrip('/').rsplit('/', 1)[-1],
                  'form': [], 'mag': [], 'ora': [], 'man': [], 'tab': [], 'terr': []}
+            rg = regras_da_facao(f)
+            def com(sec, l):
+                for x in l:
+                    h = rg.get((sec, norm(x[0])))
+                    if h: x.append(h)
+                    else: avisos.append('Sem regras: %s %s / %s' % (f, sec, x[0]))
+                return l
+            g['h'] = rg['bt']
+            intro = '\n'.join(l for l in '\n'.join(rg['intro']).split('\n') if l.strip() and not re.search(r'can use the following abilit|^Wahapedia note|^Show$|^Errata$|^FAQ', l.strip('* ')))
+            # as erratas já estão aplicadas nos textos das habilidades; guarda só regras e notas a sério
+            blocos = [b for b in rg['intro'] if not re.search(r'(^|\n)(Add the following|Change|Remove|Replace|In the effect|Delete)', b)]
+            intro = re.sub(r'(Great Plan)(During)', r'**\1**\n\2', '\n'.join(blocos)) if f == 'SN' or blocos else ''
+            if len(intro) > 120: INTRO[f] = intro
+            if f == 'SN':
+                g['fases'] = re.findall(r'\*\*([^*:]+):?\*\*:? ', intro[intro.index('you must pick 3'):])[:5]
+                if len(g['fases']) != 5: avisos.append('Great Plan: esperava 5 fases, tenho %s' % g['fases'])
+            if not g['h']: avisos.append('Sem battle traits: ' + f)
             for t in T[f]:
                 it = [[titulo(a), b] for a, b in t['itens']]
                 c = t['tipo']
-                if c == 'Battle Formations': g['form'] += it
-                elif c == 'Spell Lore': g['mag'] += it
-                elif c == 'Prayer Lore': g['ora'] += it
-                elif c == 'Manifestation Lore': g['man'] += it
+                if c == 'Battle Formations': g['form'] += com(c, it)
+                elif c == 'Spell Lore': g['mag'] += com(c, it)
+                elif c == 'Prayer Lore': g['ora'] += com(c, it)
+                elif c == 'Manifestation Lore': g['man'] += com(c, it)
                 elif c in ('Heroic Traits', 'Artefacts of Power'):
                     q = dict(tem=['HERO'])
                     if f == 'CoS': q['exceto'] = COGFORTS
@@ -220,10 +294,17 @@ def main():
                     g['tab'].append({'t': nome, 'n': t['tabela'], 'i': it, 'q': ESPECIAIS[nome],
                                      **({'aq': 1} if t['aqshy'] else {}), **({'varias': 1} if nome in VARIAS else {})})
             g['tab'].append({'t': 'artefacto', 'n': 'Sparks of Aqshy', 'aq': 1, 'i': [[x, 0] for x in FAISCAS], 'q': dict(tem=['HERO'])})
+            for t in g['tab']:
+                sec = {'traço': 'Heroic Traits', 'artefacto': 'Artefacts of Power', 'Marks of Vulcatrix': 'Other Enhancements'}.get(t['t'], t['t'])
+                for x in t['i']:
+                    h = rg.get(('mel', sec, bool(t.get('aq')), norm(x[0])))
+                    if h: x.append(h[:1])
+                    else: avisos.append('Sem regras: %s %s / %s' % (f, t['n'], x[0]))
             for w in ws:
                 if w['role'] == 'Faction Terrain' and w['faction_id'] == f and w['source_id'] not in F.LEGENDS:
                     p = perfis.get(w['id']) or {}
-                    c = p.get('pts'); g['terr'].append([w['name'], c if c is not None else int(w['Cost'] or 0), 1 if '2027' in w['notes'] else 0])
+                    c = p.get('pts'); g['terr'].append([w['name'], c if c is not None else int(w['Cost'] or 0), 1 if '2027' in w['notes'] else 0,
+                                      [hab(w['id'], h) for h in H.pagina(pags[w['id']])['hab']] if w['id'] in pags else []])
             LF.append(g)
 
     # Regiments of Renown
@@ -237,22 +318,98 @@ def main():
         x = {'id': w['id'], 'n': w['name'], 'c': p.get('pts') or int(w['Cost']), 'f': sorted(pode[w['id']] & set(facs)),
              'comp': org[w['id']], 'lk': LR.get(w['name'], w['link']).split('/factions/')[-1]}
         if '2027' in w['notes']: x['leg'] = 1
+        t = pags.get(w['id'])
+        if t:
+            inc = re.search(r'INCLUSION(.*?)ORGANISATION', re.sub(r'<[^>]+>', ' ', t), re.S)
+            if inc: x['f'] = sorted({i for i in facs if norm(facs[i]['name']) in norm(H._txt(inc[1]))} or set(x['f']))
+            x['h'] = [hab(w['id'], lista(e)) for e in H.eventos(t.split('tooltip_templates')[0]) if 'nome' in e]
         if not p.get('pts'): x['antigo'] = 1
         if not x['f'] or not x['comp']: avisos.append('RoR incompleto: %s %s %s' % (w['name'], x['f'], x['comp']))
         a = R.get(w['name'])
         if a: a['f'] = sorted(set(a['f']) | set(x['f']))
         else: R[w['name']] = x
 
+    # unidades dos Regiments of Renown: [nome, quantas, id, miniaturas]
+    dono_ror = {w['name']: w['faction_id'] for w in ws if w['role'] == 'Regiment of Renown' and int(w['Cost'] or 0)}
+    for r in R.values():
+        out = []
+        for nome, q in r['comp']:
+            if re.search(r'Designer|keyword', nome): continue
+            m = re.match(r'(.+?)\.?\s*(?:units?\s*)?with (\d+) models', nome)
+            n = re.sub(r'\s*\(the [^)]*\)', '', m[1] if m else nome).rstrip('. ')
+            n2 = norm(re.sub(r'^Outlaw ', '', n))
+            c = sorted((u for u in U if norm(u['n']) == n2), key=lambda u: u['f'] != dono_ror.get(r['n']))
+            out.append([n, int(q or 1), c[0]['id'] if c else '', int(m[2]) if m else (c[0]['t'] if c else 1)])
+            if not c: avisos.append('RoR sem unidade: %s / %s' % (r['n'], n))
+        r['comp'] = out
+
+    # manifestações: cada magia "Summon X" aponta para o warscroll X
+    M = {}
+    for w in necessarias:
+        if F.manifestacao(w) and w['id'] in pags:
+            pg = H.pagina(pags[w['id']])
+            M[w['faction_id'] + '|' + norm(w['name'])] = {'n': w['name'], 's': pg['s'], 'w': pg['w'], 'k': [k.upper() for k in pg['k']],
+                                                          'h': [hab(w['id'], h) for h in pg['hab']], 'lk': w['link'].split('/aos4/')[-1]}
+
+    # regras comuns: comandos, ações universais, magia e época
+    def comuns(pagina, sec=None):
+        out, h3 = [], ''
+        for e in H.eventos(F.ler('base', pagina)):
+            if 'titulo' in e: h3 = e['titulo']
+            elif 'nome' in e: out.append((h3, e))
+        return out
+    core, vistos = {'comandos': [], 'base': [], 'epoca': []}, set()
+    for h3, e in comuns('the-core-rules'):
+        if h3 == 'Abilities Example' or e['nome'] in vistos: continue
+        vistos.add(e['nome'])
+        core['comandos' if 'Commands' in h3 else 'base'].append(hab('core', lista(e)))
+    ev = H.eventos(F.ler('base', 'ghb'))
+    planos, tit = {}, ''
+    NP = ['Into the Fire', 'Bloodstained Coasts', 'Avalanche of Ash', 'Caverns of Slaughter', "What's Yours Is Ours", 'Hidden Under Ash-Clouds',
+          'Warped Ruins', 'Curse of the Gnaw', 'Seize the Embers', 'Treacherous Ground', 'Escape from the Coast', 'Power of the Realms']
+    for e in ev:
+        if 'titulo' in e:
+            if not re.match(r'(FAQ|Errata)', e['titulo']): tit = e['titulo']
+        elif 'solto' in e: continue
+        elif tit == 'Season Rules 2026-27': core['epoca'].append(hab('epoca', lista(e)))
+        elif norm(tit) in map(norm, NP): planos.setdefault(norm(tit), []).append(hab('plano' + tit, lista(e)))
+    # texto corrido das cartas e da pontuação dos battleplans (só no ficheiro privado)
+    cru = re.sub(r'(?is)<(script|style).*?</\1>', '', F.ler('base', 'ghb'))
+    def seccao(nome):
+        m = re.search(r'<h3[^>]*>(?:(?!</h3>).)*?%s\s*</h3>(.*?)(?=<h3|$)' % re.escape(nome).replace("'", "['’]"), cru, re.S | re.I)
+        if not m: avisos.append('Sem texto: ' + nome); return ''
+        t = re.sub(r'(?i)<li[^>]*>', '\n• ', m[1]); t = re.sub(r'(?i)<(br|/p|/div|/tr|/li|/td|/ul)[^>]*>', '\n', t)
+        return re.sub(r'\s*\n\s*', '\n', __import__('html').unescape(re.sub(r'<[^>]+>', '', t)).replace('\xa0', ' ')).strip()
+    cartas = {}
+    for c in CARTAS:
+        t = seccao(c); p = []
+        for m in re.finditer(r'(AFFRAY|STRIKE|DOMINATION): ([^\n]+)\n(.*?)(?=\n\d+\nVICTORY|\n(?:AFFRAY|STRIKE|DOMINATION):|$)', t, re.S):
+            linhas = m[3].split('\n'); k = next((i for i, l in enumerate(linhas) if 'complete this battle tactic' in l.lower()), 0)
+            p.append([m[1].capitalize(), titulo(m[2]), '\n'.join(linhas[k:])])
+        if len(p) != 3: avisos.append('Carta incompleta: %s (%d)' % (c, len(p)))
+        cartas[c] = p
+    pontos = {}
+    for n in NP:
+        t = seccao(n); m = re.search(r'(Each player scores.*?)(?=\nObscuring|\nFAQ|$)', t, re.S); tw = re.search(r'TWIST:[^\n]*', t)
+        if not m: avisos.append('Battleplan sem pontuação: ' + n)
+        pontos[n] = ((tw[0] + '\n') if tw else '') + (m[1] if m else '')
+
     csv_data = F.tabela('Last_update')[0]['last_update'][:10]
-    out = {'versao': {'pontos': P['data'], 'estrutura': csv_data}, 'cartas': CARTAS,
-           'universais': [[titulo(a), b] for t in T['EnS'] if t['tipo'] == 'Manifestation Lore' for a, b in t['itens']],
-           'fac': LF, 'ror': sorted(R.values(), key=lambda x: x['n']), 'u': sorted(U, key=lambda u: (u['f'], u['n']))}
-    s = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
-    open(os.path.join(F.RAIZ, 'docs', 'dados.json'), 'w', encoding='utf8').write(s)
-    print(len(U), 'unidades;', len(R), 'Regiments of Renown;', len(LF), 'fações;', len(s.encode()) // 1024, 'KB')
-    vistos = collections.Counter(avisos)
-    print(len(vistos), 'avisos'); [print(' -', a) for a in list(vistos) if not a.startswith('Sem página')]
-    print(sum(a.startswith('Sem página') for a in vistos), 'unidades ainda sem página')
+    out = {'versao': {'pontos': quando, 'estrutura': csv_data},
+           'cartas': [[c, [[a, b] for a, b, _ in cartas[c]]] for c in CARTAS], 'planos': [[n, planos.get(norm(n), [])] for n in NP],
+           'universais': [], 'core': core, 'mani': M,
+           'fac': LF, 'ror': sorted((r for r in R.values() if r['f']), key=lambda x: x['n']), 'u': sorted(U, key=lambda u: (u['f'], u['n']))}
+    ru = regras_da_facao('EnS')
+    out['universais'] = [[titulo(a), b, ru.get(('Manifestation Lore', norm(a)), [])] for t in T['EnS'] if t['tipo'] == 'Manifestation Lore' for a, b in t['itens']]
+    usadas = set(re.findall(r'"([0-9a-f]{7})"', json.dumps(out)))
+    out['hab'] = {k: v for k, v in PUB.items() if k in usadas}
+    for nome, obj in (('docs/dados.json', out),
+                      ('regras-muster.json', {'muster-regras': 1, 'data': quando, 't': {k: v for k, v in TXT.items() if k in usadas},
+                                              'cartas': {c: [x[2] for x in cartas[c]] for c in CARTAS}, 'planos': pontos, 'intro': INTRO})):
+        s = json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
+        open(os.path.join(F.RAIZ, nome), 'w', encoding='utf8').write(s); print(nome, len(s.encode()) // 1024, 'KB')
+    print(len(U), 'unidades;', len(out['ror']), 'Regiments of Renown;', len(LF), 'fações;', len(M), 'manifestações;', len(out['hab']), 'habilidades')
+    for a in collections.Counter(avisos): print(' -', a)
 
 
 main()
