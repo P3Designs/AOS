@@ -7,11 +7,12 @@ import * as P from './planos.js';
 import * as J from './jogadas.js';
 import * as G from './sugestoes.js';
 import { importar } from './importar.js';
+import * as H from './historico.js';
 import { esc, ic, bIc, CORES, habilidade, warscroll, avisoTextos, formatar, caracteristicas, armas, ligaUnidade, WAHA } from './ui.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), folha = $('#folha'), AV = $('#aviso');
-const CHAVE = 'muster.listas', CHAVE_B = 'muster.batalhas', CHAVE_D = 'muster.dano', CHAVE_A = 'muster.adversarios', ALIANCAS = ['Order', 'Chaos', 'Death', 'Destruction'];
-let ix, listas = [], batalhas = {}, atual = null, jogo = null, anteriorL = null, dano = null, noDano = false, advs = [], mu = null, pl = null, sg = null;
+const CHAVE = 'muster.listas', CHAVE_B = 'muster.batalhas', CHAVE_D = 'muster.dano', CHAVE_A = 'muster.adversarios', CHAVE_H = 'muster.historico', ALIANCAS = ['Order', 'Chaos', 'Death', 'Destruction'];
+let ix, listas = [], batalhas = {}, atual = null, jogo = null, anteriorL = null, dano = null, noDano = false, advs = [], mu = null, pl = null, sg = null, historico = [], hi = null, fim = null;
 
 // ---------- guardar ----------
 const lerJ = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
@@ -73,7 +74,7 @@ function inicio() {
       return `<li class="cartao" style="--f:${CORES[x.f]}"><button data-a="abrir" data-id="${esc(x.id)}"><h2>${esc(x.nome || 'Lista sem nome')}</h2><p>${esc(ix.f.get(x.f).n)}${x.aor ? `, ${esc(R.aorDe(ix, x)?.n || '')}` : ''}</p><div class="barra"><i style="width:${Math.min(100, r.total / x.limite * 100)}%"></i></div></button>
         <div class="pe"><span><b class="n">${r.total}</b> de ${x.limite}. ${e ? plErros(e) : 'Lista legal'}</span><button class="jogar" data-a="jogar" data-id="${esc(x.id)}">${ic('espadas')}${b ? `Ronda ${b.ronda}` : 'Jogar'}</button></div></li>`;
     }).join('')}</ul>` : '<div class="vazio"><h2>Cria a tua primeira lista</h2><p>Escolhe a fação e a app mostra só as unidades que cabem em cada regimento. Quando fores jogar, o modo de batalha dá-te as regras de cada fase.</p></div>'}
-    <div class="grupo atalhos"><button class="linha" data-a="sugestoes"><span><b>Listas sugeridas</b><small>Por fação e estilo, com base no Worlds e nos pontos novos</small></span>${ic('seta')}</button><button class="linha" data-a="colar-lista"><span><b>Colar uma lista</b><small>Abre aqui uma lista feita noutra app</small></span>${ic('seta')}</button></div>
+    <div class="grupo atalhos"><button class="linha" data-a="sugestoes"><span><b>Listas sugeridas</b><small>Por fação e estilo, com base no Worlds e nos pontos novos</small></span>${ic('seta')}</button><button class="linha" data-a="historico"><span><b>Partidas</b><small>${historico.length ? `${historico.length} ${historico.length === 1 ? 'guardada' : 'guardadas'}, com análise e estatísticas` : 'Guarda os teus jogos e vê onde ganhas e perdes pontos'}</small></span>${ic('seta')}</button><button class="linha" data-a="colar-lista"><span><b>Colar uma lista</b><small>Abre aqui uma lista feita noutra app</small></span>${ic('seta')}</button></div>
     <div class="rodape"><span>General's Handbook 2026-27. Pontos verificados a ${esc(dataPt(ix.D.versao.pontos))}. Inclui os Armies of Renown.</span>
     <span>Dados: <a href="${WAHA}" rel="noreferrer" target="_blank">powered by Wahapedia</a>. Projeto pessoal, sem ligação à Games Workshop.</span></div></main>
     <div class="flut"><div><button class="b" data-a="abrir-dano">Calcular dano</button><button class="b f l" data-a="nova">${ic('mais')}Nova lista</button></div></div>`;
@@ -199,7 +200,7 @@ const linkDe = L => `${location.origin}${location.pathname}#l=${b64(JSON.stringi
 const fPartilhar = () => ({ t: 'Partilhar lista', c: `<div class="acoes"><button class="b f" data-a="copiar-texto">Copiar texto</button><button class="b" data-a="copiar-link">Copiar link</button></div><p class="mut">O link leva uma cópia da lista para outro dispositivo. As mudanças feitas depois não passam de um para o outro.</p><pre>${esc(R.texto(ix, atual))}</pre>` });
 const fMenu = () => ({ t: 'Opções da lista', c: `<div><h3 class="sub" style="margin:0 2px 8px">Limite de pontos</h3><div class="acoes">${[2000, 1000].map(p => `<button class="tira" style="background:${atual.limite === p ? '' : 'var(--card)'}" data-a="limite" data-p="${p}" aria-pressed="${atual.limite === p}">${p}</button>`).join('')}</div></div><button class="b" data-a="duplicar-lista">Duplicar lista</button><button class="b p" data-a="apagar-lista">Apagar lista</button>` });
 const fOpcoes = () => ({ t: 'Opções', c: `<div class="grupo"><div class="linha"><span><b>Textos das regras</b><small>${T.tem() ? `Guardados neste dispositivo. Versão de ${esc(dataPt(T.data()))}` : 'Ainda não estão neste dispositivo'}</small></span></div><button class="mais" data-a="carregar-regras">${T.tem() ? 'Carregar versão nova' : 'Carregar regras-muster.json'}</button></div>
-  <div class="grupo"><button class="linha" data-a="backup"><span><b>Guardar cópia das listas</b><small>Cria um ficheiro com todas</small></span>${ic('seta')}</button><button class="linha" data-a="importar"><span><b>Abrir uma cópia</b><small>Junta as listas do ficheiro às que tens</small></span>${ic('seta')}</button></div><p class="mut">As listas ficam só neste dispositivo. Para passar uma a outro, abre-a e usa Partilhar.</p>` });
+  <div class="grupo"><button class="linha" data-a="backup"><span><b>Guardar cópia</b><small>Um ficheiro com listas, partidas e adversários</small></span>${ic('seta')}</button><button class="linha" data-a="importar"><span><b>Abrir uma cópia</b><small>Junta o que está no ficheiro ao que já tens</small></span>${ic('seta')}</button></div><p class="mut">As listas e as partidas ficam só neste dispositivo. Para passar uma a outro, abre-a e usa Partilhar.</p>` });
 let limiteNovo = 2000;
 const fNova = () => ({ t: 'Nova lista', fil: `<div class="tiras">${[2000, 1000].map(p => `<button class="tira" data-a="limite-novo" data-p="${p}" aria-pressed="${p === limiteNovo}">${p} pts</button>`).join('')}</div>`,
   c: ALIANCAS.map(a => `<h3 class="sub">${a}</h3><div class="faccoes">${ix.D.fac.filter(f => f.a === a).sort((x, y) => x.n.localeCompare(y.n)).map(f => `<button style="--f:${CORES[f.id]}" data-a="criar" data-f="${f.id}">${esc(f.n)}</button>`).join('')}</div>`).join('') });
@@ -254,6 +255,14 @@ function sugestoes(topo) {
   if (!G.tem()) G.carregar().then(() => sg && sugestoes(true)).catch(() => { if (sg) app.querySelector('main').innerHTML = '<p>Não consegui abrir as listas sugeridas. Verifica a ligação e tenta outra vez.</p><button class="b f" data-a="sg-tentar">Tentar outra vez</button>'; });
 }
 const fColar = () => ({ t: 'Colar uma lista', c: `<p class="mut">Cola o texto da app oficial, do New Recruit, do Listbot ou de outra app.</p><textarea id="colar-l" class="proc" rows="10" aria-label="Texto da lista"></textarea><button class="b f" data-a="colar-abrir">Abrir lista</button>` });
+
+// ---------- histórico ----------
+const guardarH = () => escrever(CHAVE_H, historico), partida = id => historico.find(p => p.id === id);
+function verHistorico(topo) {
+  const y = topo ? 0 : scrollY, p = hi.id && partida(hi.id); document.title = 'Partidas · Muster'; app.style.setProperty('--f', p ? CORES[p.eu.f] : '#3a3d47');
+  app.innerHTML = p ? H.detalhe(ix, p) : H.inicio(ix, historico); scrollTo(0, y);
+}
+const fFim = () => fim ? H.formulario(ix, fim, listas) : null;
 
 // ---------- battleplans ----------
 function planos(topo) {
@@ -322,8 +331,9 @@ const A = {
   'apagar-lista': () => { apagada = atual; listas = listas.filter(l => l !== atual); guardar(); fechar(); history.replaceState(null, '', location.pathname); rota(); aviso('Lista apagada', 'repor'); },
   repor: () => { if (apagada) { listas.push(apagada); apagada = null; guardar(); rota(); aviso('Lista reposta'); } },
   anular: () => { if (!anteriorL || !atual) return; const v = JSON.parse(anteriorL), i = listas.indexOf(atual); anteriorL = null; listas[i] = atual = v; guardar(); editor(); folhaRender(); aviso('Anulado'); },
-  backup: () => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify({ muster: 1, listas }, null, 1)], { type: 'application/json' })), download: `muster-${new Date().toISOString().slice(0, 10)}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); },
-  importar: () => ficheiro(async f => { try { const n = JSON.parse(await f.text()).listas.map(sanear).filter(Boolean), ids = new Set(listas.map(l => l.id)), novas = n.filter(l => !ids.has(l.id)); listas.push(...novas); guardar(); fechar(); rota(); aviso(novas.length ? `${novas.length} ${novas.length === 1 ? 'lista aberta' : 'listas abertas'}` : 'Já tinhas todas estas listas'); } catch { aviso('Esse ficheiro não é uma cópia do Muster.'); } }),
+  backup: () => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify({ muster: 1, listas, historico, adversarios: advs }, null, 1)], { type: 'application/json' })), download: `muster-${new Date().toISOString().slice(0, 10)}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); },
+  importar: () => ficheiro(async f => { try { const j = JSON.parse(await f.text()), junta = (velhos, novos) => { const ids = new Set(velhos.map(x => x.id)), n = novos.filter(x => !ids.has(x.id)); velhos.push(...n); return n.length; }, nl = junta(listas, j.listas.map(sanear).filter(Boolean)), np = junta(historico, H.sanear(ix, j.historico)); junta(advs, M.sanear(ix, j.adversarios));
+    guardar(); guardarH(); guardarA(); fechar(); rota(); aviso(nl || np ? `Juntei ${[nl ? `${nl} ${nl === 1 ? 'lista' : 'listas'}` : '', np ? `${np} ${np === 1 ? 'partida' : 'partidas'}` : ''].filter(Boolean).join(' e ')}` : 'Já tinhas tudo o que está nesta cópia'); } catch { aviso('Esse ficheiro não é uma cópia do Muster.'); } }),
   'carregar-regras': () => ficheiro(async f => { try { await T.carregar(f); folhaRender(); redesenhar(); aviso('Regras guardadas neste dispositivo'); } catch { aviso('Esse ficheiro não é o regras-muster.json.'); } }),
   // dano
   'abrir-dano': () => ir('#dano', { d: 1 }), 'dano-sair': () => recuar(),
@@ -348,6 +358,17 @@ const A = {
   'colar-abrir': () => { const t = $('#colar-l').value; if (!t.trim()) return aviso('Cola primeiro o texto da lista.'); const r = importar(ix, t); if (!r) return aviso('Não encontrei unidades nesse texto.');
     const l = sanear(r.L); l.id = R.novaLista(l.f).id; l.nome ||= ix.f.get(l.f).n; l.mod = Date.now(); listas.push(l); guardar(); fechar(); ir('#' + l.id, { l: 1 });
     if (r.falhas.length) abrir(() => ({ t: 'Confirma estas linhas', c: `<div class="nota"><b>Não as consegui ler.</b><ul>${r.falhas.slice(0, 15).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><p class="mut">O resto da lista está pronto. Os pontos são os atuais, por isso o total pode ser outro.</p><button class="b f" data-a="fechar">Ver lista</button>` })); else aviso('Lista guardada'); },
+  // histórico
+  historico: () => ir('#partidas', { h: 1 }), 'hi-sair': () => recuar(), 'hi-volta': () => recuar('#partidas'), 'hi-ver': b => { hi.y = scrollY; ir(`#partidas/${b.dataset.id}`, { h: 2 }); },
+  terminar: () => { fim = { modo: 'fim', p: H.registar(ix, atual, jogo, advJ()) }; abrir(fFim); },
+  'hi-manual': () => { fim = H.manual(ix, listas); abrir(fFim); }, 'hi-editar': () => { fim = { modo: 'editar', p: structuredClone(partida(hi.id)) }; abrir(fFim); },
+  'hi-guardar': () => { const { p, modo } = fim, i = historico.findIndex(x => x.id === p.id), novo = H.sanear(ix, [p])[0]; if (i < 0) historico.push(novo); else historico[i] = novo; guardarH(); fim = null; fechar();
+    if (modo === 'editar') { verHistorico(); return aviso('Partida guardada'); }
+    const id = atual?.id, velha = jogo; if (modo === 'fim') { delete batalhas[id]; escrever(CHAVE_B, batalhas); }
+    if (modo === 'fim') { history.replaceState({ h: 2 }, '', `#partidas/${p.id}`); rota(); scrollTo(0, 0); } else ir(`#partidas/${p.id}`, { h: 2 });
+    if (modo === 'fim') { A['voltar-batalha'] = () => { historico = historico.filter(x => x.id !== p.id); guardarH(); batalhas[id] = velha; escrever(CHAVE_B, batalhas); history.replaceState({ b: 1 }, '', `#${id}/batalha`); rota(); aviso('De volta à batalha'); }; aviso('Partida guardada', 'voltar-batalha', 'Voltar ao jogo'); } else aviso('Partida guardada'); },
+  'hi-apagar': () => { const p = partida(hi.id), i = historico.indexOf(p); historico.splice(i, 1); guardarH(); history.replaceState({ h: 1 }, '', '#partidas'); rota(); A['repor-partida'] = () => { historico.splice(i, 0, p); guardarH(); if (hi) verHistorico(); aviso('Partida reposta'); }; aviso('Partida apagada', 'repor-partida'); },
+  te: b => jogada(j => { j.te = Math.min(6, Math.max(0, (j.te || 0) + +b.dataset.n)); }), 'jg-pontos': b => { jogada(j => { j.pv[j.ronda - 1][0] = +b.dataset.n; }); aviso(`Ronda ${jogo.ronda}: ${b.dataset.n} pontos no Placar`); },
   // battleplans
   analisar: () => abrir(fAnalisar), planos: () => ir(`#${atual.id}/planos`, { p: 1 }), 'pl-sair': () => recuar('#' + atual.id), 'pl-volta': () => recuar(`#${atual.id}/planos`),
   'pl-ver': b => { pl.y = scrollY; ir(`#${atual.id}/planos/${b.dataset.v}`, { p: 2 }); }, 'pl-ref': b => { pl.ref = b.dataset.v; planos(); }, 'pl-lado': b => { pl.lado = b.dataset.v; planos(); },
@@ -371,7 +392,7 @@ const A = {
   dano: b => jogada(j => { const { c, u, n } = b.dataset, v = j.vida[c]?.u === u ? j.vida[c].d : 0; j.vida[c] = { u, d: Math.max(0, v + +n) }; }),
   pv: b => jogada(j => { const { r, i, n } = b.dataset; j.pv[r][i] = Math.max(0, j.pv[r][i] + +n); }),
   conta: b => jogada(j => { const { k, i, n } = b.dataset; if (k === 'dados') j.dados = Math.max(0, j.dados + +n); else j[k][i] = Math.min(k === 'furia' ? 7 : 99, Math.max(0, j[k][i] + +n)); }),
-  tatica: b => jogada(j => { const { c, i } = b.dataset, f = j.tact[c] || 0; j.tact[c] = +i < f ? +i : +i + 1; }),
+  tatica: b => jogada(j => { const { c, i } = b.dataset, f = j.tact[c] || 0, n = +i < f ? +i : +i + 1, t = [...(j.trs?.[c] || [])].slice(0, n); if (n > f) t[n - 1] = j.ronda; j.trs = { ...j.trs, [c]: t }; j.tact[c] = n; }),
   'fase-feita': b => jogada(j => { const v = b.dataset.v, g = j.gp || []; j.gp = g.includes(v) ? g.filter(x => x !== v) : [...g, v]; }),
   'jg-obj': b => marca(j => J.acoes.obj(j, b.dataset.i)), 'jg-dist': b => abrir(() => J.folhaDist(ix, atual, jogo, advJ(), b.dataset.c)), 'jg-por': b => marca(j => J.acoes.dist(j, b.dataset.c, b.dataset.e, +b.dataset.d)),
   'jg-feito': b => marca(j => J.acoes.feito(j, b.dataset.c)), 'jg-entrou': b => { marca(j => J.acoes.entrou(j, b.dataset.c, b.dataset.e)); aviso('Marcado para a fase de combate'); }, 'jg-refazer': () => marca(j => J.acoes.refazer(j)), 'jg-dano': b => marca(j => J.acoes.dano(j, b.dataset.c, +b.dataset.n)),
@@ -383,6 +404,7 @@ const A = {
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a]?.(b); });
 document.addEventListener('input', e => {
   const t = e.target;
+  if (t.dataset.h && fim) { H.preencher(ix, fim, t.dataset.h, t.value, listas); return; }
   if (t.id === 'q') { busca.q = t.value; const g = $('#escolha'), r = g.dataset.reg; g.innerHTML = candidatos(r === 'heroi' ? r : +r); folha.querySelector('.fc').scrollTop = 0; }
   if (t.id === 'qd') { escD.q = t.value; if (t.value.trim().length > 1 && escD.f && !X.escolhas(ix, listas, escD.q, escD.f).includes('data-u')) { escD.f = ''; folha.querySelectorAll('[data-a=dano-filtro]').forEach(x => x.setAttribute('aria-pressed', 'false')); } $('#escolhaD').innerHTML = X.escolhas(ix, listas, escD.q, escD.f); folha.querySelector('.fc').scrollTop = 0; }
   if (t.id === 'colar') colado = t.value;
@@ -397,7 +419,7 @@ document.addEventListener('toggle', e => { const d = e.target.dataset?.d; if (d 
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'nome') e.target.blur(); });
 
 // ---------- rotas ----------
-const redesenhar = () => noDano ? calculadora() : sg ? sugestoes() : pl ? planos() : mu ? matchup() : jogo ? batalha() : atual ? editor() : inicio();
+const redesenhar = () => noDano ? calculadora() : hi ? verHistorico() : sg ? sugestoes() : pl ? planos() : mu ? matchup() : jogo ? batalha() : atual ? editor() : inicio();
 function rota() {
   if (folha.open) fechar(); pilha = []; AV.innerHTML = '';
   const h = location.hash.slice(1);
@@ -407,6 +429,8 @@ function rota() {
     if (!l) { inicio(); return aviso('Esse link não tem uma lista válida.'); }
     l.id = R.novaLista(l.f).id; l.mod = Date.now(); listas.push(l); guardar(); ir('#' + l.id, { l: 1 }); return aviso('Lista recebida e guardada aqui');
   }
+  if (h === 'partidas' || h.startsWith('partidas/')) { const v = hi; mu = pl = sg = jogo = atual = null; noDano = false; hi = { id: h.split('/')[1] || null, y: v?.y }; if (hi.id && !partida(hi.id)) hi.id = null; verHistorico(true); if (!hi.id && v?.id && v.y) scrollTo(0, v.y); return; }
+  hi = null;
   if (h === 'sugestoes' || h.startsWith('sugestoes/')) { const v = sg; mu = pl = jogo = atual = null; noDano = false; sg = { f: h.split('/')[1] || null, abertos: {}, y: v?.y }; sugestoes(true); if (!sg.f && v?.f && v.y) scrollTo(0, v.y); return; }
   sg = null;
   const [id, modo, arg] = h.split('/'), l = porId(id); anteriorL = null; jogo = null; atual = l || null; noDano = h === 'dano'; const mv = mu; if (!noDano) mu = null; const pv = pl; if (!noDano) pl = null;
@@ -432,7 +456,7 @@ function vigiarVersao(reg) {
 try {
   const [r] = await Promise.all([fetch('dados.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }), T.iniciar()]);
   ix = R.indexar(r); listas = ler(); batalhas = lerJ(CHAVE_B, {}) || {}; for (const k in batalhas) if (batalhas[k]?.v !== 1 || !porId(k)) delete batalhas[k];
-  advs = M.sanear(ix, lerJ(CHAVE_A, [])); dano = X.sanear(ix, lerJ(CHAVE_D, null));
+  advs = M.sanear(ix, lerJ(CHAVE_A, [])); historico = H.sanear(ix, lerJ(CHAVE_H, [])); dano = X.sanear(ix, lerJ(CHAVE_D, null));
   rota();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(vigiarVersao).catch(() => {});
   navigator.storage?.persist?.();

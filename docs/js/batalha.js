@@ -44,7 +44,7 @@ export function marcar(B, chave, vezes, max) {
 
 export function seguinte(B, pcInicial = 4) {
   const f = FASES[B.fase][0];
-  if (f === 'ronda') { B.fase++; B.metade = 0; B.meu = B.primeiro === 'eu'; }
+  if (f === 'ronda') { (B.prims ||= [])[B.ronda - 1] = B.primeiro; B.fase++; B.metade = 0; B.meu = B.primeiro === 'eu'; }
   else if (f !== 'fim') B.fase++;
   else if (!B.metade) { B.metade = 1; B.meu = !B.meu; B.fase = 2; }
   else if (B.ronda < 5) { B.ronda++; B.fase = 1; B.metade = 0; B.pc = [4, 4]; }
@@ -147,13 +147,13 @@ function vistaUnidades(ix, L, B) {
 
 const passo = (a, v, rot, x = '') => `<div class="passo"><button data-a="${a}" data-n="-1" ${x} aria-label="Menos 1, ${rot}"${v <= 0 ? ' disabled' : ''}>−</button><b>${v}</b><button data-a="${a}" data-n="1" ${x} aria-label="Mais 1, ${rot}">+</button></div>`;
 function vistaPlacar(ix, L, B) {
-  const tot = i => B.pv.reduce((s, p) => s + p[i], 0), pl = B.plano && T.plano(B.plano);
-  return `<main class="col campo"><section><h2>Pontos de vitória</h2><div class="grupo"><table class="mini pv"><thead><tr><th>Ronda</th><th>Eu</th><th>Adversário</th></tr></thead><tbody>${B.pv.map((p, r) => `<tr><td><b>${r + 1}</b></td>${[0, 1].map(i => `<td>${passo('pv', p[i], `ronda ${r + 1}, ${i ? 'adversário' : 'eu'}`, `data-r="${r}" data-i="${i}"`)}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${tot(0)}</td><td>${tot(1)}</td></tr></tfoot></table></div></section>
+  const tac = [Object.values(B.tact).reduce((a, b) => a + b, 0) * 5, (B.te || 0) * 5], tot = i => B.pv.reduce((s, p) => s + p[i], 0) + tac[i], pl = B.plano && T.plano(B.plano);
+  return `<main class="col campo"><section><h2>Pontos de vitória</h2><div class="grupo"><table class="mini pv"><thead><tr><th>Ronda</th><th>Eu</th><th>Adversário</th></tr></thead><tbody>${B.pv.map((p, r) => `<tr><td><b>${r + 1}</b></td>${[0, 1].map(i => `<td>${passo('pv', p[i], `ronda ${r + 1}, ${i ? 'adversário' : 'eu'}`, `data-r="${r}" data-i="${i}"`)}</td>`).join('')}</tr>`).join('')}<tr><td><b>Tactics</b></td><td><b>${tac[0]}</b></td><td>${passo('te', B.te || 0, 'battle tactics do adversário')}</td></tr></tbody><tfoot><tr><td>Total</td><td>${tot(0)}</td><td>${tot(1)}</td></tr></tfoot></table></div><p class="mut nt">Nas rondas, conta só os pontos de objetivos. As tuas battle tactics somam-se quando as marcas em baixo. As do adversário contam-se aqui, e cada uma vale 5 pontos.</p></section>
   <section><h2>Recursos</h2><div class="contas">${[['Os meus command points', 'pc', 0, B.pc[0]], ['Command points do adversário', 'pc', 1, B.pc[1]], ['A minha fúria', 'furia', 0, B.furia[0]], ['Fúria do adversário', 'furia', 1, B.furia[1]], ['Os meus rage dice', 'dados', 0, B.dados]].map(([n, a, i, v]) => `<div><span>${n}</span>${passo('conta', v, n, `data-k="${a}" data-i="${i}"`)}</div>`).join('')}</div></section>
   ${L.fases?.length ? `<section><h2>Great Plan</h2><div class="grupo passos">${L.fases.map(n => { const t = (T.intro(L.f) || '').match(new RegExp(`\\*\\*${n}:?\\*\\*:?([^\\n]*)`)); return `<button data-a="fase-feita" data-v="${esc(n)}" aria-pressed="${!!B.gp?.includes(n)}"><span class="cx">${ic('certo')}</span><span><b>${esc(n)}</b>${t ? `<small>${esc(t[1].replace(/\*\*/g, '').trim())}</small>` : ''}</span></button>`; }).join('')}</div></section>` : ''}
   <section><h2>Battle tactics</h2>${L.cartas.length ? L.cartas.map(c => { const k = ix.D.cartas.find(x => x[0] === c), f = B.tact[c] || 0; return `<div class="grupo"><div class="cab"><span>${esc(c)}</span><span class="n">${f * 5} PV</span></div><div class="passos">${k[1].map(([t, n], i) => `<button data-a="tatica" data-c="${esc(c)}" data-i="${i}" aria-pressed="${i < f}"${i > f ? ' disabled' : ''}><span class="cx">${ic('certo')}</span><span><b>${t}: ${esc(n)}</b><small>${esc(T.carta(c, i) || '')}</small></span></button>`).join('')}</div></div>`; }).join('') : '<p class="mut">Não escolheste cartas nesta lista.</p>'}</section>
   <section><h2>Battleplan</h2><div class="grupo"><button class="linha" data-a="escolher-plano"><span><small>Battleplan deste jogo</small><b>${esc(B.plano || 'Escolher')}</b></span>${ic('seta')}</button>${B.plano ? '<button class="mais" data-a="ver-plano">Mapa e análise deste battleplan</button>' : ''}</div>${pl ? `<div class="hab" style="margin-top:10px"><div class="co">${formatar(pl)}</div></div>` : B.plano ? avisoTextos() : ''}</section>
-  <button class="b p" data-a="recomecar">Recomeçar a batalha</button></main>`;
+  <button class="b f" data-a="terminar">Terminar e guardar partida</button><button class="b p" data-a="recomecar">Recomeçar a batalha</button></main>`;
 }
 
 export function ecra(ix, L, B, jogadas = '') {
@@ -165,7 +165,7 @@ export function ecra(ix, L, B, jogadas = '') {
     <div class="cola"><div class="abas col" role="tablist">${[['fases', 'Fases'], ['jogadas', 'Jogadas'], ['unidades', 'Unidades'], ['placar', 'Placar']].map(([k, n]) => `<button role="tab" data-a="vista" data-p="${k}" aria-selected="${B.vista === k}">${n}</button>`).join('')}</div>
     ${['fases', 'jogadas'].includes(B.vista) ? `<nav class="fases" aria-label="Fases">${FASES.map(([k, n], i) => `<button data-a="fase" data-i="${i}" style="--p:var(--${COR[k] || k})"${i === B.fase ? ' aria-current="step"' : ''}>${n}</button>`).join('')}</nav>` : ''}</div>
     ${B.vista === 'jogadas' ? jogadas : B.vista === 'unidades' ? vistaUnidades(ix, L, B) : B.vista === 'placar' ? vistaPlacar(ix, L, B) : vistaFases(ix, L, B)}
-    ${['fases', 'jogadas'].includes(B.vista) ? `<div class="base"><div><button class="b" data-a="anterior" aria-label="Fase anterior"${prep ? ' disabled' : ''}>${ic('volta')}</button><button class="b f l" data-a="seguinte"${fim ? ' disabled' : ''}>${fim ? 'Fim da batalha' : `Seguinte: ${rot}`}</button></div></div>` : ''}</div>`;
+    ${['fases', 'jogadas'].includes(B.vista) ? `<div class="base"><div><button class="b" data-a="anterior" aria-label="Fase anterior"${prep ? ' disabled' : ''}>${ic('volta')}</button><button class="b f l" data-a="${fim ? 'terminar' : 'seguinte'}">${fim ? 'Terminar e guardar' : `Seguinte: ${rot}`}</button></div></div>` : ''}</div>`;
 }
 
 export function procurar(ix, L, B, q) {
