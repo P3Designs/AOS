@@ -62,7 +62,7 @@ def juntar(LF, U, PUB, TXT, avisos):
             if not ids: avisos.append('Efeito sem habilidade: %s / %s / %s' % (f, dono, nome)); continue
             for q in (o.get('para') or {}).get('nome', []) + (o.get('para') or {}).get('semnome', []) + (o.get('se') or {}).get('aliado', []):
                 if not any(n(u['n']) == n(q) for u in us): avisos.append('Efeito com unidade desconhecida: %s / %s' % (nome, q))
-            for i in ids: h.setdefault(i, []).append({'l': lado, 'e': {k: [round(x, 12) for x in v] if isinstance(v, list) and k in ('mortal', 'critx') else v for k, v in ef.items()}, **o})
+            for i in ids: h.setdefault(i, []).append({'l': lado, 'e': {k: [round(x, 12) for x in v] if isinstance(v, list) and k in ('mortal', 'critx') else v for k, v in ef.items()}, **{k: v for k, v in o.items() if k != 'n'}, **({'aprox': 1} if re.search(r'\b(conta|média)\b', o.get('n', ''), re.I) else {})})
         nc = sorted(i for i in (set(unid) | soltas) if i not in h and PUB[i][0] != 'Battle Damaged' and NUM.search(TXT[i]))
         out[f] = {'h': h, 'nc': nc}
     return out

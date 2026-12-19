@@ -45,10 +45,10 @@ ARMIES = {
     },
     'CoS': {
         'Allies of the Free Cities': A(K('SIGMARITE', nao=U), K('DUARDIN'), K('AELF'),
-                                       por=[(K('DUARDIN'), [K('SIGMARITE')], 'unidade SIGMARITE'), (K('AELF'), [K('SIGMARITE')], 'unidade SIGMARITE')]),
+                                       por=[(K('DUARDIN'), [K('SIGMARITE')], 'SIGMARITE unit'), (K('AELF'), [K('SIGMARITE')], 'SIGMARITE unit')]),
         'The Iron March': A('Cannonade Cogfort', 'Immolator Cogfort', 'Conqueror Cogfort', 'Linebreaker Cogfort', 'Mallus Forgepriest', 'Freeguild Gallants', terr=0,
-                            por=[('Mallus Forgepriest', ['Conqueror Cogfort', 'Linebreaker Cogfort'], 'Conqueror ou Linebreaker Cogfort'),
-                                 ('Freeguild Gallants', ['Conqueror Cogfort', 'Linebreaker Cogfort'], 'Conqueror ou Linebreaker Cogfort')],
+                            por=[('Mallus Forgepriest', ['Conqueror Cogfort', 'Linebreaker Cogfort'], 'Conqueror or Linebreaker Cogfort'),
+                                 ('Freeguild Gallants', ['Conqueror Cogfort', 'Linebreaker Cogfort'], 'Conqueror or Linebreaker Cogfort')],
                             esp={k: dict(q=dict(tem=['WAR MACHINE'])) for k in ('Commanders of The Iron March', 'Engineers of The Iron March', 'Iron March Auxiliaries')}),
     },
     'OB': {
