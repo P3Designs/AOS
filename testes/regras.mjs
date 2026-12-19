@@ -83,7 +83,7 @@ eq('Rampages podem ir a várias unidades', erros(L('SoB', [0, 1].map(i => [{ u: 
 
 // candidatos: tudo o que é oferecido e não impedido tem de ser aceite pelo validador
 let n = 0, maus = [];
-for (const h of D.u.filter(u => R.heroi(u) && !u.so)) {
+for (const h of D.u.filter(u => R.heroi(u) && !u.so && !u.ar)) {
   const l = L(h.f, [[{ u: h.id }]]);
   for (const c of R.candidatos(ix, l, 0)) {
     if (R.impedimento(ix, l, 0, c.id)) continue;
