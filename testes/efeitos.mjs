@@ -60,7 +60,7 @@ const S = (f, n) => U(f, n);
 // todas as habilidades: alguém as usa, dizem o que fazem, e nunca baralham as probabilidades
 for (const f of Object.keys(D.ef)) { const vistas = new Set();
   for (const u of D.u.filter(x => x.f === f)) for (const l of ['a', 'd']) for (const p of E.possiveis(ix, u, l, { m: Object.keys(D.ef[f].h).filter(i => R.base(ix, { f }).tab.some(t => t.i.some(x => x[2].includes(i)) && R.podeReceber(u, t))) })) {
-    vistas.add(p.id + l); const t = E.resumo(p); if (!t || /undefined|NaN/.test(t)) { mau++; print('FALHOU resumo', p.n, t); } else ok++;
+    vistas.add(p.id.split('~')[0] + l); const t = E.resumo(p); if (!t || /undefined|NaN/.test(t)) { mau++; print('FALHOU resumo', p.n, t); } else ok++;
     const tiro = p.l.every(x => x.f === 'tiro'), fx = p.l, arq = S('SE', 'Vigilors') || lib, a = l === 'a' ? { u, fx, carga: 1 } : { u: tiro ? arq : U('SE', 'Liberators') }, d = l === 'd' ? { u, fx } : { u: lib };
     if (l === 'a' && tiro && !X.temFase(u, 'tiro')) continue; const r = X.calcular(a, d, tiro ? 'tiro' : 'combate'); perto('soma 1 ' + u.n + p.n, r.pmf.reduce((s, x) => s + x, 0), 1, 1e-6);
   }
@@ -74,5 +74,19 @@ for (const f of Object.keys(D.ef)) { const vistas = new Set();
     const antes = J.mesa(ix, L, j, adv).eu.find(x => x.c === c); J.acoes.hab(j, c, k, true); const dep = J.mesa(ix, L, j, adv), x = dep.eu.find(y => y.c === c), y = dep.ele[0], g0 = J.golpe({ ...antes, preso: true }, y, 'combate', 0), g1 = J.golpe({ ...x, preso: true }, y, 'combate', 0); return Math.abs(g1.media - 2 * g0.media) < 1e-9 && J.folhaDist(ix, L, j, adv, c).c.includes('Relentless Killers'); })());
 }
 { const L = R.novaLista('StD'), cw = S('StD', 'Chaos Warriors'), n = i => D.hab[i][0]; L.regs = [{ h: { u: S('StD', 'Chaos Lord').id }, us: [{ u: cw.id }] }]; L.aux = []; const [k] = Object.keys(ids('StD', ['Pledged to Khorne'])); sim('outras Pledges saem em batalha', J.mesmas(ix, L, `0:0|${cw.id}`, k).map(n).join() === 'Pledged to Nurgle'); }
+{ // formatos novos, com efeitos inventados
+  const va = S('StD', 'Varanguard'), c = (a, d, D = {}) => X.calcular({ u: va, fx: a.map(x => ({ l: 'a', ...x })) }, { u: lib, r: 1, ...D, fx: d.map(x => ({ l: 'd', ...x })) }, 'combate').media, base = c([], []);
+  perto('desward 5+ passa a 6+', c([{ e: { desward: 1 } }], [{ e: { ward: 5 } }]), c([], [{ e: { ward: 6 } }])); perto('desward 6+ acaba', c([{ e: { desward: 1 } }], [{ e: { ward: 6 } }]), base);
+  perto('ignora o primeiro ponto', base - c([], [{ e: { ignorauns: 1 } }]), 1, .02); perto('debuff só às Companion e às outras, somados', (base - c([], [{ e: { ferir: -1 }, w: 'comp' }])) + (base - c([], [{ e: { ferir: -1 }, w: 'Daemonforged Blades' }])), base - c([], [{ e: { ferir: -1 } }]));
+  { const l1 = { ...va, w: va.w.map(w => w.map((v, i) => i === 3 ? '4+' : i === 7 ? '' : v)) }, r = (D, e) => X.calcular({ u: l1, fx: [] }, { u: lib, fx: e ? [{ l: 'd', e }] : [] }, 'combate').media; perto('hit 4+ com 1-3 a falhar não muda', r(0, { minhit: 3 }), r()); perto('1-4 a falhar tira um terço', r(0, { minhit: 4 }), r() * 2 / 3); }
+  perto('semneg', c([{ e: { semneg: 1 } }], [{ e: { ferir: -1, acerto: -1 } }]), base); perto('dobra o dano', c([{ e: { x2dano: 1 }, w: 'tudo' }], []) > base ? 1 : 0, 1);
+  perto('desalva contra save', c([{ e: { desalva: 1 } }], []), c([], [], { salvar: -1 })); perto('1 dado por miniatura a 4+', c([{ e: { mdmini: [1, 4] } }], []) - base, va.t / 2); perto('ataques D3', c([{ e: { ataquesd: 'D3' } }], []), c([{ e: { ataques: 2 } }], []));
+}
+{ // tabela por save
+  const C = { v: 1, fase: 'combate', a: { u: S('StD', 'Chaos Knights').id, carga: 1 }, d: { u: null } }, m = X.porSave(ix, C);
+  for (let i = 0; i < 5; i++) for (let k = 0; k < 4; k++) { if (i) sim('pior save, mais dano', m[i][k] >= m[i - 1][k] - 1e-9); if (k) perto('ward corta a fração certa', m[i][k] / m[i][0], [1, 5 / 6, 4 / 6, 3 / 6][k], 1e-9); }
+  const r = X.resultado(ix, { ...C, d: { u: lib.id } }).media; perto('igual ao alvo real com o mesmo save', m[1][0], r);
+  const bt = S('BoK', 'Bloodthirster of Insensate Rage'), q = t => X.porSave(ix, { v: 1, fase: 'combate', tipo: t, a: { u: bt.id }, d: { u: null } })[2][0]; sim('Anti-INFANTRY conta', q('INFANTRY') > q('MONSTER'));
+}
 print(ok, 'testes de habilidades passaram,', mau, 'falharam');
 if (mau) throw new Error('falhou');
