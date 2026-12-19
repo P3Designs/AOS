@@ -13,7 +13,7 @@ for (const f of D.fac) {
     const b = importar(ix, R.texto(ix, L)).L, c = l => JSON.stringify([l.f, l.aor, l.form, l.ror, l.man, l.terr, l.regs.map(g => [g.h, ...g.us].map(e => e.u + (e.r || '') + (e.m || []).map(m => m[1]).sort())).sort()]); eq('copiar e colar dá a mesma lista: ' + n, c(b), c(L)); });
   const h = G.facao(ix, f.id); eq('ecrã ' + f.n, h.match(/.{40}(undefined|NaN|Infinity|\[object).{20}/)?.[0] || null, null);
 }
-eq('ecrã inicial', /undefined|NaN/.test(G.inicio(ix)), false); eq('sem nomes de jogadores', Object.keys(S.fac.BoK[0].par).sort(), ['c', 'ev', 'pos', 'r']);
+eq('ecrã inicial', /undefined|NaN/.test(G.inicio(ix)), false); eq('sem nomes de jogadores', Object.keys(S.fac.BoK[0].real).sort(), ['dia', 'ev', 'pos', 'r']); eq('todas têm análise completa', Object.values(S.fac).flat().filter(x => !(x.an?.title && x.an.win && x.an.strengths.length >= 3 && x.an.tactics.length === 2 && x.an.weak.length >= 2&& !(x.an.fit === 'poor' && x.real.r[2]))).length, 0);
 // leitor, com os formatos que apareceram em listas reais
 const n = (t, f) => { const r = importar(ix, t, f); return r && [r.L.f, r.L.aor || r.L.form, r.L.regs.map(g => [g.h, ...g.us].map(e => ix.u.get(e.u).n + (e.r ? ' R' : '') + (e.m ? '+' + e.m.map(m => m[1]) : ''))), r.falhas]; };
 eq('linha com pontos', partir('• Veterans of Amberstone Watch - (10) Points').t, 'Veterans of Amberstone Watch');
