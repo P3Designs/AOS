@@ -178,3 +178,5 @@ textarea.proc { background: var(--card); padding: 12px 14px; font: inherit; colo
 .grelha.saves td { min-width: 40px; }
 .sec .sub { margin: 14px 2px 0; } .sec .sub + .acoes { margin-top: 10px; } .sec .acoes + .sub { margin-top: 14px; } .sec .acoes + .grelha { margin-top: 10px; }
 .oficial { padding: 0 14px 14px; font-size: .92rem; color: var(--mut); } .oficial p, .oficial ul { margin: 0 0 6px; } .oficial ul { padding-left: 18px; } .oficial b { color: inherit; font-weight: 650; } .troca-hab + .troca-hab { border-top: 1px solid var(--line); } .troca-hab .troca { padding-bottom: 8px; } .cruz .oficial { padding: 6px 0 0; }
+.ana-t h3 { font-size: 1.02rem; margin: 18px 0 6px; } .ana-t h3:first-child { margin-top: 4px; } .ana-t small { font-weight: 650; } .dados p + p { margin-top: 4px; } .sug .cruz > b + .selos + p { margin-top: 10px; }
+.ana-t p + p { margin-top: 10px; }
