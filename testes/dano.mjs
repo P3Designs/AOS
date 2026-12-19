@@ -27,7 +27,7 @@ perto('crítico com 5+', m({ k: 'Crit (Mortal)' }, { crit5: 1 }), 2 / 6 + 2 / 6 
 perto('crítico de 6 que não acerta: só conta o mortal', m({ h: '6+', k: 'Crit (Mortal)' }, {}, { acerto: -1 }), 1 / 6);
 perto('o mesmo com 2 hits não faz nada', m({ h: '6+', k: 'Crit (2 Hits)' }, {}, { acerto: -1 }), 0);
 perto('dar crítico escolhe o melhor', m({ k: 'Crit (Auto-wound)' }, { crit: 'Crit (Mortal)' }), m({ k: 'Crit (Mortal)' }));
-perto('dano mortal por acerto, sem wound nem save', X.media(X.ataque(['Arma', '20"', '2D6', '4+', '*', '-', '1', ''], {}, t({ save: '2+' }))), .5); perto('charge', m({ k: 'Charge (+1 Damage)' }, { carga: 1 }), 2 * m()); perto('sem charge', m({ k: 'Charge (+1 Damage)' }), m());
+perto('dano mortal por acerto, sem wound nem save', X.media(X.ataque(['Arma', '20"', '2D6', '4+', '*', '-', '1', ''], {}, t({ save: '2+' }))), .5); eq('ward do perfil igual ao das keywords', D.u.filter(u => (u.k.join().match(/WARD \((\d\+)\)/)?.[1] || '') !== u.s[4]).map(u => u.n), []); perto('charge', m({ k: 'Charge (+1 Damage)' }, { carga: 1 }), 2 * m()); perto('sem charge', m({ k: 'Charge (+1 Damage)' }), m());
 perto('anti', m({ k: 'Anti-INFANTRY (+1 Rend)' }, {}, { ks: new Set(['INFANTRY']) }), m({ r: '1' })); perto('anti que não bate', m({ k: 'Anti-HERO (+1 Rend)' }), m());
 perto('anti-charge', m({ k: 'Anti-charge (+1 Rend)' }, {}, { carga: 1 }), m({ r: '1' }));
 perto('Companion não ganha bónus', m({ k: 'Companion' }, { acerto: 1, ferir: 1, rend: 1, dano: 1, crit: 'Crit (Mortal)', crit5: 1 }), m());

@@ -84,7 +84,7 @@ for (const f of Object.keys(D.ef)) { const vistas = new Set();
 }
 { // tabela por save
   const C = { v: 1, fase: 'combate', a: { u: S('StD', 'Chaos Knights').id, carga: 1 }, d: { u: null } }, m = X.porSave(ix, C);
-  for (let i = 0; i < 5; i++) for (let k = 0; k < 4; k++) { if (i) sim('pior save, mais dano', m[i][k] >= m[i - 1][k] - 1e-9); if (k) perto('ward corta a fração certa', m[i][k] / m[i][0], [1, 5 / 6, 4 / 6, 3 / 6][k], 1e-9); }
+  for (let i = 0; i < 5; i++) for (let k = 0; k < 5; k++) { if (i) sim('pior save, mais dano', m[i][k] >= m[i - 1][k] - 1e-9); if (k) perto('ward corta a fração certa', m[i][k] / m[i][0], [1, 5 / 6, 4 / 6, 3 / 6, 2 / 6][k], 1e-9); }
   const r = X.resultado(ix, { ...C, d: { u: lib.id } }).media; perto('igual ao alvo real com o mesmo save', m[1][0], r);
   const bt = S('BoK', 'Bloodthirster of Insensate Rage'), q = t => X.porSave(ix, { v: 1, fase: 'combate', tipo: t, a: { u: bt.id }, d: { u: null } })[2][0]; sim('Anti-INFANTRY conta', q('INFANTRY') > q('MONSTER'));
 }
