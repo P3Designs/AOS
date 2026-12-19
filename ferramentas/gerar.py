@@ -7,6 +7,7 @@ import hashlib, json, os, re, sys, collections
 import armies as AR
 import correcoes as C
 import equipamento as Q
+import efeitos as EF
 import fontes as F
 import habilidades as H
 
@@ -497,6 +498,7 @@ def main():
         for i in u['h']:
             if PUB[i][0] == 'Battle Damaged': Q.ferida(u, TXT[i], avisos)
             if 'Deployment' in PUB[i][1] and re.search(r'(?i)set up (?:this unit|th(?:ose|e target) units?|the targets?) in reserve', TXT[i]): u['res'] = 1
+    out['ef'] = EF.juntar(LF, U, PUB, TXT, avisos)
     usadas = set(re.findall(r'"([0-9a-f]{7})"', json.dumps(out)))
     out['hab'] = {k: v for k, v in PUB.items() if k in usadas}
     for nome, obj in (('docs/dados.json', out),
