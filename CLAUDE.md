@@ -15,3 +15,4 @@
 - Calculadora de dano: `docs/js/dano.js` (probabilidades exatas). As habilidades das unidades não entram sozinhas, são bónus que o jogador liga. Equipamento misto e Battle Damaged em `ferramentas/equipamento.py`.
 - Match-ups: `docs/js/matchup.js`. Cruza duas listas só em dano; lê listas coladas de outras apps. Se mudar o formato de `R.texto`, o teste de ida e volta em `testes/matchup.mjs` avisa.
 - Battleplans: `docs/js/planos.js`. Mapas em polegadas lidos das imagens da Wahapedia (o teste de simetria confirma-os); pesos e dicas são estimativas próprias, escritas por palavras nossas, sem textos da GW.
+- Sugestões de jogadas: `docs/js/jogadas.js`, separador Jogadas do modo de batalha. O jogador marca distâncias, objetivos e dano; as dicas das battle tactics são palavras nossas, não textos da GW.
