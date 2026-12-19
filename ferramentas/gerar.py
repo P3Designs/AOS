@@ -6,6 +6,7 @@ regras-muster.json privado: os textos das regras. Carrega-se à mão na app, em 
 import hashlib, json, os, re, sys, collections
 import armies as AR
 import correcoes as C
+import equipamento as Q
 import fontes as F
 import habilidades as H
 
@@ -489,6 +490,10 @@ def main():
     out['universais'] = [[titulo(a), b, ru.get(('Manifestation Lore', norm(a)), [])] for t in T['EnS'] if t['tipo'] == 'Manifestation Lore' for a, b in t['itens']]
     for x in out['universais']: x.append(manifs('EnS', x[2], M))
     for u in U: u.pop('_k', None)
+    for u in U:
+        Q.equipar(u, avisos)
+        for i in u['h']:
+            if PUB[i][0] == 'Battle Damaged': Q.ferida(u, TXT[i], avisos)
     usadas = set(re.findall(r'"([0-9a-f]{7})"', json.dumps(out)))
     out['hab'] = {k: v for k, v in PUB.items() if k in usadas}
     for nome, obj in (('docs/dados.json', out),
