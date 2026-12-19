@@ -172,3 +172,6 @@ textarea.proc { background: var(--card); padding: 12px 14px; font: inherit; colo
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 .troca small { display: block; } .troca .onde { font-size: .82rem; } .sec > .grupo + .sub { margin-top: 14px; } .sec .sub + .grupo { margin-top: 10px; } .sec > details + details { margin-top: 10px; }
+.grelha.saves table { width: 100%; } .grelha.saves td { text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; padding: 11px 4px; } .grelha.saves thead th { min-width: 46px; text-align: center; } .grelha.saves th:first-child { text-align: left; } .saves + .nt { margin-bottom: 14px; }
+.grelha.saves th { padding: 8px 4px; } .grelha.saves thead th { min-width: 38px; } .grelha.saves th:first-child { width: 104px; min-width: 104px; padding-left: 12px; }
+.saves + .sub { margin-top: 16px; } .saves th small { display: block; font-weight: 400; color: var(--mut); }
