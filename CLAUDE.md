@@ -12,3 +12,4 @@
 - Ao publicar, subir o número de `CACHE` em `docs/sw.js`.
 - Armies of Renown: restrições em `ferramentas/armies.py`, regras lidas das páginas. Os que são Legends ficam de fora (lista no topo do ficheiro).
 - Não há Node nesta máquina. Testes: `testes/correr.sh`.
+- Calculadora de dano: `docs/js/dano.js` (probabilidades exatas). As habilidades das unidades não entram sozinhas, são bónus que o jogador liga. Equipamento misto e Battle Damaged em `ferramentas/equipamento.py`.

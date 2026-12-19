@@ -6,7 +6,7 @@ Criador de listas para Warhammer Age of Sigmar: matched play, General's Handbook
 App web estática, sem compilação, que funciona sem internet depois da primeira visita.
 
 - `docs/` é a app publicada (GitHub Pages, pasta `docs`).
-- `docs/js/regras.js`: regras de composição e validação. `docs/js/batalha.js`: modo de batalha. `docs/js/app.js` e `docs/js/ui.js`: ecrã. `docs/js/textos.js`: textos das regras guardados no dispositivo.
+- `docs/js/regras.js`: regras de composição e validação. `docs/js/batalha.js`: modo de batalha. `docs/js/dano.js`: calculadora de dano. `docs/js/app.js` e `docs/js/ui.js`: ecrã. `docs/js/textos.js`: textos das regras guardados no dispositivo.
 - `docs/dados.json` é gerado e público: nomes, pontos, características e a fase de cada habilidade.
 - `regras-muster.json` é gerado e privado: os textos das regras. Não vai para o GitHub; carrega-se em Opções, uma vez por dispositivo.
 - `testes/correr.sh` corre os testes das regras (só precisa do macOS).
