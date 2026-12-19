@@ -1,0 +1,108 @@
+STE, RUI, WAR, EXT, VAN = 'STORMCAST ETERNALS', 'RUINATION CHAMBER', 'WARRIOR CHAMBER', 'EXTREMIS CHAMBER', 'VANGUARD CHAMBER'
+SDG = ['Stormdrake Guard', 'Stormdrake Guard (1 model)']
+FEIT = 'dano mortal de feitiço ou oração'
+ORD = 'ordem de combate'
+LINHAS = [
+    # regras da fação e formações
+    ('Their Finest Hour', None, 'a', {'ferir': 1}, dict(f='combate', q='botao', n='1 unidade por turno, 1 vez por batalha cada', para={'e': [STE]})),
+    ('Their Finest Hour', None, 'd', {'salvar': 1}, dict(q='botao', n='1 unidade por turno, 1 vez por batalha cada', para={'e': [STE]})),
+    ('Ancient Aura', None, 'd', {'ward': 5}, dict(q='botao', n='1 unidade por turno', para={'e': [RUI]})),
+    ('Synchronised Strikes', None, 'a', {'acerto': 1}, dict(f='combate', n='Perto de uma unidade de outra chamber, sem HERO', para={'e': [WAR]}, se={'aliado': [
+        'Prosecutors', 'Reclusians', 'Vanguard-Hunters', 'Vanguard-Palladors with Shock Handaxes', 'Vanguard-Palladors with Starstrike Javelins', 'Vanguard-Raptors with Hurricane Crossbows', 'Vanguard-Raptors with Longstrike Crossbows',
+        'Dracothian Guard Concussors', 'Dracothian Guard Concussors (1 model)', 'Dracothian Guard Desolators', 'Dracothian Guard Desolators (1 model)', 'Dracothian Guard Fulminators', 'Dracothian Guard Fulminators (1 model)',
+        'Dracothian Guard Tempestors', 'Dracothian Guard Tempestors (1 model)', 'Neave’s Companions'] + SDG})),
+    # melhorias, feitiços e orações
+    ('Shock and Awe', None, 'd', {'acerto': -1}, dict(q='botao', n='Desceu do céu nesta ronda, perto do herói', para={'e': [STE]})),
+    ('Envoy of the Heavens', None, 'd', {'ward': 5}, dict(q='botao', n='Se perdeste uma unidade no turno anterior', para={'e': [STE]})),
+    ('Thundershock', None, 'd', {'ferir': -1}, dict(q='botao', n='Feitiço no inimigo', para={})),
+    ('Bless Weapons', None, 'a', {'ataques': 1}, dict(f='combate', q='botao', n='Oração ativa nesta unidade', para={'e': [STE, 'INFANTRY']})),
+    ('Translocation', None, 'd', {'acerto': -1}, dict(q='botao', n='Com 8+ na oração', para={'e': [STE]})),
+    # unidades
+    ('Marked for Destruction', 'Aetherwings', 'a', {'acerto': 1}, dict(f='tiro', q='botao', n='Alvo perto das Aetherwings', para={'e': [VAN]})),
+    ('Cleaving Blow', 'Dracothian Guard Desolators', 'a', {'dano': 1}, dict(f='combate', w='Thunderaxe', se={'alvomini': 10})),
+    ('Cleaving Blow', 'Dracothian Guard Desolators (1 model)', 'a', {'dano': 1}, dict(f='combate', w='Thunderaxe', se={'alvomini': 10})),
+    ('Impaling Strikes', 'Dracothian Guard Fulminators', 'a', {'mortal': D3_2}, INV),
+    ('Impaling Strikes', 'Dracothian Guard Fulminators (1 model)', 'a', {'mortal': D3_2}, INV),
+    ('Monstrous Challenge', 'Drakesworn Templar', 'a', {'dano': 1}, dict(f='combate', w='comp', q='botao', n='Com 2+', se={'alvo': ['MONSTER']})),
+    # a segunda parte só conta contra um MONSTER que também seja HERO
+    ('Monstrous Challenge', 'Drakesworn Templar', 'a', {'dano': 1}, dict(f='combate', w='Templar Weapons', q='botao', n='Com 2+', se={'alvo': ['HERO'], 'alvonao': ['INFANTRY', 'CAVALRY', 'WAR MACHINE', 'BEAST']})),
+    ('Aura of Purity', 'Gardus Steel Soul', 'd', {'ward': 5}, dict(q='botao', n='Perto do Gardus, se ele fez charge', para={'e': [STE]})),
+    ('Saintly Assault', 'Gardus Steel Soul', 'a', {'ataques': 1}, dict(f='combate', q='botao', n='Escolhida pelo Gardus, 1 vez por batalha', para={'e': [STE, 'INFANTRY']})),
+    ('Soulburned', 'Ionus Cryptborn, Warden of Lost Souls', 'a', {'mortal': D3_2}, dict(f='tiro', q='botao', n='Alvo já queimado pelo Ionus')),
+    ('Prayer of the Witness', 'Iridan the Witness', 'd', {'ward': 6}, dict(q='botao', n='Se já lutou neste turno, perto da Iridan', para={'e': [RUI]})),
+    ('Fires of Retribution', 'Karazai the Scarred', 'a', {'ataques': 1}, dict(f='combate', se={'fer': 5})),
+    ('Fires of Retribution', 'Karazai the Scarred', 'a', {'ataques': 1}, dict(f='combate', se={'fer': 10})),
+    ('Calamitous Tail Sweep', 'Karazai the Scarred', 'a', {'mdalvo': [60, 5]}, dict(f='combate')),
+    ('Ancient Master of War', 'Karazai the Scarred', 'd', {'ataques': -1}, dict(f='combate')),
+    ('Ancient Master of War', 'Karazai the Scarred', 'd', {'ataques': -1}, dict(f='combate', q='botao', n='Inimigo escolhido pelo Karazai', para={'semnome': ['Karazai the Scarred']})),
+    ('The Light of Sigmar', 'Knight-Azyros', 'd', {'acerto': -1}, dict(f='combate', q='botao', n='Inimigo em combate com o Azyros, com 3+', para={})),
+    ('The Light of Sigmar', 'Tornus the Redeemed', 'd', {'acerto': -1}, dict(f='combate', q='botao', n='Inimigo em combate com o Tornus, com 3+', para={})),
+    ('Wrath of the Draconith', 'Knight-Draconis', 'a', {'ataques': 1}, dict(f='combate', w='comp', q='botao', n='Com 2+ e Stormdrake Guard ao lado', se={'aliado': SDG})),
+    ('Wrath of the Draconith', 'Knight-Draconis', 'a', {'ataques': 1}, dict(f='combate', w='comp', q='botao', n='Escolhida pelo Knight-Draconis, com 2+', para={'nome': SDG})),
+    ('Hunting Hounds', 'Knight-Judicator with Gryph Hounds', 'a', {'acerto': 1, 'ferir': 1}, dict(f='tiro', q='botao', n='Com um Gryph-hound junto do alvo')),
+    ('His Will Be Done', 'Knight-Questor', 'd', {'ward': 5}, dict(q='botao', n='No objetivo da sua quest')),
+    ('His Will Be Done', 'Questor Soulsworn', 'd', {'ward': 5}, dict(q='botao', n='No objetivo da sua quest')),
+    ('Atavistic Tempest', 'Krondys, Son of Dracothion', 'a', {'desalva': 1}, dict(q='botao', n='Flash-freezing Blizzard no alvo', para={})),
+    ('Atavistic Tempest', 'Krondys, Son of Dracothion', 'd', {'acerto': -1}, dict(q='botao', n='Blinding Gales no atacante', para={})),
+    ('Aquatic Illusions', 'Lorai, Child of the Abyss', 'd', {'acerto': -1}, {}),
+    ('Nebulous Sea-Fog', 'Lorai, Child of the Abyss', 'd', {'socrit': 1}, dict(f='tiro', q='botao', n='Feitiço da Lorai ativo e perto dela', para={'e': ['THE BLACKTALONS']})),
+    ('Furious Retribution', 'Lord-Celestant', 'a', {'ferir': 1}, dict(f='combate', q='botao', n='Luta logo a seguir ao Lord-Celestant', para={'e': [WAR, 'INFANTRY'], 'nao': ['HERO']})),
+    ('Lord of the Host', 'Lord-Celestant on Stardrake', 'a', {'ataques': 1}, dict(f='combate', q='botao', n='Perto do Lord-Celestant, 1 vez por batalha', para={'e': [EXT], 'semnome': ['Lord-Celestant on Stardrake']})),
+    ('Loyal Gryph-Hound', 'Lord-Imperatant', 'd', {'ward': 5}, dict(n='Enquanto o Gryph-hound está em jogo')),
+    ('Earn an Honourable Death', 'Lord-Terminos', 'a', {'acerto': 1}, dict(f='combate', q='botao', n='Luta logo a seguir ao Lord-Terminos', para={'e': [RUI, 'INFANTRY'], 'nao': ['HERO']})),
+    ('Deliver Judgement', 'Lord-Vigilant on Gryph-Stalker', 'a', {'golpes': 2}, dict(f='combate', q='botao', n='Escolhida pelo Lord-Vigilant, 1 vez por batalha', para={'e': [RUI], 'nao': ['HERO']})),
+    ('Justice from Azyr', 'Neave Blacktalon', 'a', {'dano': 1}, dict(f='combate', w='Whirlwind Axes', se={'alvo': ['HERO']})),
+    ('Shield of Azyr', 'Neave’s Companions', 'd', {'ward': 5}, dict(se={'aliado': ['Neave Blacktalon', 'Lorai, Child of the Abyss']})),
+    ('Shield of Azyr', 'Neave’s Companions', 'd', {'ward': 5}, dict(au=1, para={'nome': ['Neave Blacktalon', 'Lorai, Child of the Abyss']})),
+    ('Soul-Forged Guardians', 'Praetors', 'd', {'ward': 5}, dict(q='botao', n='Ao lado do herói que protegem')),
+    ('Soul-Forged Guardians', 'Praetors', 'd', {'ward': 5}, dict(q='botao', n='Herói protegido pelos Praetors, ao lado deles', para={'e': [STE, 'HERO']})),
+    ('On Wings of Death', 'Scourge of Aqshy Iridan the Witness', 'd', {'acerto': -1}, dict(f='combate', q='botao', n='Inimigo da Iridan: fez charge, ou com 3+', para={})),
+    ('Demands of the Witness', 'Scourge of Aqshy Iridan the Witness', 'a', {'rend': 1}, dict(f='combate', q='botao', n='Escolhida pela Iridan', para={'e': [RUI]})),
+    ('Shock Cavalry', 'Scourge of Aqshy Stormstrike Palladors', 'a', {'dano': 1}, dict(f='combate', q='botao', n='Alvo preso por uma unidade tua que não fez charge', se={'carga': 1})),
+    ('Draconic Onslaught', 'Stormdrake Guard', 'a', {'mortal': com(3, 'D3')}, dict(f='combate', q='botao', n='Se passar por cima do alvo', se={'carga': 1})),
+    ('Draconic Onslaught', 'Stormdrake Guard (1 model)', 'a', {'mortal': com(3, 'D3')}, dict(f='combate', q='botao', n='Se passar por cima do alvo', se={'carga': 1})),
+    ('Azyr Unleashed', 'Stormstrike Chariot', 'a', {'mortal': D3_2}, INV),
+    ('Vengeance Unleashed', 'Vandus Hammerhand', 'a', {'acerto': 1}, dict(f='combate', q='botao', n='Luta logo a seguir ao Vandus', para={'e': [WAR], 'nao': ['HERO']})),
+    ('Star-Marked', 'Vanguard-Hunters', 'a', {'acerto': 1}, dict(q='botao', n='Contra um alvo HUNTED')),
+    ('Shocking Strikes', 'Vanguard-Palladors with Shock Handaxes', 'd', {'ferir': -1}, dict(f='combate', q='botao', n='Inimigo já ferido pelos Shock Handaxes', para={})),
+    ('Coordinated Strike', 'Vanguard-Raptors with Hurricane Crossbows', 'a', {'ferir': 1}, dict(f='combate', q='botao', n='Alvo já ferido pelas Hurricane Crossbows', para={'e': [VAN]})),
+    ('Lightning Strikes', 'Vanquishers', 'a', {'dano': 1}, dict(f='combate', w='Celestial Greatsword', se={'alvomini': 5})),
+    ('Navigators of the Storm', 'Vigilors', 'a', {'acerto': 1}, dict(q='botao', n='Alvo já ferido pelos Vigilors neste turno', para={'e': [STE]})),
+    ('The Prime Huntress', 'Yndrasta, the Celestial Spear', 'a', {'x2dano': 1}, dict(w='Thengavar', se={'alvo': ['MONSTER']})),
+    # Armies of Renown
+    ('Shields of the Warden', None, 'd', {'ward': 4}, dict(para={'nome': ['Ionus Cryptborn, Warden of Lost Souls']}, se={'aliado': SDG})),
+    ('Exemplars of Fury', None, 'a', {'ataques': 1}, dict(w='comp', q='botao', n='Perto de 2 ou mais Stormdrake Guard', para={'e': ['HERO']})),
+    ('Aetheric Cyclone', None, 'd', {'ferir': -1}, dict(f='combate', q='botao', n='Inimigo do MONSTER que a usou, com 3+', para={})),
+    ('Thegn of Bellicos', None, 'a', {'ataques': 1}, dict(f='combate', se={'aliado': ['Lord-Commander Bastian Carthalos']})),
+    ('Shield of Skjordamar', None, 'a', {'semward': 1}, dict(q='botao', n='Alvo escolhido pelo portador, com 4+', para={})),
+    ('Temper the Flaw', None, 'a', {'ataques': 1}, dict(f='combate', q='botao', n='Se está tormented', para={'e': [RUI], 'nao': ['HERO']})),
+    ('Hallowed Presence', None, 'd', {'ward': 6}, dict(n='Perto de uma unidade RUINATION CHAMBER', para={'e': [WAR]})),
+    ('Entropic Screech', None, 'a', {'mortal': D3_2}, dict(f='combate', q='botao', n='Em vez de outra RAMPAGE', para={'e': [RUI, 'MONSTER']})),
+    # do lado de quem defende, "alvo" é a própria unidade
+    ('Hallowed Scrolls', None, 'd', {'ward': 6}, dict(n='5+ se o herói for INFANTRY, 6+ se não for')),
+    ('Hallowed Scrolls', None, 'd', {'ward': 5}, dict(n='5+ se o herói for INFANTRY, 6+ se não for', se={'alvo': ['INFANTRY']})),
+]
+NC = {
+    'Blade of the Six Smiths': 'crítico com 3+, sem formato',
+    'Relic Censer': 'tira 1 ao ward roll do inimigo, sem formato',
+    'Charging Volley': 'tiro a mais na fase de charge, sem formato',
+    'Cometstrike Sceptre': 'já entra pelo perfil da arma',
+    'Oncoming Storm': ORD, 'Quicksilver Draught': ORD, 'Veterans of Amberstone Watch': ORD, 'Brace for Impact': ORD, 'Force of a Falling Star': ORD, 'Vice-Like Grip': ORD, 'Aethershock': ORD, 'Ride for Vengeance': ORD, 'Hold the Shieldwall': ORD,
+    'Extremis Chamber': 'dano devolvido ao atacante', 'Wreathed in the Storm': 'dano devolvido ao atacante',
+    'Blazing Impact': 'dano mortal na fase de movimento', 'Uncaged Lightning': 'dano mortal quando o inimigo sai do combate', 'Celestial Blaze': 'só com o comando Power Through', 'Warning Cry': 'só contra inimigos que entraram em jogo neste turno',
+    'Lightning Blast': FEIT, 'Lightning Tempest': FEIT, 'Storm’s Wrath': FEIT, 'Murderous Flock': FEIT, 'Morrda’s Embrace': 'mata miniaturas por Health',
+    'Cavernous Jaws': 'mata miniaturas por Health', 'Dark Flight': 'mata miniaturas por Health, no fim do turno',
+    'Tinderbox Charge': 'dano mortal à volta de um terreno', 'Rage Runes': 'ataque no fim do turno', 'Fractured Astral Jewel': 'impede curas',
+    'Spirit-Scouring Flames': 'só marca o alvo para a Soulburned', 'Overwhelming Volleystorm': 'impede a All-out Defence, que já se desliga à mão',
+    'Starfall': 'mexe no charge', 'Heralds of Righteousness': 'mexe no charge', 'On Wings of Brilliance': 'mexe no charge',
+    'Retribution from on High': 'entrada em jogo', 'Light in the Dark': 'movimento', 'Lightning Quick': 'retreat',
+    'Indomitable Loreseekers': 'ward só contra dano mortal de manifestações', 'Memorian': 'control', 'Sense Unholy Sorcery': 'feitiços', 'Memorian Descendants': 'resistência a feitiços',
+}
+
+# formatos juntos depois: terrenos, primeiro ponto de dano, ward do alvo, hits que falham, habilidades das armas
+LINHAS += [
+    ('Blade of the Six Smiths', None, 'a', {'meio': 1, 'x2dano': 1, 'crit5': 3}, dict(f='combate', w='melhor', q='botao', n='Arma escolhida')),
+    ('Relic Censer', 'Knight-Relictor', 'a', {'desward': 1}, dict(q='botao', n='Alvo do Relictor, com 2+', para={})),
+    ('Nebulous Sea-Fog', 'Lorai, Child of the Abyss', 'd', {'minhit': 5}, dict(f='tiro', q='botao', n='Feitiço ativo', para={'e': ['THE BLACKTALONS']})),
+]
+for k in ['Blade of the Six Smiths', 'Relic Censer', 'Nebulous Sea-Fog']: NC.pop(k, None)
