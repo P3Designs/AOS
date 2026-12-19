@@ -3,11 +3,12 @@ import * as T from './textos.js';
 import * as B from './batalha.js';
 import * as X from './dano.js';
 import * as M from './matchup.js';
+import * as P from './planos.js';
 import { esc, ic, bIc, CORES, habilidade, warscroll, avisoTextos, formatar, caracteristicas, armas, ligaUnidade, WAHA } from './ui.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), folha = $('#folha'), AV = $('#aviso');
 const CHAVE = 'muster.listas', CHAVE_B = 'muster.batalhas', CHAVE_D = 'muster.dano', CHAVE_A = 'muster.adversarios', ALIANCAS = ['Order', 'Chaos', 'Death', 'Destruction'];
-let ix, listas = [], batalhas = {}, atual = null, jogo = null, anteriorL = null, dano = null, noDano = false, advs = [], mu = null;
+let ix, listas = [], batalhas = {}, atual = null, jogo = null, anteriorL = null, dano = null, noDano = false, advs = [], mu = null, pl = null;
 
 // ---------- guardar ----------
 const lerJ = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
@@ -112,7 +113,7 @@ function editor() {
     ${F.terr.length || L.terr ? sec('Terreno', '', `<div class="grupo">${slot(L, F, 'terr')}</div>`) : ''}
     ${sec('Lores', '', `<div class="grupo">${['mag', 'ora', 'man'].map(c => slot(L, F, c)).join('')}</div>`)}
   </main>
-  <div class="base"><div><button class="est" data-a="estado" data-k="es"><b class="n">${r.total} / ${L.limite}</b><small class="${er.length ? 'mau' : 'bom'}">${er.length ? plErros(er.length) : 'Lista legal'}</small><small class="mut">${av ? `, ${av} por ver` : ''}</small></button><button class="b" data-a="matchup">Match-up</button><button class="b f" data-a="jogar">${ic('espadas')}Batalha</button></div></div>`;
+  <div class="base"><div><button class="est" data-a="estado" data-k="es"><b class="n">${r.total} / ${L.limite}</b><small class="${er.length ? 'mau' : 'bom'}">${er.length ? plErros(er.length) : 'Lista legal'}</small><small class="mut">${av ? `, ${av} por ver` : ''}</small></button><button class="b" data-a="analisar">Analisar</button><button class="b f" data-a="jogar">${ic('espadas')}Batalha</button></div></div>`;
   if (foco) app.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
 }
 const compor = r => r.comp.map(c => (c[1] > 1 ? c[1] + '× ' : '') + c[0] + (c[3] > 1 ? ` (${c[3]})` : '')).join(', ');
@@ -230,7 +231,7 @@ const fEscolherD = () => ({ t: escD.l === 'm' ? 'Juntar unidade' : escD.l === 'a
 // ---------- match-up ----------
 // advs: adversários guardados. Em cada um, "de" diz contra que listas minhas foi usado pela última vez.
 const guardarA = () => escrever(CHAVE_A, advs);
-const advDe = () => { const v = mu.adv; if (!v) return null; if (v.startsWith('l:')) { const l = porId(v.slice(2)); return l ? { id: v, minha: 1, nome: l.nome, f: l.f, us: M.deLista(ix, l) } : null; } return advs.find(a => a.id === v) || null; };
+const advDe = (v = mu.adv) => { if (!v) return null; if (v.startsWith('l:')) { const l = porId(v.slice(2)); return l ? { id: v, minha: 1, nome: l.nome, f: l.f, us: M.deLista(ix, l) } : null; } return advs.find(a => a.id === v) || null; };
 let muR = null;
 function matchup() {
   const y = scrollY, gx = app.querySelector('.grelha')?.scrollLeft || 0, foco = document.activeElement?.dataset?.k, a = advDe(), m = M.deLista(ix, atual);
@@ -240,6 +241,15 @@ function matchup() {
   if (foco) app.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
 }
 function porAdv(id) { mu.adv = id; const o = lerJ('muster.mu', {}); escrever('muster.mu', { ...o, [atual.id]: id }); matchup(); }
+// ---------- battleplans ----------
+function planos(topo) {
+  const y = topo ? 0 : scrollY, foco = document.activeElement?.dataset?.k, us = M.deLista(ix, atual), adv = advDe(lerJ('muster.mu', {})[atual.id] || null), a = adv?.us.length ? adv : null, ref = a ? pl.ref : '';
+  const av = us.length ? P.avaliar(ix, us, ref ? a.us : null) : null;
+  document.title = `${pl.k === null ? 'Battleplans' : ix.D.planos[pl.k][0]} · Muster`; app.style.setProperty('--f', CORES[atual.f]);
+  app.innerHTML = pl.k === null ? P.lista(ix, atual, av, ref, a) : P.detalhe(ix, atual, us, av, pl.k, pl.lado, ref); scrollTo(0, y);
+  if (foco) app.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
+}
+const fAnalisar = () => ({ t: 'Analisar a lista', c: `<div class="grupo">${[['matchup', 'Match-up', 'Compara com a lista do adversário, unidade a unidade'], ['planos', 'Battleplans', 'Como a lista se sai nos 12 cenários e quem vai a cada objetivo'], ['abrir-dano', 'Calculadora de dano', 'Uma unidade contra outra']].map(([a, t, d]) => `<button class="linha" data-a="${a}"><span><b>${t}</b><small>${d}</small></span>${ic('seta')}</button>`).join('')}</div>` });
 let colado = '', falhasA = [];
 const fAdv = () => { const os = listas.filter(l => l !== atual), li = (v, n, s, p) => `<button class="linha" data-a="mu-por" data-v="${esc(v)}"><span><b>${esc(n)}</b><small>${esc(s)}</small></span><span class="n">${p}</span></button>`;
   return { t: 'Adversário', c: `<h3 class="sub">Colar uma lista</h3><textarea id="colar" class="proc" rows="6" placeholder="Cola aqui o texto da lista, ou um link do Muster" aria-label="Texto da lista do adversário">${esc(colado)}</textarea><div class="acoes"><button class="b f" data-a="mu-ler">Ler lista</button><button class="b" data-a="mu-vazia">Escolher à mão</button></div>`
@@ -316,6 +326,10 @@ const A = {
     else if (c === 'n') { x.n = Math.min(tot, Math.max(1, (x.n ?? tot) + +n)); }
     else if (l === 'd' && c === 'dano') x.dano = Math.max(0, (x.dano || 0) + +n);
     else { const [a, z] = X.LIMITES[c]; x[c] = Math.min(z, Math.max(a, (x[c] || 0) + +n)); } }),
+  // battleplans
+  analisar: () => abrir(fAnalisar), planos: () => ir(`#${atual.id}/planos`, { p: 1 }), 'pl-sair': () => recuar('#' + atual.id), 'pl-volta': () => recuar(`#${atual.id}/planos`),
+  'pl-ver': b => { pl.y = scrollY; ir(`#${atual.id}/planos/${b.dataset.v}`, { p: 2 }); }, 'pl-ref': b => { pl.ref = b.dataset.v; planos(); }, 'pl-lado': b => { pl.lado = b.dataset.v; planos(); },
+  'ver-plano': () => ir(`#${atual.id}/planos/${ix.D.planos.findIndex(p => p[0] === jogo.plano)}`, { p: 2 }),
   // match-up
   matchup: () => ir(`#${atual.id}/matchup`, { m: 1 }), 'mu-sair': () => recuar('#' + atual.id), 'mu-escolher': () => abrir(fAdv), 'mu-por': b => { falhasA = []; fechar(); porAdv(b.dataset.v); },
   'mu-vista': b => { mu.vista = b.dataset.v; matchup(); }, 'mu-editar': () => abrir(fAdvEd), 'mu-vazia': () => novoAdv({ us: [] }),
@@ -358,7 +372,7 @@ document.addEventListener('toggle', e => { const d = e.target.dataset?.d; if (d 
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'nome') e.target.blur(); });
 
 // ---------- rotas ----------
-const redesenhar = () => noDano ? calculadora() : mu ? matchup() : jogo ? batalha() : atual ? editor() : inicio();
+const redesenhar = () => noDano ? calculadora() : pl ? planos() : mu ? matchup() : jogo ? batalha() : atual ? editor() : inicio();
 function rota() {
   if (folha.open) fechar(); pilha = []; AV.innerHTML = '';
   const h = location.hash.slice(1);
@@ -368,9 +382,10 @@ function rota() {
     if (!l) { inicio(); return aviso('Esse link não tem uma lista válida.'); }
     l.id = R.novaLista(l.f).id; l.mod = Date.now(); listas.push(l); guardar(); ir('#' + l.id, { l: 1 }); return aviso('Lista recebida e guardada aqui');
   }
-  const [id, modo] = h.split('/'), l = porId(id); anteriorL = null; jogo = null; atual = l || null; noDano = h === 'dano'; const mv = mu; if (!noDano) mu = null;
+  const [id, modo, arg] = h.split('/'), l = porId(id); anteriorL = null; jogo = null; atual = l || null; noDano = h === 'dano'; const mv = mu; if (!noDano) mu = null; const pv = pl; if (!noDano) pl = null;
   if (noDano) return calculadora();
   if (!l) return inicio();
+  if (modo === 'planos') { const k = arg && ix.D.planos[+arg] ? +arg : null, v = pv?.id === id ? pv : null; pl = { id, k, lado: v?.lado || 'A', ref: v?.ref || '', y: v?.y }; planos(true); if (k === null && v && v.k !== null && v.y) scrollTo(0, v.y); return; }
   if (modo === 'matchup') { const volta = mv?.id === id && mv.y !== undefined; mu = { id, adv: lerJ('muster.mu', {})[id] || null, vista: volta ? mv.vista : 'eu' }; matchup(); if (volta) { scrollTo(0, mv.y); const g = app.querySelector('.grelha'); if (g) g.scrollLeft = mv.x || 0; } return; }
   if (modo !== 'batalha') return editor();
   jogo = batalhas[id] ||= B.nova(l); escrever(CHAVE_B, batalhas); batalha();
