@@ -1,0 +1,26 @@
+import * as R from '../docs/js/regras.js';
+import * as B from '../docs/js/batalha.js';
+import { importar, partir } from '../docs/js/importar.js';
+const D = JSON.parse(readFile('docs/dados.json')), S = JSON.parse(readFile('docs/sugestoes.json')), ix = R.indexar(D);
+globalThis.fetch = async () => ({ ok: true, json: async () => S });
+const G = await import('../docs/js/sugestoes.js'); await G.carregar();
+let ok = 0, mau = 0;
+const eq = (n, a, b) => { if (JSON.stringify(a) === JSON.stringify(b)) ok++; else { mau++; print('FALHOU', n, '\n   tem', JSON.stringify(a), '\n   esperado', JSON.stringify(b)); } };
+eq('mesmos pontos que a app', S.pontos, D.versao.pontos); eq('todas as fações têm previsão', D.fac.filter(f => !S.meta[f.id] || !(S.fac[f.id]?.length)).map(f => f.n), []);
+for (const f of D.fac) {
+  S.fac[f.id].forEach((x, i) => { const L = G.usar(ix, f.id, i), n = `${f.n} ${x.e} ${x.L.aor || ''}`; eq('legal: ' + n, R.validar(ix, L).filter(m => m.t === 'erro').map(m => m.msg), []);
+    const t = R.resumo(ix, L).total; eq('pontos: ' + n, [t, t <= 2000 && t >= 1900], [x.pts, true]); eq('sem unidades repetidas do mesmo herói único: ' + n, L.regs.every(g => R.lugares(R.aorDe(ix, L), ix.u.get(g.h.u)) !== null), true);
+    const b = importar(ix, R.texto(ix, L)).L, c = l => JSON.stringify([l.f, l.aor, l.form, l.ror, l.man, l.terr, l.regs.map(g => [g.h, ...g.us].map(e => e.u + (e.r || '') + (e.m || []).map(m => m[1]).sort())).sort()]); eq('copiar e colar dá a mesma lista: ' + n, c(b), c(L)); });
+  const h = G.facao(ix, f.id); eq('ecrã ' + f.n, h.match(/.{40}(undefined|NaN|Infinity|\[object).{20}/)?.[0] || null, null);
+}
+eq('ecrã inicial', /undefined|NaN/.test(G.inicio(ix)), false); eq('sem nomes de jogadores', Object.keys(S.fac.BoK[0].par).sort(), ['c', 'ev', 'pos', 'r']);
+// leitor, com os formatos que apareceram em listas reais
+const n = (t, f) => { const r = importar(ix, t, f); return r && [r.L.f, r.L.aor || r.L.form, r.L.regs.map(g => [g.h, ...g.us].map(e => ix.u.get(e.u).n + (e.r ? ' R' : '') + (e.m ? '+' + e.m.map(m => m[1]) : ''))), r.falhas]; };
+eq('linha com pontos', partir('• Veterans of Amberstone Watch - (10) Points').t, 'Veterans of Amberstone Watch');
+const esp = ['NT', 'Death Stalkers', [['Reikenor the Grimhailer', 'Scourge of Aqshy Spirit Hosts', 'Pyregheists R']], []];
+eq('formato New Recruit', n("Nome 2000/2000 pts\nNighthaunt\nDeath Stalkers\nGeneral's Handbook 2026-27\nDrops: 5\nGeneral's Regiment\nReikenor the Grimhailer (180)\n• General\nScourge of Aqshy: Spirit Hosts (100)\nPyregheists (360)\n• Reinforced"), esp);
+eq('formato da app oficial', n("Nome 2000/2000 pts\n-----\nGrand Alliance Death | Nighthaunt | Death Stalkers (20 Points)\n-----\nGeneral's Regiment\nReikenor the Grimhailer (180)\nSpirit Hosts (Scourge of Aqshy) (100)\nPyregheists (360)\n• Reinforced"), esp);
+eq('tudo numa linha', n("Nighthaunt\nDeath Stalkers\nGeneral's Regiment\nReikenor the Grimhailer (180) • General\nSoA Spirit Hosts (100)\nPyregheists (360) • Reinforced"), esp);
+eq('com traços e cardinal', n('Faction: Nighthaunt\nFormation: Death Stalkers\n--- Regiment #1 ---\nReikenor the Grimhailer (180 pts)\n  ~ General\nScourge of Aqshy Spirit Hosts (100 pts)\nPyregheists (360 pts)\n  ~ Reinforced'), esp);
+eq('texto sem lista', importar(ix, 'olá mundo'), null);
+print(`${ok} testes de listas sugeridas passaram, ${mau} falharam`);
