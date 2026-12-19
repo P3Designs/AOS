@@ -11,6 +11,7 @@ eq('ronda', q('Once Per Battle Round, Start of Battle Round'), ['ronda', null, '
 eq('fim do meu', q('End of Your Turn', 'fim'), ['fim', 'eu', 'fase', false]);
 eq('passiva de defesa', q('Passive', 'defesa'), ['tiro,combate', null, null, false]);
 eq('reação', q('Reaction: You declared a CHARGE ability', 'investida'), ['investida', null, 'fase', false]);
+eq('duas fases', q('Once Per Turn (Army), Any Shooting Phase or Any Combat Phase, Reaction: You declared an ATTACK ability', 'combate'), ['tiro,combate', null, 'turno', true]);
 eq('preparação', q('Deployment Phase'), ['deploy', null, 'fase', false]);
 const F = new Set([...B.FASES.map(f => f[0]), 'sempre']);
 eq('todas as habilidades têm fase', Object.values(D.hab).filter(h => !B.quandoSeUsa(h).fases.every(f => F.has(f))), []);

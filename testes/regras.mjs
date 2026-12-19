@@ -20,6 +20,11 @@ eq('todas as opções apontam para unidades da mesma fação', D.u.filter(u => (
 eq('custos são múltiplos de 10', D.u.filter(u => u.c % 10).map(u => u.n), []);
 eq('HERO sem opções', D.u.filter(u => R.heroi(u) && !u.o && !u.so && !R.unico(u)).map(u => u.f + ' ' + u.n), []);
 
+// conferidos com os Battle Profiles de dezembro de 2026
+for (const [f, n, c] of [['StD', 'Archaon, the Everchosen', 760], ['StD', 'Be’lakor, the Dark Master', 450], ['CoS', 'Erasmus Zonn, the Enlightened One', 150], ['SN', 'Lord Kroak', 330], ['SN', 'Blessed Tetaxi, Prophet of Tepok', 220], ['SE', 'Knight-Judicator with Gryph Hounds', 130]]) eq('pontos ' + n, ix.u.get(uid(f, n)).c, c);
+eq('RoR dezembro', ['Cogfort Raiders', 'The Horns of Quetzl', 'The Beacon of Zhanuax'].map(n => D.ror.find(r => r.n === n)?.c), [390, 380, 260]);
+eq('sem Legends', D.u.filter(u => /^(Viceleader|Bladebringer, Herald on (Hell|Seeker))|^Knight-Incantor$|^Saurus Oldblood$/.test(u.n)).map(u => u.n), []);
+
 // regimentos (Blades of Khorne)
 const K = 'BoK', heroiK = e(K, 'Mighty Lord of Khorne'), bl = () => e(K, 'Blood Warriors');
 limpa('lista simples', L(K, [[heroiK, bl(), bl()]]));
@@ -52,8 +57,8 @@ limpa('Command Corps não gasta lugares', L('CoS', [[e('CoS', 'Freeguild Cavalie
 tem('Auxiliaries sem Adjutants', L('CoS', [[e('CoS', 'Freeguild Cavalier-Marshal'), aux]]), /só pode ir no regimento/);
 tem('porCada', L('FE', [[e('FE', 'Abhorrant Archregent'), e('FE', 'Crypt Horrors (2 models)')]]), /1 por cada/);
 
-tem('Seraphon sem Great Plan', L('SN', [[e('SN', 'Saurus Oldblood')]]), /3 fases do Great Plan/);
-limpa('Seraphon com Great Plan', L('SN', [[e('SN', 'Saurus Oldblood')]], { fases: D.fac.find(f => f.id === 'SN').fases.slice(0, 3) }));
+tem('Seraphon sem Great Plan', L('SN', [[e('SN', 'Saurus Scar-Veteran')]]), /3 fases do Great Plan/);
+limpa('Seraphon com Great Plan', L('SN', [[e('SN', 'Saurus Scar-Veteran')]], { fases: D.fac.find(f => f.id === 'SN').fases.slice(0, 3) }));
 // auxiliares
 eq('sobretaxa', [0, 1, 2, 3, 4].map(R.sobretaxa), [0, 0, 20, 60, 120]);
 const A = L(K, [[heroiK]], { aux: [bl(), bl(), bl()] });
