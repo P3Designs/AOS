@@ -31,7 +31,7 @@ export function perfil(L) {
   return { mon: p(u => k(u, 'MONSTER')), her: p(u => k(u, 'HERO')), nh: es.filter(x => k(x.u, 'HERO')).length, hp: p(u => k(u, 'HERO') && !k(u, 'MONSTER')), inf: p(u => k(u, 'INFANTRY') && !k(u, 'HERO')), cav: p(u => k(u, 'CAVALRY')), tiro: p(u => ficha(u).atira), maq: p(u => k(u, 'WAR MACHINE')), bes: p(u => k(u, 'BEAST')), n: es.length, mini: es.reduce((s, x) => s + x.u.t * Math.round(x.c / Math.max(1, x.u.c || 1)), 0) };
 }
 export const ESTILOS = {
-  monstros: ['Monster mash', p => p.mon >= .5, p => p.mon], herois: ['Hero hammer', p => p.hp >= .42 && p.nh >= 5 && p.mon < .5, p => Math.min(p.hp, p.nh / 11)],
+  monstros: ['Monster mash', p => p.mon >= .5, p => p.mon], /* quase só heróis na mesa, e não os que são MONSTER */ herois: ['Hero hammer', p => p.her >= .8 && p.nh >= 5 && p.mon < .5, p => Math.min(p.her, p.nh / 5, 1.3 - p.mon) * .9],
   tiro: ['Tiro e artilharia', p => p.tiro + p.maq * .5 >= .4, p => p.tiro + p.maq * .5], cavalaria: ['Cavalaria', p => p.cav >= .5, p => p.cav], infantaria: ['Infantaria em massa', p => p.inf >= .62 && p.mon < .3, p => p.inf], mista: ['Mista', () => true, () => .5],
 };
 export const estilosDe = L => { const p = perfil(L), r = Object.entries(ESTILOS).filter(([k, e]) => k !== 'mista' && e[1](p)).map(([k]) => k); return r.length ? r : ['mista']; };
