@@ -420,7 +420,9 @@ def main():
             n = re.sub(r'\s*\(the [^)]*\)', '', m[1] if m else nome).rstrip('. ')
             n2 = norm(re.sub(r'^Outlaw ', '', n))
             c = sorted((u for u in U if norm(u['n']) == n2), key=lambda u: u['f'] != dono_ror.get(r['n']))
-            out.append([n, int(q or 1), c[0]['id'] if c else '', int(m[2]) if m else (c[0]['t'] if c else 1)])
+            q, mi = int(q or 1), int(m[2]) if m else (c[0]['t'] if c else 1)
+            if mi > 1 and q == mi: q = 1   # "10 Mortek Guard" são miniaturas, não unidades
+            out.append([n, q, c[0]['id'] if c else '', mi])
             if not c: avisos.append('RoR sem unidade: %s / %s' % (r['n'], n))
         r['comp'] = out
 
