@@ -258,6 +258,7 @@ def main():
         if pg: u['h'] = [hab(w['id'], h) for h in pg['hab']]
         else: u['h'] = [hab(w['id'], [a['name'], a['condition'], CSVF.get(a['ability_phase'], 'geral'), '', a['keywords'],
                                       re.sub(r'\s*<[^<]*$', '…', a['description']).replace(' / ', '\n')]) for a in habcsv[w['id']]]
+        if not u['s'][4]: u['s'][4] = next((m[1] for m in (re.match(r'WARD \((\d\+)\)', k) for k in u['k']) if m), '')  # ward só nas keywords
         u['_o'] = p.get('opt') if p.get('opt') is not None else re.sub(r'%\d{9}([^%]*)%', r'\1', w['regiment_options'])
         u['_k'] = {norm(x) for x in nus}
         U.append(u)
