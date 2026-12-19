@@ -3,6 +3,7 @@
 import * as R from './regras.js';
 import * as B from './batalha.js';
 import * as X from './dano.js';
+import { importar } from './importar.js';
 import { esc, ic, bIc } from './ui.js';
 
 // ---------- forças ----------
@@ -26,36 +27,9 @@ export function agrupar(ix, us) {
 }
 
 // ---------- ler uma lista colada ----------
-const nm = s => s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/[‑–—]/g, '-').replace(/\s+/g, ' ').trim();
 /** Lê texto de outra app. Devolve {f, us, falhas}. */
 export function ler(ix, texto) {
-  const linhas = texto.split(/\r?\n/).map(l => l.trim()).filter(Boolean), nomes = new Map();
-  for (const u of ix.D.u) { const k = nm(u.n); if (!nomes.has(k)) nomes.set(k, []); nomes.get(k).push(u); }
-  const rors = new Map(ix.D.ror.map(r => [nm(r.n), r])), facs = ix.D.fac.map(f => [nm(f.n), f.id]);
-  const limpa = l => { const pts = +(l.match(/[([]\s*(\d+)\s*(?:pts|points|pontos)?\s*[)\]]/i)?.[1] || l.match(/[-:,]\s*(\d+)\s*(?:pts|points|pontos)/i)?.[1] || 0);
-    let t = nm(l).replace(/^[•*·▪◦+>-]+\s*/, '').replace(/\s*[([][^)\]]*[)\]]/g, m => /\(\d models?\)/.test(m) ? m : '').replace(/\s*[-:,]?\s*\d+\s*(pts|points|pontos)\b.*$/, '').trim();
-    const a = t.match(/^(\d+)\s*x?\s+(.+)$/), b = t.match(/^(.+?)\s*[x×]\s*(\d+)$/); return { pts, t, n: a ? +a[1] : b ? +b[2] : 0, s: a ? a[2] : b ? b[1] : t }; };
-  const L = linhas.map(l => ({ l, ...limpa(l) })), topo = nm(linhas.slice(0, 12).join(' \n '));
-  const ach = x => nomes.get(x.t) || nomes.get(x.s) || nomes.get(x.s.replace(/s$/, '')) || null;
-  // a fação: a que aparece no texto, ou a que tem mais unidades
-  let f = facs.find(([n]) => L.some(x => x.t === n || x.t.startsWith(n + ',') || x.t.endsWith(': ' + n)))?.[1] || facs.find(([n]) => topo.includes(n))?.[1];
-  if (!f) { const c = {}; for (const x of L) for (const u of ach(x) || []) c[u.f] = (c[u.f] || 0) + 1; f = Object.entries(c).sort((a, b) => b[1] - a[1])[0]?.[0] || null; }
-  const us = [], falhas = []; let ult = null, rr = null;
-  const fimRor = () => { if (rr && !rr.tem) us.push(...reparte(ix, rr.r)); else if (rr) { const t = rr.us.reduce((s, x) => s + (ix.u.get(x.u).c || 100), 0); for (const x of rr.us) x.pts = Math.round(rr.r.c * (ix.u.get(x.u).c || 100) / t); } rr = null; };
-  for (const x of L) {
-    const chave = x.t.replace(/^regiments? of renown\s*:?\s*/, ''), r = rors.get(chave);
-    if (r && (!ach(x) || x.pts === r.c)) { fimRor(); rr = { r, us: [], tem: 0 }; ult = null; continue; }
-    if (/^(general'?s regiment|regiment \d|auxiliary|faction terrain|regiment of renown)/.test(x.t) && !/^regiment of renown/.test(x.t)) { fimRor(); ult = null; continue; }
-    if (/\breinforced\b|\breforçada\b/i.test(x.l) && !ach(x)) { if (ult && ix.u.get(ult.u).ref) ult.r = 1; continue; }
-    const c = ach(x);
-    if (!c) { if (x.pts && !/\/|\btotal\b|lore|formation|terrain|regiment|manifestation|drops|^[•*·-]/i.test(x.l) && !facs.some(([n]) => x.t.includes(n)) && x.pts < 1000) falhas.push(x.l.slice(0, 80)); continue; }
-    const doRor = rr && rr.r.comp.some(k => c.some(u => u.id === k[2])), u = (doRor && c.find(u => rr.r.comp.some(k => k[2] === u.id))) || c.find(u => u.f === f) || c[0];
-    let q = 1, re = /\breinforced\b|\breforçada\b/i.test(x.l) || (u.ref && u.c && x.pts === u.c * 2);
-    if (x.n) { if (u.ref && x.n === u.t * 2 && (re || u.t > 1)) re = true; else if (x.n !== u.t) q = Math.min(10, x.n); }
-    for (let i = 0; i < q; i++) { ult = { u: u.id, ...(re && u.ref ? { r: 1 } : {}) }; if (doRor) { rr.us.push(ult); rr.tem = 1; } us.push(ult); }
-  }
-  fimRor();
-  return { f, us: us.slice(0, 60), falhas: [...new Set(falhas)].slice(0, 12) };
+  const r = importar(ix, texto); return r ? { f: r.L.f, nome: r.L.nome, us: deLista(ix, r.L).slice(0, 60), falhas: r.falhas.filter(x => !/lore:|Battle formation/.test(x)).slice(0, 12) } : { f: null, us: [], falhas: [] };
 }
 /** Aceita só a forma esperada: vem do armazenamento do browser. */
 export const sanear = (ix, l) => (Array.isArray(l) ? l : []).filter(a => a && typeof a.id === 'string' && Array.isArray(a.us)).slice(0, 60)

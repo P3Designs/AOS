@@ -5,11 +5,13 @@ import * as X from './dano.js';
 import * as M from './matchup.js';
 import * as P from './planos.js';
 import * as J from './jogadas.js';
+import * as G from './sugestoes.js';
+import { importar } from './importar.js';
 import { esc, ic, bIc, CORES, habilidade, warscroll, avisoTextos, formatar, caracteristicas, armas, ligaUnidade, WAHA } from './ui.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), folha = $('#folha'), AV = $('#aviso');
 const CHAVE = 'muster.listas', CHAVE_B = 'muster.batalhas', CHAVE_D = 'muster.dano', CHAVE_A = 'muster.adversarios', ALIANCAS = ['Order', 'Chaos', 'Death', 'Destruction'];
-let ix, listas = [], batalhas = {}, atual = null, jogo = null, anteriorL = null, dano = null, noDano = false, advs = [], mu = null, pl = null;
+let ix, listas = [], batalhas = {}, atual = null, jogo = null, anteriorL = null, dano = null, noDano = false, advs = [], mu = null, pl = null, sg = null;
 
 // ---------- guardar ----------
 const lerJ = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
@@ -71,6 +73,7 @@ function inicio() {
       return `<li class="cartao" style="--f:${CORES[x.f]}"><button data-a="abrir" data-id="${esc(x.id)}"><h2>${esc(x.nome || 'Lista sem nome')}</h2><p>${esc(ix.f.get(x.f).n)}${x.aor ? `, ${esc(R.aorDe(ix, x)?.n || '')}` : ''}</p><div class="barra"><i style="width:${Math.min(100, r.total / x.limite * 100)}%"></i></div></button>
         <div class="pe"><span><b class="n">${r.total}</b> de ${x.limite}. ${e ? plErros(e) : 'Lista legal'}</span><button class="jogar" data-a="jogar" data-id="${esc(x.id)}">${ic('espadas')}${b ? `Ronda ${b.ronda}` : 'Jogar'}</button></div></li>`;
     }).join('')}</ul>` : '<div class="vazio"><h2>Cria a tua primeira lista</h2><p>Escolhe a fação e a app mostra só as unidades que cabem em cada regimento. Quando fores jogar, o modo de batalha dá-te as regras de cada fase.</p></div>'}
+    <div class="grupo atalhos"><button class="linha" data-a="sugestoes"><span><b>Listas sugeridas</b><small>Por fação e estilo, com base no Worlds e nos pontos novos</small></span>${ic('seta')}</button><button class="linha" data-a="colar-lista"><span><b>Colar uma lista</b><small>Abre aqui uma lista feita noutra app</small></span>${ic('seta')}</button></div>
     <div class="rodape"><span>General's Handbook 2026-27. Pontos verificados a ${esc(dataPt(ix.D.versao.pontos))}. Inclui os Armies of Renown.</span>
     <span>Dados: <a href="${WAHA}" rel="noreferrer" target="_blank">powered by Wahapedia</a>. Projeto pessoal, sem ligação à Games Workshop.</span></div></main>
     <div class="flut"><div><button class="b" data-a="abrir-dano">Calcular dano</button><button class="b f l" data-a="nova">${ic('mais')}Nova lista</button></div></div>`;
@@ -244,6 +247,14 @@ function matchup() {
   if (foco) app.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
 }
 function porAdv(id) { mu.adv = id; const o = lerJ('muster.mu', {}); escrever('muster.mu', { ...o, [atual.id]: id }); matchup(); }
+// ---------- listas sugeridas ----------
+function sugestoes(topo) {
+  const y = topo ? 0 : scrollY, f = sg.f && ix.f.has(sg.f) ? sg.f : null; document.title = `${f ? ix.f.get(f).n : 'Listas sugeridas'} · Muster`; app.style.setProperty('--f', f ? CORES[f] : '#3a3d47');
+  app.innerHTML = f && G.tem() ? G.facao(ix, f, sg.abertos) : G.inicio(ix); scrollTo(0, y);
+  if (!G.tem()) G.carregar().then(() => sg && sugestoes(true)).catch(() => { if (sg) app.querySelector('main').innerHTML = '<p>Não consegui abrir as listas sugeridas. Verifica a ligação e tenta outra vez.</p><button class="b f" data-a="sg-tentar">Tentar outra vez</button>'; });
+}
+const fColar = () => ({ t: 'Colar uma lista', c: `<p class="mut">Cola o texto da app oficial, do New Recruit, do Listbot ou de outra app.</p><textarea id="colar-l" class="proc" rows="10" aria-label="Texto da lista"></textarea><button class="b f" data-a="colar-abrir">Abrir lista</button>` });
+
 // ---------- battleplans ----------
 function planos(topo) {
   const y = topo ? 0 : scrollY, foco = document.activeElement?.dataset?.k, us = M.deLista(ix, atual), adv = advDe(lerJ('muster.mu', {})[atual.id] || null), a = adv?.us.length ? adv : null, ref = a ? pl.ref : '';
@@ -329,6 +340,14 @@ const A = {
     else if (c === 'n') { x.n = Math.min(tot, Math.max(1, (x.n ?? tot) + +n)); }
     else if (l === 'd' && c === 'dano') x.dano = Math.max(0, (x.dano || 0) + +n);
     else { const [a, z] = X.LIMITES[c]; x[c] = Math.min(z, Math.max(a, (x[c] || 0) + +n)); } }),
+  // listas sugeridas
+  sugestoes: () => ir('#sugestoes', { s: 1 }), 'sg-sair': () => recuar(), 'sg-volta': () => recuar('#sugestoes'), 'sg-tentar': () => sugestoes(true),
+  'sg-fac': b => { sg.y = scrollY; ir(`#sugestoes/${b.dataset.f}`, { s: 2 }); }, 'sg-ir': b => { const e = document.getElementById('es-' + b.dataset.e); scrollTo({ top: e.offsetTop - 12, behavior: 'smooth' }); },
+  'sg-usar': b => { const l = sanear(G.usar(ix, sg.f, +b.dataset.i)); l.id = R.novaLista(l.f).id; l.mod = Date.now(); listas.push(l); guardar(); ir('#' + l.id, { l: 1 }); aviso('Guardada nas tuas listas'); },
+  'colar-lista': () => abrir(fColar),
+  'colar-abrir': () => { const t = $('#colar-l').value; if (!t.trim()) return aviso('Cola primeiro o texto da lista.'); const r = importar(ix, t); if (!r) return aviso('Não encontrei unidades nesse texto.');
+    const l = sanear(r.L); l.id = R.novaLista(l.f).id; l.nome ||= ix.f.get(l.f).n; l.mod = Date.now(); listas.push(l); guardar(); fechar(); ir('#' + l.id, { l: 1 });
+    if (r.falhas.length) abrir(() => ({ t: 'Confirma estas linhas', c: `<div class="nota"><b>Não as consegui ler.</b><ul>${r.falhas.slice(0, 15).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><p class="mut">O resto da lista está pronto. Os pontos são os atuais, por isso o total pode ser outro.</p><button class="b f" data-a="fechar">Ver lista</button>` })); else aviso('Lista guardada'); },
   // battleplans
   analisar: () => abrir(fAnalisar), planos: () => ir(`#${atual.id}/planos`, { p: 1 }), 'pl-sair': () => recuar('#' + atual.id), 'pl-volta': () => recuar(`#${atual.id}/planos`),
   'pl-ver': b => { pl.y = scrollY; ir(`#${atual.id}/planos/${b.dataset.v}`, { p: 2 }); }, 'pl-ref': b => { pl.ref = b.dataset.v; planos(); }, 'pl-lado': b => { pl.lado = b.dataset.v; planos(); },
@@ -374,11 +393,11 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => { if ('reforco' in e.target.dataset) { const v = e.target.checked; mudar(() => { const x = achar(onde).e; if (v) x.r = 1; else delete x.r; }); }
   if (e.target.dataset.jgcarga) { const t = e.target; marca(j => J.acoes.carga(j, t.dataset.jgcarga, t.checked)); }
   if (e.target.dataset.dano) { const [l, k] = e.target.dataset.dano.split('.'), v = e.target.checked; contaD(C => { const x = C[l]; if (k === 'r') { delete x.n; delete x.q; } if (v) x[k] = l === 'd' && (k === 'acerto' || k === 'ferir') ? -1 : 1; else delete x[k]; }); } });
-document.addEventListener('toggle', e => { const d = e.target.dataset?.d; if (d && noDano) { dano.abertos = { ...dano.abertos, [d]: e.target.open }; escrever(CHAVE_D, dano); } else if (d && jogo) { jogo.abertos = { ...jogo.abertos, [d]: e.target.open }; escrever(CHAVE_B, batalhas); } }, true);
+document.addEventListener('toggle', e => { const d = e.target.dataset?.d; if (d && sg) sg.abertos[d] = e.target.open; else if (d && noDano) { dano.abertos = { ...dano.abertos, [d]: e.target.open }; escrever(CHAVE_D, dano); } else if (d && jogo) { jogo.abertos = { ...jogo.abertos, [d]: e.target.open }; escrever(CHAVE_B, batalhas); } }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'nome') e.target.blur(); });
 
 // ---------- rotas ----------
-const redesenhar = () => noDano ? calculadora() : pl ? planos() : mu ? matchup() : jogo ? batalha() : atual ? editor() : inicio();
+const redesenhar = () => noDano ? calculadora() : sg ? sugestoes() : pl ? planos() : mu ? matchup() : jogo ? batalha() : atual ? editor() : inicio();
 function rota() {
   if (folha.open) fechar(); pilha = []; AV.innerHTML = '';
   const h = location.hash.slice(1);
@@ -388,6 +407,8 @@ function rota() {
     if (!l) { inicio(); return aviso('Esse link não tem uma lista válida.'); }
     l.id = R.novaLista(l.f).id; l.mod = Date.now(); listas.push(l); guardar(); ir('#' + l.id, { l: 1 }); return aviso('Lista recebida e guardada aqui');
   }
+  if (h === 'sugestoes' || h.startsWith('sugestoes/')) { const v = sg; mu = pl = jogo = atual = null; noDano = false; sg = { f: h.split('/')[1] || null, abertos: {}, y: v?.y }; sugestoes(true); if (!sg.f && v?.f && v.y) scrollTo(0, v.y); return; }
+  sg = null;
   const [id, modo, arg] = h.split('/'), l = porId(id); anteriorL = null; jogo = null; atual = l || null; noDano = h === 'dano'; const mv = mu; if (!noDano) mu = null; const pv = pl; if (!noDano) pl = null;
   if (noDano) return calculadora();
   if (!l) return inicio();
