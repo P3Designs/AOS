@@ -10,5 +10,5 @@
 - Não pôr textos de regras em `docs/` nem no GitHub. Vão só em `regras-muster.json`, que se carrega à mão em cada dispositivo.
 - Publicação: https://p3designs.github.io/AOS/, conta P3Designs, repositório AOS, ramo main, pasta /docs. Confirmar a conta antes de publicar.
 - Ao publicar, subir o número de `CACHE` em `docs/sw.js`.
-- Ainda não incluídos: Armies of Renown.
+- Armies of Renown: restrições em `ferramentas/armies.py`, regras lidas das páginas. Os que são Legends ficam de fora (lista no topo do ficheiro).
 - Não há Node nesta máquina. Testes: `testes/correr.sh`.
