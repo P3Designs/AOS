@@ -26,3 +26,4 @@
 - A calculadora é geral: dano de uma unidade contra cada Save e Ward. O utilizador raramente tem a lista do adversário; o alvo concreto é opcional.
 - Testado: pôr as habilidades na avaliação das unidades não melhora a previsão das listas do Worlds (correlação 0,17 com e sem), por isso `ferramentas/meta/` não as usa.
 - Battle tactics: `docs/js/tacticas.js`. Os pesos vêm do texto das cartas e de 604 listas de torneio. O par sugerido coincide com o do jogador em 42% das listas (31% dizendo sempre o par mais comum), mas não ganha mais: não o apresentar como vantagem.
+- Conferência externa: o Sigdex (robots.txt permite) tem uma calculadora por save só com o perfil das armas. Em 19 de dezembro de 2026, 86 de 88 unidades davam os mesmos valores; as outras duas (Mega-Gargants) diferem porque o Sigdex soma perfis que são de escolha.
