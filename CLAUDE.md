@@ -1,6 +1,7 @@
 # Muster (app de Age of Sigmar)
 
-- Responder e escrever a interface em português europeu; termos do jogo em inglês.
+- Responder ao utilizador em português europeu. A interface da app é toda em inglês (pedido de 19 de dezembro de 2026).
+- Regras: mostrar só o texto oficial (de `regras-muster.json`), nunca resumos ou dicas nossas sobre o que uma regra faz. Sem o ficheiro carregado, mostrar nome e timing e pedir para o carregar. O texto próprio da app é só interface, contas e análise da lista.
 - Âmbito: só matched play competitivo, 2000 pts, General's Handbook 2026-27. Ignorar Spearhead, Legends e Path to Glory.
 - Plano do utilizador: listas primeiro; depois dano e match-ups, análise de battleplans e sugestões de jogadas.
 - Pontos, características, armas, keywords e habilidades vêm das páginas da Wahapedia (`dados/html`). O CSV exportado fica para trás (em dezembro de 2026 tinha os Seraphon e os pontos antigos); serve só de índice.
@@ -14,8 +15,8 @@
 - Não há Node nesta máquina. Testes: `testes/correr.sh`.
 - Calculadora de dano: `docs/js/dano.js` (probabilidades exatas). Equipamento misto e Battle Damaged em `ferramentas/equipamento.py`.
 - Match-ups: `docs/js/matchup.js`. Cruza duas listas só em dano, com as habilidades sempre ativas; lê listas coladas de outras apps. Se mudar o formato de `R.texto`, o teste de ida e volta em `testes/matchup.mjs` avisa.
-- Battleplans: `docs/js/planos.js`. Mapas em polegadas lidos das imagens da Wahapedia (o teste de simetria confirma-os); pesos e dicas são estimativas próprias, escritas por palavras nossas, sem textos da GW.
-- Sugestões de jogadas: `docs/js/jogadas.js`, separador Jogadas do modo de batalha. O jogador marca distâncias, objetivos e dano; as dicas das battle tactics são palavras nossas, não textos da GW.
+- Battleplans: `docs/js/planos.js`. Mapas em polegadas lidos das imagens da Wahapedia (o teste de simetria confirma-os); os pesos são estimativas próprias.
+- Sugestões de jogadas: `docs/js/jogadas.js`, separador Jogadas do modo de batalha. O jogador marca distâncias, objetivos e dano.
 - Listas sugeridas: `ferramentas/meta/` (modelo, gerador, ajustes de regras) escreve `docs/sugestoes.json`. Fonte: The Generals Hub, que o permite no robots.txt. **Não usar listhammer.info**: o robots.txt exclui o Claude e proíbe recolha em /players/, /events/ e /list/.
 - A nota das listas tem sinal fraco (correlação 0,16 com as vitórias em listas não vistas do Worlds). Não a apresentar como certeza. Ao mudar o modelo, repetir esse teste.
 - Quando sair uma atualização de pontos ou regras: pôr os pontos antigos como referência em `modelo.mjs` (`ANTES`) e rever `ajustes.mjs`.
