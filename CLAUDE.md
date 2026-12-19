@@ -20,3 +20,5 @@
 - A nota das listas tem sinal fraco (correlação 0,16 com as vitórias em listas não vistas do Worlds). Não a apresentar como certeza. Ao mudar o modelo, repetir esse teste.
 - Quando sair uma atualização de pontos ou regras: pôr os pontos antigos como referência em `modelo.mjs` (`ANTES`) e rever `ajustes.mjs`.
 - Em Khorne, para o utilizador: monster mash é The Baleful Lords, mista é Bloodthirster com Bloodletters e mortais num exército normal, hero hammer é Gorechosen Champions. Listas de extremos rendem mais em torneios de equipas.
+- Partidas: `docs/js/historico.js`, guardadas em `muster.historico`. No Placar, as rondas têm só pontos de objetivos e as battle tactics (5 pontos cada) somam-se à parte. Não mudar a forma de um registo `v: 1` sem tratar dos antigos em `sanear`.
+- O utilizador pediu para deixar de lado, por agora, a ideia de pôr as habilidades das unidades a contar nas contas.
