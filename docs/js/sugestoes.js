@@ -5,6 +5,8 @@ import { esc, ic, bIc, CORES } from './ui.js';
 let S = null;
 export async function carregar() { if (S) return S; const r = await fetch('sugestoes.json'); if (!r.ok) throw Error(r.status); return S = await r.json(); }
 export const tem = () => !!S;
+/** Que battle tactics se levam em torneio, no geral e nesta fação. */
+export const uso = f => S?.cartas && { geral: S.cartas.geral, fac: S.cartas.fac[f]?.c || null, n: S.cartas.fac[f]?.n || 0 };
 export const lista = (f, i) => S?.fac[f]?.[i];
 const ESTILO = { monstros: ['Monster mash', 'Poucas peças, grandes e fortes'], herois: ['Hero hammer', 'Muitos heróis a trabalhar em conjunto'], mista: ['Mista', 'Um pouco de tudo'], infantaria: ['Infantaria', 'Muitos corpos para ocupar a mesa'], cavalaria: ['Cavalaria', 'Rápida e com bons charges'], tiro: ['Tiro e artilharia', 'Dano à distância'] };
 const CONF = [['Aposta', 'Quase ninguém a jogou. É a minha leitura dos números.'], ['Com sinais', 'Já apareceu em torneios, mas poucas vezes.'], ['Comprovada', 'Estilo jogado por várias pessoas em torneios.']];
