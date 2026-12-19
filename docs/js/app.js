@@ -4,6 +4,7 @@ import * as B from './batalha.js';
 import * as X from './dano.js';
 import * as M from './matchup.js';
 import * as P from './planos.js';
+import * as J from './jogadas.js';
 import { esc, ic, bIc, CORES, habilidade, warscroll, avisoTextos, formatar, caracteristicas, armas, ligaUnidade, WAHA } from './ui.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), folha = $('#folha'), AV = $('#aviso');
@@ -206,12 +207,14 @@ const ficheiro = fn => { const i = Object.assign(document.createElement('input')
 function batalha(topo) {
   app.style.setProperty('--f', CORES[atual.f]); document.title = `Batalha: ${atual.nome || 'Lista'} · Muster`;
   const fx = app.querySelector('.fases')?.scrollLeft, y = scrollY, foco = document.activeElement?.closest?.('button'), sel = foco && app.contains(foco) ? Object.entries(foco.dataset).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`).join('') : '';
-  app.innerHTML = B.ecra(ix, atual, jogo);
+  app.innerHTML = B.ecra(ix, atual, jogo, jogo.vista === 'jogadas' ? J.vista(ix, atual, jogo, advJ()) : '');
   const n = app.querySelector('.fases'), c = n?.querySelector('[aria-current]'); if (n) { n.scrollLeft = fx || 0; const a = c.offsetLeft - n.offsetLeft; if (a < n.scrollLeft + 16 || a + c.offsetWidth > n.scrollLeft + n.clientWidth - 16) n.scrollLeft = a - n.clientWidth / 2 + c.offsetWidth / 2; }
   if (topo) { const t = app.querySelector('.faixa').offsetHeight; scrollTo(0, Math.min(y, t)); } else scrollTo(0, y);
   if (sel) try { app.querySelector(sel)?.focus({ preventScroll: true }); } catch { /* sem foco */ }
 }
 function jogada(fn, topo) { fn(jogo); escrever(CHAVE_B, batalhas); batalha(topo); }
+const advJ = () => advDe(lerJ('muster.mu', {})[atual.id] || null);
+function marca(fn) { jogada(fn); folhaRender(); }
 let procuraQ = '';
 const fProcurar = () => ({ t: 'Procurar regra', fil: `<input class="proc" id="qr" type="search" value="${esc(procuraQ)}" placeholder="Nome, keyword ou palavra da regra" aria-label="Procurar regra" autocomplete="off" data-1p-ignore data-lpignore="true">`, c: `<div id="achadas">${B.procurar(ix, atual, jogo, procuraQ)}</div>` });
 const fPlano = () => ({ t: 'Battleplan', c: avisoTextos() + ix.D.planos.map(([n, h], i) => opcao(jogo.plano === n, 'por-plano', `data-v="${esc(n)}"`, n, `Tabela ${i < 6 ? 1 : 2}, resultado ${i % 6 + 1}`, 0, jogo.plano === n ? h : [], WAHA + 'the-rules/general-s-handbook-2026-27/')).join('') });
@@ -351,7 +354,9 @@ const A = {
   conta: b => jogada(j => { const { k, i, n } = b.dataset; if (k === 'dados') j.dados = Math.max(0, j.dados + +n); else j[k][i] = Math.min(k === 'furia' ? 7 : 99, Math.max(0, j[k][i] + +n)); }),
   tatica: b => jogada(j => { const { c, i } = b.dataset, f = j.tact[c] || 0; j.tact[c] = +i < f ? +i : +i + 1; }),
   'fase-feita': b => jogada(j => { const v = b.dataset.v, g = j.gp || []; j.gp = g.includes(v) ? g.filter(x => x !== v) : [...g, v]; }),
-  'escolher-plano': () => abrir(fPlano), 'por-plano': b => { fechar(); jogada(j => { j.plano = b.dataset.v; }); },
+  'jg-obj': b => marca(j => J.acoes.obj(j, b.dataset.i)), 'jg-dist': b => abrir(() => J.folhaDist(ix, atual, jogo, advJ(), b.dataset.c)), 'jg-por': b => marca(j => J.acoes.dist(j, b.dataset.c, b.dataset.e, +b.dataset.d)),
+  'jg-feito': b => marca(j => J.acoes.feito(j, b.dataset.c)), 'jg-entrou': b => { marca(j => J.acoes.entrou(j, b.dataset.c, b.dataset.e)); aviso('Marcado para a fase de combate'); }, 'jg-refazer': () => marca(j => J.acoes.refazer(j)), 'jg-dano': b => marca(j => J.acoes.dano(j, b.dataset.c, +b.dataset.n)),
+  'escolher-plano': () => abrir(fPlano), 'por-plano': b => { fechar(); jogada(j => { if (j.plano !== b.dataset.v) j.obj = {}; j.plano = b.dataset.v; }); },
   'ver-unidade': b => abrir(fVer(b.dataset.u)), 'ver-mani': b => abrir(fMani(b.dataset.m)), 'procurar-regra': () => { procuraQ = ''; abrir(fProcurar); folha.querySelector('#qr').focus(); },
   recomecar: () => { const v = structuredClone(jogo); batalhas[atual.id] = jogo = B.nova(atual); jogada(() => {}, true); A['repor-batalha'] = () => { batalhas[atual.id] = jogo = v; jogada(() => {}); aviso('Batalha reposta'); }; aviso('Batalha recomeçada', 'repor-batalha'); },
   'nova-versao': () => { esperando?.postMessage('mudar'); },
@@ -367,6 +372,7 @@ document.addEventListener('input', e => {
   if (t.id === 'nome') { atual.nome = t.value; atual.mod = Date.now(); guardar(); document.title = `${atual.nome || 'Lista sem nome'} · Muster`; }
 });
 document.addEventListener('change', e => { if ('reforco' in e.target.dataset) { const v = e.target.checked; mudar(() => { const x = achar(onde).e; if (v) x.r = 1; else delete x.r; }); }
+  if (e.target.dataset.jgcarga) { const t = e.target; marca(j => J.acoes.carga(j, t.dataset.jgcarga, t.checked)); }
   if (e.target.dataset.dano) { const [l, k] = e.target.dataset.dano.split('.'), v = e.target.checked; contaD(C => { const x = C[l]; if (k === 'r') { delete x.n; delete x.q; } if (v) x[k] = l === 'd' && (k === 'acerto' || k === 'ferir') ? -1 : 1; else delete x[k]; }); } });
 document.addEventListener('toggle', e => { const d = e.target.dataset?.d; if (d && noDano) { dano.abertos = { ...dano.abertos, [d]: e.target.open }; escrever(CHAVE_D, dano); } else if (d && jogo) { jogo.abertos = { ...jogo.abertos, [d]: e.target.open }; escrever(CHAVE_B, batalhas); } }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'nome') e.target.blur(); });

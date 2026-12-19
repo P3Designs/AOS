@@ -156,16 +156,16 @@ function vistaPlacar(ix, L, B) {
   <button class="b p" data-a="recomecar">Recomeçar a batalha</button></main>`;
 }
 
-export function ecra(ix, L, B) {
+export function ecra(ix, L, B, jogadas = '') {
   const f = FASES[B.fase], fim = B.fase === 8 && B.metade === 1 && B.ronda === 5, prep = B.fase === 0;
   const prox = { ...B, pc: [...B.pc] }; seguinte(prox); const np = FASES[prox.fase][1];
   const rot = f[0] === 'fim' ? (B.metade ? `Ronda ${B.ronda + 1}` : prox.meu ? 'O meu turno' : 'Turno do adversário') : np;
   return `<div class="jogo"><header class="faixa"><div class="col"><div class="topo">${bIc('volta', 'Sair do modo de batalha', 'sair-batalha')}<h1>${esc(L.nome || 'Lista sem nome')}</h1>${bIc('lupa', 'Procurar regra', 'procurar-regra')}</div>
     <div class="ronda"><b>${prep ? 'Preparação' : `Ronda ${B.ronda}`}</b>${B.fase > 1 ? `<div class="duplo" role="group" aria-label="De quem é o turno"><button data-a="lado" data-p="1" aria-pressed="${B.meu}">Meu turno</button><button data-a="lado" data-p="" aria-pressed="${!B.meu}">Adversário</button></div>` : ''}</div></div></header>
-    <div class="cola"><div class="abas col" role="tablist">${[['fases', 'Fases'], ['unidades', 'Unidades'], ['placar', 'Placar']].map(([k, n]) => `<button role="tab" data-a="vista" data-p="${k}" aria-selected="${B.vista === k}">${n}</button>`).join('')}</div>
-    ${B.vista === 'fases' ? `<nav class="fases" aria-label="Fases">${FASES.map(([k, n], i) => `<button data-a="fase" data-i="${i}" style="--p:var(--${COR[k] || k})"${i === B.fase ? ' aria-current="step"' : ''}>${n}</button>`).join('')}</nav>` : ''}</div>
-    ${B.vista === 'unidades' ? vistaUnidades(ix, L, B) : B.vista === 'placar' ? vistaPlacar(ix, L, B) : vistaFases(ix, L, B)}
-    ${B.vista === 'fases' ? `<div class="base"><div><button class="b" data-a="anterior" aria-label="Fase anterior"${prep ? ' disabled' : ''}>${ic('volta')}</button><button class="b f l" data-a="seguinte"${fim ? ' disabled' : ''}>${fim ? 'Fim da batalha' : `Seguinte: ${rot}`}</button></div></div>` : ''}</div>`;
+    <div class="cola"><div class="abas col" role="tablist">${[['fases', 'Fases'], ['jogadas', 'Jogadas'], ['unidades', 'Unidades'], ['placar', 'Placar']].map(([k, n]) => `<button role="tab" data-a="vista" data-p="${k}" aria-selected="${B.vista === k}">${n}</button>`).join('')}</div>
+    ${['fases', 'jogadas'].includes(B.vista) ? `<nav class="fases" aria-label="Fases">${FASES.map(([k, n], i) => `<button data-a="fase" data-i="${i}" style="--p:var(--${COR[k] || k})"${i === B.fase ? ' aria-current="step"' : ''}>${n}</button>`).join('')}</nav>` : ''}</div>
+    ${B.vista === 'jogadas' ? jogadas : B.vista === 'unidades' ? vistaUnidades(ix, L, B) : B.vista === 'placar' ? vistaPlacar(ix, L, B) : vistaFases(ix, L, B)}
+    ${['fases', 'jogadas'].includes(B.vista) ? `<div class="base"><div><button class="b" data-a="anterior" aria-label="Fase anterior"${prep ? ' disabled' : ''}>${ic('volta')}</button><button class="b f l" data-a="seguinte"${fim ? ' disabled' : ''}>${fim ? 'Fim da batalha' : `Seguinte: ${rot}`}</button></div></div>` : ''}</div>`;
 }
 
 export function procurar(ix, L, B, q) {
