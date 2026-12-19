@@ -177,3 +177,4 @@ textarea.proc { background: var(--card); padding: 12px 14px; font: inherit; colo
 .saves + .sub { margin-top: 16px; } .saves th small { display: block; font-weight: 400; color: var(--mut); }
 .grelha.saves td { min-width: 40px; }
 .sec .sub { margin: 14px 2px 0; } .sec .sub + .acoes { margin-top: 10px; } .sec .acoes + .sub { margin-top: 14px; } .sec .acoes + .grelha { margin-top: 10px; }
+.oficial { padding: 0 14px 14px; font-size: .92rem; color: var(--mut); } .oficial p, .oficial ul { margin: 0 0 6px; } .oficial ul { padding-left: 18px; } .oficial b { color: inherit; font-weight: 650; } .troca-hab + .troca-hab { border-top: 1px solid var(--line); } .troca-hab .troca { padding-bottom: 8px; } .cruz .oficial { padding: 6px 0 0; }
