@@ -1,21 +1,17 @@
 import * as R from './regras.js';
+import * as T from './textos.js';
+import * as B from './batalha.js';
+import { esc, ic, bIc, CORES, habilidade, warscroll, avisoTextos, formatar, caracteristicas, armas, ligaUnidade, WAHA } from './ui.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), folha = $('#folha'), AV = $('#aviso');
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const CHAVE = 'muster.listas';
-const CORES = ['--s1', '--s2', '--s3', '--s4', '--s5'];
-const ALIANCAS = ['Order', 'Chaos', 'Death', 'Destruction'];
-let ix, listas = [], atual = null, anterior = null, sel = null;   // sel: o que está aberto na folha
+const CHAVE = 'muster.listas', CHAVE_B = 'muster.batalhas', ALIANCAS = ['Order', 'Chaos', 'Death', 'Destruction'];
+let ix, listas = [], batalhas = {}, atual = null, jogo = null, anteriorL = null;
 
 // ---------- guardar ----------
-function ler() {
-  try { const x = JSON.parse(localStorage.getItem(CHAVE)); return Array.isArray(x) ? x.map(sanear).filter(Boolean) : []; }
-  catch { return []; }
-}
-function guardar() {
-  try { localStorage.setItem(CHAVE, JSON.stringify(listas)); }
-  catch { aviso('Não consegui guardar. O armazenamento do browser está cheio ou bloqueado.'); }
-}
+const lerJ = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
+function escrever(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { aviso('Não consegui guardar. O armazenamento do browser está cheio ou bloqueado.'); } }
+const guardar = () => escrever(CHAVE, listas);
+const ler = () => { const x = lerJ(CHAVE, []); return Array.isArray(x) ? x.map(sanear).filter(Boolean) : []; };
 /** Aceita só a forma esperada: as listas também chegam por link ou ficheiro. */
 function sanear(l) {
   if (!l || typeof l !== 'object' || !ix.f.has(l.f)) return null;
@@ -26,298 +22,295 @@ function sanear(l) {
   const regs = (Array.isArray(l.regs) ? l.regs : []).slice(0, 20).map(g => ({ h: ent(g?.h), us: ents(g?.us) })).filter(g => g.h);
   const n = R.novaLista(l.f, [1000, 2000].includes(l.limite) ? l.limite : 2000);
   return { ...n, id: t(l.id)?.replace(/\W/g, '') || n.id, nome: t(l.nome) || '', form: t(l.form), mag: t(l.mag), ora: t(l.ora), man: t(l.man), terr: t(l.terr), ror: t(l.ror),
-    cartas: (Array.isArray(l.cartas) ? l.cartas : []).filter(c => ix.D.cartas.includes(c)), regs, aux: ents(l.aux),
+    fases: (Array.isArray(l.fases) ? l.fases : []).filter(x => ix.f.get(l.f).fases?.includes(x)),
+    cartas: (Array.isArray(l.cartas) ? l.cartas : []).filter(c => ix.D.cartas.some(x => x[0] === c)), regs, aux: ents(l.aux),
     geral: Number.isInteger(l.geral) && l.geral >= 0 && l.geral < Math.max(1, regs.length) ? l.geral : 0, mod: +l.mod || Date.now() };
 }
-function mudar(fn, anular) {
-  anterior = JSON.stringify(atual); fn(atual); atual.mod = Date.now(); guardar(); editor();
-  if (anular) aviso(anular, 'anular');
+function mudar(fn, txt) {
+  anteriorL = JSON.stringify(atual); fn(atual); atual.mod = Date.now(); guardar(); editor(); folhaRender();
+  if (txt) aviso(txt, 'anular');
 }
 
-// ---------- avisos ----------
+// ---------- avisos e folhas ----------
 let rel;
-function aviso(txt, acao) {
-  const sitio = folha.open ? folha : document.body; sitio.append(AV);
-  AV.innerHTML = `<div><span>${esc(txt)}</span>${acao ? `<button data-a="${acao}">Anular</button>` : ''}</div>`;
-  clearTimeout(rel); rel = setTimeout(() => { AV.innerHTML = ''; }, acao ? 6000 : 2500);
+function aviso(txt, acao, rot = 'Anular') {
+  (folha.open ? folha : document.body).append(AV);
+  AV.innerHTML = `<div><span>${esc(txt)}</span>${acao ? `<button data-a="${acao}">${rot}</button>` : ''}</div>`;
+  clearTimeout(rel); if (acao !== 'nova-versao') rel = setTimeout(() => { AV.innerHTML = ''; }, acao ? 5000 : 2400);
 }
+let pilha = [];
+/** Cada folha é uma função que devolve {t, d, fil, c}. Assim pode voltar atrás e redesenhar-se. */
+function abrir(fn) { if (pilha.length) pilha.at(-1).y = folha.querySelector('.fc')?.scrollTop; pilha.push({ fn }); folhaRender(true); if (!folha.open) folha.showModal(); if (AV.innerHTML) folha.append(AV); }
+function voltarFolha() { pilha.pop(); if (!pilha.length) folha.close(); else { folhaRender(true); const c = folha.querySelector('.fc'); if (c) c.scrollTop = pilha.at(-1).y || 0; } }
+function folhaRender(nova) {
+  if (!pilha.length) return;
+  const x = pilha.at(-1).fn(); if (!x) return voltarFolha();
+  const y = nova ? 0 : folha.querySelector('.fc')?.scrollTop || 0, foco = !nova && document.activeElement?.dataset?.k;
+  folha.style.setProperty('--f', x.cor || app.style.getPropertyValue('--f') || '');
+  folha.innerHTML = `<div class="ft${pilha.length > 1 ? ' tr' : ''}">${pilha.length > 1 ? bIc('volta', 'Voltar', 'voltar-folha') : ''}<h2 id="folha-titulo">${esc(x.t)}</h2>${x.d || ''}${bIc('fechar', 'Fechar', 'fechar')}</div>${x.fil ? `<div class="fil">${x.fil}</div>` : ''}<div class="fc">${x.c}</div>`;
+  folha.querySelector('.fc').scrollTop = y; if (AV.innerHTML) folha.append(AV);
+  if (foco) folha.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
+}
+const fechar = () => folha.close();
+folha.addEventListener('close', () => { if (!folha.open) { pilha = []; document.body.append(AV); folha.innerHTML = ''; } });
+folha.addEventListener('cancel', e => { if (pilha.length > 1) { e.preventDefault(); voltarFolha(); } });
+folha.addEventListener('click', e => { if (e.target === folha) fechar(); });
 
 // ---------- início ----------
-function inicio() {
-  atual = null; document.title = 'Muster: listas de Age of Sigmar';
-  const l = [...listas].sort((a, b) => b.mod - a.mod);
-  app.innerHTML = `<main class="inicio">
-    <header><h1>Muster</h1><button class="b forte" data-a="nova">Nova lista</button></header>
-    ${l.length ? `<ul class="listas">${l.map(x => {
-      const r = R.resumo(ix, x), e = R.validar(ix, x).filter(m => m.t === 'erro').length;
-      return `<li><button data-a="abrir" data-id="${esc(x.id)}"><b>${esc(x.nome || 'Lista sem nome')}</b><b class="num">${r.total} / ${x.limite}</b>
-        <span class="suave">${esc(ix.f.get(x.f).n)}</span><span class="${e ? 'mau' : 'suave'}">${e ? (e === 1 ? '1 erro' : e + ' erros') : 'Legal'}</span></button></li>`;
-    }).join('')}</ul>` : `<p class="vazio">Ainda não tens listas. Escolhe a fação e a app vai mostrando só as unidades que cabem em cada regimento.</p>`}
-    <div class="rodape">
-      <div class="linha-b"><button class="ligacao" data-a="backup">Guardar cópia de todas</button><button class="ligacao" data-a="importar">Abrir uma cópia</button></div>
-      <span>As listas ficam guardadas só neste dispositivo. Para as passar a outro, abre a lista e usa Partilhar.</span>
-      <span>Matched play, General's Handbook 2026-27. Pontos verificados a ${esc(dataPt(ix.D.versao.pontos))}. Armies of Renown ainda não incluídos.</span>
-      <span>Dados: <a href="https://wahapedia.ru/aos4/" rel="noreferrer" target="_blank">powered by Wahapedia</a>. Projeto pessoal, sem ligação à Games Workshop.</span>
-    </div></main>`;
-}
 const dataPt = s => { const d = new Date(s + 'T12:00'); return isNaN(d) ? s : d.toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' }); };
+const nErros = l => R.validar(ix, l).filter(m => m.t === 'erro').length, plErros = n => n === 1 ? '1 erro' : `${n} erros`;
+function inicio() {
+  atual = jogo = null; document.title = 'Muster: listas de Age of Sigmar'; app.style.setProperty('--f', '#b23a17');
+  app.innerHTML = `<main class="col inicio"><header><h1 class="marca">Muster</h1>${bIc('menu', 'Opções', 'opcoes')}</header>
+    ${listas.length ? `<ul class="listas">${[...listas].sort((a, b) => b.mod - a.mod).map(x => {
+      const r = R.resumo(ix, x), e = nErros(x), b = batalhas[x.id];
+      return `<li class="cartao" style="--f:${CORES[x.f]}"><button data-a="abrir" data-id="${esc(x.id)}"><h2>${esc(x.nome || 'Lista sem nome')}</h2><p>${esc(ix.f.get(x.f).n)}</p><div class="barra"><i style="width:${Math.min(100, r.total / x.limite * 100)}%"></i></div></button>
+        <div class="pe"><span><b class="n">${r.total}</b> de ${x.limite}. ${e ? plErros(e) : 'Lista legal'}</span><button class="jogar" data-a="jogar" data-id="${esc(x.id)}">${ic('espadas')}${b ? `Ronda ${b.ronda}` : 'Jogar'}</button></div></li>`;
+    }).join('')}</ul>` : '<div class="vazio"><h2>Cria a tua primeira lista</h2><p>Escolhe a fação e a app mostra só as unidades que cabem em cada regimento. Quando fores jogar, o modo de batalha dá-te as regras de cada fase.</p></div>'}
+    <div class="rodape"><span>General's Handbook 2026-27. Pontos verificados a ${esc(dataPt(ix.D.versao.pontos))}. Armies of Renown ainda não incluídos.</span>
+    <span>Dados: <a href="${WAHA}" rel="noreferrer" target="_blank">powered by Wahapedia</a>. Projeto pessoal, sem ligação à Games Workshop.</span></div></main>
+    <div class="flut"><div><button class="b f l" data-a="nova">${ic('mais')}Nova lista</button></div></div>`;
+}
 
 // ---------- editor ----------
-const opcoes = (l, v, vazio) => `<option value="">${vazio}</option>` + l.map(x => `<option value="${esc(x[0])}"${x[0] === v ? ' selected' : ''}>${esc(x[0])}${x[1] ? ` (${x[1]} pts)` : ''}</option>`).join('')
-  + (v && !l.some(x => x[0] === v) ? `<option selected value="${esc(v)}">${esc(v)} (já não existe)</option>` : '');
-
-function linhaUnidade(e, reg, j, maus, chefe) {
-  const u = ix.u.get(e.u), onde = `${reg}:${j ?? 'h'}`;
-  if (!u) return `<button class="uni mau" data-a="detalhe" data-o="${onde}"><span class="nome">Unidade que já não existe</span></button>`;
-  const n = u.t * (e.r ? 2 : 1), det = [n > 1 ? `${n} miniaturas${e.r ? ', reforçada' : ''}` : '', ...(e.m || []).map(m => m[1])].filter(Boolean);
-  return `<button class="uni${chefe ? ' chefe' : ''}${maus.has(onde) ? ' mau' : ''}" data-a="detalhe" data-o="${onde}"><span class="nome">${esc(u.n)}</span><span class="num">${u.c || u.so ? R.custoUnidade(ix, e) : '?'}</span>${det.length ? `<small>${esc(det.join(' · '))}</small>` : ''}</button>`;
+const SLOTS = {
+  form: { n: 'Battle formation', l: F => F.form }, mag: { n: 'Spell lore', l: F => F.mag, k: 'WIZARD' }, ora: { n: 'Prayer lore', l: F => F.ora, k: 'PRIEST' },
+  man: { n: 'Manifestation lore', l: F => R.manifestacoes(ix, F.id), k: 'WIZARD|PRIEST' }, terr: { n: 'Terreno de fação', l: F => F.terr },
+};
+const tem = (L, k) => R.entradas(L).some(x => { const s = ix.u.get(x.e.u)?.ks; return s && k.split('|').some(y => s.has(y)); });
+function slot(L, F, c) {
+  const s = SLOTS[c], l = s.l(F), v = L[c]; if (!l.length) return '';
+  const p = l.find(x => x[0] === v)?.[1];
+  return `<button class="linha${v ? '' : ' por'}" data-a="slot" data-c="${c}" data-k="s${c}"><span><small>${s.n}</small><b>${esc(v || 'Escolher')}</b></span>${p ? `<span class="n">${p}</span>` : ''}${ic('seta')}</button>`;
 }
+function linhaU(e, reg, j, maus, chefe) {
+  const u = ix.u.get(e.u), o = `${reg}:${j ?? 'h'}`, mau = maus.has(o) ? ' erro' : '';
+  if (!u) return `<button class="linha erro" data-a="unidade" data-o="${o}"><span><b>Unidade que já não existe</b></span></button>`;
+  const n = u.t * (e.r ? 2 : 1), d = [n > 1 ? `${n} miniaturas${e.r ? ', reforçada' : ''}` : '', ...(e.m || []).map(m => m[1])].filter(Boolean);
+  return `<button class="linha${chefe ? ' chefe' : ''}${mau}" data-a="unidade" data-o="${o}" data-k="u${o}"><span><b>${esc(u.n)}</b>${d.length ? `<small>${esc(d.join(', '))}</small>` : ''}</span><span class="n">${R.custoUnidade(ix, e)}</span>${ic('seta')}</button>`;
+}
+const sec = (t, x, c) => `<section class="sec"><header><h2>${t}</h2>${x ? `<span>${x}</span>` : ''}</header>${c}</section>`;
 
 function editor() {
-  const L = atual, F = ix.f.get(L.f), r = R.resumo(ix, L), ms = R.validar(ix, L), erros = ms.filter(m => m.t === 'erro');
-  document.title = `${L.nome || 'Lista sem nome'} · Muster`;
-  const maus = new Set(erros.filter(m => m.onde && (m.onde.e || m.onde.j !== undefined)).map(m => `${m.onde.reg}:${m.onde.heroi ? 'h' : m.onde.j}`));
-  const seg = [...r.regs.map((p, i) => [p, CORES[i % 5]]), [r.aux + r.taxa + r.ror + r.melhorias + r.extra, '--s6']];
-  const foco = document.activeElement?.closest?.('[data-k]')?.dataset.k, lado = $('.lado')?.scrollTop || 0;
-  const W = R.entradas(L).some(x => ix.u.get(x.e.u)?.ks.has('WIZARD')), P = R.entradas(L).some(x => ix.u.get(x.e.u)?.ks.has('PRIEST'));
-  const rr = L.ror && ix.ror.get(L.ror);
-  app.innerHTML = `<header class="topo"><div>
-    <div class="l1"><button class="b ico" data-a="inicio" data-k="volta" aria-label="Voltar às listas">←</button>
-      <input id="nome" data-k="nome" value="${esc(L.nome)}" placeholder="Nome da lista" aria-label="Nome da lista" maxlength="80">
-      <button class="b" data-a="partilhar" data-k="part">Partilhar</button><button class="b ico" data-a="menu" data-k="menu" aria-label="Mais opções">⋯</button></div>
-    <div class="conta"><span><strong class="${r.resto < 0 ? 'passa' : ''}">${r.total}</strong> / ${L.limite} pts</span>
-      <span class="num">${r.resto < 0 ? `${-r.resto} a mais` : `${r.resto} livres`}</span><span class="num">${r.drops} ${r.drops === 1 ? 'drop' : 'drops'}</span>
-      <button class="estado ${erros.length ? 'mau' : 'bom'}" data-a="ver-estado">${erros.length ? (erros.length === 1 ? '1 erro' : erros.length + ' erros') : 'Lista legal'}</button></div>
-    <div class="barra${r.resto < 0 ? ' passa' : ''}" aria-hidden="true">${seg.map(([p, c]) => `<i style="--c:var(${c});width:${p / Math.max(L.limite, r.total) * 100}%"></i>`).join('')}</div>
-  </div></header>
-  <div class="corpo"><main>
-    <section class="sec"><h2>Regimentos</h2>
-      ${L.regs.map((g, i) => `<article class="reg" style="--c:var(${CORES[i % 5]})"><header><h3>${L.geral === i ? 'Regimento do general' : 'Regimento ' + (i + 1)}</h3>
-        ${L.geral === i ? '' : `<button class="b" data-a="general" data-i="${i}" data-k="g${i}">Tornar general</button>`}<span class="num">${r.regs[i]} pts</span></header>
-        ${linhaUnidade(g.h, i, undefined, maus, true)}${g.us.map((e, j) => linhaUnidade(e, i, j, maus)).join('')}
-        ${(() => { const o = R.ocupados(ix, g), mx = R.maxUnidades(L, i), ha = (ix.u.get(g.h.u)?.o || []).length;
-          return ha ? `<button class="mais" data-a="juntar" data-i="${i}" data-k="j${i}">Juntar unidade (${o} de ${mx})</button>` : '<button class="mais" disabled>Este herói não leva unidades</button>'; })()}
-      </article>`).join('')}
-      <button class="b${L.regs.length ? '' : ' forte'}" data-a="novo-reg" data-k="nr"${L.regs.length >= 5 ? ' disabled' : ''}>${L.regs.length >= 5 ? 'Já tens 5 regimentos' : L.regs.length ? 'Novo regimento' : 'Escolher o primeiro herói'}</button>
-    </section>
-    <section class="sec"><h2>Unidades auxiliares</h2>
-      ${L.aux.length ? `<article class="reg" style="--c:var(--s6)"><header><h3>Auxiliares</h3><span class="num">${r.aux} pts${r.taxa ? ` + ${r.taxa} de sobretaxa` : ''}</span></header>${L.aux.map((e, j) => linhaUnidade(e, -1, j, maus)).join('')}</article>` : ''}
-      <button class="b" data-a="juntar" data-i="-1" data-k="j-1">Juntar auxiliar${L.aux.length ? ` (+${20 * L.aux.length} pts)` : ''}</button>
-    </section>
-    <section class="sec"><h2>Escolhas do exército</h2><div class="duas">
-      ${sel_('form', 'Battle formation', opcoes(F.form, L.form, 'Por escolher'))}
-      ${F.mag.length && (W || L.mag) ? sel_('mag', 'Spell lore', opcoes(F.mag, L.mag, 'Nenhuma')) : ''}
-      ${F.ora.length && (P || L.ora) ? sel_('ora', 'Prayer lore', opcoes(F.ora, L.ora, 'Nenhuma')) : ''}
-      ${W || P || L.man ? sel_('man', 'Manifestation lore', opcoes(R.manifestacoes(ix, L.f), L.man, 'Nenhuma')) : ''}
-      ${F.terr.length ? sel_('terr', 'Terreno de fação', opcoes(F.terr, L.terr, 'Nenhum')) : ''}
-      ${sel_('ror', 'Regiment of Renown', '<option value="">Nenhum</option>' + ix.D.ror.filter(x => x.f.includes(L.f) || x.id === L.ror).map(x => `<option value="${x.id}"${x.id === L.ror ? ' selected' : ''}>${esc(x.n)} (${x.c} pts)</option>`).join(''))}
-      </div>${rr ? `<p class="suave">${esc(rr.n)} leva: ${esc(rr.comp.map(c => (c[1] > 1 ? c[1] + ' ' : '') + c[0]).join(', '))}. <a target="_blank" rel="noreferrer" href="https://wahapedia.ru/aos4/factions/${esc(rr.lk)}">Ver regras</a></p>` : ''}
-      <fieldset><legend>Cartas de battle tactics (${L.cartas.length} de 2)</legend><div class="fichas">${ix.D.cartas.map(c => `<button data-a="carta" data-c="${esc(c)}" data-k="c${esc(c)}" aria-pressed="${L.cartas.includes(c)}">${esc(c)}</button>`).join('')}</div></fieldset>
-    </section></main>
-    <aside class="lado" id="estado" tabindex="-1"><section class="sec"><h2>Estado da lista</h2>
-      ${erros.length ? '' : '<p class="certo">Cumpre as regras de composição.</p>'}
-      ${ms.length ? `<ul class="msgs">${[...erros, ...ms.filter(m => m.t !== 'erro')].map(m => `<li class="${m.t}"><b>${m.t === 'erro' ? 'Erro:' : 'Atenção:'}</b> ${esc(m.msg)}</li>`).join('')}</ul>` : ''}
-      <dl><dt>Regimentos</dt><dd class="num">${r.regs.reduce((a, b) => a + b, 0)}</dd>
-        ${r.aux ? `<dt>Auxiliares</dt><dd class="num">${r.aux}</dd>` : ''}${r.taxa ? `<dt>Sobretaxa de auxiliares</dt><dd class="num">${r.taxa}</dd>` : ''}
-        ${r.ror ? `<dt>Regiment of Renown</dt><dd class="num">${r.ror}</dd>` : ''}${r.melhorias ? `<dt>Melhorias</dt><dd class="num">${r.melhorias}</dd>` : ''}${r.extra ? `<dt>Formação, lores e terreno</dt><dd class="num">${r.extra}</dd>` : ''}
-        <dt>Drops</dt><dd class="num">${r.drops}</dd></dl>
-      ${r.pcExtra && !erros.length ? '<p class="suave">Com 50 pts ou mais por gastar, ganhas 1 command point extra na primeira ronda.</p>' : ''}
-    </section></aside></div>`;
-  if (foco) document.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
-  if ($('.lado')) $('.lado').scrollTop = lado;
+  const L = atual, F = ix.f.get(L.f), r = R.resumo(ix, L), ms = R.validar(ix, L), er = ms.filter(m => m.t === 'erro'), av = ms.length - er.length;
+  document.title = `${L.nome || 'Lista sem nome'} · Muster`; app.style.setProperty('--f', CORES[L.f]);
+  const maus = new Set(er.filter(m => m.onde && (m.onde.e || m.onde.j !== undefined)).map(m => `${m.onde.reg}:${m.onde.heroi ? 'h' : m.onde.j}`));
+  const foco = document.activeElement?.dataset?.k, rr = L.ror && ix.ror.get(L.ror);
+  app.innerHTML = `<header class="faixa"><div class="col"><div class="topo">${bIc('volta', 'Voltar às listas', 'inicio')}<input class="nome" id="nome" data-k="nome" value="${esc(L.nome)}" placeholder="Nome da lista" aria-label="Nome da lista" maxlength="80">${bIc('partilhar', 'Partilhar lista', 'partilhar')}${bIc('menu', 'Opções da lista', 'menu')}</div>
+    <div class="pontos"><b class="n">${r.total}</b><span>de ${L.limite} pts<br>${r.resto < 0 ? `${-r.resto} a mais` : `${r.resto} livres`}</span></div><div class="barra"><i style="width:${Math.min(100, r.total / L.limite * 100)}%"></i></div></div></header>
+  <main class="col editor">
+    ${sec('Exército', esc(F.n), `<div class="grupo"><button class="linha" data-a="tracos" data-k="tr"><span><small>Battle traits</small><b>${F.h.length} regras da fação</b></span>${ic('seta')}</button>${F.fases ? `<button class="linha${L.fases.length ? '' : ' por'}" data-a="plano-mestre" data-k="gp"><span><small>Great Plan, ${L.fases.length} de 3</small><b>${esc(L.fases.join(', ') || 'Escolher')}</b></span>${ic('seta')}</button>` : ''}${slot(L, F, 'form')}
+      <button class="linha${L.cartas.length ? '' : ' por'}" data-a="cartas" data-k="ct"><span><small>Battle tactics, ${L.cartas.length} de 2</small><b>${esc(L.cartas.join(' e ') || 'Escolher')}</b></span>${ic('seta')}</button></div>`)}
+    ${sec('Regimentos', L.regs.length ? `${L.regs.length} de 5` : '', `${L.regs.map((g, i) => { const o = R.ocupados(ix, g), mx = R.maxUnidades(L, i), ha = (ix.u.get(g.h.u)?.o || []).length;
+      return `<div class="grupo"><div class="cab"><span>${L.geral === i ? 'General' : `Regimento ${i + 1}`}</span>${L.geral === i ? '' : `<button data-a="general" data-i="${i}">Tornar general</button>`}<span class="n">${r.regs[i]} pts</span></div>${linhaU(g.h, i, undefined, maus, true)}${g.us.map((e, j) => linhaU(e, i, j, maus)).join('')}
+        ${ha ? `<button class="mais" data-a="juntar" data-i="${i}" data-k="j${i}"${o >= mx ? ' disabled' : ''}>${o >= mx ? `Regimento cheio (${mx})` : `${ic('mais')}Juntar unidade<span class="mut">${o} de ${mx}</span>`}</button>` : ''}</div>`; }).join('')}
+      ${L.regs.length < 5 ? `<button class="mais solta" data-a="novo-reg" data-k="nr">${ic('mais')}${L.regs.length ? 'Novo regimento' : 'Escolher o primeiro herói'}</button>` : ''}`)}
+    ${sec('Unidades auxiliares', r.taxa ? `+${r.taxa} pts de sobretaxa` : '', `${L.aux.length ? `<div class="grupo">${L.aux.map((e, j) => linhaU(e, -1, j, maus)).join('')}</div>` : ''}<button class="mais solta" data-a="juntar" data-i="-1" data-k="j-1">${ic('mais')}Juntar auxiliar</button>`)}
+    ${sec('Regiment of Renown', '', `<div class="grupo"><button class="linha${rr ? '' : ' por'}" data-a="ror" data-k="rr"><span><b>${esc(rr ? rr.n : 'Escolher')}</b>${rr ? `<small>${esc(compor(rr))}</small>` : ''}</span>${rr ? `<span class="n">${rr.c}</span>` : ''}${ic('seta')}</button></div>`)}
+    ${F.terr.length ? sec('Terreno', '', `<div class="grupo">${slot(L, F, 'terr')}</div>`) : ''}
+    ${sec('Lores', '', `<div class="grupo">${['mag', 'ora', 'man'].map(c => slot(L, F, c)).join('')}</div>`)}
+  </main>
+  <div class="base"><div><button class="est" data-a="estado" data-k="es"><b class="n">${r.total} / ${L.limite}</b><small class="${er.length ? 'mau' : 'bom'}">${er.length ? plErros(er.length) : 'Lista legal'}</small><small class="mut">${av ? `, ${av} por ver` : ''}</small></button><button class="b f" data-a="jogar">${ic('espadas')}Batalha</button></div></div>`;
+  if (foco) app.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
 }
-const sel_ = (c, n, o) => `<label class="campo"><span>${n}</span><select data-campo="${c}" data-k="s${c}">${o}</select></label>`;
+const compor = r => r.comp.map(c => (c[1] > 1 ? c[1] + '× ' : '') + c[0] + (c[3] > 1 ? ` (${c[3]})` : '')).join(', ');
 
-// ---------- folhas ----------
-function abrir(tit, corpo, curta) {
-  folha.className = curta ? 'curta' : '';
-  folha.innerHTML = `<div class="folha-t"><h2 id="folha-titulo">${esc(tit)}</h2><button class="b" data-a="fechar">Fechar</button></div>${corpo}`;
-  if (!folha.open) folha.showModal();
-  if (AV.innerHTML) folha.append(AV);
+// ---------- folhas do editor ----------
+const regrasDe = (ids, liga) => ids?.length ? ids.map(i => habilidade(ix, i, { liga })).join('') : '';
+const siteF = () => `${WAHA}factions/${ix.f.get(atual.f).slug}/`;
+const opcao = (sim, a, d, n, sub, pts, ids, liga = siteF()) => `<div class="op${sim ? ' sim' : ''}"><button class="linha" data-a="${a}" ${d} aria-pressed="${sim}"><i class="radio"></i><span><b>${esc(n)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>${pts ? `<span class="n">${pts} pts</span>` : ''}</button>${regrasDe(ids, liga)}</div>`;
+
+function fSlot(c) {
+  return () => { const s = SLOTS[c], L = atual, F = ix.f.get(L.f), v = L[c];
+    const falta = s.k && !tem(L, s.k) ? `<div class="nota">Ainda não tens nenhum ${s.k.replace('|', ' ou ')} na lista para usar isto.</div>` : '';
+    return { t: s.n, c: avisoTextos() + falta + s.l(F).map(x => opcao(v === x[0], 'definir', `data-c="${c}" data-v="${esc(x[0])}"`, x[0], c === 'terr' && x[2] ? 'Passa a Legends a 1 de junho de 2027' : '', x[1], c === 'terr' ? x[3] : x[2])).join('') + (v ? `<button class="b p" data-a="definir" data-c="${c}" data-v="">Tirar da lista</button>` : '') }; };
 }
-// o evento chega atrasado: se entretanto abriu outra folha, não mexer
-folha.addEventListener('close', () => { if (!folha.open) { sel = null; document.body.append(AV); } });
-folha.addEventListener('click', e => { if (e.target === folha) folha.close(); });
+const fTracos = () => ({ t: 'Battle traits', c: avisoTextos() + introF() + `<div>${regrasDe(ix.f.get(atual.f).h, siteF())}</div>` });
+const introF = () => { const t = T.intro(atual.f); return t ? `<div class="hab"><div class="co">${formatar(t)}</div></div>` : ''; };
+const fFases = () => ({ t: 'Great Plan', d: `<span class="n">${atual.fases.length} de 3</span>`, c: avisoTextos() + ix.f.get(atual.f).fases.map(n => { const s = atual.fases.includes(n), t = (T.intro(atual.f) || '').match(new RegExp(`\\*\\*${n}:?\\*\\*:?([^\\n]*)`)); return `<div class="op${s ? ' sim' : ''}"><button class="linha" data-a="fase-plano" data-v="${esc(n)}" data-k="f${esc(n)}" aria-pressed="${s}"><i class="radio"></i><span><b>${esc(n)}</b>${t ? `<small>${esc(t[1].replace(/\*\*/g, '').trim())}</small>` : ''}</span></button></div>`; }).join('') });
+const fCartas = () => ({ t: 'Battle tactics', d: `<span class="n">${atual.cartas.length} de 2</span>`, c: avisoTextos() + ix.D.cartas.map(([n, p]) => { const s = atual.cartas.includes(n); return `<div class="op${s ? ' sim' : ''}"><button class="linha" data-a="carta" data-v="${esc(n)}" data-k="c${esc(n)}" aria-pressed="${s}"${!s && atual.cartas.length > 1 ? ' aria-disabled="true"' : ''}><i class="radio"></i><span><b>${esc(n)}</b>${p.map(([a, b], i) => `<small><b>${a}: ${esc(b)}</b>${esc(T.carta(n, i) || '')}</small>`).join('')}</span></button></div>`; }).join('') });
+const fRor = () => { const v = atual.ror, l = ix.D.ror.filter(x => x.f.includes(atual.f) || x.id === v);
+  return { t: 'Regiment of Renown', c: avisoTextos() + (v ? '<button class="b p" data-a="definir" data-c="ror" data-v="">Tirar da lista</button>' : '') + l.map(x => opcao(v === x.id, 'definir', `data-c="ror" data-v="${x.id}"`, x.n, compor(x) + (x.leg ? '. Legends em junho de 2027' : ''), x.c, v === x.id ? x.h : [], `${WAHA}factions/${x.lk}`)).join('') }; };
+const fEstado = () => { const L = atual, r = R.resumo(ix, L), ms = R.validar(ix, L), er = ms.filter(m => m.t === 'erro'), av = ms.filter(m => m.t !== 'erro');
+  const l = [['Regimentos', r.regs.reduce((a, b) => a + b, 0)], ['Auxiliares', r.aux], ['Sobretaxa de auxiliares', r.taxa], ['Regiment of Renown', r.ror], ['Melhorias', r.melhorias], ['Formação, lores e terreno', r.extra]].filter(x => x[1]);
+  const ul = (x, c, t) => x.length ? `<div class="nota ${c}"><b>${t}</b><ul>${x.map(m => `<li>${esc(m.msg)}</li>`).join('')}</ul></div>` : '';
+  return { t: er.length ? 'A lista tem erros' : 'Lista legal', c: ul(er, 'm', 'Para corrigir') + ul(av, '', 'Para veres') + (ms.length ? '' : '<p class="bom"><b>Está tudo escolhido e cumpre as regras de composição.</b></p>')
+    + `<div class="grupo"><table class="mini"><tbody>${[...l, ['Total', `${r.total} de ${L.limite}`], ['Drops', r.drops]].map(([a, b]) => `<tr><td>${a}</td><td><b>${b}</b></td></tr>`).join('')}</tbody></table></div>${r.pcExtra ? '<p class="mut">Com 50 pontos ou mais por gastar, ganhas 1 command point extra na primeira ronda.</p>' : ''}` }; };
 
-function folhaNova() {
-  abrir('Nova lista', `<div class="folha-c"><fieldset><legend>Pontos</legend><div class="fichas">${[2000, 1000].map(p => `<button data-a="limite-novo" data-p="${p}" aria-pressed="${p === 2000}">${p}</button>`).join('')}</div></fieldset>
-    ${ALIANCAS.map(a => `<div class="grupo"><h3>${a}</h3><div class="faccoes">${ix.D.fac.filter(f => f.a === a).sort((x, y) => x.n.localeCompare(y.n)).map(f => `<button class="b" data-a="criar" data-f="${f.id}">${esc(f.n)}</button>`).join('')}</div></div>`).join('')}</div>`);
+// escolher unidade
+let busca = { q: '', papel: '' };
+function fEscolher(reg) {
+  busca = { q: '', papel: '' };
+  return () => { const h = reg >= 0 ? ix.u.get(atual.regs[reg]?.h.u) : null; if (reg >= 0 && !h) return null;
+    const tipos = [...new Set(R.candidatos(ix, atual, reg).map(u => u.r))].sort();
+    return { t: reg === 'heroi' ? 'Escolher herói' : reg < 0 ? 'Juntar auxiliar' : `Juntar a ${h.n}`, d: `<span class="n mut">${R.resumo(ix, atual).resto} livres</span>`,
+      fil: `<input class="proc" id="q" type="search" value="${esc(busca.q)}" placeholder="Procurar nome ou keyword" aria-label="Procurar" autocomplete="off" data-1p-ignore data-lpignore="true">${tipos.length > 1 ? `<div class="tiras">${['', ...tipos].map(t => `<button class="tira" data-a="papel" data-p="${t}" aria-pressed="${t === busca.papel}">${t || 'Todas'}</button>`).join('')}</div>` : ''}`,
+      c: `<div class="grupo" id="escolha" data-reg="${reg}">${candidatos(reg)}</div>` }; };
+}
+function candidatos(reg) {
+  const resto = R.resumo(ix, atual).resto, nm = s => s.toLowerCase().replace(/’/g, "'"), t = nm(busca.q).trim();
+  const l = R.candidatos(ix, atual, reg).filter(u => (!busca.papel || u.r === busca.papel) && (!t || nm(u.n).includes(t) || u.k.some(k => k.toLowerCase().includes(t))))
+    .map(u => { let p = R.impedimento(ix, atual, reg === 'heroi' ? -1 : reg, u.id); if (reg === 'heroi' && p === 'Tem acompanhantes obrigatórios') p = null; return { u, p }; })
+    .sort((a, b) => !!a.p - !!b.p || a.u.n.localeCompare(b.u.n));
+  return l.map(({ u, p }) => { const n = reg >= 0 ? atual.regs[reg].us.filter(e => e.u === u.id).length : reg < 0 ? atual.aux.filter(e => e.u === u.id).length : 0, pq = p || (u.c > resto ? `Passa o limite em ${u.c - resto} pts` : '');
+    return `<button class="linha" data-a="escolher" data-u="${u.id}" data-k="e${u.id}"${p ? ' aria-disabled="true"' : ''}><span><b>${esc(u.n)}${n ? ` <span class="bom">×${n}</span>` : ''}</b><small>${esc([u.r, u.t > 1 ? `${u.t} miniaturas` : '', u.leg ? 'Legends em junho de 2027' : ''].filter(Boolean).join(', '))}${pq ? `. <span class="pq">${esc(pq)}</span>` : ''}</small></span><span class="n">${u.c}</span></button>`; }).join('') || '<p class="linha mut">Nenhuma unidade com essa procura.</p>';
 }
 
-function folhaEscolher(reg) {
-  sel = { tipo: 'escolher', reg, q: '', papel: '' };
-  const h = reg >= 0 ? ix.u.get(atual.regs[reg].h.u) : null;
-  const tipos = [...new Set(R.candidatos(ix, atual, reg).map(u => u.r))].sort();
-  abrir(reg === 'heroi' ? 'Escolher herói' : reg < 0 ? 'Juntar auxiliar' : `Juntar a ${h.n}`, `<div class="filtros"><input class="procura" id="q" type="search" placeholder="Procurar por nome ou keyword" aria-label="Procurar" autocomplete="off">
-    ${tipos.length > 1 ? `<div class="fichas">${['', ...tipos].map(t => `<button data-a="papel" data-p="${t}" aria-pressed="${!t}">${t || 'Todas'}</button>`).join('')}</div>` : ''}</div><ul class="escolha"></ul>`);
-  preencher();
-  if (matchMedia('(pointer: fine)').matches) $('#q').focus();
+// unidade na lista
+const achar = o => { const [r, j] = o.split(':'), g = r === '-1' ? null : atual.regs[+r]; return { r: +r, j: j === 'h' ? 'h' : +j, e: g ? (j === 'h' ? g.h : g.us[+j]) : r === '-1' ? atual.aux[+j] : null }; };
+let onde = null;
+const NT = { 'traço': 'Heroic trait', artefacto: 'Artefact of power' };
+const extras = e => (e.m || []).flatMap(m => R.tabela(ix, atual.f, m[0])?.i.find(y => y[0] === m[1])?.[2] || []);
+function fUnidade(o) {
+  return () => { const x = achar(o), e = x.e; if (!e) return null; onde = o;
+    const u = ix.u.get(e.u); if (!u) return { t: 'Unidade que já não existe', c: '<p>Esta unidade saiu dos dados mais recentes.</p><button class="b p" data-a="remover">Remover</button>' };
+    const tipos = [...new Set(ix.f.get(atual.f).tab.filter(t => R.podeReceber(u, t)).map(t => t.t))], dup = !R.unico(u) && x.j !== 'h' && !R.impedimento(ix, atual, x.r, u.id);
+    const op = (u.ref || e.r ? `<label class="troca"><span><b>Reforçar</b><small>${u.t * 2} miniaturas, ${u.c * 2} pts</small></span><input type="checkbox" data-reforco data-k="ref"${e.r ? ' checked' : ''}></label>` : '')
+      + tipos.map(t => { const m = (e.m || []).find(y => y[0].startsWith(t + '|')); return `<button class="linha${m ? '' : ' por'}" data-a="melhoria" data-t="${esc(t)}" data-k="m${esc(t)}"><span><small>${esc(NT[t] || t)}</small><b>${esc(m ? m[1] : 'Escolher')}</b></span>${ic('seta')}</button>`; }).join('');
+    return { t: u.n, d: `<span class="n">${R.custoUnidade(ix, e)}</span>`, c: (op ? `<div class="grupo">${op}</div>` : R.unico(u) ? '<p class="mut">As unidades UNIQUE não recebem melhorias.</p>' : '') + warscroll(ix, u, extras(e))
+      + `<div class="acoes">${dup ? '<button class="b" data-a="duplicar">Juntar outra igual</button>' : ''}<a class="b" target="_blank" rel="noreferrer" href="${ligaUnidade(ix, u)}">Ver na Wahapedia</a><button class="b p" data-a="remover">${x.j === 'h' ? 'Remover regimento' : 'Remover'}</button></div>` }; };
 }
-function preencher() {
-  const { reg, q, papel } = sel, L = atual, resto = R.resumo(ix, L).resto;
-  const t = q.toLowerCase().replace(/’/g, "'").trim(), nm = u => u.n.toLowerCase().replace(/’/g, "'");
-  const c = R.candidatos(ix, L, reg).filter(u => (!papel || u.r === papel) && (!t || nm(u).includes(t) || u.k.some(k => k.toLowerCase().includes(t))))
-    .map(u => ({ u, p: R.impedimento(ix, L, reg === 'heroi' ? -1 : reg, u.id) })).map(x => reg === 'heroi' && x.p === 'Tem acompanhantes obrigatórios' ? { ...x, p: null } : x)
-    .sort((a, b) => (!!a.p - !!b.p) || a.u.n.localeCompare(b.u.n));
-  $('.escolha').innerHTML = c.map(({ u, p }) => {
-    const d = [u.r, u.t > 1 ? `${u.t} miniaturas` : '', u.leg ? 'Legends em junho de 2027' : ''].filter(Boolean).join(' · ');
-    const caro = !p && u.c > resto ? `Passa o limite em ${u.c - resto} pts` : '';
-    return `<li><button data-a="escolher" data-u="${u.id}"${p ? ' aria-disabled="true"' : ''}><b>${esc(u.n)}</b><span class="num">${u.c} pts</span><small>${esc(d)}${p || caro ? ` · <span class="porque">${esc(p || caro)}</span>` : ''}</small></button></li>`;
-  }).join('') || '<li class="nada">Nenhuma unidade com essa procura.</li>';
+function fMelhoria(o, t) {
+  return () => { const e = achar(o).e, u = e && ix.u.get(e.u); if (!u) return null;
+    const m = (e.m || []).find(y => y[0].startsWith(t + '|')), tabs = ix.f.get(atual.f).tab.filter(y => y.t === t && R.podeReceber(u, y)), varias = tabs.some(y => y.varias);
+    const outra = varias ? null : R.entradas(atual).find(y => y.e !== e && (y.e.m || []).some(z => z[0].startsWith(t + '|')));
+    return { t: NT[t] || t, c: avisoTextos() + (outra ? `<div class="nota">Já tens uma destas em ${esc(ix.u.get(outra.e.u)?.n)}. Se escolheres aqui, sai de lá.</div>` : '') + (m ? '<button class="b p" data-a="por-melhoria" data-v="">Tirar esta melhoria</button>' : '')
+      + tabs.map(y => `<h3 class="sub">${esc(y.n)}${y.aq ? ' (Scourge of Aqshy)' : ''}</h3>${y.i.map(i => opcao(m && m[0] === R.chaveTab(y) && m[1] === i[0], 'por-melhoria', `data-t="${esc(t)}" data-v="${esc(JSON.stringify([R.chaveTab(y), i[0]]))}"`, i[0], '', i[1], i[2])).join('')}`).join('') }; };
 }
+const fVer = id => () => { const u = ix.u.get(id); return u ? { t: u.n, c: warscroll(ix, u, jogo ? B.grupos(ix, atual).find(g => g.u === id)?.extra : []) } : null; };
+const fMani = n => () => { const m = Object.values(ix.D.mani).find(x => x.n === n); return { t: n, c: caracteristicas(m.s, 'Banir') + armas(m.w) + avisoTextos() + `<div>${regrasDe(m.h, WAHA + m.lk)}</div><p class="mut">${esc(m.k.join(', '))}</p>` }; };
 
-const achar = o => { const [r, j] = o.split(':'), g = r === '-1' ? null : atual.regs[+r]; return { r: +r, j: j === 'h' ? 'h' : +j, e: g ? (j === 'h' ? g.h : g.us[+j]) : atual.aux[+j] }; };
-function folhaDetalhe(o) {
-  const x = achar(o), e = x.e; if (!e) return folha.close();
-  sel = { tipo: 'detalhe', o };
-  const u = ix.u.get(e.u);
-  if (!u) return abrir('Unidade que já não existe', `<div class="folha-c"><p>Esta unidade saiu dos dados mais recentes.</p><button class="b perigo" data-a="remover">Remover</button></div>`, true);
-  const tabs = ix.f.get(atual.f).tab.filter(t => R.podeReceber(u, t)), tipos = [...new Set(tabs.map(t => t.t))];
-  const usadas = new Set(R.entradas(atual).flatMap(y => y.e === e ? [] : (y.e.m || []).map(m => m[0].split('|')[0])));
-  const nomeT = { 'traço': 'Heroic trait', artefacto: 'Artefact of power' };
-  const melhorias = tipos.map(t => {
-    const m = (e.m || []).find(y => y[0].startsWith(t + '|')), varias = tabs.some(y => y.t === t && y.varias), presa = !varias && !m && usadas.has(t);
-    return `<label class="campo"><span>${esc(nomeT[t] || t)}</span><select data-melhoria="${esc(t)}"${presa ? ' disabled' : ''}><option value="">${presa ? 'Já está noutra unidade' : 'Nenhuma'}</option>${tabs.filter(y => y.t === t).map(y => `<optgroup label="${esc(y.n)}${y.aq ? ' (Scourge of Aqshy)' : ''}">${y.i.map(i => `<option value="${esc(JSON.stringify([R.chaveTab(y), i[0]]))}"${m && m[0] === R.chaveTab(y) && m[1] === i[0] ? ' selected' : ''}>${esc(i[0])}${i[1] ? ` (${i[1]} pts)` : ''}</option>`).join('')}</optgroup>`).join('')}</select></label>`;
-  }).join('');
-  const F = ix.f.get(u.f), car = ['Move', 'Save', 'Control', 'Health', 'Ward'];
-  const dup = !R.unico(u) && x.j !== 'h' && !R.impedimento(ix, atual, x.r, u.id);
-  abrir(u.n, `<div class="folha-c"><div class="carac">${car.map((c, i) => `<div><b>${esc(u.s[i] || '-')}</b><span>${c}</span></div>`).join('')}</div>
-    ${u.ref || e.r ? `<label class="liga"><input type="checkbox" data-reforco${e.r ? ' checked' : ''}> Reforçada: ${u.t * 2} miniaturas, ${u.c * 2} pts</label>` : ''}
-    ${melhorias || (R.unico(u) ? '<p class="suave">As unidades UNIQUE não podem receber melhorias.</p>' : '')}
-    ${u.w.length ? `<div class="rolo"><table><thead><tr><th>Arma</th><th>Alc.</th><th>Atk</th><th>Hit</th><th>Wnd</th><th>Rnd</th><th>Dmg</th></tr></thead><tbody>${u.w.map(w => `<tr><td>${esc(w[0])}${w[7] ? `<small>${esc(w[7])}</small>` : ''}</td>${w.slice(1, 7).map(v => `<td class="num">${esc(v || '-')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}
-    <p class="kws">${esc(u.k.join(', '))}${u.b ? `. Base: ${esc(u.b)}` : ''}</p>
-    <div class="linha-b"><a class="b" target="_blank" rel="noreferrer" href="https://wahapedia.ru/aos4/factions/${esc(F.slug)}/${esc(u.l)}">Ver regras na Wahapedia</a>
-    ${dup ? '<button class="b" data-a="duplicar">Juntar outra igual</button>' : ''}<button class="b perigo" data-a="remover">${x.j === 'h' ? 'Remover regimento' : 'Remover'}</button></div></div>`);
-}
-
+// partilha e opções
 const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const deb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
 const linkDe = L => `${location.origin}${location.pathname}#l=${b64(JSON.stringify(L))}`;
+const fPartilhar = () => ({ t: 'Partilhar lista', c: `<div class="acoes"><button class="b f" data-a="copiar-texto">Copiar texto</button><button class="b" data-a="copiar-link">Copiar link</button></div><p class="mut">O link leva uma cópia da lista para outro dispositivo. As mudanças feitas depois não passam de um para o outro.</p><pre>${esc(R.texto(ix, atual))}</pre>` });
+const fMenu = () => ({ t: 'Opções da lista', c: `<div><h3 class="sub" style="margin:0 2px 8px">Limite de pontos</h3><div class="acoes">${[2000, 1000].map(p => `<button class="tira" style="background:${atual.limite === p ? '' : 'var(--card)'}" data-a="limite" data-p="${p}" aria-pressed="${atual.limite === p}">${p}</button>`).join('')}</div></div><button class="b" data-a="duplicar-lista">Duplicar lista</button><button class="b p" data-a="apagar-lista">Apagar lista</button>` });
+const fOpcoes = () => ({ t: 'Opções', c: `<div class="grupo"><div class="linha"><span><b>Textos das regras</b><small>${T.tem() ? `Guardados neste dispositivo. Versão de ${esc(dataPt(T.data()))}` : 'Ainda não estão neste dispositivo'}</small></span></div><button class="mais" data-a="carregar-regras">${T.tem() ? 'Carregar versão nova' : 'Carregar regras-muster.json'}</button></div>
+  <div class="grupo"><button class="linha" data-a="backup"><span><b>Guardar cópia das listas</b><small>Cria um ficheiro com todas</small></span>${ic('seta')}</button><button class="linha" data-a="importar"><span><b>Abrir uma cópia</b><small>Junta as listas do ficheiro às que tens</small></span>${ic('seta')}</button></div><p class="mut">As listas ficam só neste dispositivo. Para passar uma a outro, abre-a e usa Partilhar.</p>` });
+let limiteNovo = 2000;
+const fNova = () => ({ t: 'Nova lista', fil: `<div class="tiras">${[2000, 1000].map(p => `<button class="tira" data-a="limite-novo" data-p="${p}" aria-pressed="${p === limiteNovo}">${p} pts</button>`).join('')}</div>`,
+  c: ALIANCAS.map(a => `<h3 class="sub">${a}</h3><div class="faccoes">${ix.D.fac.filter(f => f.a === a).sort((x, y) => x.n.localeCompare(y.n)).map(f => `<button style="--f:${CORES[f.id]}" data-a="criar" data-f="${f.id}">${esc(f.n)}</button>`).join('')}</div>`).join('') });
+async function copiar(t, msg) { try { await navigator.clipboard.writeText(t); aviso(msg); } catch { prompt('Copia daqui:', t); } }
+const ficheiro = fn => { const i = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json' }); i.onchange = () => i.files[0] && fn(i.files[0]); i.click(); };
 
-function folhaPartilhar() {
-  abrir('Partilhar lista', `<div class="folha-c"><pre>${esc(R.texto(ix, atual))}</pre><div class="linha-b"><button class="b forte" data-a="copiar-texto">Copiar texto</button><button class="b" data-a="copiar-link">Copiar link da lista</button></div>
-    <p class="suave">O link leva uma cópia da lista para outro dispositivo. As mudanças feitas depois não passam de um para o outro.</p></div>`);
+// ---------- batalha ----------
+function batalha(topo) {
+  app.style.setProperty('--f', CORES[atual.f]); document.title = `Batalha: ${atual.nome || 'Lista'} · Muster`;
+  const fx = app.querySelector('.fases')?.scrollLeft, y = scrollY, foco = document.activeElement?.closest?.('button'), sel = foco && app.contains(foco) ? Object.entries(foco.dataset).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`).join('') : '';
+  app.innerHTML = B.ecra(ix, atual, jogo);
+  const n = app.querySelector('.fases'), c = n?.querySelector('[aria-current]'); if (n) { n.scrollLeft = fx || 0; const a = c.offsetLeft - n.offsetLeft; if (a < n.scrollLeft + 16 || a + c.offsetWidth > n.scrollLeft + n.clientWidth - 16) n.scrollLeft = a - n.clientWidth / 2 + c.offsetWidth / 2; }
+  if (topo) { const t = app.querySelector('.faixa').offsetHeight; scrollTo(0, Math.min(y, t)); } else scrollTo(0, y);
+  if (sel) try { app.querySelector(sel)?.focus({ preventScroll: true }); } catch { /* sem foco */ }
 }
-function folhaMenu() {
-  abrir('Opções da lista', `<div class="folha-c"><fieldset><legend>Limite de pontos</legend><div class="fichas">${[2000, 1000].map(p => `<button data-a="limite" data-p="${p}" aria-pressed="${atual.limite === p}">${p}</button>`).join('')}</div></fieldset><br>
-    <div class="linha-b"><button class="b" data-a="duplicar-lista">Duplicar lista</button><button class="b perigo" data-a="apagar-lista">Apagar lista</button></div></div>`, true);
-}
-async function copiar(t, msg) {
-  try { await navigator.clipboard.writeText(t); aviso(msg); }
-  catch { prompt('Copia daqui:', t); }
-}
+function jogada(fn, topo) { fn(jogo); escrever(CHAVE_B, batalhas); batalha(topo); }
+let procuraQ = '';
+const fProcurar = () => ({ t: 'Procurar regra', fil: `<input class="proc" id="qr" type="search" value="${esc(procuraQ)}" placeholder="Nome, keyword ou palavra da regra" aria-label="Procurar regra" autocomplete="off" data-1p-ignore data-lpignore="true">`, c: `<div id="achadas">${B.procurar(ix, atual, jogo, procuraQ)}</div>` });
+const fPlano = () => ({ t: 'Battleplan', c: avisoTextos() + ix.D.planos.map(([n, h], i) => opcao(jogo.plano === n, 'por-plano', `data-v="${esc(n)}"`, n, `Tabela ${i < 6 ? 1 : 2}, resultado ${i % 6 + 1}`, 0, jogo.plano === n ? h : [], WAHA + 'the-rules/general-s-handbook-2026-27/')).join('') });
 
 // ---------- ações ----------
-let limiteNovo = 2000, apagada = null;
-const ACOES = {
-  inicio: () => { history.state?.l ? history.back() : (history.replaceState(null, '', location.pathname), inicio()); },
-  nova: () => { limiteNovo = 2000; folhaNova(); },
-  'limite-novo': b => { limiteNovo = +b.dataset.p; folha.querySelectorAll('[data-a=limite-novo]').forEach(x => x.setAttribute('aria-pressed', x === b)); },
-  criar: b => { const l = R.novaLista(b.dataset.f, limiteNovo); l.nome = ix.f.get(l.f).n; listas.push(l); guardar(); folha.close(); irPara(l); },
-  abrir: b => irPara(listas.find(l => l.id === b.dataset.id)),
-  fechar: () => folha.close(),
-  'novo-reg': () => folhaEscolher('heroi'),
-  juntar: b => folhaEscolher(+b.dataset.i),
-  papel: b => { sel.papel = b.dataset.p; folha.querySelectorAll('[data-a=papel]').forEach(x => x.setAttribute('aria-pressed', x === b)); preencher(); },
+let apagada = null;
+const porId = id => listas.find(l => l.id === id);
+const ir = (h, e) => { history.pushState(e, '', h); rota(); scrollTo(0, 0); };
+const recuar = h => history.state ? history.back() : (history.replaceState(null, '', h || location.pathname), rota());
+const A = {
+  inicio: () => recuar(), nova: () => { limiteNovo = 2000; abrir(fNova); }, 'limite-novo': b => { limiteNovo = +b.dataset.p; folhaRender(); },
+  criar: b => { const l = R.novaLista(b.dataset.f, limiteNovo); l.nome = ix.f.get(l.f).n; listas.push(l); guardar(); fechar(); ir('#' + l.id, { l: 1 }); },
+  abrir: b => ir('#' + b.dataset.id, { l: 1 }), fechar, 'voltar-folha': voltarFolha, opcoes: () => abrir(fOpcoes), menu: () => abrir(fMenu), partilhar: () => abrir(fPartilhar), estado: () => abrir(fEstado),
+  jogar: b => ir(`#${b.dataset.id || atual.id}/batalha`, { b: 1 }), 'sair-batalha': () => recuar('#' + atual.id),
+  tracos: () => abrir(fTracos), slot: b => abrir(fSlot(b.dataset.c)), cartas: () => abrir(fCartas), ror: () => abrir(fRor),
+  definir: b => { const { c, v } = b.dataset; if (v && atual[c] !== v) pilha = []; mudar(L => { L[c] = v || null; }); if (v) fechar(); else folhaRender(); },
+  carta: b => { const c = b.dataset.v, s = atual.cartas.includes(c); if (!s && atual.cartas.length > 1) return aviso('Já escolheste 2. Tira uma primeiro.'); mudar(L => { L.cartas = s ? L.cartas.filter(x => x !== c) : [...L.cartas, c]; }); },
+  'plano-mestre': () => abrir(fFases), 'fase-plano': b => { const v = b.dataset.v, s = atual.fases.includes(v); if (!s && atual.fases.length > 2) return aviso('Já escolheste 3. Tira uma primeiro.'); mudar(L => { L.fases = s ? L.fases.filter(x => x !== v) : [...L.fases, v]; }); },
+  'novo-reg': () => abrir(fEscolher('heroi')), juntar: b => abrir(fEscolher(+b.dataset.i)),
+  papel: b => { busca.papel = b.dataset.p; folhaRender(); },
   escolher: b => {
     if (b.getAttribute('aria-disabled')) return;
-    const u = ix.u.get(b.dataset.u), reg = sel.reg;
+    const u = ix.u.get(b.dataset.u), r = b.closest('[data-reg]').dataset.reg, heroi = r === 'heroi', reg = +r; if (heroi) pilha = [];
     mudar(L => {
-      if (reg === 'heroi') {
-        const us = R.obrigatorias(u).filter(l => l.u.length === 1).map(l => ({ u: l.u[0] }));
-        L.regs.push({ h: { u: u.id }, us });
-        const g = ix.u.get(L.regs[L.geral]?.h.u);
-        if (u.ks.has('WARMASTER') && !g?.ks.has('WARMASTER')) L.geral = L.regs.length - 1;
+      if (heroi) {
+        L.regs.push({ h: { u: u.id }, us: R.obrigatorias(u).filter(l => l.u.length === 1).map(l => ({ u: l.u[0] })) });
+        if (u.ks.has('WARMASTER') && !ix.u.get(L.regs[L.geral]?.h.u)?.ks.has('WARMASTER')) L.geral = L.regs.length - 1;
       } else (reg < 0 ? L.aux : L.regs[reg].us).push({ u: u.id });
     });
-    if (reg === 'heroi') folha.close(); else { const s = $('.escolha').scrollTop; preencher(); $('.escolha').scrollTop = s; aviso(`${u.n} na lista`, 'anular'); }
+    if (heroi) fechar(); else if (reg >= 0 && R.ocupados(ix, atual.regs[reg]) >= R.maxUnidades(atual, reg)) { fechar(); aviso('Regimento completo', 'anular'); } else aviso(`${u.n} na lista`, 'anular');
   },
-  detalhe: b => folhaDetalhe(b.dataset.o),
-  remover: () => {
-    const x = achar(sel.o), n = ix.u.get(x.e.u)?.n || 'Unidade'; folha.close();
-    mudar(L => {
-      if (x.r < 0) L.aux.splice(x.j, 1);
-      else if (x.j !== 'h') L.regs[x.r].us.splice(x.j, 1);
-      else { L.regs.splice(x.r, 1); if (L.geral === x.r) { const w = L.regs.findIndex(g => ix.u.get(g.h.u)?.ks.has('WARMASTER')); L.geral = Math.max(0, w); } else if (L.geral > x.r) L.geral--; }
-    }, `${n} saiu da lista`);
-  },
-  duplicar: () => { const x = achar(sel.o), c = { u: x.e.u, ...(x.e.r ? { r: 1 } : {}) }; folha.close(); mudar(L => (x.r < 0 ? L.aux : L.regs[x.r].us).splice(x.j + 1, 0, c), `${ix.u.get(c.u).n} na lista`); },
-  general: b => mudar(L => { L.geral = +b.dataset.i; }),
-  carta: b => {
-    const c = b.dataset.c;
-    if (!atual.cartas.includes(c) && atual.cartas.length >= 2) return aviso('Já escolheste 2. Tira uma primeiro.');
-    mudar(L => { L.cartas = L.cartas.includes(c) ? L.cartas.filter(x => x !== c) : [...L.cartas, c]; });
-  },
-  'ver-estado': () => { $('#estado').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); $('#estado').focus({ preventScroll: true }); },
-  partilhar: folhaPartilhar, menu: folhaMenu,
-  'copiar-texto': () => copiar(R.texto(ix, atual), 'Texto copiado'),
-  'copiar-link': () => copiar(linkDe(atual), 'Link copiado'),
-  limite: b => { mudar(L => { L.limite = +b.dataset.p; }); folhaMenu(); },
-  'duplicar-lista': () => { const l = { ...structuredClone(atual), id: R.novaLista(atual.f).id, nome: (atual.nome || 'Lista').slice(0, 70) + ' (cópia)', mod: Date.now() }; listas.push(l); guardar(); folha.close(); atual = l; history.replaceState({ l: l.id }, '', '#'+l.id); editor(); aviso('Estás agora na cópia'); },
-  'apagar-lista': () => { apagada = atual; listas = listas.filter(l => l !== atual); guardar(); folha.close(); ACOES.inicio(); aviso('Lista apagada', 'repor'); },
-  repor: () => { if (apagada) { listas.push(apagada); apagada = null; guardar(); inicio(); aviso('Lista reposta'); } },
-  anular: () => {
-    if (!anterior || !atual) return;
-    const v = JSON.parse(anterior), i = listas.indexOf(atual); anterior = null; listas[i] = atual = v; guardar(); editor();
-    if (sel?.tipo === 'escolher') preencher(); aviso('Anulado');
-  },
-  backup: () => {
-    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify({ muster: 1, listas }, null, 1)], { type: 'application/json' })), download: `muster-${new Date().toISOString().slice(0, 10)}.json` });
-    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  },
-  importar: () => {
-    const i = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json' });
-    i.onchange = async () => {
-      try {
-        const n = JSON.parse(await i.files[0].text()).listas.map(sanear).filter(Boolean);
-        const ids = new Set(listas.map(l => l.id)), novas = n.filter(l => !ids.has(l.id));
-        listas.push(...novas); guardar(); inicio(); aviso(novas.length ? `${novas.length} ${novas.length === 1 ? 'lista aberta' : 'listas abertas'}` : 'Já tinhas todas estas listas');
-      } catch { aviso('Esse ficheiro não é uma cópia do Muster.'); }
-    };
-    i.click();
-  },
+  unidade: b => abrir(fUnidade(b.dataset.o)), melhoria: b => abrir(fMelhoria(onde, b.dataset.t)),
+  'por-melhoria': b => { const v = b.dataset.v ? JSON.parse(b.dataset.v) : null, o = onde, e = achar(o).e, t = v ? v[0].split('|')[0] : null, atualT = folha.querySelector('[data-t]')?.dataset.t;
+    pilha.pop();
+    mudar(L => { const tipo = t || atualT, varias = ix.f.get(L.f).tab.some(y => y.t === tipo && y.varias);
+      for (const y of R.entradas(L)) if (y.e === e || (v && !varias)) { if (y.e.m) { y.e.m = y.e.m.filter(m => !m[0].startsWith(tipo + '|')); if (!y.e.m.length) delete y.e.m; } }
+      if (v) e.m = [...(e.m || []), v]; }); },
+  remover: () => { const x = achar(onde), n = ix.u.get(x.e.u)?.n || 'Unidade'; fechar(); pilha = [];
+    mudar(L => { if (x.r < 0) L.aux.splice(x.j, 1); else if (x.j !== 'h') L.regs[x.r].us.splice(x.j, 1);
+      else { L.regs.splice(x.r, 1); if (L.geral === x.r) L.geral = Math.max(0, L.regs.findIndex(g => ix.u.get(g.h.u)?.ks.has('WARMASTER'))); else if (L.geral > x.r) L.geral--; } }, `${n} saiu da lista`); },
+  duplicar: () => { const x = achar(onde), c = { u: x.e.u, ...(x.e.r ? { r: 1 } : {}) }; mudar(L => (x.r < 0 ? L.aux : L.regs[x.r].us).splice(x.j + 1, 0, c), `Mais uma: ${ix.u.get(c.u).n}`); },
+  general: b => mudar(L => { L.geral = +b.dataset.i; }), limite: b => mudar(L => { L.limite = +b.dataset.p; }),
+  'copiar-texto': () => copiar(R.texto(ix, atual), 'Texto copiado'), 'copiar-link': () => copiar(linkDe(atual), 'Link copiado'),
+  'duplicar-lista': () => { const l = { ...structuredClone(atual), id: R.novaLista(atual.f).id, nome: (atual.nome || 'Lista').slice(0, 70) + ' (cópia)', mod: Date.now() }; listas.push(l); guardar(); fechar(); history.replaceState({ l: 1 }, '', '#' + l.id); rota(); aviso('Estás agora na cópia'); },
+  'apagar-lista': () => { apagada = atual; listas = listas.filter(l => l !== atual); guardar(); fechar(); history.replaceState(null, '', location.pathname); rota(); aviso('Lista apagada', 'repor'); },
+  repor: () => { if (apagada) { listas.push(apagada); apagada = null; guardar(); rota(); aviso('Lista reposta'); } },
+  anular: () => { if (!anteriorL || !atual) return; const v = JSON.parse(anteriorL), i = listas.indexOf(atual); anteriorL = null; listas[i] = atual = v; guardar(); editor(); folhaRender(); aviso('Anulado'); },
+  backup: () => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify({ muster: 1, listas }, null, 1)], { type: 'application/json' })), download: `muster-${new Date().toISOString().slice(0, 10)}.json` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); },
+  importar: () => ficheiro(async f => { try { const n = JSON.parse(await f.text()).listas.map(sanear).filter(Boolean), ids = new Set(listas.map(l => l.id)), novas = n.filter(l => !ids.has(l.id)); listas.push(...novas); guardar(); fechar(); rota(); aviso(novas.length ? `${novas.length} ${novas.length === 1 ? 'lista aberta' : 'listas abertas'}` : 'Já tinhas todas estas listas'); } catch { aviso('Esse ficheiro não é uma cópia do Muster.'); } }),
+  'carregar-regras': () => ficheiro(async f => { try { await T.carregar(f); folhaRender(); redesenhar(); aviso('Regras guardadas neste dispositivo'); } catch { aviso('Esse ficheiro não é o regras-muster.json.'); } }),
+  // batalha
+  vista: b => jogada(j => { j.vista = b.dataset.p; }, true), fase: b => jogada(j => { j.fase = +b.dataset.i; }, true), seguinte: () => jogada(j => B.seguinte(j, R.resumo(ix, atual).pcExtra ? 5 : 4), true), anterior: () => jogada(j => B.anterior(j), true),
+  lado: b => jogada(j => { j.meu = !!b.dataset.p; }), primeiro: b => jogada(j => { j.primeiro = b.dataset.p; }), passivas: () => jogada(j => { j.passivas = !j.passivas; }),
+  usar: b => jogada(j => { const p = b.dataset.c.split('|'); B.marcar(j, b.dataset.c, p.at(-1), +b.dataset.m); }),
+  dano: b => jogada(j => { const { c, u, n } = b.dataset, v = j.vida[c]?.u === u ? j.vida[c].d : 0; j.vida[c] = { u, d: Math.max(0, v + +n) }; }),
+  pv: b => jogada(j => { const { r, i, n } = b.dataset; j.pv[r][i] = Math.max(0, j.pv[r][i] + +n); }),
+  conta: b => jogada(j => { const { k, i, n } = b.dataset; if (k === 'dados') j.dados = Math.max(0, j.dados + +n); else j[k][i] = Math.min(k === 'furia' ? 7 : 99, Math.max(0, j[k][i] + +n)); }),
+  tatica: b => jogada(j => { const { c, i } = b.dataset, f = j.tact[c] || 0; j.tact[c] = +i < f ? +i : +i + 1; }),
+  'fase-feita': b => jogada(j => { const v = b.dataset.v, g = j.gp || []; j.gp = g.includes(v) ? g.filter(x => x !== v) : [...g, v]; }),
+  'escolher-plano': () => abrir(fPlano), 'por-plano': b => { fechar(); jogada(j => { j.plano = b.dataset.v; }); },
+  'ver-unidade': b => abrir(fVer(b.dataset.u)), 'ver-mani': b => abrir(fMani(b.dataset.m)), 'procurar-regra': () => { procuraQ = ''; abrir(fProcurar); folha.querySelector('#qr').focus(); },
+  recomecar: () => { const v = structuredClone(jogo); batalhas[atual.id] = jogo = B.nova(atual); jogada(() => {}, true); A['repor-batalha'] = () => { batalhas[atual.id] = jogo = v; jogada(() => {}); aviso('Batalha reposta'); }; aviso('Batalha recomeçada', 'repor-batalha'); },
+  'nova-versao': () => { esperando?.postMessage('mudar'); },
 };
-function irPara(l) { if (!l) return inicio(); atual = l; anterior = null; history.pushState({ l: l.id }, '', '#' + l.id); editor(); scrollTo(0, 0); }
-
-document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && ACOES[b.dataset.a]) ACOES[b.dataset.a](b); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a]?.(b); });
 document.addEventListener('input', e => {
-  if (e.target.id === 'q') { sel.q = e.target.value; preencher(); }
-  if (e.target.id === 'nome') { atual.nome = e.target.value; atual.mod = Date.now(); guardar(); document.title = `${atual.nome || 'Lista sem nome'} · Muster`; }
-});
-document.addEventListener('change', e => {
   const t = e.target;
-  if (t.dataset.campo) mudar(L => { L[t.dataset.campo] = t.value || null; });
-  if ('reforco' in t.dataset) { const o = sel.o; mudar(() => { const x = achar(o).e; if (t.checked) x.r = 1; else delete x.r; }); folhaDetalhe(o); }
-  if (t.dataset.melhoria) {
-    const o = sel.o;
-    mudar(() => { const x = achar(o).e; x.m = (x.m || []).filter(m => !m[0].startsWith(t.dataset.melhoria + '|')); if (t.value) x.m.push(JSON.parse(t.value)); if (!x.m.length) delete x.m; });
-    folhaDetalhe(o);
-  }
+  if (t.id === 'q') { busca.q = t.value; const g = $('#escolha'), r = g.dataset.reg; g.innerHTML = candidatos(r === 'heroi' ? r : +r); folha.querySelector('.fc').scrollTop = 0; }
+  if (t.id === 'qr') { procuraQ = t.value; $('#achadas').innerHTML = B.procurar(ix, atual, jogo, procuraQ); }
+  if (t.id === 'nome') { atual.nome = t.value; atual.mod = Date.now(); guardar(); document.title = `${atual.nome || 'Lista sem nome'} · Muster`; }
 });
+document.addEventListener('change', e => { if ('reforco' in e.target.dataset) { const v = e.target.checked; mudar(() => { const x = achar(onde).e; if (v) x.r = 1; else delete x.r; }); } });
+document.addEventListener('toggle', e => { const d = e.target.dataset?.d; if (d && jogo) { jogo.abertos = { ...jogo.abertos, [d]: e.target.open }; escrever(CHAVE_B, batalhas); } }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'nome') e.target.blur(); });
 
+// ---------- rotas ----------
+const redesenhar = () => jogo ? batalha() : atual ? editor() : inicio();
 function rota() {
-  if (folha.open) folha.close();
+  if (folha.open) fechar(); pilha = [];
   const h = location.hash.slice(1);
   if (h.startsWith('l=')) {
     let l = null; try { l = sanear(JSON.parse(deb64(h.slice(2)))); } catch { /* link estragado */ }
     history.replaceState(null, '', location.pathname);
     if (!l) { inicio(); return aviso('Esse link não tem uma lista válida.'); }
-    l.id = R.novaLista(l.f).id; l.mod = Date.now(); listas.push(l); guardar(); irPara(l); return aviso('Lista recebida e guardada aqui');
+    l.id = R.novaLista(l.f).id; l.mod = Date.now(); listas.push(l); guardar(); ir('#' + l.id, { l: 1 }); return aviso('Lista recebida e guardada aqui');
   }
-  const l = listas.find(x => x.id === h);
-  if (l) { atual = l; anterior = null; editor(); } else inicio();
+  const [id, modo] = h.split('/'), l = porId(id); anteriorL = null; jogo = null; atual = l || null;
+  if (!l) return inicio();
+  if (modo !== 'batalha') return editor();
+  jogo = batalhas[id] ||= B.nova(l); escrever(CHAVE_B, batalhas); batalha();
 }
-addEventListener('popstate', rota);
+addEventListener('popstate', () => { rota(); });
 addEventListener('hashchange', () => { if (location.hash.startsWith('#l=')) rota(); });
-// outra janela mudou as listas
 addEventListener('storage', e => { if (e.key === CHAVE) { listas = ler(); rota(); } });
 
-try {
-  const r = await fetch('dados.json'); if (!r.ok) throw Error(r.status);
-  ix = R.indexar(await r.json()); listas = ler(); rota();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-  navigator.storage?.persist?.();
-} catch (e) {
-  console.error(e);
-  app.innerHTML = '<p class="espera">Não consegui carregar os dados. Verifica a ligação e volta a abrir a página.</p>';
+// ---------- arranque ----------
+let esperando = null;
+function vigiarVersao(reg) {
+  const ver = w => { if (w && navigator.serviceWorker.controller) { esperando = w; aviso('Há uma versão nova da app', 'nova-versao', 'Atualizar'); } };
+  ver(reg.waiting);
+  reg.addEventListener('updatefound', () => { const w = reg.installing; w?.addEventListener('statechange', () => { if (w.state === 'installed') ver(w); }); });
+  let uma; navigator.serviceWorker.addEventListener('controllerchange', () => { if (esperando && !uma) { uma = 1; location.reload(); } });
 }
+try {
+  const [r] = await Promise.all([fetch('dados.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }), T.iniciar()]);
+  ix = R.indexar(r); listas = ler(); batalhas = lerJ(CHAVE_B, {}) || {}; for (const k in batalhas) if (batalhas[k]?.v !== 1 || !porId(k)) delete batalhas[k];
+  rota();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(vigiarVersao).catch(() => {});
+  navigator.storage?.persist?.();
+} catch (e) { console.error(e); app.innerHTML = '<p class="espera">Não consegui carregar os dados. Verifica a ligação e volta a abrir a página.</p>'; }

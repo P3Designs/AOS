@@ -1,0 +1,177 @@
+// Modo de batalha: que regras interessam agora. A parte de cima são funções puras, com testes.
+import * as R from './regras.js';
+import { esc, ic, bIc, habilidade, avisoTextos, ligaUnidade, WAHA, formatar } from './ui.js';
+import * as T from './textos.js';
+
+export const FASES = [['deploy', 'Preparação'], ['ronda', 'Ronda'], ['turno', 'Turno'], ['heroi', 'Herói'], ['movimento', 'Movimento'], ['tiro', 'Tiro'], ['investida', 'Investida'], ['combate', 'Combate'], ['fim', 'Fim']];
+const COR = { deploy: 'geral', ronda: 'geral', turno: 'geral' };
+const ING = { Hero: 'heroi', Movement: 'movimento', Shooting: 'tiro', Charge: 'investida', Combat: 'combate' };
+
+export const nova = L => ({ v: 1, ronda: 1, fase: 0, metade: 0, meu: true, primeiro: 'eu', usados: {}, vida: {}, pv: Array.from({ length: 5 }, () => [0, 0]), pc: [4, 4], furia: [1, 1], dados: 0, plano: null, tact: {}, vista: 'fases', passivas: true });
+
+/** Em que fases aparece uma habilidade e de quem é o turno. */
+export function quandoSeUsa(h) {
+  const q = h[1], m = q.match(/(Hero|Movement|Shooting|Charge|Combat) Phase/), reacao = /Reaction/.test(q);
+  let fases;
+  if (/Deployment Phase/.test(q)) fases = ['deploy'];
+  else if (/Start of (First )?Battle Round/i.test(q)) fases = ['ronda'];
+  else if (/Start of \w+ Turn/i.test(q)) fases = ['turno'];
+  else if (m) fases = [ING[m[1]]];
+  else if (/End of/i.test(q)) fases = ['fim'];
+  else if (h[2] === 'defesa') fases = ['tiro', 'combate'];
+  else if (h[0] === 'All-Out Attack') fases = ['tiro', 'combate'];
+  else fases = h[2] === 'geral' ? ['sempre'] : [h[2]];
+  const lado = reacao ? null : /\bYour (Hero|Movement|Shooting|Charge|Combat|Turn)/i.test(q) ? 'eu' : /\bEnemy (Hero|Movement|Shooting|Charge|Combat|Turn)/i.test(q) ? 'ele' : null;
+  const passiva = /^Passive/.test(q);
+  const vezes = passiva ? null : /Once Per Battle Round/i.test(q) ? 'ronda' : /Once Per Battle/i.test(q) ? 'batalha' : /Once Per Turn/i.test(q) ? 'turno' : 'fase';
+  return { fases, lado, passiva, vezes, exercito: /\(Army/i.test(q) };
+}
+export function serveAgora(h, B) {
+  const q = quandoSeUsa(h), f = FASES[B.fase][0];
+  return q.fases.includes(f) && (!q.lado || (q.lado === 'eu') === B.meu);
+}
+
+const carimbo = B => `${B.ronda}.${B.metade}.${FASES[B.fase][0]}`;
+export function gastas(B, chave, vezes) {
+  const [r, m, f] = carimbo(B).split('.');
+  return (B.usados[chave] || []).filter(c => { const [a, b, d] = c.split('.'); return vezes === 'batalha' || a === r && (vezes === 'ronda' || b === m && (vezes === 'turno' || d === f)); }).length;
+}
+export function marcar(B, chave, vezes, max) {
+  const n = gastas(B, chave, vezes), l = B.usados[chave] || [];
+  if (n < max) B.usados[chave] = [...l, carimbo(B)];
+  else { const B1 = { ...B, usados: {} }; B.usados[chave] = l.filter(c => { B1.usados = { x: [c] }; return !gastas(B1, 'x', vezes); }); }
+}
+
+export function seguinte(B, pcInicial = 4) {
+  const f = FASES[B.fase][0];
+  if (f === 'ronda') { B.fase++; B.metade = 0; B.meu = B.primeiro === 'eu'; }
+  else if (f !== 'fim') B.fase++;
+  else if (!B.metade) { B.metade = 1; B.meu = !B.meu; B.fase = 2; }
+  else if (B.ronda < 5) { B.ronda++; B.fase = 1; B.metade = 0; B.pc = [4, 4]; }
+  else return false;
+  if (f === 'deploy') B.pc = [pcInicial, 4];
+  return true;
+}
+export function anterior(B) {
+  const f = FASES[B.fase][0];
+  if (f === 'deploy') return false;
+  if (f === 'turno' && B.metade) { B.metade = 0; B.meu = !B.meu; B.fase = 8; }
+  else if (f === 'ronda' && B.ronda > 1) { B.ronda--; B.metade = 1; B.fase = 8; B.meu = !B.meu; }
+  else B.fase--;
+  return true;
+}
+
+/** Unidades em jogo, com chave própria para dano e baixas. */
+export function emJogo(ix, L) {
+  const r = R.entradas(L).map(x => ({ c: `${x.reg}:${x.heroi ? 'h' : x.j}`, u: ix.u.get(x.e.u), e: x.e })).filter(x => x.u);
+  const ror = L.ror && ix.ror.get(L.ror);
+  if (ror) ror.comp.forEach(([, q, id, m], i) => { const u = ix.u.get(id); for (let k = 0; u && k < q; k++) r.push({ c: `r:${i}.${k}`, u, e: { u: u.id }, ror: 1, m }); });
+  return r;
+}
+export const vidaMax = x => (parseInt(x.u.s[3]) || 1) * (x.ror ? x.m : x.u.t * (x.e.r ? 2 : 1));
+export const estaMorta = (B, x) => { const v = B.vida[x.c]; return v?.u === x.u.id && v.d >= vidaMax(x); };
+
+const achaMani = (ix, f, nome) => { const n = nome.toLowerCase().replace(/’/g, "'").replace(/^summon /, ''); const M = ix.D.mani; return M[`${f}|${n}`] || M[`EnS|${n}`] || Object.values(M).find(m => m.n.toLowerCase().replace(/’/g, "'") === n); };
+
+/** Todas as regras da lista, por grupo. */
+export function grupos(ix, L, B) {
+  const F = ix.f.get(L.f), g = [], de = (l, n) => l?.find(x => x[0] === n)?.[2] || [];
+  const add = (t, ids, x = {}) => ids?.length && g.push({ t, ids, n: 1, ...x });
+  const site = `${WAHA}factions/${F.slug}/`;
+  add(F.n, F.h, { sub: 'Battle traits', liga: site });
+  add(L.form, de(F.form, L.form), { sub: 'Battle formation', liga: site });
+  const us = new Map();
+  for (const x of emJogo(ix, L)) {
+    if (B && estaMorta(B, x)) continue;
+    const k = x.u.id; if (!us.has(k)) us.set(k, { t: x.u.n, u: x.u.id, n: 0, ids: [...(x.u.h || [])], liga: ligaUnidade(ix, x.u), extra: [] });
+    const a = us.get(k); a.n++;
+    for (const m of x.e.m || []) for (const i of R.tabela(ix, L.f, m[0])?.i.find(y => y[0] === m[1])?.[2] || []) { a.ids.push(i); a.extra.push(i); }
+  }
+  g.push(...[...us.values()].filter(x => x.ids.length));
+  add(L.mag, de(F.mag, L.mag), { sub: 'Spell lore', liga: site });
+  add(L.ora, de(F.ora, L.ora), { sub: 'Prayer lore', liga: site });
+  const man = de(R.manifestacoes(ix, L.f), L.man);
+  add(L.man, man, { sub: 'Manifestation lore', liga: site });
+  for (const i of man) { const m = achaMani(ix, L.f, ix.D.hab[i][0]); if (m) add(m.n, m.h, { sub: 'Manifestação', liga: WAHA + m.lk, mani: m }); }
+  add(L.terr, F.terr.find(x => x[0] === L.terr)?.[3], { sub: 'Terreno de fação', liga: site });
+  const r = L.ror && ix.ror.get(L.ror); if (r) add(r.n, r.h, { sub: 'Regiment of Renown', liga: `${WAHA}factions/${r.lk}` });
+  if (B?.plano) add(B.plano, ix.D.planos.find(p => p[0] === B.plano)?.[1], { sub: 'Battleplan', comum: 1 });
+  add('Época 2026-27', ix.D.core.epoca, { sub: 'Season rules', comum: 1 });
+  add('Comandos', ix.D.core.comandos, { comum: 2, sub: 'Custam command points' });
+  add('Ações base', ix.D.core.base, { comum: 2 });
+  return g;
+}
+export const chaveUso = (g, id) => `${g.u || g.t}|${id}`;
+
+function cartoes(ix, B, g, ids) {
+  return ids.map(i => {
+    const h = ix.D.hab[i], q = quandoSeUsa(h), max = q.exercito ? 1 : g.n, c = chaveUso(g, i);
+    return habilidade(ix, i, { liga: g.liga, de: g.extra?.includes(i) ? 'Melhoria desta unidade' : '', usar: !q.vezes || g.comum === 2 ? null : { chave: `${c}|${q.vezes}`, n: gastas(B, `${c}|${q.vezes}`, q.vezes), max } });
+  }).join('');
+}
+
+function resumoFase(ix, L, B, f) {
+  const us = [...new Map(emJogo(ix, L).filter(x => !estaMorta(B, x)).map(x => [x.u.id, x.u])).values()];
+  const tab = (cab, lin) => lin ? `<section><h2>Consulta rápida</h2><div class="grupo"><table class="mini"><thead><tr>${cab.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${lin}</tbody></table></div></section>` : '';
+  const nome = u => `<button data-a="ver-unidade" data-u="${u.id}"><b>${esc(u.n)}</b></button>`;
+  if (f === 'heroi') return tab(['Unidade', 'Poder'], us.filter(u => u.k.some(k => /^(WIZARD|PRIEST)/.test(k))).map(u => `<tr><td>${nome(u)}</td><td>${esc(u.k.filter(k => /^(WIZARD|PRIEST)/.test(k)).map(k => k.replace('WIZARD', 'Wizard').replace('PRIEST', 'Priest')).join(', '))}</td></tr>`).join(''));
+  if (f === 'movimento') return tab(['Unidade', 'Move'], us.map(u => `<tr><td>${nome(u)}${u.ks.has('FLY') ? '<small>Voa</small>' : ''}</td><td>${esc(u.s[0] || '-')}</td></tr>`).join(''));
+  if (f !== 'tiro' && f !== 'combate') return '';
+  return tab(['Arma', ...(f === 'tiro' ? ['Alc.'] : []), 'Atk', 'Hit', 'Wnd', 'Rnd', 'Dmg'], us.flatMap(u => u.w.filter(w => !!w[1] === (f === 'tiro')).map((w, i) => `<tr><td>${i ? '' : nome(u)}<small>${esc(w[0])}${w[7] ? `. ${esc(w[7])}` : ''}</small></td>${(f === 'tiro' ? w.slice(1, 7) : w.slice(2, 7)).map(v => `<td>${esc(v || '-')}</td>`).join('')}</tr>`)).join(''));
+}
+
+function vistaFases(ix, L, B) {
+  const f = FASES[B.fase][0], gs = grupos(ix, L, B), partes = [], comuns = [];
+  for (const g of gs) {
+    const ag = g.ids.filter(i => serveAgora(ix.D.hab[i], B)), at = ag.filter(i => !quandoSeUsa(ix.D.hab[i]).passiva), pa = B.passivas ? ag.filter(i => quandoSeUsa(ix.D.hab[i]).passiva) : [];
+    const ids = [...at, ...pa]; if (!ids.length) continue;
+    if (g.comum === 2) comuns.push(`<details${B.abertos?.[g.t] ? ' open' : ''} data-d="${esc(g.t)}"><summary><span>${esc(g.t)} <small class="mut">${ids.length}</small></span>${ic('seta')}</summary><div>${cartoes(ix, B, g, ids)}</div></details>`);
+    else partes.push(`<section><h2>${g.u ? `<button data-a="ver-unidade" data-u="${g.u}">${esc(g.t)}</button>` : g.mani ? `<button data-a="ver-mani" data-m="${esc(g.mani.n)}">${esc(g.t)}</button>` : esc(g.t)}${g.n > 1 ? `<small>×${g.n}</small>` : g.sub ? `<small>${esc(g.sub)}</small>` : ''}</h2>${cartoes(ix, B, g, ids)}</section>`);
+  }
+  const sempre = B.passivas ? gs.flatMap(g => g.comum === 2 ? [] : g.ids.filter(i => quandoSeUsa(ix.D.hab[i]).fases[0] === 'sempre').map(i => habilidade(ix, i, { liga: g.liga, de: g.t }))) : [];
+  if (sempre.length) comuns.unshift(`<details${B.abertos?.sempre ? ' open' : ''} data-d="sempre"><summary><span>Sempre ativas <small class="mut">${sempre.length}</small></span>${ic('seta')}</summary><div>${sempre.join('')}</div></details>`);
+  return `<main class="col campo">${avisoTextos()}
+    <div class="acoes"><button class="tira" data-a="passivas" aria-pressed="${B.passivas}">Mostrar passivas</button><button class="tira" data-a="procurar-regra">Procurar regra</button></div>
+    ${f === 'ronda' ? `<section><h2>Quem joga primeiro nesta ronda?</h2><div class="acoes">${[['eu', 'Eu'], ['ele', 'Adversário']].map(([k, n]) => `<button class="tira" data-a="primeiro" data-p="${k}" aria-pressed="${B.primeiro === k}">${n}</button>`).join('')}</div></section>` : ''}
+    ${resumoFase(ix, L, B, f)}${partes.join('') || '<p class="mut">Nenhuma regra específica da tua lista nesta fase.</p>'}<section style="display:grid;gap:10px">${comuns.join('')}</section></main>`;
+}
+
+function vistaUnidades(ix, L, B) {
+  const es = emJogo(ix, L), man = [...new Map(grupos(ix, L, B).filter(g => g.mani).map(g => [g.mani.n, g.mani])).values()];
+  return `<main class="col campo"><section><h2>Em jogo</h2><div class="grupo">${es.map(x => {
+    const mx = vidaMax(x), d = Math.min(mx, B.vida[x.c]?.u === x.u.id ? B.vida[x.c].d : 0), hp = parseInt(x.u.s[3]) || 1, n = Math.ceil((mx - d) / hp), tot = mx / hp, rest = (mx - d) % hp;
+    return `<div class="vida${d >= mx ? ' morta' : ''}"><div class="t"><button data-a="ver-unidade" data-u="${x.u.id}">${esc(x.u.n)}</button></div><div class="m"><i style="width:${(mx - d) / mx * 100}%"></i></div>
+      <div class="passo"><span>${d >= mx ? 'Destruída' : tot > 1 ? `${n} de ${tot} miniaturas${rest ? `, ${hp - rest} de dano` : ''}` : `${mx - d} de ${mx} de Health`}</span><button data-a="dano" data-c="${x.c}" data-u="${x.u.id}" data-n="-1" aria-label="Curar 1 em ${esc(x.u.n)}"${d ? '' : ' disabled'}>−</button><b aria-label="Dano">${d}</b><button data-a="dano" data-c="${x.c}" data-u="${x.u.id}" data-n="1" aria-label="1 de dano em ${esc(x.u.n)}"${d >= mx ? ' disabled' : ''}>+</button></div></div>`;
+  }).join('')}</div></section>
+  ${man.length ? `<section><h2>Manifestações</h2><div class="grupo">${man.map(m => `<button class="linha" data-a="ver-mani" data-m="${esc(m.n)}"><span><b>${esc(m.n)}</b><small>Move ${esc(m.s[0])}, Health ${esc(m.s[3])}, banir com ${esc(m.s[2] || '-')}</small></span>${ic('seta')}</button>`).join('')}</div></section>` : ''}</main>`;
+}
+
+const passo = (a, v, rot, x = '') => `<div class="passo"><button data-a="${a}" data-n="-1" ${x} aria-label="Menos 1, ${rot}"${v <= 0 ? ' disabled' : ''}>−</button><b>${v}</b><button data-a="${a}" data-n="1" ${x} aria-label="Mais 1, ${rot}">+</button></div>`;
+function vistaPlacar(ix, L, B) {
+  const tot = i => B.pv.reduce((s, p) => s + p[i], 0), pl = B.plano && T.plano(B.plano);
+  return `<main class="col campo"><section><h2>Pontos de vitória</h2><div class="grupo"><table class="mini pv"><thead><tr><th>Ronda</th><th>Eu</th><th>Adversário</th></tr></thead><tbody>${B.pv.map((p, r) => `<tr><td><b>${r + 1}</b></td>${[0, 1].map(i => `<td>${passo('pv', p[i], `ronda ${r + 1}, ${i ? 'adversário' : 'eu'}`, `data-r="${r}" data-i="${i}"`)}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${tot(0)}</td><td>${tot(1)}</td></tr></tfoot></table></div></section>
+  <section><h2>Recursos</h2><div class="contas">${[['Os meus command points', 'pc', 0, B.pc[0]], ['Command points do adversário', 'pc', 1, B.pc[1]], ['A minha fúria', 'furia', 0, B.furia[0]], ['Fúria do adversário', 'furia', 1, B.furia[1]], ['Os meus rage dice', 'dados', 0, B.dados]].map(([n, a, i, v]) => `<div><span>${n}</span>${passo('conta', v, n, `data-k="${a}" data-i="${i}"`)}</div>`).join('')}</div></section>
+  ${L.fases?.length ? `<section><h2>Great Plan</h2><div class="grupo passos">${L.fases.map(n => { const t = (T.intro(L.f) || '').match(new RegExp(`\\*\\*${n}:?\\*\\*:?([^\\n]*)`)); return `<button data-a="fase-feita" data-v="${esc(n)}" aria-pressed="${!!B.gp?.includes(n)}"><span class="cx">${ic('certo')}</span><span><b>${esc(n)}</b>${t ? `<small>${esc(t[1].replace(/\*\*/g, '').trim())}</small>` : ''}</span></button>`; }).join('')}</div></section>` : ''}
+  <section><h2>Battle tactics</h2>${L.cartas.length ? L.cartas.map(c => { const k = ix.D.cartas.find(x => x[0] === c), f = B.tact[c] || 0; return `<div class="grupo"><div class="cab"><span>${esc(c)}</span><span class="n">${f * 5} PV</span></div><div class="passos">${k[1].map(([t, n], i) => `<button data-a="tatica" data-c="${esc(c)}" data-i="${i}" aria-pressed="${i < f}"${i > f ? ' disabled' : ''}><span class="cx">${ic('certo')}</span><span><b>${t}: ${esc(n)}</b><small>${esc(T.carta(c, i) || '')}</small></span></button>`).join('')}</div></div>`; }).join('') : '<p class="mut">Não escolheste cartas nesta lista.</p>'}</section>
+  <section><h2>Battleplan</h2><div class="grupo"><button class="linha" data-a="escolher-plano"><span><small>Battleplan deste jogo</small><b>${esc(B.plano || 'Escolher')}</b></span>${ic('seta')}</button></div>${pl ? `<div class="hab" style="margin-top:10px"><div class="co">${formatar(pl)}</div></div>` : B.plano ? avisoTextos() : ''}</section>
+  <button class="b p" data-a="recomecar">Recomeçar a batalha</button></main>`;
+}
+
+export function ecra(ix, L, B) {
+  const f = FASES[B.fase], fim = B.fase === 8 && B.metade === 1 && B.ronda === 5, prep = B.fase === 0;
+  const prox = { ...B, pc: [...B.pc] }; seguinte(prox); const np = FASES[prox.fase][1];
+  const rot = f[0] === 'fim' ? (B.metade ? `Ronda ${B.ronda + 1}` : prox.meu ? 'O meu turno' : 'Turno do adversário') : np;
+  return `<div class="jogo"><header class="faixa"><div class="col"><div class="topo">${bIc('volta', 'Sair do modo de batalha', 'sair-batalha')}<h1>${esc(L.nome || 'Lista sem nome')}</h1>${bIc('lupa', 'Procurar regra', 'procurar-regra')}</div>
+    <div class="ronda"><b>${prep ? 'Preparação' : `Ronda ${B.ronda}`}</b>${B.fase > 1 ? `<div class="duplo" role="group" aria-label="De quem é o turno"><button data-a="lado" data-p="1" aria-pressed="${B.meu}">Meu turno</button><button data-a="lado" data-p="" aria-pressed="${!B.meu}">Adversário</button></div>` : ''}</div></div></header>
+    <div class="cola"><div class="abas col" role="tablist">${[['fases', 'Fases'], ['unidades', 'Unidades'], ['placar', 'Placar']].map(([k, n]) => `<button role="tab" data-a="vista" data-p="${k}" aria-selected="${B.vista === k}">${n}</button>`).join('')}</div>
+    ${B.vista === 'fases' ? `<nav class="fases" aria-label="Fases">${FASES.map(([k, n], i) => `<button data-a="fase" data-i="${i}" style="--p:var(--${COR[k] || k})"${i === B.fase ? ' aria-current="step"' : ''}>${n}</button>`).join('')}</nav>` : ''}</div>
+    ${B.vista === 'unidades' ? vistaUnidades(ix, L, B) : B.vista === 'placar' ? vistaPlacar(ix, L, B) : vistaFases(ix, L, B)}
+    ${B.vista === 'fases' ? `<div class="base"><div><button class="b" data-a="anterior" aria-label="Fase anterior"${prep ? ' disabled' : ''}>${ic('volta')}</button><button class="b f l" data-a="seguinte"${fim ? ' disabled' : ''}>${fim ? 'Fim da batalha' : `Seguinte: ${rot}`}</button></div></div>` : ''}</div>`;
+}
+
+export function procurar(ix, L, B, q) {
+  const t = q.toLowerCase().replace(/’/g, "'").trim(), n = s => (s || '').toLowerCase().replace(/’/g, "'");
+  if (t.length < 2) return '<p class="mut">Escreve pelo menos 2 letras. Procura em nomes e textos.</p>';
+  const r = grupos(ix, L, B).flatMap(g => g.ids.filter(i => n(ix.D.hab[i][0]).includes(t) || n(g.t).includes(t) || n(T.texto(i)).includes(t)).map(i => [n(ix.D.hab[i][0]).includes(t) ? 0 : 1, habilidade(ix, i, { liga: g.liga, de: g.t })]));
+  return r.length ? `<div>${r.sort((a, b) => a[0] - b[0]).slice(0, 40).map(x => x[1]).join('')}</div>` : '<p class="mut">Nada com essa procura na tua lista.</p>';
+}

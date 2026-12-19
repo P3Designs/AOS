@@ -17,7 +17,7 @@ export const chaveTab = t => `${t.t}|${t.n}|${t.aq ? 1 : 0}`;
 
 export function novaLista(f, limite = 2000) {
   return { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nome: '', f, limite,
-    form: null, mag: null, ora: null, man: null, terr: null, cartas: [], regs: [], aux: [], ror: null, geral: 0, mod: Date.now() };
+    form: null, mag: null, ora: null, man: null, terr: null, fases: [], cartas: [], regs: [], aux: [], ror: null, geral: 0, mod: Date.now() };
 }
 
 /** Todas as unidades da lista, com o sítio onde estão. Não inclui o Regiment of Renown. */
@@ -185,6 +185,8 @@ export function validar(ix, L) {
     if (P && !L.ora && F.ora.length) aviso('Tens PRIEST, mas falta a prayer lore.');
     if ((W || P) && !L.man) aviso('Falta a manifestation lore.');
     for (const t of ['traço', 'artefacto']) if (!porTipo[t] && es.some(x => { const u = ix.u.get(x.e.u); return u && heroi(u) && !unico(u); })) aviso(`Ainda podes escolher um ${t === 'traço' ? 'heroic trait' : 'artefact of power'}.`);
+    if (F.fases && L.fases.length !== 3) erro(`Escolhe 3 fases do Great Plan. Tens ${L.fases.length}.`);
+    if (F.fases && L.fases.includes('Protect the Realmshaper') && !L.terr) aviso('Escolheste Protect the Realmshaper, mas não levas o Realmshaper Engine.');
     if (L.cartas.length < 2) aviso(`Escolheste ${L.cartas.length} de 2 cartas de battle tactics.`);
   }
   if (L.cartas.length > 2) erro('Só podes levar 2 cartas de battle tactics.');
@@ -234,11 +236,12 @@ export function texto(ix, L) {
   o.push(`${L.nome || 'Lista sem nome'} ${R.total}/${L.limite} pts`, `${F.n}`);
   p('Battle Formation', L.form, F.form); p('Spell Lore', L.mag, F.mag); p('Prayer Lore', L.ora, F.ora); p('Manifestation Lore', L.man, manifestacoes(ix, L.f));
   if (L.cartas.length) o.push(`Battle Tactics Cards: ${L.cartas.join(', ')}`);
+  if (L.fases?.length) o.push(`Great Plan: ${L.fases.join(', ')}`);
   o.push(`Drops: ${R.drops}`);
   const ordem = L.regs.map((_, i) => i).sort((a, b) => (b === L.geral) - (a === L.geral));
   ordem.forEach((i, k) => { o.push('', i === L.geral ? "General's Regiment" : `Regiment ${k}`); linha(L.regs[i].h); L.regs[i].us.forEach(e => linha(e)); });
   if (L.aux.length) { o.push('', `Auxiliary Units${R.taxa ? ` (surcharge +${R.taxa})` : ''}`); L.aux.forEach(e => linha(e)); }
-  if (L.ror) { const r = ix.ror.get(L.ror); if (r) { o.push('', `Regiment of Renown: ${r.n} (${r.c})`); r.comp.forEach(c => o.push(`${c[0]}${c[1] > 1 ? ` x${c[1]}` : ''}`)); } }
+  if (L.ror) { const r = ix.ror.get(L.ror); if (r) { o.push('', `Regiment of Renown: ${r.n} (${r.c})`); r.comp.forEach(c => { for (let k = 0; k < c[1]; k++) o.push(`${c[0]}${c[3] > 1 ? ` x${c[3]}` : ''}`); }); } }
   if (L.terr) { o.push('', 'Faction Terrain'); p('Terrain', L.terr, F.terr); }
   o.push('', `Pontos de ${ix.D.versao.pontos}`);
   return o.join('\n');
