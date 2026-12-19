@@ -28,3 +28,7 @@ PONTOS_ROR = {'Cogfort Raiders': 390, 'The Scarlet Jury': 290, 'Ven Denst’s Ho
 POR_CONFIRMAR = {'Okar’s Torrbad', 'Urrgar’s Maulerguts'}
 # Errata ainda não aplicada na página: (habilidade, texto antigo, texto novo).
 TEXTOS = [('ROLLING ASH-CLOUDS', ' and MANIFESTATIONS', ', terrain features and MANIFESTATIONS')]
+
+# Armas que a Wahapedia mostra como "See below" e o leitor não apanha. Wound '*': cada acerto faz logo o Damage em dano mortal.
+# Confirmado com o texto da habilidade e com o Sigdex em 2026-12-19.
+ARMAS = {'Warp Lightning Cannon': [['Warp Lightning Blast', '20"', '2D6', '4+', '*', '-', '1', '']]}

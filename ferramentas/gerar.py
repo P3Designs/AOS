@@ -254,6 +254,7 @@ def main():
         m = re.search(r'more than 1 (Skryre War Machine|Skryre Weapon Team) in a regiment', notas)
         if m: u['skryre'] = m[1]
         u['w'] = pg['w'] if pg else [[a['name'], a['Rng'], a['Atk'], a['Hit'], a['Wnd'], a['Rnd'], a['Dmg'], a['abilities']] for a in armas[w['id']]]
+        u['w'] = C.ARMAS.get(u['n'], []) + u['w']
         if pg: u['h'] = [hab(w['id'], h) for h in pg['hab']]
         else: u['h'] = [hab(w['id'], [a['name'], a['condition'], CSVF.get(a['ability_phase'], 'geral'), '', a['keywords'],
                                       re.sub(r'\s*<[^<]*$', '…', a['description']).replace(' / ', '\n')]) for a in habcsv[w['id']]]
