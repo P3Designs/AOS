@@ -13,3 +13,4 @@
 - Armies of Renown: restrições em `ferramentas/armies.py`, regras lidas das páginas. Os que são Legends ficam de fora (lista no topo do ficheiro).
 - Não há Node nesta máquina. Testes: `testes/correr.sh`.
 - Calculadora de dano: `docs/js/dano.js` (probabilidades exatas). As habilidades das unidades não entram sozinhas, são bónus que o jogador liga. Equipamento misto e Battle Damaged em `ferramentas/equipamento.py`.
+- Match-ups: `docs/js/matchup.js`. Cruza duas listas só em dano; lê listas coladas de outras apps. Se mudar o formato de `R.texto`, o teste de ida e volta em `testes/matchup.mjs` avisa.
