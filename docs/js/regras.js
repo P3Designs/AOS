@@ -173,6 +173,7 @@ export function validar(ix, L) {
     if (!r) erro('O Regiment of Renown escolhido já não existe nos dados.');
     else {
       if (!r.f.includes(L.f)) erro(`${r.n} não pode ir com ${F.n}.`);
+      if (r.antigo) aviso(`${r.n} não aparece nos Battle Profiles de dezembro. Confirma se ainda é legal.`);
       if (r.leg) aviso(`${r.n} passa a Legends a 1 de junho de 2027.`);
     }
   }

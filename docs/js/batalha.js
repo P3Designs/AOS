@@ -11,12 +11,12 @@ export const nova = L => ({ v: 1, ronda: 1, fase: 0, metade: 0, meu: true, prime
 
 /** Em que fases aparece uma habilidade e de quem é o turno. */
 export function quandoSeUsa(h) {
-  const q = h[1], m = q.match(/(Hero|Movement|Shooting|Charge|Combat) Phase/), reacao = /Reaction/.test(q);
+  const q = h[1], m = [...q.matchAll(/(Hero|Movement|Shooting|Charge|Combat) Phase/g)], reacao = /Reaction/.test(q);
   let fases;
   if (/Deployment Phase/.test(q)) fases = ['deploy'];
   else if (/Start of (First )?Battle Round/i.test(q)) fases = ['ronda'];
   else if (/Start of \w+ Turn/i.test(q)) fases = ['turno'];
-  else if (m) fases = [ING[m[1]]];
+  else if (m.length) fases = [...new Set(m.map(x => ING[x[1]]))];
   else if (/End of/i.test(q)) fases = ['fim'];
   else if (h[2] === 'defesa') fases = ['tiro', 'combate'];
   else if (h[0] === 'All-Out Attack') fases = ['tiro', 'combate'];
