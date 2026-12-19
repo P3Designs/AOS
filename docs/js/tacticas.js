@@ -19,13 +19,13 @@ export function medir(ix, us) {
 const NORMA = { n: [9.4, 2.13], rap: [2.99, 1.85], leves: [2.05, 1.74], ctl: [63.9, 19.6], vida: [220, 43.3], cb: [28.7, 7.14], ti: [5.38, 5], mag: [1.51, 1], her: [4.23, 2.2], chefe: [.73, .274], mv: [7.87, 1.65] };
 // o que cada carta pede: [medida, peso, se a lista tem, se lhe falta]
 const PEDE = {
-  'Blazing Onslaught': [['ti', .35, 'tens tiro para fazer dano em várias fases do turno', 'tens pouco tiro, e a primeira pede dano em 3 fases'], ['mv', .2, 'chegas depressa ao hideout dele', 'demoras a chegar ao hideout dele'], ['cb', .12, 'tens dano para destruir 2 unidades num turno', 'falta-te dano para destruir 2 unidades num turno'], ['n', -.2, '', '']],
-  'Siege of Ashes': [['vida', .35, 'aguentas no centro e nos objetivos', 'as tuas unidades aguentam pouco no centro'], ['ctl', .3, 'tens control para ficar com objetivos no território dele', 'tens pouco control para ficar com objetivos no território dele'], ['mv', -.2, 'não pede velocidade, que é o que te falta', ''], ['n', .15, 'tens unidades que cheguem para o centro', 'tens poucas unidades para o centro']],
-  'Flanking Firestorm': [['rap', .35, 'tens unidades rápidas para os cantos da mesa', 'faltam-te unidades rápidas para os cantos da mesa'], ['mv', .25, 'a lista é rápida', 'a lista é lenta'], ['leves', .25, 'tens unidades baratas que podes afastar do combate', 'não tens unidades baratas para afastar do combate']],
-  Smokescreen: [['ctl', .45, 'ganhas objetivos disputados, porque tens muito control', 'perdes objetivos disputados, porque tens pouco control'], ['cb', .25, 'tens dano para tomar o território dele', 'falta-te dano para tomar o território dele'], ['vida', .15, 'aguentas em objetivos disputados', ''], ['leves', .1, 'tens unidades baratas para perder', 'não tens unidades baratas para perder']],
-  'Burning for Vengeance': [['rap', .3, 'tens unidades rápidas para os quatro quartos da mesa', 'tens poucas unidades rápidas para os quatro quartos da mesa'], ['leves', .3, 'tens unidades leves para espalhar', 'tens poucas unidades leves para espalhar'], ['n', .25, 'tens unidades que cheguem para cercar o fugitivo', 'tens poucas unidades para cercar o fugitivo'], ['chefe', .15, '', '']],
-  'Legend of the Parch': [['vida', .4, 'os teus heróis e tropas aguentam perto do inimigo', 'a lista é frágil para pôr os heróis perto do inimigo'], ['chefe', .3, 'tens um herói capaz de tomar objetivos', 'falta-te um herói resistente e móvel'], ['cb', .25, 'destróis unidades com charges', 'falta-te dano para destruir unidades com um charge'], ['leves', -.2, '', '']],
-  'Scorched Earth': [['n', .3, 'tens unidades que cheguem para incendiar a mesa', 'tens poucas unidades para incendiar a mesa'], ['leves', .3, 'tens unidades leves que podem ficar sem atacar', 'não tens unidades leves que possam ficar sem atacar'], ['rap', .25, 'chegas depressa aos terrenos', 'demoras a chegar aos terrenos'], ['her', .15, 'tens heróis para os Places of Power', 'tens poucos heróis para os Places of Power']],
+  'Blazing Onslaught': [['ti', .35, 'strong shooting', 'little shooting'], ['mv', .2, 'a fast list', 'a slow list'], ['cb', .12, 'high damage', 'low damage'], ['n', -.2, '', '']],
+  'Siege of Ashes': [['vida', .35, 'durable units', 'fragile units'], ['ctl', .3, 'high Control', 'low Control'], ['mv', -.2, 'a slow list', ''], ['n', .15, 'many units', 'few units']],
+  'Flanking Firestorm': [['rap', .35, 'fast units', 'few fast units'], ['mv', .25, 'a fast list', 'a slow list'], ['leves', .25, 'cheap units', 'few cheap units']],
+  Smokescreen: [['ctl', .45, 'high Control', 'low Control'], ['cb', .25, 'high damage', 'low damage'], ['vida', .15, 'durable units', ''], ['leves', .1, 'cheap units', 'few cheap units']],
+  'Burning for Vengeance': [['rap', .3, 'fast units', 'few fast units'], ['leves', .3, 'cheap units', 'few cheap units'], ['n', .25, 'many units', 'few units'], ['chefe', .15, '', '']],
+  'Legend of the Parch': [['vida', .4, 'durable units', 'fragile units'], ['chefe', .3, 'a strong HERO', 'no strong, mobile HERO'], ['cb', .25, 'high damage', 'low damage'], ['leves', -.2, '', '']],
+  'Scorched Earth': [['n', .3, 'many units', 'few units'], ['leves', .3, 'cheap units', 'few cheap units'], ['rap', .25, 'fast units', 'few fast units'], ['her', .15, 'many HEROES', 'few HEROES']],
 };
 // parte das listas que leva a carta e vitórias no Worlds, para quando não há números mais recentes
 export const USO = { 'Blazing Onslaught': [.45, 50], 'Siege of Ashes': [.67, 50], 'Flanking Firestorm': [.17, 52], Smokescreen: [.07, 47], 'Burning for Vengeance': [.56, 50], 'Legend of the Parch': [.08, 46], 'Scorched Earth': [.005, 50] };
@@ -42,9 +42,9 @@ export const recomendar = (ix, us, uso) => avaliar(ix, us, uso).slice(0, 2).map(
 /** Great Plan dos Seraphon: as 5 fases da melhor para a pior, com a razão. terr: leva o Realmshaper Engine. */
 export function fases(ix, us, terr) {
   const m = medir(ix, us), mag = us.filter(x => { const k = ix.u.get(x.u).ks; return k.has('WIZARD') || k.has('PRIEST'); }).length, r = (f, v, t) => ({ f, v, t });
-  return [r('Destroy the Malefactor', .55 + lim((m.cb + m.ti - 34) / 40, -.2, .3), 'Basta destruir um HERO, o que acontece em quase todos os jogos.'),
-    r('Awaken the Ley Lines', mag >= 4 ? .95 : mag === 3 ? .75 : mag === 2 ? .45 : .1, `Tens ${mag} ${mag === 1 ? 'unidade que lança' : 'unidades que lançam'} feitiços ou orações, para as 5 que são precisas no jogo todo.`),
-    r('Protect the Realmshaper', terr ? .7 + lim((m.ctl - 64) / 200, -.1, .1) : 0, terr ? 'Levas o Realmshaper Engine. Só tens de manter inimigos longe dele da ronda 3 em diante.' : 'Precisa do Realmshaper Engine, que não levas.'),
-    r('Scour the Corruption', .4 + lim((m.rap - 3) / 10, -.25, .25) + lim((m.ctl - 64) / 200, -.1, .1), 'Pede uma unidade a controlar um terreno no território dele: melhor com unidades rápidas.'),
-    r('Restore the Astromatrix', .25 + lim((m.rap + m.leves - 5) / 12, -.2, .35), 'Pede uma unidade perto de cada canto da mesa: só com muitas unidades rápidas ou leves.')].sort((a, b) => b.v - a.v);
+  return [r('Destroy the Malefactor', .55 + lim((m.cb + m.ti - 34) / 40, -.2, .3), `Damage: ${Math.round(m.cb + m.ti)} points destroyed per 100.`),
+    r('Awaken the Ley Lines', mag >= 4 ? .95 : mag === 3 ? .75 : mag === 2 ? .45 : .1, `${mag} WIZARD or PRIEST units in the list.`),
+    r('Protect the Realmshaper', terr ? .7 + lim((m.ctl - 64) / 200, -.1, .1) : 0, terr ? 'The list has a Realmshaper Engine.' : 'The list has no Realmshaper Engine.'),
+    r('Scour the Corruption', .4 + lim((m.rap - 3) / 10, -.25, .25) + lim((m.ctl - 64) / 200, -.1, .1), `${m.rap} fast units in the list.`),
+    r('Restore the Astromatrix', .25 + lim((m.rap + m.leves - 5) / 12, -.2, .35), `${m.rap} fast and ${m.leves} cheap units in the list.`)].sort((a, b) => b.v - a.v);
 }

@@ -3,7 +3,7 @@
 import * as R from './regras.js';
 import * as B from './batalha.js';
 import * as E from './efeitos.js';
-import { esc, ic, bIc, habilidade, ligaUnidade, avisoTextos, CORES } from './ui.js';
+import { esc, ic, bIc, habilidade, ligarHab, ligaUnidade, avisoTextos, CORES } from './ui.js';
 
 // ---------- contas ----------
 /** "2D6+1" → probabilidades: índice = valor. */
@@ -196,43 +196,43 @@ export function comparar(ix, L, C) {
 }
 
 // ---------- ecrã ----------
-export const num = x => x.toLocaleString('pt-PT', { maximumFractionDigits: x >= 100 ? 0 : 1, minimumFractionDigits: x >= 100 ? 0 : 1 });
+export const num = x => x.toLocaleString('en-GB', { maximumFractionDigits: x >= 100 ? 0 : 1, minimumFractionDigits: x >= 100 ? 0 : 1 });
 export const pct = x => x > 0 && x < .01 ? '<1%' : x < 1 && x > .99 ? '>99%' : `${Math.round(x * 100)}%`;
 const sinal = v => v > 0 ? `+${v}` : `${v}`.replace('-', '−');
 const troca = (l, k, v, t, s = '') => `<label class="troca"><span><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span><input type="checkbox" data-dano="${l}.${k}" data-k="${l}${k}"${v ? ' checked' : ''}></label>`;
-const passo = (l, k, v, t, min, max, mostra = sinal) => `<div class="troca"><span><b>${t}</b></span><div class="passo"><button data-a="dano-mais" data-l="${l}" data-c="${k}" data-n="-1" data-k="${l}${k}-" aria-label="Menos 1, ${esc(t)}"${v <= min ? ' disabled' : ''}>−</button><b>${mostra(v)}</b><button data-a="dano-mais" data-l="${l}" data-c="${k}" data-n="1" data-k="${l}${k}+" aria-label="Mais 1, ${esc(t)}"${v >= max ? ' disabled' : ''}>+</button></div></div>`;
+const passo = (l, k, v, t, min, max, mostra = sinal) => `<div class="troca"><span><b>${t}</b></span><div class="passo"><button data-a="dano-mais" data-l="${l}" data-c="${k}" data-n="-1" data-k="${l}${k}-" aria-label="Minus 1, ${esc(t)}"${v <= min ? ' disabled' : ''}>−</button><b>${mostra(v)}</b><button data-a="dano-mais" data-l="${l}" data-c="${k}" data-n="1" data-k="${l}${k}+" aria-label="Plus 1, ${esc(t)}"${v >= max ? ' disabled' : ''}>+</button></div></div>`;
 const tiras = (a, l, sel) => `<div class="acoes">${l.map(([v, n]) => `<button class="tira" data-a="${a}" data-v="${esc(v)}" data-k="${a}${esc(v)}" aria-pressed="${v === sel}">${esc(n)}</button>`).join('')}</div>`;
 
 function lado(ix, C, l) {
-  const x = C[l], u = ix.u.get(x.u), rot = l === 'a' ? 'Atacante' : 'Alvo';
-  if (!u) return `<div class="grupo"><button class="linha por" data-a="dano-escolher" data-l="${l}" data-k="esc${l}"><span><small>${rot}</small><b>Escolher unidade</b></span>${ic('seta')}</button></div>`;
+  const x = C[l], u = ix.u.get(x.u), rot = l === 'a' ? 'Attacker' : 'Target';
+  if (!u) return `<div class="grupo"><button class="linha por" data-a="dano-escolher" data-l="${l}" data-k="esc${l}"><span><small>${rot}</small><b>Choose unit</b></span>${ic('seta')}</button></div>`;
   const tot = x.tot || tamanho(u, x.r), n = x.n ?? tot, s = u.s;
   return `<div class="grupo"><button class="linha" data-a="dano-escolher" data-l="${l}" data-k="esc${l}"><span><small>${rot}, ${esc(ix.f.get(u.f).n)}</small><b>${esc(u.n)}</b>${l === 'd' ? `<small>Save ${esc(s[1])}, Health ${esc(s[3])}${s[4] ? `, Ward ${esc(s[4])}` : ''}</small>` : ''}</span>${ic('seta')}</button>
-    ${u.ref && !x.tot ? troca(l, 'r', x.r, 'Reforçada', `${u.t * 2} miniaturas`) : ''}${tot > 1 ? passo(l, 'n', n, l === 'a' ? 'Miniaturas a atacar' : 'Miniaturas vivas', 1, tot, v => `${v}`) : ''}
-    ${l === 'd' && tot === 1 && parseInt(s[3]) > 1 ? passo('d', 'dano', x.dano || 0, 'Dano que já tem', 0, parseInt(s[3]) - 1, v => `${v}`) : ''}</div>`;
+    ${u.ref && !x.tot ? troca(l, 'r', x.r, 'Reinforced', `${u.t * 2} models`) : ''}${tot > 1 ? passo(l, 'n', n, l === 'a' ? 'Models attacking' : 'Models alive', 1, tot, v => `${v}`) : ''}
+    ${l === 'd' && tot === 1 && parseInt(s[3]) > 1 ? passo('d', 'dano', x.dano || 0, 'Damage points already allocated', 0, parseInt(s[3]) - 1, v => `${v}`) : ''}</div>`;
 }
 
 const barra = (t, p) => `<div class="prob"><span>${t}</span><i><u style="width:${p * 100}%"></u></i><b>${pct(p)}</b></div>`;
 function barras(r, v) {
   const l = [];
-  if (r.n > 1) { // à volta do resultado provável, e sempre o "destruir"
+  if (r.n > 1) { // à volta do resultado provável, e sempre o "destroy"
     const meio = Math.round(r.mortes), ks = new Set([1, meio - 2, meio - 1, meio, meio + 1, meio + 2].filter(k => k >= 1 && k < r.n));
-    for (const k of [...ks].sort((a, b) => a - b)) l.push(barra(`Matar ${k} ou mais`, r.minis(k)));
-  } else for (const f of [.25, .5, .75]) { const x = Math.ceil(r.max * f); if (x < r.max) l.push(barra(`${x} de dano ou mais`, r.pelo(x))); }
-  return [...new Set(l)].join('') + barra('<b>Destruir a unidade</b>', r.destroi);
+    for (const k of [...ks].sort((a, b) => a - b)) l.push(barra(`Slay ${k} or more`, r.minis(k)));
+  } else for (const f of [.25, .5, .75]) { const x = Math.ceil(r.max * f); if (x < r.max) l.push(barra(`${x} damage or more`, r.pelo(x))); }
+  return [...new Set(l)].join('') + barra('<b>Destroy the unit</b>', r.destroi);
 }
 
 const UTEIS = new Set(['combate', 'tiro', 'investida', 'defesa', 'geral', 'heroi']);
 function regrasQueMudam(ix, u, l) {
   const ids = (u.h || []).filter(i => { const h = ix.D.hab[i]; return UTEIS.has(h[2]) && h[0] !== 'Battle Damaged'; });
-  return ids.length ? `<details><summary><span>Regras de ${esc(u.n)} <small class="mut">${ids.length}</small></span>${ic('seta')}</summary><div>${ids.map(i => habilidade(ix, i, { liga: ligaUnidade(ix, u) })).join('')}</div></details>` : '';
+  return ids.length ? `<details><summary><span>${esc(u.n)} rules <small class="mut">${ids.length}</small></span>${ic('seta')}</summary><div>${ids.map(i => habilidade(ix, i, { liga: ligaUnidade(ix, u) })).join('')}</div></details>` : '';
 }
 
-const linhaHab = (x, l) => `<label class="troca"><span><b>${esc(x.n)}</b><small>${esc(E.resumo(x))}</small>${x.nota ? `<small class="onde">${esc(x.nota)}</small>` : ''}</span><input type="checkbox" data-ef="${l}" data-i="${x.id}" data-k="ef${l}${x.id}"${x.on ? ' checked' : ''}></label>`;
+const linhaHab = (ix, x, l, u) => ligarHab(ix, { ...x, valor: E.valor(x) }, `data-ef="${l}" data-k="ef${l}${x.id}"`, ligaUnidade(ix, u));
 /** As habilidades que podem entrar na conta, deste lado e nesta fase. */
 function secHabs(ix, C, l) {
   const x = C[l], p = habs(ix, x, l).filter(y => y.l.some(e => !e.f || e.f === C.fase)), cima = p.filter(y => y.on || !y.extra), mais = p.filter(y => !cima.includes(y)), d = 'ef-' + l, nc = E.naoContadas(ix, ix.u.get(x.u), x.m);
-  return `${cima.length ? `<h3 class="sub">Habilidades</h3><div class="grupo">${cima.map(y => linhaHab(y, l)).join('')}</div>` : ''}${mais.length ? `<details data-d="${d}"${C.abertos?.[d] ? ' open' : ''}><summary><span>Melhorias, formações e Armies of Renown <small class="mut">${mais.length}</small></span>${ic('seta')}</summary><div><div class="grupo">${mais.map(y => linhaHab(y, l)).join('')}</div></div></details>` : ''}${nc.length ? `<p class="mut nt">Não contado: ${esc(nc.join(', '))}.</p>` : ''}`;
+  return `${cima.length ? `<h3 class="sub">Abilities</h3><div class="grupo">${cima.map(y => linhaHab(ix, y, l, ix.u.get(x.u))).join('')}</div>` : ''}${mais.length ? `<details data-d="${d}"${C.abertos?.[d] ? ' open' : ''}><summary><span>Enhancements, formations and Armies of Renown <small class="mut">${mais.length}</small></span>${ic('seta')}</summary><div><div class="grupo">${mais.map(y => linhaHab(ix, y, l, ix.u.get(x.u))).join('')}</div></div></details>` : ''}${nc.length ? `<p class="mut nt">Not included in the calculation: ${esc(nc.join(', '))}.</p>` : ''}`;
 }
 
 const quente = (v, mx) => `style="--q:${Math.round(v / (mx || 1) * 45)}%;--t:var(--bom)"`;
@@ -242,40 +242,40 @@ const grelhaS = (cab, linhas, mx) => `<div class="grelha saves"><table><thead><t
 export function ecra(ix, C, listas) {
   const a = ix.u.get(C.a.u), d = ix.u.get(C.d.u), r = resultado(ix, C), A = C.a, D = C.d, sec = (t, c, x = '') => `<section class="sec"><header><h2>${t}</h2>${x ? `<span>${x}</span>` : ''}</header>${c}</section>`;
   const q = a && equipamento(a, { ...A, u: a }), doLado = i => !!a.w[i][1] === (C.fase === 'tiro'), tot = a && (A.tot || tamanho(a, A.r));
-  const equip = a ? (a.alt ? `<div class="troca"><span><b>Arma</b></span>${tiras('dano-alt', a.alt.map((o, i) => [String(i), a.w[o[0]][0].split(': ').pop()]), String(A.alt || 0))}</div>` : '')
+  const equip = a ? (a.alt ? `<div class="troca"><span><b>Weapon</b></span>${tiras('dano-alt', a.alt.map((o, i) => [String(i), a.w[o[0]][0].split(': ').pop()]), String(A.alt || 0))}</div>` : '')
     + (a.q ? a.w.map((w, i) => doLado(i) ? passo('a', `q${i}`, q[i], esc(w[0]), 0, Math.min(tot, A.n ?? tot), v => `${v}`) : '').join('') : '') : '';
   const L = listas.find(l => l.id === C.lista) || null, cmp = L && d && a ? comparar(ix, L, C) : [], ward = D.ward === undefined ? '' : String(D.ward);
   const m = a && porSave(ix, C), ls = a && L ? listaPorSave(ix, L, C) : [], us = [a, d].filter(Boolean), sem = [...new Set(us.filter(u => !E.tem(ix, u.f)).map(u => ix.f.get(u.f).n))];
-  return `<header class="faixa"><div class="col"><div class="topo">${bIc('volta', 'Voltar', 'dano-sair')}<h1 class="tit">Calculadora de dano</h1>${a && d ? bIc('troca', 'Trocar atacante e alvo', 'dano-trocar') : ''}</div></div></header>
+  return `<header class="faixa"><div class="col"><div class="topo">${bIc('volta', 'Back', 'dano-sair')}<h1 class="tit">Damage calculator</h1>${a && d ? bIc('troca', 'Swap attacker and target', 'dano-trocar') : ''}</div></div></header>
   <main class="col editor">
     <div>${lado(ix, C, 'a')}</div>
-    ${a ? `<div class="duplo claro" role="group" aria-label="Tipo de ataque">${[['combate', 'Combate'], ['tiro', 'Tiro']].map(([k, n]) => `<button data-a="dano-fase" data-v="${k}" data-k="f${k}" aria-pressed="${C.fase === k}"${temFase(a, k) ? '' : ' disabled'}>${n}</button>`).join('')}</div>` : '<p class="mut">Escolhe uma unidade e vê logo o dano médio dela contra cada Save e Ward.</p>'}
-    ${a ? sec('Dano médio', `${grelhaS(['Save', ...WARDS.map(w => w ? `Ward ${w}+` : 'Sem ward')], m.map((v, i) => [`${SAVES[i]}+`, v]), Math.max(...m.flat()))}
-      <h3 class="sub">Contra</h3>${tiras('dano-tipo', TIPOS_ALVO.map(t => [t, !t ? 'Qualquer alvo' : t === 'charge' ? 'Quem fez charge' : t]), C.tipo || '')}`) : ''}
-    ${equip ? sec('Equipamento', `<div class="grupo">${equip}</div>`) : ''}
-    ${a ? sec('Bónus', `<div class="grupo">${troca('a', 'carga', A.carga, 'Fez charge neste turno')}${troca('a', 'aoa', A.aoa, 'All-out Attack', '+1 para acertar, também nas armas Companion')}${limiar(ix, a) ? troca('a', 'ferida', A.ferida, a.bd ? 'Battle Damaged' : 'Já tem dano', `Tem ${limiar(ix, a)} ou mais de dano`) : ''}</div>
-      <h3 class="sub">Modificadores</h3><div class="grupo">${passo('a', 'acerto', A.acerto || 0, 'Hit roll', ...LIMITES.acerto)}${passo('a', 'ferir', A.ferir || 0, 'Wound roll', ...LIMITES.ferir)}${passo('a', 'ataques', A.ataques || 0, 'Attacks', ...LIMITES.ataques)}${passo('a', 'rend', A.rend || 0, 'Rend', ...LIMITES.rend)}${passo('a', 'dano', A.dano || 0, 'Damage', ...LIMITES.dano)}${troca('a', 'crit5', A.crit5, 'Crítico com 5+', 'Só muda o dano em armas com Crit')}
-        <div class="troca alta"><span><b>Dar às armas</b></span>${tiras('dano-crit', [['', 'Nada'], ...TIPOS.map(t => [t, t])], A.crit || '')}</div></div><p class="mut nt">Estes bónus não contam para as armas Companion.</p>${secHabs(ix, C, 'a')}`) : ''}
-    ${a ? sec('A tua lista', listas.length ? `${tiras('dano-lista', listas.map(l => [l.id, l.nome || 'Lista sem nome']), C.lista)}${ls.length ? `<h3 class="sub">Ward do alvo</h3>${tiras('dano-wl', WARDS.map(w => [String(w), w ? `${w}+` : 'Sem ward']), String(C.wl || 0))}${grelhaS(['Save', ...SAVES.map(x => `${x}+`)], ls.map(x => [esc(x.u.n) + (x.r ? ' (reforçada)' : '') + (ls.some(y => y !== x && y.u === x.u) && x.ms.length ? `<small>${esc(x.ms.join(', '))}</small>` : ''), x.d]), Math.max(...ls.flatMap(x => x.d)))}<p class="mut nt">Dano médio ${C.wl ? `contra ward ${C.wl}+` : 'sem ward'}, com todas as miniaturas. Usa o charge, o All-out Attack e o tipo de alvo escolhidos em cima.</p>` : L ? `<p class="mut">Ninguém nesta lista ataca de ${C.fase === 'tiro' ? 'longe' : 'perto'}.</p>` : ''}` : '<p class="mut">Quando tiveres uma lista, vês aqui o dano de todas as unidades dela.</p>') : ''}
-    ${a ? sec('Uma unidade concreta', `<p class="mut nt">Opcional. Conta também as habilidades e o Health do alvo.</p>${lado(ix, C, 'd')}${r ? `<button class="mais" data-a="dano-tirar">Tirar o alvo</button>
-      <div class="grupo probs">${barras(r, d)}</div><div class="grupo"><table class="mini"><thead><tr><th>Arma</th><th>Minis</th><th>Ataques</th><th>Dano médio</th></tr></thead><tbody>${r.armas.map(x => `<tr><td><b>${esc(x.n)}</b>${x.i < 0 ? '<small>Dano mortal</small>' : a.w[x.i][7] ? `<small>${esc(a.w[x.i][7])}</small>` : ''}</td><td>${x.q ?? '-'}</td><td>${x.i < 0 ? '-' : num(x.atq)}</td><td><b>${num(x.dano)}</b></td></tr>`).join('') || '<tr><td colspan="4">Nenhuma miniatura com armas desta fase.</td></tr>'}</tbody></table></div>
-      <h3 class="sub">Defesa do alvo</h3><div class="grupo">${troca('d', 'carga', D.carga, 'Fez charge neste turno', 'Conta para Anti-charge')}${troca('d', 'aod', D.aod, 'All-out Defence', '+1 para salvar')}${troca('d', 'acerto', D.acerto, '−1 para acertar', 'Cover e habilidades semelhantes')}</div>${secHabs(ix, C, 'd')}
-      <details data-d="mod-d"${C.abertos?.['mod-d'] ? ' open' : ''}><summary><span>Outros bónus do alvo</span>${ic('seta')}</summary><div><div class="grupo">${passo('d', 'salvar', D.salvar || 0, 'Save roll', ...LIMITES.salvar)}${troca('d', 'ferir', D.ferir, '−1 para ferir')}${troca('d', 'semRend', D.semRend, 'Ignora Rend')}<div class="troca alta"><span><b>Ward</b></span>${tiras('dano-ward', [['', `Do perfil (${d.s[4] || 'nenhum'})`], ['0', 'Sem ward'], ...[6, 5, 4, 3].map(w => [String(w), `${w}+`])], ward)}</div></div></div></details>
-      ${cmp.length ? `<h3 class="sub">A tua lista contra este alvo</h3><div class="grupo"><table class="mini"><thead><tr><th>Unidade</th><th>Dano</th><th>Por 100 pts</th><th>Destruir</th></tr></thead><tbody>${cmp.map(x => `<tr><td><button data-a="dano-usar" data-u="${x.u.id}" data-r="${x.r || ''}" data-t="${x.tot || ''}" data-c="${esc(x.c)}"><b>${esc(x.u.n)}</b>${x.r ? '<small>Reforçada</small>' : ''}</button></td><td><b>${num(x.media)}</b></td><td>${x.pts ? num(x.media / x.pts * 100) : '-'}</td><td>${pct(x.destroi)}</td></tr>`).join('')}</tbody></table></div>` : ''}` : ''}`) : ''}
-    ${a ? sec('Regras que podem mudar a conta', `<p class="mut nt">As armas e o champion já contam. ${sem.length ? `As habilidades de ${esc(sem.join(' e '))} ainda não: lê-as e liga em cima os bónus que se aplicam.` : 'As habilidades com números estão em cima: as que estão sempre ativas já vêm ligadas.'}</p>${avisoTextos()}<div class="rq">${[...new Set(us)].map(u => regrasQueMudam(ix, u)).join('')}</div>`) : ''}
+    ${a ? `<div class="duplo claro" role="group" aria-label="Attack type">${[['combate', 'Combat'], ['tiro', 'Shooting']].map(([k, n]) => `<button data-a="dano-fase" data-v="${k}" data-k="f${k}" aria-pressed="${C.fase === k}"${temFase(a, k) ? '' : ' disabled'}>${n}</button>`).join('')}</div>` : '<p class="mut">Choose a unit to see its average damage against each Save and Ward.</p>'}
+    ${a ? sec('Average damage', `${grelhaS(['Save', ...WARDS.map(w => w ? `Ward ${w}+` : 'No ward')], m.map((v, i) => [`${SAVES[i]}+`, v]), Math.max(...m.flat()))}
+      <h3 class="sub">Against</h3>${tiras('dano-tipo', TIPOS_ALVO.map(t => [t, !t ? 'Any target' : t === 'charge' ? 'Charged this turn' : t]), C.tipo || '')}`) : ''}
+    ${equip ? sec('Wargear', `<div class="grupo">${equip}</div>`) : ''}
+    ${a ? sec('Modifiers', `<div class="grupo">${troca('a', 'carga', A.carga, 'Charged this turn')}${troca('a', 'aoa', A.aoa, 'All-out Attack')}${limiar(ix, a) ? troca('a', 'ferida', A.ferida, a.bd ? 'Battle Damaged' : 'Damaged', `${limiar(ix, a)} or more damage points`) : ''}</div>
+      <h3 class="sub">Characteristics and rolls</h3><div class="grupo">${passo('a', 'acerto', A.acerto || 0, 'Hit roll', ...LIMITES.acerto)}${passo('a', 'ferir', A.ferir || 0, 'Wound roll', ...LIMITES.ferir)}${passo('a', 'ataques', A.ataques || 0, 'Attacks', ...LIMITES.ataques)}${passo('a', 'rend', A.rend || 0, 'Rend', ...LIMITES.rend)}${passo('a', 'dano', A.dano || 0, 'Damage', ...LIMITES.dano)}${troca('a', 'crit5', A.crit5, 'Critical hits on 5+')}
+        <div class="troca alta"><span><b>Add weapon ability</b></span>${tiras('dano-crit', [['', 'None'], ...TIPOS.map(t => [t, t])], A.crit || '')}</div></div><p class="mut nt">Not applied to Companion weapons.</p>${secHabs(ix, C, 'a')}`) : ''}
+    ${a ? sec('Your list', listas.length ? `${tiras('dano-lista', listas.map(l => [l.id, l.nome || 'Unnamed list']), C.lista)}${ls.length ? `<h3 class="sub">Target ward</h3>${tiras('dano-wl', WARDS.map(w => [String(w), w ? `${w}+` : 'No ward']), String(C.wl || 0))}${grelhaS(['Save', ...SAVES.map(x => `${x}+`)], ls.map(x => [esc(x.u.n) + (x.r ? ' (reinforced)' : '') + (ls.some(y => y !== x && y.u === x.u) && x.ms.length ? `<small>${esc(x.ms.join(', '))}</small>` : ''), x.d]), Math.max(...ls.flatMap(x => x.d)))}<p class="mut nt">Average damage ${C.wl ? `contra ward ${C.wl}+` : 'with no ward'}, with all models attacking. Uses the charge, All-out Attack and target type selected above.</p>` : L ? `<p class="mut">Nobody in this list attacks with ${C.fase === 'tiro' ? 'longe' : 'perto'}.</p>` : ''}` : '<p class="mut">Once you have a list, the damage of all its units appears here.</p>') : ''}
+    ${a ? sec('A specific unit', `<p class="mut nt">Optional. Also uses the target's abilities and Health.</p>${lado(ix, C, 'd')}${r ? `<button class="mais" data-a="dano-tirar">Remove target</button>
+      <div class="grupo probs">${barras(r, d)}</div><div class="grupo"><table class="mini"><thead><tr><th>Weapon</th><th>Models</th><th>Attacks</th><th>Average damage</th></tr></thead><tbody>${r.armas.map(x => `<tr><td><b>${esc(x.n)}</b>${x.i < 0 ? '<small>Mortal damage</small>' : a.w[x.i][7] ? `<small>${esc(a.w[x.i][7])}</small>` : ''}</td><td>${x.q ?? '-'}</td><td>${x.i < 0 ? '-' : num(x.atq)}</td><td><b>${num(x.dano)}</b></td></tr>`).join('') || '<tr><td colspan="4">No models with weapons for this phase.</td></tr>'}</tbody></table></div>
+      <h3 class="sub">Target defence</h3><div class="grupo">${troca('d', 'carga', D.carga, 'Charged this turn')}${troca('d', 'aod', D.aod, 'All-out Defence')}${troca('d', 'acerto', D.acerto, '−1 to hit rolls')}</div>${secHabs(ix, C, 'd')}
+      <details data-d="mod-d"${C.abertos?.['mod-d'] ? ' open' : ''}><summary><span>Other target modifiers</span>${ic('seta')}</summary><div><div class="grupo">${passo('d', 'salvar', D.salvar || 0, 'Save roll', ...LIMITES.salvar)}${troca('d', 'ferir', D.ferir, '−1 to wound rolls')}${troca('d', 'semRend', D.semRend, 'Ignores Rend')}<div class="troca alta"><span><b>Ward</b></span>${tiras('dano-ward', [['', `From the warscroll (${d.s[4] || 'nenhum'})`], ['0', 'No ward'], ...[6, 5, 4, 3].map(w => [String(w), `${w}+`])], ward)}</div></div></div></details>
+      ${cmp.length ? `<h3 class="sub">Your list against this target</h3><div class="grupo"><table class="mini"><thead><tr><th>Unit</th><th>Damage</th><th>Per 100 pts</th><th>Destroy</th></tr></thead><tbody>${cmp.map(x => `<tr><td><button data-a="dano-usar" data-u="${x.u.id}" data-r="${x.r || ''}" data-t="${x.tot || ''}" data-c="${esc(x.c)}"><b>${esc(x.u.n)}</b>${x.r ? '<small>Reinforced</small>' : ''}</button></td><td><b>${num(x.media)}</b></td><td>${x.pts ? num(x.media / x.pts * 100) : '-'}</td><td>${pct(x.destroi)}</td></tr>`).join('')}</tbody></table></div>` : ''}` : ''}`) : ''}
+    ${a ? sec('Rules that can change the result', `<p class="mut nt">Weapon abilities and champions are included. ${sem.length ? `The abilities of ${esc(sem.join(' and '))} are not: read them and set the modifiers above.` : 'Abilities that change damage are listed above. Those that are always active are already on.'}</p>${avisoTextos()}<div class="rq">${[...new Set(us)].map(u => regrasQueMudam(ix, u)).join('')}</div>`) : ''}
   </main>
-  ${a ? `<div class="base"><div class="res" aria-live="polite">${r ? `<span><b class="n">${num(r.media)}</b><small>dano médio</small></span>${r.n > 1 ? `<span><b class="n">${num(r.mortes)}</b><small>mortes, de ${r.n}</small></span>` : `<span><b class="n">${r.max}</b><small>Health do alvo</small></span>`}<span><b class="n">${pct(r.destroi)}</b><small>destruir</small></span>` : [1, 2, 3].map(i => `<span><b class="n">${num(m[i][0])}</b><small>contra ${SAVES[i]}+</small></span>`).join('')}</div></div>` : ''}`;
+  ${a ? `<div class="base"><div class="res" aria-live="polite">${r ? `<span><b class="n">${num(r.media)}</b><small>average damage</small></span>${r.n > 1 ? `<span><b class="n">${num(r.mortes)}</b><small>slain, of ${r.n}</small></span>` : `<span><b class="n">${r.max}</b><small>target Health</small></span>`}<span><b class="n">${pct(r.destroi)}</b><small>destroy</small></span>` : [1, 2, 3].map(i => `<span><b class="n">${num(m[i][0])}</b><small>against ${SAVES[i]}+</small></span>`).join('')}</div></div>` : ''}`;
 }
 
 /** Unidades para escolher: primeiro as das listas do jogador. */
 export function escolhas(ix, listas, q, f) {
   const nm = s => s.toLowerCase().replace(/’/g, "'"), t = nm(q).trim(), L = listas.find(l => 'l:' + l.id === f);
-  const linha = (u, x = {}) => `<button class="linha" data-a="dano-por" data-u="${u.id}" data-r="${x.r || ''}" data-t="${x.tot || ''}" data-c="${esc(x.c || '')}"><span><b>${esc(u.n)}</b><small>${esc([x.r ? 'Reforçada' : '', L ? '' : ix.f.get(u.f).n, u.r].filter(Boolean).join(', '))}</small></span><span class="n">${u.c ? u.c * (x.r ? 2 : 1) : ''}</span></button>`;
+  const linha = (u, x = {}) => `<button class="linha" data-a="dano-por" data-u="${u.id}" data-r="${x.r || ''}" data-t="${x.tot || ''}" data-c="${esc(x.c || '')}"><span><b>${esc(u.n)}</b><small>${esc([x.r ? 'Reinforced' : '', L ? '' : ix.f.get(u.f).n, u.r].filter(Boolean).join(', '))}</small></span><span class="n">${u.c ? u.c * (x.r ? 2 : 1) : ''}</span></button>`;
   const bate = u => !t || nm(u.n).includes(t) || u.k.some(k => k.toLowerCase().includes(t));
-  if (L) { const v = new Set(); return B.emJogo(ix, L).filter(x => { const k = x.u.id + (x.e.r || '') + (x.m || '') + (x.ms || ''); return bate(x.u) && !v.has(k) && v.add(k); }).map(x => linha(x.u, { c: x.c, r: x.e.r, tot: x.ror && x.m !== x.u.t ? x.m : 0 })).join('') || '<p class="linha mut">Nada com essa procura nesta lista.</p>'; }
-  if (!f && t.length < 2) return '<p class="linha mut">Escreve o nome da unidade ou escolhe uma lista ou fação.</p>';
+  if (L) { const v = new Set(); return B.emJogo(ix, L).filter(x => { const k = x.u.id + (x.e.r || '') + (x.m || '') + (x.ms || ''); return bate(x.u) && !v.has(k) && v.add(k); }).map(x => linha(x.u, { c: x.c, r: x.e.r, tot: x.ror && x.m !== x.u.t ? x.m : 0 })).join('') || '<p class="linha mut">Nothing in this list matches that search.</p>'; }
+  if (!f && t.length < 2) return '<p class="linha mut">Type a unit name or choose a list or faction.</p>';
   const r = ix.D.u.filter(u => (!f || u.f === f) && bate(u)).sort((x, y) => x.n.localeCompare(y.n));
-  return r.slice(0, 80).map(u => linha(u)).join('') + (r.length > 80 ? '<p class="linha mut">Há mais. Escreve o nome para encurtar.</p>' : '') || '<p class="linha mut">Nenhuma unidade com essa procura.</p>';
+  return r.slice(0, 80).map(u => linha(u)).join('') + (r.length > 80 ? '<p class="linha mut">There are more. Type a name to narrow it down.</p>' : '') || '<p class="linha mut">No units match that search.</p>';
 }
-export const filtros = (ix, listas, f) => [...listas.map(l => ['l:' + l.id, l.nome || 'Lista sem nome']), ...ix.D.fac.map(x => [x.id, x.n])].map(([k, n]) => `<button class="tira" data-a="dano-filtro" data-p="${esc(k)}" aria-pressed="${k === f}">${esc(n)}</button>`).join('');
+export const filtros = (ix, listas, f) => [...listas.map(l => ['l:' + l.id, l.nome || 'Unnamed list']), ...ix.D.fac.map(x => [x.id, x.n])].map(([k, n]) => `<button class="tira" data-a="dano-filtro" data-p="${esc(k)}" aria-pressed="${k === f}">${esc(n)}</button>`).join('');
 export const cor = (ix, C) => CORES[ix.u.get(C.a.u)?.f] || '#3a3d47';

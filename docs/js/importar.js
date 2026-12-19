@@ -61,7 +61,7 @@ export function importar(ix, texto, fac) {
     if (zona === 'ror') { const r = I.r.get(chave(p.t)); if (r) L.ror = r.id; continue; }
     if ((p.bala && !(p.pts >= 50 && acha(p))) || !acha(p)) {
       if (/^general$/.test(nm(p.t))) { if (zona === 'reg') geral = L.regs.length - 1; continue; }
-      if (/^reinforced$/.test(nm(p.t))) { if (ult) { const u = ix.u.get(ult.u); if (u.ref) ult.r = 1; else falhas.push(`${u.n} não pode ser reforçada`); } continue; }
+      if (/^reinforced$/.test(nm(p.t))) { if (ult) { const u = ix.u.get(ult.u); if (u.ref) ult.r = 1; else falhas.push(`${u.n} cannot be reinforced`); } continue; }
       const k = semPts(p.t).replace(/^the /, ''), c = itens.get(k) || itens.get(k.replace(/^(heroic trait|artefact|artefact of power|enhancement|monstrous trait)\s*[:-]\s*/, ''));
       if (c && ult) { const u = ix.u.get(ult.u), b = c.find(([t]) => R.podeReceber(u, t)) || c[0]; (ult.m ||= []).push([R.chaveTab(b[0]), b[1]]); continue; }
       if (p.bala) { if (p.pts && ult) falhas.push(p.t); continue; } // equipamento e notas
@@ -69,7 +69,7 @@ export function importar(ix, texto, fac) {
     const c = acha(p), r = I.r.get(chave(p.t));
     if (r && (!c || p.pts === r.c)) { L.ror = r.id; zona = 'ror'; continue; }
     if (!c) { ult = p.pts && !p.bala ? null : ult; if (p.pts && zona && !/\d{3,4}\s*\/\s*\d{3,4}/.test(l)) falhas.push(l.slice(0, 80)); continue; }
-    const u = c.find(u => u.f === f && R.noRol(ix, L, u)) || (L.aor && c.find(u => R.noRol(ix, L, u))) || c.find(u => u.f === f); if (!u) { falhas.push(`${c[0].n} não é desta fação`); continue; }
+    const u = c.find(u => u.f === f && R.noRol(ix, L, u)) || (L.aor && c.find(u => R.noRol(ix, L, u))) || c.find(u => u.f === f); if (!u) { falhas.push(`${c[0].n} is not in this faction`); continue; }
     let q = 1, re = p.ref || (u.ref && u.c && p.pts === u.c * 2 && !p.n); if (p.n) { if (u.ref && p.n === u.t * 2 && (re || u.t > 1)) re = true; else if (p.n !== u.t) q = Math.min(6, p.n); }
     for (let i = 0; i < q; i++) { const e = { u: u.id, ...(re && u.ref ? { r: 1 } : {}) }; ult = e;
       if (zona === 'aux') L.aux.push(e); else if (zona === 'reg') { const g = L.regs.at(-1); if (!g.h) g.h = e; else if (!R.heroi(ix.u.get(g.h.u)) && R.heroi(u)) { g.us.push(g.h); g.h = e; } else g.us.push(e); } else soltas.push(e); }
@@ -78,6 +78,6 @@ export function importar(ix, texto, fac) {
   L.regs = L.regs.filter(g => g.h); if (!L.regs.length && !L.aux.length) return null;
   // sem general marcado: o WARMASTER, o General's Regiment ou o maior regimento
   const wm = L.regs.findIndex(g => R.eWarmaster(R.aorDe(ix, L), ix.u.get(g.h.u))), cheio = L.regs.findIndex(g => R.ocupados(ix, g) > 3);
-  L.geral = Math.max(0, [geral, wm, chefe, cheio].find(i => i >= 0 && i < L.regs.length) ?? 0); if (!formLida && B.form.length) falhas.push('Battle formation por reconhecer');
+  L.geral = Math.max(0, [geral, wm, chefe, cheio].find(i => i >= 0 && i < L.regs.length) ?? 0); if (!formLida && B.form.length) falhas.push('Battle formation not recognised');
   return { L, falhas: [...new Set(falhas)] };
 }

@@ -10,30 +10,18 @@ const NOMES = { GL: 'Golden Lions', SS: 'Sun Seekers', SC: 'Scions of the Comet'
  * obj: [tipo, x, y]. pop: Places of Power. peso: quanto contam presença, control, resistência e alcance neste plano.
  */
 export const PLANOS = {
-  'Into the Fire': { terr: 'A...AADDAADD...D', obj: [['SS', 30, 5.5], ['GL', 15, 22], ['SC', 30, 22], ['GL', 45, 22], ['HH', 30, 38.5]], pop: [[52.5, 15], [7.5, 29]], peso: [.2, .3, .35, .15],
-    dicas: ['Cada lado tem um objetivo dentro do seu território e os outros três ficam na linha do meio. Quem segurar dois desses três fica em maioria.', 'Controla o Place of Power do teu território: dá Rend extra contra quem fizer charge a unidades tuas que estejam num objetivo teu.', 'O underdog soma 3 ao control score fora do território inimigo. Se fores à frente, leva mais control do que parece preciso.'] },
-  'Bloodstained Coasts': { terr: '.AAA.AAA.DDD.DDD', obj: [['GL', 45, 11], ['SS', 30, 16.5], ['SC', 15, 22], ['HH', 45, 22], ['SS', 30, 27.5], ['GL', 45, 33]], pop: [[6, 22], [22.5, 22]], peso: [.25, .25, .15, .35],
-    dicas: ['Da ronda 2 em diante, os 4 pontos vêm de tirares um objetivo que era do adversário no início do turno. Ter a maioria já não chega.', 'Guarda uma unidade rápida e forte para roubar um objetivo todos os turnos.', 'Não ponhas tudo a defender um objetivo só: se ele to tirar, pontua.'] },
-  'Avalanche of Ash': { terr: 'AA..AADDAADD..DD', obj: [['GL', 15, 11], ['HH', 30, 11], ['SS', 45, 11], ['SS', 15, 33], ['SC', 30, 33], ['GL', 45, 33]], pop: [[37.5, 5], [22.5, 39]], peso: [.35, .2, .15, .3],
-    dicas: ['Quando há underdog, os objetivos podem desaparecer no início da ronda. Quantas mais unidades estiverem num, maior é o risco.', 'Segura cada objetivo com uma unidade só, forte, em vez de três fracas.', 'No fim podem contar os terrenos. Ao contrário dos objetivos, só são teus enquanto lá tiveres uma unidade, por isso precisas de muitas vivas.'] },
-  'Caverns of Slaughter': { terr: '....AADDAADD....', obj: [['GL', 15, 11], ['SS', 30, 11], ['SC', 30, 22], ['GL', 30, 33], ['SS', 45, 33]], pop: [[37.5, 5], [22.5, 39]], peso: [.35, .2, .2, .25],
-    dicas: ['Os 4 pontos vêm de controlares os dois objetivos do mesmo tipo. Escolhe um par logo no início e concentra-te nele.', 'Para travares o adversário chega tirares-lhe um objetivo de cada par.', 'Dois terrenos com passagem deixam uma unidade saltar de um para o outro. Vigia os que estão perto dos teus objetivos.'] },
-  "What's Yours Is Ours": { terr: 'AA.AAA..DD..DD.D', obj: [['SS', 45, 11], ['GL', 15, 22], ['SC', 30, 22], ['GL', 45, 22], ['SS', 45, 33]], pop: [[22.5, 22], [53, 22]], peso: [.3, .2, .15, .35],
-    dicas: ['O par que dá 3 pontos muda: Golden Lions nas rondas ímpares, Sun Seekers nas pares. O underdog pode trocá-lo.', 'O Golden Lions oeste fica longe dos outros. Deixa lá uma unidade que se aguente sozinha.', 'O lado este tem três objetivos juntos. É aí que a maioria se decide.'] },
-  'Hidden Under Ash-Clouds': { terr: 'AAAAA..AD..DDDDD', obj: [['GL', 37.5, 11], ['SS', 15, 22], ['SC', 30, 22], ['SS', 45, 22], ['GL', 22.5, 33]], pop: [[7.5, 11], [52.5, 33]], bloq: [2], peso: [.2, .35, .3, .15],
-    dicas: ['Na ronda 1 não há underdog, por isso as nuvens estão baixas: ninguém entra na zona neutra e o Scions of the Comet fica fora de alcance.', 'Com nuvens baixas quase não se dispara através do centro. Não dependas do tiro.', 'Os dois Sun Seekers estão na fronteira dos territórios. Contam desde o primeiro turno e vão ser disputados corpo a corpo.'] },
-  'Warped Ruins': { terr: 'AAAAAAAADDDDDDDD', obj: [['SS', 22.5, 11], ['GL', 37.5, 11], ['HH', 15, 22], ['SC', 45, 22], ['GL', 22.5, 33], ['SS', 37.5, 33]], pop: [[38, 22], [53.5, 22]], peso: [.25, .2, .3, .25],
-    dicas: ['Cada lado começa com um objetivo de cada par. Para fechares um par tens de ir buscar o segundo ao território inimigo.', 'O fogo espalha-se de terreno em terreno e faz dano mortal a quem estiver por perto. Afasta as unidades de pouco Health e os heróis dos terrenos a arder.', 'O Ward vale muito aqui, porque o save não conta contra dano mortal.'] },
-  'Curse of the Gnaw': { terr: '.DDDA.DDAA.DAAA.', obj: [['GL', 15, 11], ['HH', 22.5, 22], ['SC', 37.5, 22], ['SS', 45, 33]], pop: [[7.5, 16.5], [52.5, 27.5]], peso: [.1, .35, .35, .2],
-    dicas: ['Só há 4 objetivos, e o Golden Lions e o Sun Seekers valem 3 pontos cada um. Estão em cantos opostos.', 'Precisas de 3 objetivos para teres mais do que ele: 2 contra 2 não dá os 4 pontos.', 'Cada uso de um Place of Power aumenta o dano mortal que o underdog pode fazer num objetivo. Não o ativem por hábito se fores tu a segurar.'] },
-  'Seize the Embers': { terr: 'ADDDADDDAAADAAAD', obj: [['SS', 15, 11], ['GL', 45, 11], ['HH', 30, 22], ['GL', 15, 33], ['SS', 45, 33]], pop: [[12, 22], [48, 22]], peso: [.3, .2, .15, .35],
-    dicas: ['Da ronda 2 em diante, 3 pontos vêm de levares uma emberstone de um Sun Seekers até um Golden Lions. O mais próximo fica a 22".', 'Precisas de unidades rápidas que aguentem um turno sozinhas com a emberstone. Começa a apanhá-las na ronda 1.', 'Mata quem levar a emberstone do adversário: perde os pontos e tem de recomeçar.'] },
-  'Treacherous Ground': { terr: 'AAAA.AA..DD.DDDD', obj: [['SS', 15, 11], ['SS', 45, 11], ['SC', 7.5, 22], ['HH', 52.5, 22], ['GL', 15, 33], ['GL', 45, 33]], pop: [[22.5, 22], [37.5, 22]], estaveis: 4, peso: [.3, .2, .2, .3],
-    dicas: ['Antes da ronda 1 cada jogador desliga um objetivo do seu território. Ficam 4 a contar, por isso precisas de 3.', 'Desliga aquele que te custa mais a segurar e que é mais fácil para o adversário.', 'Da ronda 2 em diante, o underdog pode trocar qual dos objetivos de um par conta. Se fores à frente, deixa alguém perto do que está desligado.'] },
-  'Escape from the Coast': { terr: 'AAAAAA..DD..DDDD', obj: [['GL', 7.5, 11], ['SS', 45, 11], ['SC', 22.5, 22], ['HH', 45, 22], ['GL', 7.5, 33], ['SS', 45, 33]], pop: [[5, 22], [55, 22]], peso: [.3, .2, .2, .3],
-    dicas: ['O underdog pode tirar do jogo o Heldenhain ou um Sun Seekers por ronda. Os do lado este vão desaparecendo.', 'Os Golden Lions e o Scions of the Comet nunca saem. No fim, o jogo decide-se a oeste.', 'Se fores à frente, conta com perderes o objetivo que tens mais seguro a este.'] },
-  'Power of the Realms': { terr: 'AAAAAAAADDDDDDDD', obj: [['GL', 30, 11], ['SC', 15, 22], ['SS', 30, 22], ['HH', 45, 22], ['GL', 30, 33]], pop: [[4.5, 22], [55.5, 22]], peso: [.15, .35, .35, .15],
-    dicas: ['O Sun Seekers, ao centro, começa como objetivo principal e vale 3 pontos sozinho. Põe lá a tua unidade mais resistente.', 'Quem for underdog e controlar um Place of Power pode mudar qual é o principal. Os dois ficam nas pontas, por isso vale a pena ter alguém perto.', 'Ganhas com o centro e mais dois à volta. Não te espalhes pelos cinco.'] },
+  'Into the Fire': { terr: 'A...AADDAADD...D', obj: [['SS', 30, 5.5], ['GL', 15, 22], ['SC', 30, 22], ['GL', 45, 22], ['HH', 30, 38.5]], pop: [[52.5, 15], [7.5, 29]], peso: [.2, .3, .35, .15] },
+  'Bloodstained Coasts': { terr: '.AAA.AAA.DDD.DDD', obj: [['GL', 45, 11], ['SS', 30, 16.5], ['SC', 15, 22], ['HH', 45, 22], ['SS', 30, 27.5], ['GL', 45, 33]], pop: [[6, 22], [22.5, 22]], peso: [.25, .25, .15, .35] },
+  'Avalanche of Ash': { terr: 'AA..AADDAADD..DD', obj: [['GL', 15, 11], ['HH', 30, 11], ['SS', 45, 11], ['SS', 15, 33], ['SC', 30, 33], ['GL', 45, 33]], pop: [[37.5, 5], [22.5, 39]], peso: [.35, .2, .15, .3] },
+  'Caverns of Slaughter': { terr: '....AADDAADD....', obj: [['GL', 15, 11], ['SS', 30, 11], ['SC', 30, 22], ['GL', 30, 33], ['SS', 45, 33]], pop: [[37.5, 5], [22.5, 39]], peso: [.35, .2, .2, .25] },
+  "What's Yours Is Ours": { terr: 'AA.AAA..DD..DD.D', obj: [['SS', 45, 11], ['GL', 15, 22], ['SC', 30, 22], ['GL', 45, 22], ['SS', 45, 33]], pop: [[22.5, 22], [53, 22]], peso: [.3, .2, .15, .35] },
+  'Hidden Under Ash-Clouds': { terr: 'AAAAA..AD..DDDDD', obj: [['GL', 37.5, 11], ['SS', 15, 22], ['SC', 30, 22], ['SS', 45, 22], ['GL', 22.5, 33]], pop: [[7.5, 11], [52.5, 33]], bloq: [2], peso: [.2, .35, .3, .15] },
+  'Warped Ruins': { terr: 'AAAAAAAADDDDDDDD', obj: [['SS', 22.5, 11], ['GL', 37.5, 11], ['HH', 15, 22], ['SC', 45, 22], ['GL', 22.5, 33], ['SS', 37.5, 33]], pop: [[38, 22], [53.5, 22]], peso: [.25, .2, .3, .25] },
+  'Curse of the Gnaw': { terr: '.DDDA.DDAA.DAAA.', obj: [['GL', 15, 11], ['HH', 22.5, 22], ['SC', 37.5, 22], ['SS', 45, 33]], pop: [[7.5, 16.5], [52.5, 27.5]], peso: [.1, .35, .35, .2] },
+  'Seize the Embers': { terr: 'ADDDADDDAAADAAAD', obj: [['SS', 15, 11], ['GL', 45, 11], ['HH', 30, 22], ['GL', 15, 33], ['SS', 45, 33]], pop: [[12, 22], [48, 22]], peso: [.3, .2, .15, .35] },
+  'Treacherous Ground': { terr: 'AAAA.AA..DD.DDDD', obj: [['SS', 15, 11], ['SS', 45, 11], ['SC', 7.5, 22], ['HH', 52.5, 22], ['GL', 15, 33], ['GL', 45, 33]], pop: [[22.5, 22], [37.5, 22]], estaveis: 4, peso: [.3, .2, .2, .3] },
+  'Escape from the Coast': { terr: 'AAAAAA..DD..DDDD', obj: [['GL', 7.5, 11], ['SS', 45, 11], ['SC', 22.5, 22], ['HH', 45, 22], ['GL', 7.5, 33], ['SS', 45, 33]], pop: [[5, 22], [55, 22]], peso: [.3, .2, .2, .3] },
+  'Power of the Realms': { terr: 'AAAAAAAADDDDDDDD', obj: [['GL', 30, 11], ['SC', 15, 22], ['SS', 30, 22], ['HH', 45, 22], ['GL', 30, 33]], pop: [[4.5, 22], [55.5, 22]], peso: [.15, .35, .35, .15] },
 };
 
 // ---------- geometria ----------
@@ -57,7 +45,7 @@ export function sitio(p, o, l) {
 }
 export function nomeObj(p, i) {
   const [t, x, y] = p.obj[i], par = p.obj.findIndex((o, j) => j !== i && o[0] === t); if (par < 0) return NOMES[t];
-  const [, a, b] = p.obj[par]; return `${NOMES[t]} ${y !== b ? y < b ? 'norte' : 'sul' : x < a ? 'oeste' : 'este'}`;
+  const [, a, b] = p.obj[par]; return `${NOMES[t]} ${y !== b ? y < b ? 'north' : 'south' : x < a ? 'west' : 'east'}`;
 }
 export const mover = s => { const m = String(s || '').match(/^(?:(\d*)D(\d+))?\+?(\d+)?"/); return m ? (m[2] ? (+m[1] || 1) * (+m[2] + 1) / 2 : 0) + (+m[3] || 0) : 0; };
 /** Resultado mínimo do dado de run para lá chegar. 0: chega sem correr. null: não chega. */
@@ -82,7 +70,7 @@ let med = null;
 /** A unidade média do jogo, para comparar quando não há adversário. */
 export function media(ix) { return med ||= medidas(ix, ix.D.u.filter(u => u.c && !u.ar).map(u => ({ u: u.id }))); }
 const entre = v => Math.min(1.6, Math.max(.5, v));
-export const DIM = ['Presença', 'Control', 'Resistência', 'Alcance'];
+export const DIM = ['Presence', 'Control', 'Durability', 'Reach'];
 /** Compara a lista com outra (ou com a média) em cada plano. 1 é igual. */
 export function avaliar(ix, us, contra) {
   const a = medidas(ix, us), b = contra ? medidas(ix, contra) : media(ix), fixo = a.porPts.map((v, i) => entre(contra ? [a.seg, a.ctl, a.vida][i] / ([b.seg, b.ctl, b.vida][i] || 1) : v / b.porPts[i]));
@@ -106,41 +94,40 @@ export function primeiroTurno(ix, us, nome, l) {
 
 // ---------- ecrã ----------
 const sec = (t, c, x = '') => `<section class="sec"><header><h2>${t}</h2>${x ? `<span>${x}</span>` : ''}</header>${c}</section>`;
-export const VER = [['Difícil', 'mau'], ['Equilibrado', ''], ['Favorável', 'bom']];
-const px = v => v.toLocaleString('pt-PT', { maximumFractionDigits: 1 }), dif = v => { const k = Math.round((v - 1) * 100); return Math.abs(k) < 5 ? 'igual' : `${k > 0 ? '+' : '−'}${Math.abs(k)}%`; };
-const barras = (d, ref) => d.map((v, i) => `<div class="prob duo"><span>${DIM[i]}</span><i><u class="${v < .9 ? 'fr' : ''}" style="width:${v / 1.6 * 100}%"></u><s></s></i><b>${dif(v)}</b></div>`).join('') + `<p class="mut nt">O traço marca ${ref}.</p>`;
-const faixa = (t, a) => `<header class="faixa"><div class="col"><div class="topo">${bIc('volta', 'Voltar', a)}<h1 class="tit">${esc(t)}</h1></div></div></header>`;
+export const VER = [['Hard', 'mau'], ['Even', ''], ['Favourable', 'bom']];
+const px = v => v.toLocaleString('en-GB', { maximumFractionDigits: 1 }), dif = v => { const k = Math.round((v - 1) * 100); return Math.abs(k) < 5 ? 'same' : `${k > 0 ? '+' : '−'}${Math.abs(k)}%`; };
+const barras = (d, ref) => d.map((v, i) => `<div class="prob duo"><span>${DIM[i]}</span><i><u class="${v < .9 ? 'fr' : ''}" style="width:${v / 1.6 * 100}%"></u><s></s></i><b>${dif(v)}</b></div>`).join('') + `<p class="mut nt">The line marks ${ref}.</p>`;
+const faixa = (t, a) => `<header class="faixa"><div class="col"><div class="topo">${bIc('volta', 'Back', a)}<h1 class="tit">${esc(t)}</h1></div></div></header>`;
 
 export function mapa(nome, l) {
   const p = PLANOS[nome];
-  return `<svg class="mapa" viewBox="0 0 60 44" role="img" aria-label="Mapa de ${esc(nome)}: ${esc(p.obj.map((_, i) => nomeObj(p, i)).join(', '))}">${[...p.terr].map((c, i) => `<rect x="${i % 4 * 15}" y="${Math.floor(i / 4) * 11}" width="15.05" height="11.05" class="${c === '.' ? 'ne' : c === l ? 'eu' : 'el'}"/>`).join('')}<path d="M30 0V44M0 22H60"/>${p.pop.map(([x, y]) => `<rect class="pp" x="${x - 1.3}" y="${y - 1.3}" width="2.6" height="2.6" transform="rotate(45 ${x} ${y})"/>`).join('')}${p.obj.map(([t, x, y]) => `<circle class="za" cx="${x}" cy="${y}" r="3.75"/><circle class="ob" cx="${x}" cy="${y}" r="2.1"/><text x="${x}" y="${y + .75}">${t}</text>`).join('')}</svg>`;
+  return `<svg class="mapa" viewBox="0 0 60 44" role="img" aria-label="Map of ${esc(nome)}: ${esc(p.obj.map((_, i) => nomeObj(p, i)).join(', '))}">${[...p.terr].map((c, i) => `<rect x="${i % 4 * 15}" y="${Math.floor(i / 4) * 11}" width="15.05" height="11.05" class="${c === '.' ? 'ne' : c === l ? 'eu' : 'el'}"/>`).join('')}<path d="M30 0V44M0 22H60"/>${p.pop.map(([x, y]) => `<rect class="pp" x="${x - 1.3}" y="${y - 1.3}" width="2.6" height="2.6" transform="rotate(45 ${x} ${y})"/>`).join('')}${p.obj.map(([t, x, y]) => `<circle class="za" cx="${x}" cy="${y}" r="3.75"/><circle class="ob" cx="${x}" cy="${y}" r="2.1"/><text x="${x}" y="${y + .75}">${t}</text>`).join('')}</svg>`;
 }
 
 export function lista(ix, L, av, ref, adv) {
-  if (!av) return `${faixa('Battleplans', 'pl-sair')}<main class="col editor"><p class="mut">Junta unidades à lista para veres como se sai em cada battleplan.</p></main>`;
+  if (!av) return `${faixa('Battleplans', 'pl-sair')}<main class="col editor"><p class="mut">Add units to the list to see how it does in each battleplan.</p></main>`;
   const o = [...av.planos].sort((a, b) => b.nota - a.nota), i = ix.D.planos.map(p => p[0]);
-  const f = av.fixo, fr = [f[0] < .85 ? 'Tens poucas unidades capazes de segurar um objetivo sozinhas.' : f[0] > 1.2 ? 'Tens unidades para cobrir muitos objetivos.' : '', f[1] < .85 ? 'O teu control é baixo: num objetivo disputado, ele fica com ele.' : f[1] > 1.2 ? 'Tens muito control: ganhas a maioria dos objetivos disputados.' : '', f[2] < .85 ? 'A lista aguenta pouco castigo. Evita trocas longas no centro.' : f[2] > 1.2 ? 'A lista aguenta bem: podes plantar-te nos objetivos.' : ''].filter(Boolean);
+  const f = av.fixo, fr = [f[0] < .85 ? 'You have few units able to hold an objective alone.' : f[0] > 1.2 ? 'You have units to cover many objectives.' : '', f[1] < .85 ? 'Your Control is low: you tend to lose contested objectives.' : f[1] > 1.2 ? 'Your Control is high: you win most contested objectives.' : '', f[2] < .85 ? 'The list is fragile. Avoid long trades in the centre.' : f[2] > 1.2 ? 'The list is durable: you can sit on objectives.' : ''].filter(Boolean);
   return `${faixa('Battleplans', 'pl-sair')}<main class="col editor">
-    ${adv ? `<div class="duplo claro" role="group" aria-label="Comparar com">${[['', 'Média do jogo'], ['a', `Contra ${adv.nome || 'adversário'}`]].map(([v, n]) => `<button data-a="pl-ref" data-v="${v}" data-k="pr${v}" aria-pressed="${ref === v}">${esc(n)}</button>`).join('')}</div>` : ''}
-    ${sec('A tua lista', `<div class="grupo probs">${barras(f, ref ? 'a lista do adversário' : 'a média das unidades do jogo, para os mesmos pontos')}</div>${fr.length ? `<div class="grupo cruz">${fr.map(x => `<p>${x}</p>`).join('')}</div>` : ''}<p class="mut nt">${av.a.seg} ${av.a.seg === 1 ? 'unidade segura' : 'unidades seguram'} um objetivo sozinhas (control ${SEGURA} ou mais), com ${av.a.ctl} de control ao todo.</p>`.replace('1 unidade segura um objetivo sozinhas', '1 unidade segura um objetivo sozinha'))}
-    ${sec('Do melhor para o pior', `<div class="grupo">${o.map(p => `<button class="linha" data-a="pl-ver" data-v="${i.indexOf(p.nome)}" data-k="pl${i.indexOf(p.nome)}"><span><b>${esc(p.nome)}</b><small>${esc(razao(p))}</small></span><span class="n ${VER[p.v][1]}">${VER[p.v][0]}</span>${ic('seta')}</button>`).join('')}</div><p class="mut nt">Cada battleplan dá pesos diferentes a presença, control, resistência e alcance. Os pesos são uma estimativa minha, não uma regra do jogo. O dano e as habilidades das unidades não entram.</p>`)}</main>`;
+    ${adv ? `<div class="duplo claro" role="group" aria-label="Compare with">${[['', 'Game average'], ['a', `Against ${adv.nome || 'opponent'}`]].map(([v, n]) => `<button data-a="pl-ref" data-v="${v}" data-k="pr${v}" aria-pressed="${ref === v}">${esc(n)}</button>`).join('')}</div>` : ''}
+    ${sec('Your list', `<div class="grupo probs">${barras(f, ref ? 'the opponent’s list' : 'the average of all units in the game, for the same points')}</div>${fr.length ? `<div class="grupo cruz">${fr.map(x => `<p>${x}</p>`).join('')}</div>` : ''}<p class="mut nt">${av.a.seg} ${av.a.seg === 1 ? 'unit holds' : 'units hold'} an objective alone (Control ${SEGURA} or more), with ${av.a.ctl} total Control.</p>`.replace('1 unit holds an objective alone', '1 unit holds an objective alone'))}
+    ${sec('Best to worst', `<div class="grupo">${o.map(p => `<button class="linha" data-a="pl-ver" data-v="${i.indexOf(p.nome)}" data-k="pl${i.indexOf(p.nome)}"><span><b>${esc(p.nome)}</b><small>${esc(razao(p))}</small></span><span class="n ${VER[p.v][1]}">${VER[p.v][0]}</span>${ic('seta')}</button>`).join('')}</div><p class="mut nt">Each battleplan weighs presence, Control, durability and reach differently. The weights are this app's estimate, not a game rule. Damage and unit abilities are not included.</p>`)}</main>`;
 }
 /** O que distingue este plano dos outros, para esta lista. */
 export function razao(p) {
   const w = PLANOS[p.nome].peso, m = p.d.reduce((a, b) => a + b, 0) / 4, x = p.d.map((v, i) => [(v - m) * (w[i] - .25), i]).sort((a, b) => Math.abs(b[0]) - Math.abs(a[0]))[0], i = x[1];
-  return Math.abs(x[0]) < .003 ? 'Nada pesa muito para um lado' : `Conta ${w[i] > .25 ? 'muito' : 'pouco'} ${['a presença', 'o control', 'a resistência', 'o alcance'][i]}, o teu ponto ${p.d[i] > m ? 'forte' : 'fraco'}`;
+  return Math.abs(x[0]) < .003 ? 'Nothing stands out' : `${['Presence', 'Control', 'Durability', 'Reach'][i]} matters ${w[i] > .25 ? 'a lot' : 'little'} and is your ${p.d[i] > m ? 'strength' : 'weakness'}`;
 }
 
 export function detalhe(ix, L, us, av, k, l, ref) {
   const [nome, hs] = ix.D.planos[k], p = PLANOS[nome], a = av?.planos.find(x => x.nome === nome), t = us.length ? primeiroTurno(ix, us, nome, l) : null, m = maioria(p), txt = T.plano(nome);
-  const chega = z => z.run === 0 ? 'chega sem correr' : `precisa de ${z.run === 1 ? 'correr' : `${z.run}+ no run`}`;
+  const chega = z => z.run === 0 ? 'gets there without running' : `needs ${z.run === 1 ? 'to run' : `${z.run}+ on the run roll`}`;
   return `${faixa(nome, 'pl-volta')}<main class="col editor">
-    <div><div class="duplo claro" role="group" aria-label="O meu lado">${[['A', 'Sou o atacante'], ['D', 'Sou o defensor']].map(([v, n]) => `<button data-a="pl-lado" data-v="${v}" data-k="ld${v}" aria-pressed="${l === v}">${n}</button>`).join('')}</div>
-      ${mapa(nome, l)}<p class="mut nt"><span class="leg eu"></span>O teu território <span class="leg el"></span>O dele <span class="leg pp"></span>Place of Power. Norte em cima, mesa de 60" × 44".</p></div>
-    ${a ? sec('A tua lista aqui', `<div class="grupo probs"><p class="nota-mu ${VER[a.v][1]}">${VER[a.v][0]}</p>${barras(a.d, ref ? 'a lista do adversário' : 'a média do jogo')}</div>`) : ''}
-    ${sec('Como jogar', `<div class="grupo cruz"><p><b>${m} objetivos</b> dão-te mais do que o adversário, em ${nObj(p)}${p.estaveis ? ' que contam' : ''}.</p>${p.dicas.map(x => `<p>${esc(x)}</p>`).join('')}</div>`)}
-    ${t ? sec('Primeiro turno', `<div class="grupo">${t.linhas.map(z => `<div class="cruz"><b>${esc(nomeObj(p, z.i))}</b><p>${z.bloq ? 'Fora de alcance na ronda 1.' : z.s === 'dele' ? `No território dele, a ${px(z.d)}". Deixa-o para mais tarde.` : `${z.d <= 0 ? 'Podes disputá-lo desde o deploy.' : `A ${px(z.d)}" da tua zona de deploy.`} ${z.quem ? `<button class="par" data-a="ver-unidade" data-u="${z.quem.u.id}">${esc(z.quem.u.n)}</button>${z.d <= 0 ? ' fica aqui' : ` ${chega(z)}`}, com ${z.quem.ctl} de control.` : z.chegam ? 'As unidades que lá chegam fazem mais falta noutro objetivo.' : 'Nenhuma unidade tua lá chega no primeiro turno.'}`}</p></div>`).join('')}</div>
-      <p class="mut nt">${t.n >= m ? `Com esta distribuição disputas ${t.n}, o suficiente para a maioria.` : `Disputas ${t.n} no primeiro turno, e para a maioria precisas de ${m}.`}${t.livres.length ? ` ${t.livres.length === 1 ? 'Sobra 1 unidade' : `Sobram ${t.livres.length} unidades`} para apoiar ou atacar.` : ''}${t.res.length ? ` Podem começar em reserva: ${esc([...new Set(t.res.map(x => x.u.n))].join(', '))}.` : ''} A distância conta da ponta da zona de deploy mais próxima, sem terreno nem inimigos pelo meio, e o control é com a unidade inteira.</p>`) : ''}
-    ${sec('Pontuação e regras especiais', `${txt ? `<div class="hab"><div class="co">${formatar(txt)}</div></div>` : avisoTextos()}<div class="rq">${hs.map(i => habilidade(ix, i, { liga: WAHA + 'the-rules/general-s-handbook-2026-27/' })).join('')}</div>`)}
+    <div><div class="duplo claro" role="group" aria-label="My side">${[['A', 'I am the attacker'], ['D', 'I am the defender']].map(([v, n]) => `<button data-a="pl-lado" data-v="${v}" data-k="ld${v}" aria-pressed="${l === v}">${n}</button>`).join('')}</div>
+      ${mapa(nome, l)}<p class="mut nt"><span class="leg eu"></span>Your territory <span class="leg el"></span>Enemy territory <span class="leg pp"></span>Place of Power. North at the top, 60" × 44".</p></div>
+    ${a ? sec('Your list here', `<div class="grupo probs"><p class="nota-mu ${VER[a.v][1]}">${VER[a.v][0]}</p>${barras(a.d, ref ? 'the opponent’s list' : 'the game average')}</div>`) : ''}
+    ${t ? sec('First turn', `<div class="grupo">${t.linhas.map(z => `<div class="cruz"><b>${esc(nomeObj(p, z.i))}</b><p>${z.bloq ? 'Out of reach in round 1.' : z.s === 'dele' ? `In enemy territory, ${px(z.d)}"away. Leave it for later.` : `${z.d <= 0 ? 'You can contest it from deployment.' : `${px(z.d)}" from your deployment area.`} ${z.quem ? `<button class="par" data-a="ver-unidade" data-u="${z.quem.u.id}">${esc(z.quem.u.n)}</button>${z.d <= 0 ? ' stays here' : ` ${chega(z)}`}, with ${z.quem.ctl} Control.` : z.chegam ? 'The units that can reach it are needed more at another objective.' : 'None of your units can reach it in the first turn.'}`}</p></div>`).join('')}</div>
+      <p class="mut nt">${t.n >= m ? `With this spread you contest ${t.n}, enough for a majority.` : `You contest ${t.n} in the first turn and need ${m} for a majority.`}${t.livres.length ? ` ${t.livres.length === 1 ? '1 unit is left' : `${t.livres.length} units are left`} to support or attack.` : ''}${t.res.length ? ` Can start in reserve: ${esc([...new Set(t.res.map(x => x.u.n))].join(', '))}.` : ''} Distances are measured from the nearest edge of the deployment area, ignoring terrain and enemies. Control assumes the whole unit.</p>`) : ''}
+    ${sec('Scoring and twist', `${txt ? `<div class="hab"><div class="co">${formatar(txt)}</div></div>` : avisoTextos()}<div class="rq">${hs.map(i => habilidade(ix, i, { liga: WAHA + 'the-rules/general-s-handbook-2026-27/' })).join('')}</div>`)}
   </main>`;
 }

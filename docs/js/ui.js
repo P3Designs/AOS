@@ -19,6 +19,8 @@ export const CORES = { CoS: '#1d4f86', DoK: '#83183a', ID: '#0c6670', KH: '#9444
 /** Texto de regras: ** para destaque e • para listas. */
 export function formatar(t) {
   const o = []; let lista = false;
+  // a fonte cola a frase que vem a seguir a uma lista ao último ponto dela
+  t = String(t).replace(/^(• .*?[.!?])(?=[A-Z][a-z])/gm, '$1\n').replace(/^(• .*?[A-Z]{3,})(?=(?:The|For|If|Until|This|Then|You|In|Designer) )/gm, '$1\n');
   for (const l of esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split('\n')) {
     const item = l.startsWith('• ');
     if (item !== lista) { o.push(item ? '<ul>' : '</ul>'); lista = item; }
@@ -32,9 +34,19 @@ const COR = new Set(['heroi', 'movimento', 'tiro', 'investida', 'combate', 'fim'
 export function habilidade(ix, id, { usar, de, liga } = {}) {
   const h = ix.D.hab[id]; if (!h) return '';
   const t = T.texto(id), gasta = usar && usar.n >= usar.max;
-  return `<article class="hab${gasta ? ' usada' : ''}" style="--p:var(--${COR.has(h[2]) ? h[2] : 'geral'})"><header><span>${esc(h[1])}</span>${h[3] ? `<b aria-label="Valor ${esc(h[3])}">${esc(h[3])}</b>` : ''}</header>
-    <div class="co"><h3>${esc(h[0])}</h3>${de ? `<p class="mut">${esc(de)}</p>` : ''}${t ? formatar(t) : `<p class="mut">${T.tem() ? 'Sem texto neste ficheiro de regras.' : 'Texto por carregar.'}${liga ? ` <a href="${esc(liga)}" target="_blank" rel="noreferrer">Ver na Wahapedia</a>` : ''}</p>`}
-    ${h[4] ? `<p class="kw">${esc(h[4])}</p>` : ''}${usar ? `<button class="usar" data-a="usar" data-c="${esc(usar.chave)}" data-m="${usar.max}" aria-pressed="${gasta}">${ic('certo')}${usar.max > 1 ? `Usada ${usar.n} de ${usar.max}` : gasta ? 'Usada' : 'Marcar como usada'}</button>` : ''}</div></article>`;
+  return `<article class="hab${gasta ? ' usada' : ''}" style="--p:var(--${COR.has(h[2]) ? h[2] : 'geral'})"><header><span>${esc(h[1])}</span>${h[3] ? `<b aria-label="Value ${esc(h[3])}">${esc(h[3])}</b>` : ''}</header>
+    <div class="co"><h3>${esc(h[0])}</h3>${de ? `<p class="mut">${esc(de)}</p>` : ''}${t ? formatar(t) : `<p class="mut">${T.tem() ? 'No text in this rules file.' : 'Rules text not loaded.'}${liga ? ` <a href="${esc(liga)}" target="_blank" rel="noreferrer">View on Wahapedia</a>` : ''}</p>`}
+    ${h[4] ? `<p class="kw">${esc(h[4])}</p>` : ''}${usar ? `<button class="usar" data-a="usar" data-c="${esc(usar.chave)}" data-m="${usar.max}" aria-pressed="${gasta}">${ic('certo')}${usar.max > 1 ? `Used ${usar.n} of ${usar.max}` : gasta ? 'Used' : 'Mark as used'}</button>` : ''}</div></article>`;
+}
+
+/** Botão de uma habilidade com o texto oficial por baixo. p vem de efeitos.js; x: atributos da caixa. */
+export function ligarHab(ix, p, x, liga) {
+  const id = p.id.split('~')[0], t = T.texto(id);
+  return `<div class="troca-hab"><label class="troca"><span><b>${esc(p.n)}</b><small>${esc([p.quando, p.nota].filter(Boolean).join(' · '))}</small></span><input type="checkbox" ${x} data-i="${p.id}"${p.on ? ' checked' : ''}></label><div class="oficial">${t ? formatar(t) : `<p>${T.tem() ? 'No text in this rules file.' : 'Rules text not loaded.'}${liga ? ` <a href="${esc(liga)}" target="_blank" rel="noreferrer">View on Wahapedia</a>` : ''}</p>`}${p.valor ? `<p class="mut">Value used in the calculator: ${esc(p.valor)}.</p>` : ''}</div></div>`;
+}
+/** Texto oficial de uma habilidade comum (comandos e ações base), pelo nome. */
+export function oficial(ix, nome) {
+  const id = [...ix.D.core.comandos, ...ix.D.core.base].find(i => ix.D.hab[i][0].toLowerCase() === nome.toLowerCase()), t = id && T.texto(id); return t ? `<div class="oficial">${formatar(t)}</div>` : '';
 }
 
 export const WAHA = 'https://wahapedia.ru/aos4/';
@@ -44,7 +56,7 @@ export function armas(w) {
   return w.length ? `<div>${w.map(a => `<div class="arma"><b>${esc(a[0])}${a[1] ? `<small>${esc(a[1])}</small>` : ''}</b><dl>${['Atk', 'Hit', 'Wnd', 'Rnd', 'Dmg'].map((c, i) => `<div><dt>${c}</dt><dd>${esc(a[i + 2] || '-')}</dd></div>`).join('')}</dl>${a[7] ? `<p>${esc(a[7])}</p>` : ''}</div>`).join('')}</div>` : '';
 }
 export const caracteristicas = (s, controlo = 'Control') => `<div class="car">${['Move', 'Save', controlo, 'Health', 'Ward'].map((c, i) => `<div><b>${esc(s[i] || '-')}</b><span>${c}</span></div>`).join('')}</div>`;
-export const avisoTextos = () => T.tem() ? '' : `<div class="nota"><span><b>Os textos das regras ainda não estão neste dispositivo.</b> Carrega o ficheiro <b>regras-muster.json</b> uma vez e ficam guardados, mesmo sem internet.</span><button class="b f" data-a="carregar-regras">Carregar regras</button></div>`;
+export const avisoTextos = () => T.tem() ? '' : `<div class="nota"><span><b>The rules text is not on this device yet.</b> Load the file <b>regras-muster.json</b> once and it stays saved, even offline.</span><button class="b f" data-a="carregar-regras">Load rules</button></div>`;
 
 export function warscroll(ix, u, extra = []) {
   return caracteristicas(u.s) + armas(u.w) + (u.h?.length || extra.length ? avisoTextos() + `<div>${[...(u.h || []), ...extra].map(i => habilidade(ix, i, { liga: ligaUnidade(ix, u) })).join('')}</div>` : '')
