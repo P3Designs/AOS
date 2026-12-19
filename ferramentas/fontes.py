@@ -25,6 +25,11 @@ def tabela(nome):
             continue
         vistos.add(tuple(v))
         out.append(dict(zip(cab, v)))
+    if nome == 'Warscrolls':
+        import correcoes as C
+        for w in out: w['link'] = C.LINKS.get(w['id'], w['link'])
+        out = [w for w in out if (w['faction_id'], w['name']) not in C.FORA]
+        out += [{**dict.fromkeys(cab, ''), 'virtual': 'false', **n} for n in C.NOVAS]
     return out
 
 
