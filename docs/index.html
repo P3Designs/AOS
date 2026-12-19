@@ -4,17 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Muster: listas de Age of Sigmar</title>
-<meta name="description" content="Criador de listas para Age of Sigmar, matched play 2026-27.">
+<meta name="description" content="Criador de listas e modo de batalha para Age of Sigmar, matched play 2026-27.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#e6ebec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#11181c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#15161a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icones/192.png">
 <link rel="apple-touch-icon" href="icones/180.png">
 <link rel="stylesheet" href="estilo.css">
+<link rel="preload" href="dados.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="js/regras.js">
+<link rel="modulepreload" href="js/textos.js">
+<link rel="modulepreload" href="js/batalha.js">
+<link rel="modulepreload" href="js/ui.js">
 </head>
 <body>
-<div id="app"><p class="espera">A carregar as unidades…</p></div>
+<div id="app"><p class="espera">A abrir…</p></div>
 <dialog id="folha" aria-labelledby="folha-titulo"></dialog>
 <div id="aviso" role="status" aria-live="polite"></div>
 <script type="module" src="js/app.js"></script>
