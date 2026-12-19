@@ -71,8 +71,7 @@ NC = {
     'Lord of Great Plagues': 'dano na hero phase',
     'Spreaders of Filth and Disease': 'dano devolvido ao atacante',
     'Corrupting Influence': '−1 no ward do inimigo, sem formato',
-    'More-More Warp Lightning!': 'a arma não está nos dados da app',
-    'Warp Lightning Blast': 'a arma não está nos dados da app',
+    'Warp Lightning Blast': 'já está no perfil da arma',
     'Warpgale': 'STRIKE-LAST',
     'Shadowy Killers': 'só acertam com 5+ sem modificar, sem formato',
     'Bile-Torrent': 'dano de oração',
@@ -102,3 +101,4 @@ LINHAS += [
 for k in ['Shadowy Killers', 'Corrupting Influence']: NC.pop(k, None)
 
 NC.update({'Volatile Ground': 'terreno da fação: não é um ataque de uma unidade'})
+LINHAS += [('More-More Warp Lightning!', 'Warp Lightning Cannon', 'a', {'ataques': 6}, dict(f='tiro', w='Warp Lightning Blast', q='botao', n='Perto de um SKRYRE HERO'))]
