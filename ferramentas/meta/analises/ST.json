@@ -1,0 +1,203 @@
+[
+ {
+  "k": 0,
+  "title": "Twin Stormfiends blocks that fight twice",
+  "win": "Two units of six Stormfiends are INFANTRY and MOULDER, so almost every Skaven buff works on them. They shoot for 9.5 damage each, charge for 15, and can be made to fight twice. They also travel between Gnawholes, which means a slow unit can threaten most of the table.",
+  "strengths": [
+   {
+    "t": "The whole list feeds the Stormfiends",
+    "x": "Prized Creations gives up to three MOULDER units an extra attack on a 3+, and a 5+ ward on a 5+. The list has exactly three: both Stormfiends units and the Rat Ogors. An extra attack takes Stormfiends from 15 to about 19 damage."
+   },
+   {
+    "t": "Fighting twice on a prayer",
+    "x": "Vizzik Skour can chant The Death Frenzy on an INFANTRY unit within 13\", and that includes Stormfiends. With the extra attack, one unit can do about 38 damage in a turn, though its second fight has STRIKE-LAST."
+   },
+   {
+    "t": "Guns that appear anywhere",
+    "x": "A unit within 6\" of one Gnawhole can move to another and shoot straight away at 10\" to 15\". With Pealing Portal, the Screaming Bell itself counts as a Gnawhole, so Stormfiends can arrive beside it."
+   },
+   {
+    "t": "Half a block returns",
+    "x": "The Endless Vermintide sets up a destroyed INFANTRY unit at half strength near a Gnawhole at the end of your turn. For this list that can mean three new Stormfiends, worth 230 points."
+   },
+   {
+    "t": "Two big heroes that help the middle",
+    "x": "On even rounds the Bell gives minus 1 to hit against units within 13\", and it heals up to three units each turn. Vizzik can force one enemy unit on a 2+ to aim all its attacks at him, with minus 1 to hit and wound."
+   }
+  ],
+  "turns": {
+   "early": "Place Gnawholes near the middle and the flanks and keep the Stormfiends close to the Bell, which adds 2\" of Move in odd rounds. Send one unit through a Gnawhole if it can shoot something valuable safely.",
+   "mid": "Round 2 brings the minus 1 to hit, so this is the time to fight in the middle. Use Prized Creations and The Death Frenzy on one unit and Skavenbrew on the same or the other one.",
+   "late": "Bring back Stormfiends or ten Plague Monks with The Endless Vermintide. Night Runners and the Monks take objectives while the survivors shoot."
+  },
+  "tactics": [
+   {
+    "c": "Flanking Firestorm",
+    "v": "ok",
+    "x": "Ambuscade works with Night Runners and a unit that used a Gnawhole the turn before, since units set up this turn do not count. Surround the Enemy follows the same rule: put a Gnawhole near a far corner, move there one turn early and stay. Claim What's Yours is the hard step with seven units, and needs Vizzik or the Bell in enemy territory after the Stormfiends have cleared it."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "ok",
+    "x": "Search Every Inch costs four of seven units, but one can arrive by Gnawhole that turn and Night Runners can cross with Grappling Hooks from terrain. It is the hard step if you wait. Quick Pursuit suits the Stormfiends, who can appear and shoot a fragile fugitive. Bring Them in then needs three units on one objective, with Plague Monks, a hero and a Stormfiends block."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Two units carry the army",
+    "x": "The Stormfiends are 920 points and most of the damage. Losing one before it has fought or shot is very hard to recover from."
+   },
+   {
+    "t": "Buffs need dice and distance",
+    "x": "Prized Creations inflicts D3 mortal damage on a 1 or 2, and the prayer can fail. The heroes must also stay within 13\" of the front line."
+   },
+   {
+    "t": "Few bodies",
+    "x": "There are seven units and only the Plague Monks and Night Runners are cheap. Spreading out for objectives leaves the heroes exposed."
+   },
+   {
+    "t": "Below average toughness",
+    "x": "Effective wounds are in the 31st percentile. Multi-damage attacks with Rend kill Stormfiends quickly on rounds without the Bell's penalty to hit."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Formation, prayers, Skavenbrew and The Endless Vermintide all work on the Stormfiends. Only Filth-Crust is better kept for the Plague Monks, because the Stormfiends already wound on 2+.",
+  "good": "Elite and monster armies with few units, which the Stormfiends can shoot and then fight twice.",
+  "bad": "Long-range shooting and fast hammers that reach the Stormfiends first, and hordes that can feed them cheap units.",
+  "id": "Worlds 2026|37|Fleshmeld Menagerie"
+ },
+ {
+  "k": 1,
+  "title": "Plague Monks tide with an assassin strike",
+  "win": "A 40-model block of Plague Monks and the Plague Furnace fill the middle with 102 Control (96th percentile), while fast specialists pick off key units from the Gnawholes. Each half covers for the other: if the enemy fights the Monks, the Gutter Runners and Warpfire Throwers hit what is behind.",
+  "strengths": [
+   {
+    "t": "More Control than nearly anyone",
+    "x": "The large Monks unit alone has 40 Control and the second one 20. Elite armies need to kill most of them to take an objective."
+   },
+   {
+    "t": "The Monks hurt the enemy as they die",
+    "x": "Serrated Bone Protrusions returns 1 mortal damage for each natural 1 rolled to hit the big unit, and dying Monks can also wound their killers. At the end of every turn, Virulent Procession gives the Furnace and both Monks units a pile-in and up to 3 mortal damage each."
+   },
+   {
+    "t": "Gutter Runners from the tunnels",
+    "x": "Twenty Gutter Runners do 20.7 damage in melee. They can travel by Gnawhole, and Deathmaster Crixxit adds 2 to their charge if they are within 13\" of him, so a charge from just over 9\" needs about a 7. He can take the same tunnel to stay close."
+   },
+   {
+    "t": "Crixxit appears next to heroes",
+    "x": "In any combat phase he can jump from up to 18\" away to within 6\" of the Gutter Runners on a 3+, even into combat. His damage is doubled against a HERO, so support characters near the fight are never safe."
+   },
+   {
+    "t": "A short-range firing squad",
+    "x": "Six Warpfire Throwers do 14.6 damage at 10\" with Rend 2. A Gnawhole can set them up just over 9\" from a target in the same turn they shoot."
+   }
+  ],
+  "turns": {
+   "early": "Move the Monks and Furnace up with the Bell, which adds 2\" in odd rounds. Keep Warpfire Throwers and Gutter Runners near a Gnawhole, out of sight.",
+   "mid": "Send the Throwers through to shoot one unit and the Gutter Runners to charge another. Crixxit jumps in on a hero, while the Doom-Flayers hit infantry in the middle.",
+   "late": "Use The Endless Vermintide to return 20 Plague Monks or 10 Gutter Runners near a Gnawhole. Hold with numbers and the Bell's minus 1 to hit in round 4."
+  },
+  "tactics": [
+   {
+    "c": "Flanking Firestorm",
+    "v": "good",
+    "x": "Gutter Runners and the small Plague Monks unit take Ambuscade by moving to two forward features without being set up that turn. For Surround the Enemy, go through a Gnawhole near a corner one turn early and stay there. Claim What's Yours is the hard step: you need more units than the enemy in their territory plus a HERO, and Crixxit is the one who gets there."
+   },
+   {
+    "c": "Smokescreen",
+    "v": "ok",
+    "x": "Keep the Enemy Close is almost free with 40 Control of Monks in a fight on an objective. Feign Weakness is the hard step, because more of your units than theirs must die in your own turn. The best candidates are a small replacement unit, or worn-down Warpfire Throwers left in combat. Execute the Plan needs every objective in enemy territory, which the Monks and returned units can attempt late."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Paper-thin specialists",
+    "x": "The Warpfire Throwers have 18 effective wounds and the Gutter Runners 24. Anything that survives their attack will kill them in return."
+   },
+   {
+    "t": "The Monks do not kill much",
+    "x": "Forty Monks do only 11 damage on their own. They need Filth-Crust and the formation's mortal damage to clear anything tough."
+   },
+   {
+    "t": "The two war altars hold it together",
+    "x": "The Bell and the Furnace have about 34 effective wounds each and provide the wards, prayers and penalties to hit. Heavy Rend on them opens up the middle."
+   },
+   {
+    "t": "Feign Weakness can stop the card",
+    "x": "If the opponent refuses to kill a weak unit in your turn, Smokescreen stays at the first step."
+   }
+  ],
+  "fit": "mixed",
+  "fitx": "The formation has exactly the three PESTILENS units it can target, and Crixxit serves the Gutter Runners. The Warpfire Throwers' hiding rule is wasted because the list has no unit that can screen them for it, and the non-PESTILENS units, more than half of the points, get nothing from the formation.",
+  "good": "Elite armies with low Control and armies that lean on fragile support heroes.",
+  "bad": "Armies with many attacks or area mortal damage that clear hordes, and lists with good screens that keep the Gnawhole units more than 9\" from anything useful.",
+  "id": "Everwinter 2026: Age of Sigmar|2|Virulent Procession"
+ },
+ {
+  "k": 2,
+  "title": "Six Hell Pit Abominations that keep healing",
+  "win": "Eight monsters walk at the enemy and five Master Moulders heal them at the end of every turn, yours and the opponent's. A monster that is only wounded comes back nearly fresh, so the enemy must finish each one in a single turn. On paper the list looks fragile (2nd percentile for toughness), but that number does not count the healing.",
+  "strengths": [
+   {
+    "t": "Healing in every turn",
+    "x": "Each Hell Pit Abomination and Brood Terror heals D6 at the end of every turn. Each Master Moulder can add 3 more to a monster within 13\", so five of them can restore up to 15 points on top."
+   },
+   {
+    "t": "Monsters that may not die",
+    "x": "The first time an Abomination would be destroyed it rolls a dice. On 5 or 6 it stays and heals D6, and on 2 to 4 it bursts and can inflict up to 3 mortal damage on each enemy in combat with it."
+   },
+   {
+    "t": "The teeth accept buffs here",
+    "x": "This Army of Renown switches off the Companion rule, so extra attacks and wound bonuses work on the Abominations' 13 attacks. Pack Tactics lets two monsters use All-out Attack or All-out Defence in the same phase."
+   },
+   {
+    "t": "One mutation each turn",
+    "x": "More-More Mutation! gives a monster 2 more Health, 2\" more Move, another attack and a 5+ ward for the battle. It costs D3+2 damage each turn, which its own healing and one Master Moulder mostly cover."
+   },
+   {
+    "t": "A last blow that fights first",
+    "x": "Once per turn each, two different RAMPAGE abilities give a monster STRIKE-FIRST at the price of losing it at the end of the turn. Used on one that is about to die, it becomes a trade in your favour."
+   }
+  ],
+  "turns": {
+   "early": "Advance on a wide front with a Master Moulder behind each pair of monsters. Mutate one Abomination per turn, starting with the one that will fight first.",
+   "mid": "Charge several units at once, with each Moulder adding 1 to a nearby monster's charge. The Abominations prefer INFANTRY, where Avalanche of Flesh can add a lot of mortal damage and their Rend goes to 3.",
+   "late": "Use the RAMPAGE abilities on damaged monsters to take key units with them. The Moulders, at 80 points each, hold home objectives or score in corners."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall is easy in round 1 with two monsters close together over the border. Outpost Resupply needs one monster already standing on an enemy objective while another charges in, which is realistic from round 3. Repel the Attackers is the hard step, since your monsters want to be in combat and three of them have to be near the centre and free."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "ok",
+    "x": "Thirteen units help with Search Every Inch, but speed is random (D6+5\") so reaching the far quarters may take until round 2. The Master Moulders cover the home quarters. Quick Pursuit is done by surrounding the fugitive or killing it. Bring Them in is natural for this army, with three monsters on one objective or in combat with the fugitive."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Focused damage beats healing",
+    "x": "Each Abomination has about 17 effective wounds behind a 5+ save. Two good shooting units or one strong charge kills it before it can heal."
+   },
+   {
+    "t": "Damaged monsters hit less",
+    "x": "At 10 damage points an Abomination drops from 13 attacks to 8. Heal above that line before the next fight."
+   },
+   {
+    "t": "The Moulders are easy kills",
+    "x": "They have 5 effective wounds each. Snipers and spells will remove them, and the healing drops with every loss."
+   },
+   {
+    "t": "No magic, no prayers, no tricks",
+    "x": "There is no WIZARD or PRIEST to unbind or buff, and this Army of Renown has no Gnawholes. Movement is random, and the army goes forward and nothing else."
+   }
+  ],
+  "fit": "mixed",
+  "fitx": "Every unit is MOULDER, so the Master Moulders and mutations work on all the monsters. Thanquol is missing, so the part of the army rule written for him is wasted.",
+  "good": "Infantry armies with low Rend, and lists that spread damage over several targets, which the healing then erases.",
+  "bad": "Shooting armies and high damage elites that kill one monster per activation, and magic-heavy armies that act without any reply.",
+  "id": "Worlds 2026|240|thanquols-mutated-menagerie"
+ }
+]

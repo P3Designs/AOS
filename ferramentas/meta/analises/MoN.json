@@ -1,0 +1,203 @@
+[
+ {
+  "k": 0,
+  "title": "Rotswords anvil that hits back, with Rotigus",
+  "win": "Twenty Rotswords and twenty Plaguebearers stand on the middle objectives and let the enemy come. Both blocks have a hero that makes them far more dangerous when they stay put, while disease and Rotigus inflict damage every turn. The list is tougher than 87% of tournament lists, so the opponent usually runs out first.",
+  "strengths": [
+   {
+    "t": "Rotswords become a trap",
+    "x": "Within 12\" of the Lord of Plagues, Rotswords that did not charge add 1 to wound, and on a 2+ they gain an extra attack. Twenty of them go from 15 to about 28 damage, in the enemy's turn as well as yours."
+   },
+   {
+    "t": "A very hard block to remove",
+    "x": "The Rotswords have a 3+ save and 96 effective wounds, or about 120 near the Feculent Gnarlmaw, which gives them a 5+ ward. A wizard can also cast Fleshy Abundance to take 1 off wound rolls against them."
+   },
+   {
+    "t": "Two activations in a row",
+    "x": "Once the Poxbringer fights, nearby Plaguebearers can fight immediately after with an extra attack each. Their damage goes from about 6 to about 11."
+   },
+   {
+    "t": "Damage without fighting",
+    "x": "Tallyband of Nurgle can infect one enemy unit before the game on a 2D3 roll against its Health. Each time disease spreads from that unit, the neighbours take D3 mortal damage, and every DISEASED unit takes D3 more once per turn."
+   },
+   {
+    "t": "Strong magic and prayers",
+    "x": "Six power levels are more than 92% of lists, and Rotigus adds 1 to casting near him. Cloying Quagmire halves the Move of a key unit, and Deluge of Nurgle heals your units, hurts theirs and blocks their healing within 18\"."
+   }
+  ],
+  "turns": {
+   "early": "Walk both blocks to the near objectives and place the Feculent Gnarlmaw where it covers the Rotswords. Infect the best target and slow the fastest hammer with Cloying Quagmire.",
+   "mid": "Let the enemy charge the blocks, then fight back with the Lord of Plagues and Poxbringer bonuses. Rotigus and Bloab Rotspawned go into whatever is stuck in front of them.",
+   "late": "Spread disease every turn and sit on two or three objectives with 69 Control. The enemy often has no healthy unit left to take them."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "ok",
+    "x": "Master of Arms is the easy part: Deluge of Nurgle in the hero phase, Bloab Rotspawned's bile at 7\" in the shooting phase, then combat. Break Their Defences is the hard step, because almost everything moves 4\" and the hideout is in enemy territory. No Survivors becomes possible late, when disease has left several units on their last wounds."
+   },
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall costs nothing: both blocks or a block and a hero just over the border. Repel the Attackers also suits them if the centre is clear. Outpost Resupply in between is the hard step, since a slow block has to reach an enemy objective first and stay still while Bloab Rotspawned or Rotigus charges in."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Very slow",
+    "x": "No unit moves 10\", and most move 4\". The threat range of the damage is in the 6th percentile, so a patient opponent chooses every fight."
+   },
+   {
+    "t": "Two heroes make the blocks work",
+    "x": "The Poxbringer has 9 effective wounds and the Lord of Plagues about 13. Without them the blocks still hold but no longer kill."
+   },
+   {
+    "t": "Little damage when you must attack",
+    "x": "The Lord of Plagues' bonuses stop if the Rotswords charge. Having to clear an objective yourself is the weak side of this plan."
+   },
+   {
+    "t": "High Rend strips the Rotswords",
+    "x": "Much of their toughness is a 3+ save. Rend 2 or 3 with multiple damage cuts through it, so keep the Gnarlmaw within 12\"."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The Lord of Plagues, Poxbringer and Gnarlmaw each have a 20-model block to support, and the formation feeds the disease game. The Contorted Epitome is from another faction, so it gets no army buffs and is here for the 4+ ward and its control over enemy movement.",
+  "good": "Melee armies that must fight for the middle, and armies that rely on healing or returning models, which Rotigus and disease switch off.",
+  "bad": "Shooting armies and fast lists that avoid the blocks and kill the small heroes. High Rend elites also do well.",
+  "id": "AOSFF S3 – Ligue 2 PACA Aller|2|Tallyband of Nurgle"
+ },
+ {
+  "k": 1,
+  "title": "Forty Rotswords that refuse to move",
+  "win": "Two blocks of 20 Rotswords, 20 Plaguebearers and Rotigus make a list tougher than 98% of the field with 89 Control. It walks onto the objectives, takes the charge and hits back. With so few weak points, the opponent has to grind through 96 effective wounds at a time.",
+  "strengths": [
+   {
+    "t": "Toughness on every objective",
+    "x": "Each Rotswords block has a 3+ save and 96 effective wounds, about 120 when wholly within 12\" of the Feculent Gnarlmaw. The Plaguebearers add 60 more, with minus 1 to be hit on an objective you control."
+   },
+   {
+    "t": "One Lord supports both blocks",
+    "x": "The Lord of Plagues adds 1 to wound for every Rotswords unit within 12\" that did not charge. Once per turn one of them also gains an attack on a 2+, taking it from 15 to about 28 damage."
+   },
+   {
+    "t": "Charging in costs you commands",
+    "x": "Once per turn, a Rotswords unit that was charged can stop the charging unit from using commands on a 3+. The attacker loses its reactive tools exactly when the counter-attack comes."
+   },
+   {
+    "t": "Disease from a distance",
+    "x": "Rotmire Creed shoot 12\", and a unit they damage can be picked for infection even when it is far from your army, on a 4+. That starts the D3 mortal damage each turn before combat begins."
+   },
+   {
+    "t": "Two drops",
+    "x": "The whole army deploys in two drops, so you will often choose who goes first. Going second lets the enemy come to you."
+   }
+  ],
+  "turns": {
+   "early": "Advance both Rotswords blocks side by side with the Lord of Plagues between them and the Gnarlmaw close behind. Rotmire Creed infect a target from 12\".",
+   "mid": "Take the charges and fight back with the wound bonus. Rotigus, with 10 Control and almost 50 effective wounds, holds a third objective or plugs a gap.",
+   "late": "Win on Control. Spread disease each turn and use Rally near the Gnarlmaw to bring back Plaguebearers."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "hard",
+    "x": "Master of Arms works with Deluge of Nurgle or a prayer in the hero phase, Rotmire Creed shooting, then combat on the same unit. Break Their Defences is the hard step: the army walks 4\" a turn and the hideout is deep in enemy territory. No Survivors needs two kills in a turn as well, which this list only manages against units that are already worn down."
+   },
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall is automatic with two Rotswords blocks. Outpost Resupply is the hard step and usually comes in round 4 or 5, with a block already standing on the enemy objective and Rotigus charging in. Repel the Attackers is fine for three blocks if they reach the centre and the enemy has been cleared."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Among the slowest lists there are",
+    "x": "The damage reach is in the 1st percentile. An opponent can give up the middle and win on the edges."
+   },
+   {
+    "t": "One small hero for 40 Rotswords",
+    "x": "The Lord of Plagues has about 13 effective wounds. Both blocks lose their bite if he dies, so hide him behind them."
+   },
+   {
+    "t": "Few units",
+    "x": "Eight units is little when battle tactics ask for pieces in far places. Losing Rotmire Creed and the Blightkings leaves only big blocks."
+   },
+   {
+    "t": "Poor at taking objectives",
+    "x": "The blocks fight best when they have not charged. An opponent who sits on an objective with a tough unit is hard to move."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The Lord of Plagues, the Gnarlmaw ward and the formation all serve the two Rotswords blocks. The Plaguebearers have no hero that makes them fight better, so they only hold ground.",
+  "good": "Melee armies, hordes and anything that has to come to the middle to score.",
+  "bad": "Fast armies and long-range shooting. High Rend multi-damage elites that can kill a block in one turn are the main danger in combat.",
+  "id": "I GT Equipos GUARHAMMAR|2|Tallyband of Nurgle"
+ },
+ {
+  "k": 2,
+  "title": "Nurgle's garden: daemons that keep coming back",
+  "win": "The Gardeners of Nurgle put up a Feculent Gnarlmaw every turn and bring destroyed daemon units back next to them. The list has the most Health of almost any tournament army (190, 99th percentile), and half of each big unit returns once. It wins by still having units on objectives in rounds 4 and 5.",
+  "strengths": [
+   {
+    "t": "Every big unit lives twice",
+    "x": "Once per turn the Great Unclean One returns a destroyed daemon unit at half size, near himself or any Gnarlmaw. Two Plaguebearers and two Plague Drones units qualify, which adds about 114 effective wounds over the game."
+   },
+   {
+    "t": "Infantry that ignores scratches",
+    "x": "INFANTRY within 12\" of a Gnarlmaw ignore the first damage point in each phase, on top of a 5+ ward. Plaguebearers on an objective you control are also harder to hit."
+   },
+   {
+    "t": "Trees that punish those who come close",
+    "x": "In your combat phase each enemy within 3\" of a Gnarlmaw takes up to 3 mortal damage, or 4 with Munificent Blights. Trees cannot be placed within 3\" of the enemy, so this hits units that charged into your garden."
+   },
+   {
+    "t": "Plague Drones that leave fights",
+    "x": "Both Drones units fly, move 8\" or 10\" near a Gnarlmaw, and can RETREAT and charge in the same turn without damage. They have 54 effective wounds and 12 Control each, which is a lot for a fast unit."
+   },
+   {
+    "t": "Hidden and ward-breaking magic",
+    "x": "Scumfall hides units wholly within 12\" of a Gnarlmaw from enemies more than 9\" away. Canopy of Virulence removes ward rolls from enemies fighting the chosen unit."
+   }
+  ],
+  "turns": {
+   "early": "Set up Gnarlmaws in your hero phase and with Stinking Sporeseed and Horticulous Slimux, then walk the Plaguebearers onto the near objectives. Cast Scumfall if the enemy shoots.",
+   "mid": "Fight inside the garden. Plague Drones charge, retreat and charge again while the Great Unclean One stays near the middle to bring units back.",
+   "late": "Use Locus of Nurgle every turn to put fresh units beside objectives. The Cankerborn jump to an objective you control or one they have marked."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is easy with two 20-model Plaguebearers units. For Outpost Resupply, a returned unit or the Cankerborn can be on the enemy objective from the previous turn while Plague Drones charge in. This is the step that takes time. Repel the Attackers works well with Plaguebearers, the Poxbringer and other heroes around the centre, as long as nobody is in combat there."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch uses both Plague Drones units for the far quarters, with the Cankerborn jumping to a third as the one unit that may be set up that turn. Quick Pursuit is the hard step: damage is low, so plan on three free units within 12\" of the fugitive instead of killing it. Bring Them in is easy if it is dead, and otherwise needs the Drones in combat with it."
+   }
+  ],
+  "weak": [
+   {
+    "t": "It kills slowly",
+    "x": "Melee damage is in the 23rd percentile and no unit averages 14. Opponents who take an early lead on points are hard to dislodge."
+   },
+   {
+    "t": "The Great Unclean One runs the engine",
+    "x": "Without him there are no replacement units. He has 45 effective wounds, so keep him away from monster hunters until the first units have come back."
+   },
+   {
+    "t": "Away from the trees it is ordinary",
+    "x": "The damage reduction, the faster Drones and Scumfall all need a Gnarlmaw close by. A move far up the table must bring one along."
+   },
+   {
+    "t": "Weak saves",
+    "x": "Plaguebearers save on 6+ and Drones on 5+. Anything that stops ward rolls removes most of the toughness."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Everything is a DAEMON with a use for the Gnarlmaws. Small losses: Horticulous Slimux has no Beasts to bring back, and Plague Wind hands out a disease that this Army of Renown has no army rules to exploit.",
+  "good": "Melee armies with many single-damage attacks, and armies that need to clear the middle to score.",
+  "bad": "Armies that stop ward rolls, and fast lists that score early and stay out of the garden.",
+  "id": "Worlds 2026|227|the-gardeners-of-nurgle"
+ }
+]

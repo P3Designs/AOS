@@ -1,0 +1,203 @@
+[
+ {
+  "k": 0,
+  "title": "Two War Thrones with a Valayan Guardians shield wall",
+  "win": "High Kyng Valankrom and Thrynn on War Throne lead slow, stubborn infantry onto the middle and make it dangerous to charge. Valankrom switches on the grudge abilities of nearby units every turn. Thrynn solves the army's big problem, Move 4\", by carrying one infantry unit with him.",
+  "strengths": [
+   {
+    "t": "Valankrom switches the army on",
+    "x": "Defend the High Throne! makes a nearby unit count as having a grudge mark, with more targets if he has marks himself. Clanshields then add 1 to wound rolls, Valayan Guardians shields share a 5+ ward and the Stonebreaker Mortar scores extra hits on critical hits."
+   },
+   {
+    "t": "A block that is hard to move",
+    "x": "20 Clanshields bring 20 Control and a 3+ save. Fully on an objective you hold, they also reduce Rend in combat. Add the 5+ ward from a Valayan Guardians unit and Recitation to Valaya, and few units can clear them in one turn."
+   },
+   {
+    "t": "Charging you is a bad trade",
+    "x": "Both thrones give units near them a point of Rend against enemies that charged. A Valayan Guardians shield unit also inflicts mortal damage on a charger, with a 4+ for each enemy model in combat."
+   },
+   {
+    "t": "Halberds from nowhere",
+    "x": "Forge a Path lets Thrynn take an infantry unit along on his 10\" move and place it within 6\" of him. The 10 halberd Guardians can then use Warriors of the Hearth to move through enemy lines, inflict D3 mortal damage on a unit they cross, and fight for 14.6 damage at Rend 2. They land more than 9\" away, so the charge roll is a real risk unless a grudge mark gives them the re-roll."
+   },
+   {
+    "t": "Gotrek in the middle",
+    "x": "Gotrek Gurnisson has a 3+ ward, 15.1 damage and 2 extra attacks against heroes and monsters. He also gains 2\" of Move from Thrynn's Stonesmith's Passage."
+   }
+  ],
+  "turns": {
+   "early": "Walk the Clanshields and shield Guardians onto the near objectives with the Runewright and Auric Runesmiter behind them. The mortar works at 30\" from the start.",
+   "mid": "Thrynn carries the halberd Guardians forward and both hit a weak side. Valankrom stays near the main block so that his grudge and Rend bonuses reach it.",
+   "late": "Use We Honour Valaya! once to return Guardians in combat, where VALAYAN units get the full value of 3. The thrones move 10\" to take the last objectives."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "ok",
+    "x": "Affray is the good step: the mortar damages a unit in the shooting phase, Thrynn's Tectonic Impact or the halberds do it in the charge phase, and combat finishes it. Valankrom's Tide of Stone can add the movement phase on a 3+. The hideout is the hard step for infantry with Move 4\", so it belongs to the thrones and the halberds carried by Thrynn. Domination follows if both thrones kill something in that turn."
+   },
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall is easy with the two thrones, which move 10\". Outpost Resupply is the hard step, because infantry must first reach an enemy objective, stand there a turn and then have a throne or the halberds charge onto it. Repel the Attackers fits perfectly: Clanshields, shield Guardians and Gotrek want to stand in the centre anyway, so you only need it cleared."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Slow everywhere else",
+    "x": "Eight of ten units move 4\". Opponents who refuse the centre can score on the edges all game."
+   },
+   {
+    "t": "Two expensive thrones",
+    "x": "They cost 730 points together, with 32 effective wounds each and no ward. Losing Valankrom turns off most grudge abilities."
+   },
+   {
+    "t": "Five drops",
+    "x": "You rarely choose who goes first. Deploy deep enough to survive a first charge."
+   },
+   {
+    "t": "Few long-range shots",
+    "x": "8.5 shooting damage, and only the mortar reaches beyond 12\". Enemy artillery is hard to silence."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Hearthsworn Defenders lowers shooting hit rolls for every unit at home or on a held objective, which is where this army stands. Both thrones support the Kromdron infantry. Only the Runesmiter's Magmic Passage has no real target, as there is no other Grimmdron infantry.",
+  "good": "Melee armies that must break the centre, and lists built around one hero or monster for Gotrek to fight.",
+  "bad": "Fast armies that play around the wall and shooting armies with high Rend or mortal damage aimed at the thrones.",
+  "id": "Worlds 2026|10|Hearthsworn Defenders"
+ },
+ {
+  "k": 1,
+  "title": "Flameseekers royal retinue with guns and Gholems",
+  "win": "Three heavy units walk forward: 18 Vulkyn Flameseekers, 6 Gholems of Gazul and Gotrek Gurnisson. Behind them, Clangunners and an Oathkeeper Cannon slow or weaken whatever tries to charge first. With two drops you usually decide who goes first, which protects the slow start.",
+  "strengths": [
+   {
+    "t": "A fighting retinue",
+    "x": "Auric Runefather makes the Vulkyn Flameseekers his retinue, so they add 1 to hit near him. They average 16.1 damage before that. If the Runefather holds a grudge mark they also gain a 4+ ward, and 36 Health behind that ward is hard to remove."
+   },
+   {
+    "t": "Strike first on the key turn",
+    "x": "Grimnir's Wrath Will Burn Bright! gives the Flameseekers and Runefather 1 to wound, and STRIKE-FIRST if they charged. It works once, so save it for the main fight."
+   },
+   {
+    "t": "The slow hammer can appear elsewhere",
+    "x": "Inghilde, Our Light in the Darkness lifts the Flameseekers and the Runefather from one terrain feature to another, more than 9\" from enemies, in any hero phase. It also works once, in a different round from Grimnir's vow."
+   },
+   {
+    "t": "Guns that control the fight",
+    "x": "After the Oathkeeper Cannon damages a unit, a 3+ can give it STRIKE-LAST or take a point of Rend off it until your next turn. Clangunners can halve a unit's Move on a 4+, easier against cavalry, flyers and monsters."
+   },
+   {
+    "t": "Gholems break armour and wards",
+    "x": "Six Gholems average 18.8 damage with 60 effective wounds and 12 Control. They lower enemy ward rolls by 1 and can make a unit's save worse on a dice roll, which works best against good saves."
+   }
+  ],
+  "turns": {
+   "early": "Shoot with the Clangunners and cannon, and walk Gotrek and the Gholems forward together. Thrynn can carry the Clangunners to a better firing position with Forge a Path.",
+   "mid": "Use Inghilde's vow to place the Flameseekers on the flank, or Grimnir's vow to charge from where they are. Put STRIKE-LAST on the unit the Gholems will hit.",
+   "late": "The Clangunners hold with 20 Control and the Gholems with 12. Emerald Lifeswarm can return up to 3 Health of models to a unit each turn, if the Runewright casts it on a 6+."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Affray is comfortable with cannon and Clangunners in the shooting phase, Thrynn's Tectonic Impact on a 3+ in the charge phase, and then combat. The hideout is the hard step at Move 4\" to 6\". Inghilde's vow can land the Flameseekers near it, if the terrain and the 9\" gap allow. Domination needs two kills there as well, which suits the round with Grimnir's vow."
+   },
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall works with Gholems at 6\" and Thrynn at 10\", usually by round 2. Outpost Resupply is the hard step, as a slow unit must already be resting on an enemy objective when Thrynn or the Gholems charge onto it. Repel the Attackers is fair in round 3 or later with Gotrek, the Gholems and the Clangunners around the centre."
+   }
+  ],
+  "weak": [
+   {
+    "t": "The 4+ ward has to be earned",
+    "x": "Grudge marks come at the end of a turn and under conditions. Without a mark on the Runefather, the Flameseekers have a 5+ save and a 6+ ward."
+   },
+   {
+    "t": "Kill the Runefather, break the retinue",
+    "x": "He costs little to remove if the 4+ ward he gets near his retinue fails, with only 5 Health. Keep the Flameseekers visible and within 6\" of him."
+   },
+   {
+    "t": "Very short reach",
+    "x": "Average threat range is lower than 92% of lists. Fast armies choose every first fight."
+   },
+   {
+    "t": "One spell a turn",
+    "x": "The Runewright is the only WIZARD and there is no PRIEST. Magic-heavy armies act almost freely."
+   }
+  ],
+  "fit": "mixed",
+  "fitx": "The heroes fit their units: Runefather with Flameseekers, Thrynn with Clangunners and Gotrek. The Magmic Battleforge is wasted, since both its abilities need a Grimmdron PRIEST and there is none. Hearthsworn Defenders only guards against shooting, while half the points want to go forward.",
+  "good": "Monsters and elite melee armies: Flameseekers weaken Companion attacks, and the cannon makes their best unit fight last.",
+  "bad": "Fast armies that score around it, and shooting armies that can pick off the Runefather.",
+  "id": "Worlds 2026|30|Hearthsworn Defenders"
+ },
+ {
+  "k": 2,
+  "title": "Control-breaking shield wall with Gholems",
+  "win": "This army wants every objective to become a close, crowded fight. War Callers takes 3 off the control score of each enemy unit in combat, while Hearthflares and 20 Clanshields push your own score up. Six Gholems of Gazul, Gotrek Gurnisson and 10 halberd Guardians provide the damage.",
+  "strengths": [
+   {
+    "t": "It wins the Control count",
+    "x": "Enemy units of 5 models with 1 Control each drop to 2 when they fight you. Hearthflares adds 5 to every friendly unit on one chosen objective near the Runewright. A Clanshields unit and a Valayan Guardians unit there reach about 40 together."
+   },
+   {
+    "t": "A wall with several layers",
+    "x": "Clanshields ignore a point of Rend in combat on a held objective. Valayan Guardians shields give infantry nearby a 5+ ward if they hold a grudge mark, and Let It Be Known! can give them one in your hero phase. Last of Her Clan makes three units ignore the first damage of each phase, on a 3+ each."
+   },
+   {
+    "t": "Three separate hammers",
+    "x": "Gholems average 18.8 damage, Gotrek 15.1 and the halberd Guardians 14.6. Rune of Might adds Rend to units within 3\" of the Runewright, and Hjulda Drakkblud adds 1 to hit for infantry beside her while she is in combat."
+   },
+   {
+    "t": "Artillery that disables",
+    "x": "A unit damaged by the Oathkeeper Cannon can get STRIKE-LAST on a 3+. One damaged by the Stonebreaker Mortar can drop to 1 Control or lose its run, also on a 3+. One gun helps the fight and the other the score."
+   },
+   {
+    "t": "Soulscream Bridge fixes the legs",
+    "x": "The Runewright can cast two spells. Soulscream Bridge, on a 6+, lifts a unit near one end to the other end, more than 9\" from enemies. The halberd Guardians can use Warriors of the Hearth straight after."
+   }
+  ],
+  "turns": {
+   "early": "Cast Soulscream Bridge early to get the Gholems or Clanshields to the centre. Grudge the enemy unit you expect to fight, so that Hjulda Drakkblud gives charge re-rolls near it.",
+   "mid": "Clanshields and shield Guardians hold the central objective while the Gholems and Gotrek fight next to them. Use the cannon on the unit you are about to fight.",
+   "late": "Keep Hearthflares on the objective that matters and let the Control penalty do the rest. Once the grudged unit is dead, units near Hjulda Drakkblud gain 3 more Control each."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "ok",
+    "x": "Affray needs the two guns in the shooting phase, then mortal damage from the halberds' Warriors of the Hearth in the charge phase, then combat. The halberds must cross the same unit the guns hit. The hideout is the hard step with no unit faster than 6\", and Soulscream Bridge is the realistic way there. Domination is rare before round 4."
+   },
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall is slower than usual: the Gholems at 6\" and one infantry unit that runs, normally in round 2. Outpost Resupply is the hard step, but a block sent through the bridge can stand on an enemy objective while the halberds charge onto it later. Repel the Attackers is the natural one, with Clanshields, Guardians and Gotrek holding the centre."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Among the slowest lists",
+    "x": "No unit moves 10\" and the average threat range is higher than only 1% of lists. Objectives on the edges are hard to reach without Soulscream Bridge."
+   },
+   {
+    "t": "The Runewright carries too much",
+    "x": "He has 7.5 effective wounds and brings the bridge, Rune of Might and Hearthflares. Keep him next to the Clanshields for Guarded Hero."
+   },
+   {
+    "t": "The bonuses need a fight",
+    "x": "The Control penalty only applies in combat. Enemies that contest an objective without being in combat keep their full score."
+   },
+   {
+    "t": "Gholems miss some support",
+    "x": "They are not infantry and not Duardin, so the ward aura, the ancestral vows and Hjulda Drakkblud's hit bonus do not reach them."
+   }
+  ],
+  "fit": "good",
+  "fitx": "War Callers applies to every unit and matches the plan of fighting on objectives. Hearthflares and Innate Resonance are both well used by the Runewright. Only the Auric Runesmiter's Magmic Passage has no useful target.",
+  "good": "Melee armies with small elite units, which lose most of their Control as soon as they fight.",
+  "bad": "Fast armies and long-range shooting armies that never need to enter the crowd.",
+  "id": "OKO – Age of Sigmar Grand Tournament|2|War Callers"
+ }
+]

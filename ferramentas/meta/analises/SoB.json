@@ -1,0 +1,69 @@
+[
+ {
+  "k": 0,
+  "title": "Three Mega-Gargants chained to Boss-Stompers",
+  "win": "Three Mega-Gargants and a unit of Boss-Stompers cross the table quickly and fight best side by side. Boss-Stompers can strike first and drag a Mega-Gargant in behind them, while the army rules add mortal damage in four different phases. The rules get more reliable each round, so the list grows stronger as the battle goes on.",
+  "strengths": [
+   {
+    "t": "Two or three fights before a reply",
+    "x": "One unit per turn can build momentum, get ready, and have STRIKE-FIRST in your combat phase. Give it to the Boss-Stompers: they average 16.4 damage, then Quit Hogging Da Fun! lets a BIG unit wholly within 12\" fight straight after them."
+   },
+   {
+    "t": "Mortal damage all through your turn",
+    "x": "In the movement, charge and combat phases, and again at the end of your turn, several units in combat can each roll a D3 and deal 2 or 3 mortal damage (a 1 does nothing). With three units picked, the activation roll needs a 2+ in round 1 and cannot fail later."
+   },
+   {
+    "t": "The Big One can finish a monster",
+    "x": "A Mega-Gargant that goes through the same steps can choose The Big One in place of STRIKE-FIRST. You roll as many dice as you dare and deal the total as mortal damage, unless any dice shows a 1. Three dice succeed 58% of the time for about 12 damage."
+   },
+   {
+    "t": "A dead giant can return",
+    "x": "Once per battle Ma Maegran names a LITTLE unit nearby as mighty, loses one of its models, and brings back a destroyed BIG unit with 10 damage already on it. Use a spent Mancrusher Gargant or one Boss-Stomper for the price of a Mega-Gargant with 15 Health left."
+   },
+   {
+    "t": "Takes objectives from big units",
+    "x": "If Almightier Stompin' kills any models on the turn a Warstomper Mega-Gargant charges, every enemy unit fighting it counts for at most 1 control that turn. The Warstomper has 10 of its own, so one charge can flip an objective held by a horde."
+   }
+  ],
+  "turns": {
+   "early": "Always First in moves one Warstomper 2D6\" before the game, and Don't Stomp Those, Stomp Them! gives the Boss-Stompers or another giant an extra 2D6\" move. Claim the middle and keep Ma Maegran wholly within 12\" of a friendly MONSTER so distant enemies cannot see her.",
+   "mid": "Charge with the Boss-Stompers and one Mega-Gargant side by side, with Creepy Cantrips or Thornfang's Wrath on the main fighter. Hammer Throw can put a Mancrusher Gargant into combat on a far objective, and a Mancrusher wholly within 12\" of a HERO can fight twice.",
+   "late": "Bring back a fallen Mega-Gargant with Ma Maegran. The army rules now work on many units at once, and Primal Reckoning gives the Gatebreaker Mega-Gargant an extra Crushing Blow attack for each friendly unit lost."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Master of Arms is close to automatic once a fight is going: the same enemy can take mortal damage in the movement phase, the charge phase, the combat phase and at the end of your turn. Break Their Defences needs a Mega-Gargant with 10 Control at the hideout, usually by round 2 or 3. No Survivors is the hard step, since only the Boss-Stompers average over 14 damage and most kills need two units working together."
+   },
+   {
+    "c": "Legend of the Parch",
+    "v": "good",
+    "x": "Daring Rescue wants an enemy already in combat to die to a unit that charged. A thrown Mancrusher Gargant counts as having charged, and fresh Mega-Gargants do it better. Command from the Front is the hard step: Ma Maegran and all three Mega-Gargants must be within 9\" of a visible enemy with none slain, so do it early in round 2 or 3. Hero of Legend follows easily when a Mega-Gargant takes a new objective."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Average saves and no wards",
+    "x": "The Mega-Gargants save on 4+ and the Boss-Stompers on 5+. High Rend attacks and concentrated shooting can drop a 350-point model in a turn. Spread the threats and hide Ma Maegran."
+   },
+   {
+    "t": "Damage is spread out",
+    "x": "Melee damage is only a little above average (57th percentile), and each Mega-Gargant averages 10 to 12. A tough unit with a ward can hold one for two turns."
+   },
+   {
+    "t": "Chain abilities can be broken",
+    "x": "Only one unit per turn can have STRIKE-FIRST, and the BIG unit must be wholly within 12\" of the Boss-Stompers. If the charge fails or they are killed first, the army fights one activation at a time."
+   },
+   {
+    "t": "Little magic and eight units",
+    "x": "Ma Maegran is the only WIZARD, and Ancient Ghyrochs count for at most 1 control. Losing both Mancrusher Gargants also ends the Hammer Throw."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Ma Maegran's spells and revival, the Boss-Stompers' activation and Hammer Throw all have targets in the list. Eager Louts sets a minimum of 3\" on Run and Redeploy rolls, which suits a moving army but is a small bonus. It does nothing for the Ancient Ghyrochs.",
+  "good": "Hordes and armies that hold objectives with many weak models, because the stomps cancel their Control and the mortal damage adds up. Armies without high Rend also struggle.",
+  "bad": "Elite armies with high Rend and damage, long range shooting, and units with strong wards that outlast the first charge.",
+  "id": "AOSFF S3 – L3 IDF : Aller|3|Eager Louts"
+ }
+]

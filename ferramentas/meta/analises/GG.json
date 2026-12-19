@@ -1,0 +1,199 @@
+[
+ {
+  "k": 0,
+  "title": "Regenerating troggoths with Moonclan magic support",
+  "win": "Two units of six Rockgut Troggoths walk to the centre and heal faster than most armies can finish them. Trugg and the Dankhold Troggboss stand close to add Attacks or Rend. Skragrott, the Loonking and Gobbapalooza supply magic, while Snarlfang Riders and Squig Hoppers score at the edges.",
+  "strengths": [
+   {
+    "t": "Rockguts that heal all round",
+    "x": "Each Rockgut unit has 67.5 effective wounds with a 4+ save and 5+ ward. It heals D3 at the start of every turn, and Troggherd adds D3 each time it fights. Damage that does not kill a whole 5 Health model is often wasted."
+   },
+   {
+    "t": "Reduced Rend for up to three rounds",
+    "x": "While the moon is Grinnin' or Scowlin', melee attacks against TROGGOTH units lose a point of Rend. Start on Cacklin' to have this in rounds 2 and 3, then use Skragrott's once per battle hold to keep it for round 4. That covers the main fighting."
+   },
+   {
+    "t": "Attacks can double at the right moment",
+    "x": "Trugg rolls three dice and picks one result, so he finds extra Attacks or extra Rend about 70% of the time while healthy. The Troggboss adds another Attack on a 4+. With both Attack bonuses a Rockgut unit goes from 2 to 4 Attacks per model, about 25 damage."
+   },
+   {
+    "t": "Mortal damage from Skragrott",
+    "x": "Fangz of Da Bad Moon averages four or five mortal damage at 18\" if it is cast. It finishes support heroes or weakens a target before the troggoths arrive."
+   },
+   {
+    "t": "Lost units return near the front",
+    "x": "The Bad Moon Loonshrine brings back half of one destroyed non-hero unit at the end of your turn. If Gitspeed is cast, three Rockguts can appear within 6\" of the caster, only 3\" from the enemy."
+   }
+  ],
+  "turns": {
+   "early": "Advance the Rockguts and Trugg behind Squig Hoppers and Snarlfang Riders. Keep Gobbapalooza near the block for Nasty Poisons, and use its strong early ward while it lasts.",
+   "mid": "Fight for the centre under Moonlit Hide with Trugg within 12\" of both Rockgut units. The Dankhold Troggoth can move 6\" in combat and deal mortal damage to what it reaches.",
+   "late": "Bring back one Rockgut unit through the Loonshrine and hold two objectives. Use the Snarlfang Riders for the final scoring move."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Master of Arms is a strength: Fangz of Da Bad Moon works in the hero phase, Squig Hoppers in the movement phase, boulders and bows in the shooting phase, then combat. Break Their Defences is the hard step because the hideout is in enemy territory and the Rockguts move 6\". Squig Hoppers with 10 Control can grab it if poorly guarded. No Survivors follows only when the main block reaches that area."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "ok",
+    "x": "Search Every Inch uses Snarlfang Riders and Squig Hoppers far out, with Gobbapalooza and the Dankhold Troggoth covering the nearer quarters. Quick Pursuit is easiest when Skragrott's mortal damage helps kill a soft fugitive. Bring Them in suits the Rockguts and their monsters on one central objective. The first step is the hard one if either fast unit dies early."
+   }
+  ],
+  "weak": [
+   {
+    "t": "The monsters have no ward",
+    "x": "Trugg has 24 effective wounds, and after 10 damage he rolls one dice for his power in place of three. Protect him from shooting and high Rend."
+   },
+   {
+    "t": "Slow main force",
+    "x": "Most of the points move 6\". A fast enemy can take far objectives and force the troggoths to chase."
+   },
+   {
+    "t": "Many bonuses need dice",
+    "x": "The Troggboss needs a 4+, Gobbapalooza a 3+ and spells must be cast. A poor turn leaves Rockguts at 12.5 damage each, which is modest for their cost."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Troggherd heals five of the nine units, and those units hold most of the points. Trugg and the Troggboss buff the same keyword, Nasty Poisons can go on Rockguts, and Gitspeed can speed up their return. Frothing Zealots helps only Skragrott and Gobbapalooza.",
+  "good": "Low Rend melee armies and lists that spread their damage. Moonlit Hide, wards and constant healing absorb that.",
+  "bad": "High damage shooting that kills whole Rockguts from range, and fast armies that score away from the centre.",
+  "id": "OKO – Age of Sigmar Grand Tournament|4|Troggherd"
+ },
+ {
+  "k": 1,
+  "title": "Twenty-one Rockguts and a gun fortress",
+  "win": "Four Rockgut Troggoths units form a wall that is tougher than 90% of tournament lists, led by Trugg. The Cannonade Cogfort adds real shooting from behind. There is no magic and little finesse: stand on the centre, heal, and bring back what dies.",
+  "strengths": [
+   {
+    "t": "Wound dense and always healing",
+    "x": "The three large Rockgut units have 67.5 effective wounds each, with a 4+ save and 5+ ward. They heal D3 at the start of every turn and D3 more after fighting through Troggherd. The enemy must kill full 5 Health models to make progress."
+   },
+   {
+    "t": "Each Rockgut unit can come back once",
+    "x": "The Bad Moon Loonshrine returns half of a destroyed unit at the end of your turn, one unit per turn. Across the game that can be up to 11 more Rockguts, or 55 Health before saves and wards."
+   },
+   {
+    "t": "Trugg improves the whole line",
+    "x": "He rolls three dice and picks one effect. About 70% of the time he can give extra Attacks or Rend to TROGGOTH units within 12\". An extra Attack takes a six-model unit from 12.5 to about 19 damage."
+   },
+   {
+    "t": "Shooting that forces a response",
+    "x": "The list averages 21.5 shooting damage, more than 82% of lists. The Cogfort supplies 11.8 at up to 24\" and the Rockguts throw boulders at 10\". Enemies who refuse to come close still lose units."
+   },
+   {
+    "t": "Moon timing for the main clash",
+    "x": "Starting on Cacklin' puts Grinnin' and Scowlin' in rounds 2 and 3, when melee attacks against troggoths lose a point of Rend."
+   }
+  ],
+  "turns": {
+   "early": "Move the Rockguts onto the nearest objectives with Trugg in the middle. The Cogfort shoots fast scorers and support heroes, and Creeping Gloom can hide one Rockgut unit from distant shooters.",
+   "mid": "Use the two protected moon rounds to take the centre with three Rockgut units. Trugg's bonus should cover the units that charge.",
+   "late": "Return the first lost Rockgut unit from the Loonshrine to guard your side, while the remaining units stay on the middle objectives."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is simple in round 1: two Rockgut units advance together from the deployment edge. Outpost Resupply needs one Rockgut unit to stand still on an enemy objective while another charges in, so expect it in round 3 or later. Repel the Attackers is the hard step because the centre must first be cleared, but three durable units there fit the plan."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "hard",
+    "x": "Search Every Inch is the hard step. Four of only six units must reach different quarters at 6\" Move, though Spoofshrooms adds a D6\" move for one Rockgut unit and the Cogfort can reach 10\" with Full Throttle!. Quick Pursuit is better: the Cogfort can shoot a soft fugitive dead. Bring Them in then happens naturally with three units on a central objective."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Six units and no speed",
+    "x": "Only 2% of tournament lists have fewer units, and nothing has a base Move above 6\". The army struggles to contest wide objectives or trade cheap units."
+   },
+   {
+    "t": "No magic at all",
+    "x": "There is no WIZARD, so you cannot unbind unless Trugg picks his Hysh result. Enemy spells and manifestations work freely."
+   },
+   {
+    "t": "Trugg carries every buff",
+    "x": "He has 24 effective wounds and no ward unless he picks that result. At 10 damage his bonus becomes a single random dice."
+   },
+   {
+    "t": "Moderate melee damage",
+    "x": "Each large Rockgut unit hits for 12.5, so a very tough enemy can match the grind."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Troggherd, Trugg and the moon's Rend reduction all work on five of the six units. The Cogfort is separate and gets none of it. Its Special Ammunition and Launch Countermeasures! are wasted because no unit can be under orders.",
+  "good": "Melee armies with Rend 1 or low damage, which cannot remove full models quickly. It also copes with slow armies that the Cogfort can shoot.",
+  "bad": "Fast armies with many units that score wide, magic-heavy armies, and high Rend shooting that targets Trugg first.",
+  "id": "The Outriders: MK GT #02|2|Troggherd"
+ },
+ {
+  "k": 2,
+  "title": "Squig wave that hits harder than any other list",
+  "win": "Waves of squigs and Loonsmasha Fanatics make this the most damaging charge list in the sample, at 135.3 average melee damage. Each unit is fragile, but there are 12 of them and one can return every turn. The plan is to trade up until the enemy has nothing left to hold with.",
+  "strengths": [
+   {
+    "t": "A huge alpha strike",
+    "x": "Two Boingrot Bounderz units average 24.2 damage each, and two Squig Herd units 18.2 each. Squigalanche adds an Attack to their bites on the charge. Boing! Smash! adds about five mortal damage from each full Bounderz unit before combat starts."
+   },
+   {
+    "t": "Fanatics threaten from inside the line",
+    "x": "The two Loonsmasha Fanatics units hide with Moonclan Shootas and can appear within 6\" of them in any movement phase. They have STRIKE-FIRST, and the ten-model unit averages 19.4 damage. An enemy who charges them in melee is hit first."
+   },
+   {
+    "t": "Better squigs at the key moment",
+    "x": "Bite Da Moon! adds 1 to hit for squig bites within 12\" of the Loonboss on Mangler Squigs, once per battle. On a 2+ the Squigboss can give one squig unit 3\" more Move or mortal damage on critical bites."
+   },
+   {
+    "t": "A Squig Herd that refills",
+    "x": "Each full Squig Herd has four herders. Each herder returns D3 squigs on a 2+, about six or seven per turn in total. On a 1 that herder dies, so protect the unit's count."
+   },
+   {
+    "t": "Replacement units near the enemy",
+    "x": "The Bad Moon Loonshrine returns half of one destroyed unit at the end of each of your turns. With Gitspeed cast by the Loonboss or Gobbapalooza, five Boingrot Bounderz can arrive within 6\" of the caster, ready to charge next turn."
+   }
+  ],
+  "turns": {
+   "early": "Put the Moonclan Shootas on the near objectives with the hidden Fanatics behind that threat. Keep the Bounderz out of range and offer a Squig Herd as the first trade.",
+   "mid": "Launch the Loonboss and both Bounderz units together with Bite Da Moon!. Rabble-Rowza can come out of his tunnel ahead of a Squig Herd or the Loonboss, letting it run and charge toward him.",
+   "late": "Feed replacement units into the remaining objectives. Moonclan Shootas hold best while the moon is Cacklin' or Grinnin', when they gain 5 to their control score."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is easy with Squig Herds or Bounderz in round 1. Outpost Resupply works if Moonclan Shootas or a Squig Herd already stand on the enemy objective and Bounderz charge near it. Repel the Attackers asks for three units at the centre out of combat. It is the hard step for an army that charges, so use Moonclan Shootas and the support heroes after a clearing turn."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch has plenty of bodies: Rabble-Rowza can be the one unit set up that turn, with Gobbapalooza, a Squig Herd and Bounderz covering the rest. Spoofshrooms gives Gobbapalooza an extra D6\" move. For Quick Pursuit, choose a hero the Bounderz or Loonboss can kill. Bring Them in is the hard step, as three fragile units must survive on one outside objective."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Very fragile",
+    "x": "Effective wounds are lower than 77% of lists, and most units have a 6+ save and no ward. If the enemy strikes first, whole units vanish."
+   },
+   {
+    "t": "Random movement",
+    "x": "Squig moves are rolled until the moon is Scowlin' or Sulkin', when you may use a 4. Starting on Scowlin' gives reliable moves in rounds 1 and 2 but delays the control bonus."
+   },
+   {
+    "t": "Fanatics need their hosts",
+    "x": "A Moonclan Shootas unit must still have 10 models to release them. Early shooting into both hosts can strand about 29 damage."
+   },
+   {
+    "t": "Real Control is lower than it looks",
+    "x": "The total says 142, but each Squig Herd has a maximum control score of 1. The Moonclan Shootas do most of the holding."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Squigalanche, Bite Da Moon!, the Squigboss and Rabble-Rowza all serve the squigs, and the Shootas exist to carry the Fanatics. Loontouched also makes the Loonboss a caster for Gitspeed. The Fanatics get no bonus from the formation, but they hit hard without it.",
+  "good": "Slow elite armies and monster lists. They cannot stop every charge, and each trade costs them far more points.",
+  "bad": "Long range shooting and armies with cheap screens. Both kill squigs or absorb the first charge before the real targets are reached.",
+  "id": "AOSFF S3 – Ligue3 ARA B : Aller|2|Squigalanche"
+ }
+]

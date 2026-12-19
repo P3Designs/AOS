@@ -1,0 +1,136 @@
+[
+ {
+  "k": 0,
+  "title": "Fast Slaanesh duellists led by Shalaxi and Sigvald",
+  "win": "This is a precision list. It picks one fight per turn, stacks critical hits and STRIKE-FIRST on it, and uses annoying 4+ ward heroes to hold up everything else. The raw damage is low (29th percentile in melee), so the wins come from choosing the target and from reach: the average threat range is in the 93rd percentile.",
+  "strengths": [
+   {
+    "t": "One target takes all the buffs",
+    "x": "Shalaxi or Sigvald can use Enthralling Vanity on a unit within 12\" so that your weapons, mounts included, gain Crit (2 Hits) against it. Hysterical Frenzy then adds 1 to wound for the glaives of the Slickblade Seekers. Together they lift that unit from 18.8 to about 29 damage against a 4+ save."
+   },
+   {
+    "t": "Fighting first on your terms",
+    "x": "Refine Senses gives any nearby unit STRIKE-FIRST for the turn if the spell goes off. Sigvald gets his own STRIKE-FIRST on an unmodified charge roll of 6+, and his number of attacks becomes that roll."
+   },
+   {
+    "t": "Small heroes that waste the enemy's turn",
+    "x": "The Masque stops RETREAT and can make one enemy unit's attacks into her fail on hit rolls of 1 to 4, behind a 4+ ward. The Contorted Epitome stops a unit from moving further away from it, which can keep a hammer off a distant objective."
+   },
+   {
+    "t": "Shalaxi punishes enemy heroes",
+    "x": "When an enemy HERO declares a charge within 12\", Shalaxi can move up to 2D6\" and cancel it if the move reaches that HERO. In combat, Shalaxi crits on 5+ with two hits each against one HERO or MONSTER."
+   },
+   {
+    "t": "A cavalry unit that can also hold",
+    "x": "On the objective chosen for Obsession with Control, the Slickblade Seekers have a 5+ ward and add 5 to their control score. That takes ten models from 48 to about 72 effective wounds."
+   }
+  ],
+  "turns": {
+   "early": "Put the Myrmidesh Painbringers on the first middle objective and keep the soft units within 6\" of the Contorted Epitome, where Bashful Visage hides them from enemies more than 12\" away. Blissbarb Seekers move 14\", shoot at 12\" and take the edges.",
+   "mid": "Name the Slickblade Seekers as the third PARAGON and charge them first, so Chief of Revels adds 2 to the charges of units around them. Sigvald and Shalaxi follow into the same target.",
+   "late": "Use the D6\" move from In Search of Sin to slide infantry onto objectives at the end of both players' turns. The Masque and the Epitome pin whatever could still contest."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall is easy with the Myrmidesh Painbringers and an infantry hero side by side just over your border. For Outpost Resupply, infantry near an enemy objective can creep onto it with In Search of Sin at the end of the enemy turn, stay still in yours, and let a Seekers unit charge in. Repel the Attackers is the hard step: three units at the centre and out of combat is a lot for an eight-unit army."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Both Seekers units move 14\" and Shalaxi moves 12\", so with one unit at home Search Every Inch is realistic in round 1 or 2. Quick Pursuit suits a list built to kill heroes: choose a fugitive that Shalaxi or Sigvald can reach. Bring Them in is the hard step, because three of your eight units must share one objective outside your territory."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Very little Control",
+    "x": "Total Control is 43, in the 11th percentile. Away from the Obsession with Control objective, any horde outnumbers you, so you have to kill the unit on the objective."
+   },
+   {
+    "t": "Damage depends on setup",
+    "x": "Without Enthralling Vanity, a spell or Sigvald's 6+ charge, only the Slickblade Seekers average more than 14 damage. Protect the casters and do not send Sigvald in alone on a long charge."
+   },
+   {
+    "t": "Shalaxi gets worse when hurt",
+    "x": "At 10 damage points Soulpiercer drops from 6 attacks to 4. Shalaxi is also outside Bashful Visage, since MONSTER units do not benefit."
+   },
+   {
+    "t": "The Seekers are fragile on the move",
+    "x": "Both cavalry units have a 5+ save and no ward away from the chosen objective. They rarely survive a failed charge followed by a real counter-attack."
+   }
+  ],
+  "fit": "mixed",
+  "fitx": "The army abilities and spells work on every unit here. The formation only moves INFANTRY, so Shalaxi and both Seekers units, more than half of the points, get nothing from it.",
+  "good": "Armies built around one key hero or monster, and slow melee armies that must come to the middle. Shalaxi hunts the leader while The Masque and the Epitome hold up the rest.",
+  "bad": "Hordes and wide armies with many scoring units, because there is only one strong hit per turn. Shooting that can get within 12\" also removes the Seekers quickly.",
+  "id": "Raccoon Rumble 2026 Age of Sigmar|8|Depraved Carnival"
+ },
+ {
+  "k": 1,
+  "title": "Hidden Myrmidesh wall with Sigvald and Shalaxi",
+  "win": "Twenty Myrmidesh Painbringers take the middle behind rules that make them hard to see, and a 5+ ward that works as long as they do not charge. The opponent has to walk in, and then Shalaxi, Sigvald and the Slickblade Seekers hit a target that has been stripped of its defences.",
+  "strengths": [
+   {
+    "t": "A centre that is hard to shoot",
+    "x": "The Thricefold Discord carry Bashful Visage, which hides non-MONSTER units wholly within 6\" from anything more than 12\" away. Incensed cuts sight to 9\" for units fully on one objective near them."
+   },
+   {
+    "t": "Myrmidesh that want to be charged",
+    "x": "Each block of ten has 40 effective wounds, and about 60 while its 5+ ward is active. Once per turn, one block also returns 1 mortal damage for every natural 1 the enemy unit rolls to hit it."
+   },
+   {
+    "t": "The target gets softer before combat",
+    "x": "If the Shardspeaker of Slaanesh is your third PARAGON she can cast a spell that takes 1 off the target's save rolls. Overwhelming Acquiescence or Enthralling Vanity gives your army Crit (2 Hits) against the same unit."
+   },
+   {
+    "t": "Three sources of magic",
+    "x": "Shalaxi, the Shardspeaker and the Thricefold Discord bring four levels of WIZARD, and the Discord gain one more on turns when they pick Sins of Soul with an enemy WIZARD or PRIEST in sight. The Shardspeaker also adds 2 to a spell on a 3+, at the risk of 2 mortal damage on a 1."
+   },
+   {
+    "t": "The formation reaches almost everyone",
+    "x": "In Search of Sin moves up to three INFANTRY units D6\" at the end of every turn. Six of the eight units qualify, so a slow 6\" army gains ground in the opponent's turn too."
+   }
+  ],
+  "turns": {
+   "early": "Advance both Myrmidesh blocks together with the Thricefold Discord behind them and settle on one central objective. Keep Sigvald within reach of the line and Shalaxi within 12\" of it.",
+   "mid": "When the enemy commits to the wall, name either the Shardspeaker for the save penalty or the Slickblade Seekers for Chief of Revels. Then send Sigvald, Shalaxi and the Seekers into the unit that matters.",
+   "late": "Hold two objectives with the Myrmidesh and drift spare infantry onto a third with In Search of Sin. The Masque holds one enemy unit in place, since it cannot use RETREAT."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is natural: two Myrmidesh blocks next to each other just over the border. For Outpost Resupply, get a block onto the enemy objective early or creep on at the end of the enemy turn, then charge the Slickblade Seekers or Shalaxi onto it. Repel the Attackers is the hard step, but two ten-model blocks and the Thricefold Discord are the right units to stand at the centre if it can be kept clear."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "ok",
+    "x": "Search Every Inch is the hard step. Only Shalaxi and the Slickblade Seekers are fast, so they must take the far quarters while infantry cover the near ones. Quick Pursuit is simplest by killing the fugitive with Shalaxi. Bring Them in then follows from the two Myrmidesh blocks and a hero on one middle objective."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Only one real damage unit",
+    "x": "The Slickblade Seekers do 18.8 damage and nothing else reaches 14. If they are screened out or shot first, the army struggles to clear objectives."
+   },
+   {
+    "t": "Two supports hold the plan together",
+    "x": "The Shardspeaker has 6 effective wounds and the Thricefold Discord about 16. Without the Discord the wall is visible again."
+   },
+   {
+    "t": "One PARAGON slot, two good uses",
+    "x": "Shalaxi and Sigvald fill two of the three places. You have to choose between the Shardspeaker's save penalty and the Seekers' charge bonus, and a miscast or a charge roll of 5 or less loses the keyword."
+   },
+   {
+    "t": "Slow, with no shooting",
+    "x": "Six units move 8\" or less and there is no ranged damage, so a fast opponent can score wide."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Six of eight units are INFANTRY for the formation, and both hiding enhancements help the Myrmidesh. Shalaxi and the Slickblade Seekers sit outside the formation but use the critical hit buffs well.",
+  "good": "Long-range shooting, which loses sight of the wall, and melee armies that rely on charging into the middle.",
+  "bad": "Fast armies that score on the flanks, and mobile units that can come within 9\" to 12\" and shoot the support heroes. Hordes that outnumber 10 Control per block are also awkward.",
+  "id": "Worlds 2026|112|Depraved Carnival"
+ }
+]

@@ -1,0 +1,203 @@
+[
+ {
+  "k": 0,
+  "title": "Kragnos-led charge with pigs and a Brute block",
+  "win": "Kragnos makes the army around him charge on three dice, which fixes the usual weakness of 4\" infantry. High charge rolls then trigger Ironjawz Brawl for even more Attacks. The army picks one turn to hit several targets and relies on the survivors being few. It went 5-0-0 at AoS Aarhus Hold.",
+  "strengths": [
+   {
+    "t": "Three dice charges feed the formation",
+    "x": "Units wholly within 12\" of Kragnos roll 3D6 to charge. Ironjawz Brawl adds an Attack to non-hero units on an unmodified 8+, which rises from about 42% on two dice to about 84% on three. The Brutes, Brute Ragerz and Maw-grunta Gougers all benefit."
+   },
+   {
+    "t": "Attack bonuses stack",
+    "x": "Ironjawz Waaagh! adds another Attack within 18\" of a chosen hero, and with five heroes you can use it every round. With both bonuses the Brutes go from 3 to 5 Attacks, about 27 damage. Zoggrok Anvilsmasha can add mortal damage on their crits."
+   },
+   {
+    "t": "Kragnos is a threat of his own",
+    "x": "He averages 23.9 melee damage with 40.5 effective wounds and a 5+ ward. Rampaging Destruction adds mortal damage to each enemy beside him, or multiplies two dice against one MONSTER. A 7 on that second option does nothing."
+   },
+   {
+    "t": "Pigs that build up speed",
+    "x": "A Maw-grunta that runs in round 1 and charges in round 2, with Head of the Stampede, reaches the maximum 3 momentum. Its Tusks then deal Damage 5. The Gougers can also force STRIKE-LAST, on a 2+ at full momentum."
+   },
+   {
+    "t": "Brutes steal objectives",
+    "x": "Enemies with 1 or 2 Health cannot contest while they fight the Brutes. Ten Brutes in contact can take an objective from a horde before it is destroyed."
+   }
+  ],
+  "turns": {
+   "early": "Run the Gougers and Tuskboss on Maw-grunta to build momentum, and use Mighty Destroyers to push the infantry 3\" extra. Scourge of Aqshy Megaboss can add a second unit to that move each round.",
+   "mid": "Charge in rounds 2 and 3 with Kragnos in the middle so that all units share the third dice. Brute Ragerz run and charge, then fight with STRIKE-FIRST.",
+   "late": "Use the remaining pigs to take lightly held objectives. Kragnos alone brings 15 Control, or 10 after heavy damage."
+  },
+  "tactics": [
+   {
+    "c": "Flanking Firestorm",
+    "v": "ok",
+    "x": "Ambuscade suits the Gougers and Tuskboss, who can reach two targets outside your territory by round 2. Surround the Enemy sends the same two to corners, and Fast 'Un can give the Tuskboss an extra move. This is the hard step because it pulls the pigs from the fight. Claim What's Yours follows a good charge, with Kragnos or the Tuskboss as the HERO in enemy territory."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "ok",
+    "x": "Search Every Inch is the hard step with only eight units. The two pigs take far quarters, a small hero stays home, and Da Great Big Green Hand of Gork can place one unit in the last. For Quick Pursuit, Mighty 'Eadbutt and a charge from Kragnos or a pig can kill the fugitive. Bring Them in comes from the infantry arriving together on one objective."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Everything depends on Kragnos",
+    "x": "Without him charges return to two dice, the formation triggers half as often, and 15 Control is gone. Keep him screened until the main charge."
+   },
+   {
+    "t": "Thin after the first hit",
+    "x": "Effective wounds sit at percentile 25 and only Kragnos has a ward. If the charge fails to break the enemy, the Brute Ragerz and pigs die in the reply."
+   },
+   {
+    "t": "Low Control and few units",
+    "x": "Total Control is 47 across eight units. Opponents with many small units can score where you are not."
+   },
+   {
+    "t": "One WIZARD only",
+    "x": "The Weirdnob Shaman has 6 effective wounds and does all the casting. He gains a power level while the Brutes still have 10 models within 12\"."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Kragnos and the formation support each other directly, and the pigs get Head of the Stampede. Warbeats is wasted because the list has no PRIEST to chant it. Mega Bossy is useful but does not help reach the unmodified 8+.",
+  "good": "Elite or monster armies that stay in charge range. Kragnos and the Brutes can remove two important units in one turn.",
+  "bad": "Shooting armies and deep screens that absorb the first charge and then hit back at low effective wounds.",
+  "id": "AoS Aarhus Hold|1|Ironjawz Brawl"
+ },
+ {
+  "k": 1,
+  "title": "Wall of warded Ironjawz that walks forward",
+  "win": "Every unit is Ironjawz INFANTRY with a ward, and the army is tougher than 99% of tournament lists. Forty bodies of Ardboyz and Brutes take the centre slowly and cannot be traded off it. The Megaboss and Warchanters then turn the wall into a real threat.",
+  "strengths": [
+   {
+    "t": "A ward for the whole army",
+    "x": "Weirdfist gives a 6+ ward to INFANTRY within 12\" of a WIZARD or PRIEST. The Weirdnob Shaman and two Warchanters spread that across the line. The total is 363 effective wounds, most of it behind 3+ saves."
+   },
+   {
+    "t": "Twenty Ardboyz hold an objective",
+    "x": "They have 96 effective wounds and 20 Control. Their attacks gain Rend against units that charged, and Shield Bash adds mortal damage on each 6 in every combat phase. Fixin' Beat can heal D6 on them in your hero phase."
+   },
+   {
+    "t": "Two activations in a row",
+    "x": "After the Megaboss fights, Lead Da Brutes lets a nearby BRUTE unit fight at once with an extra Attack. Add Ironjawz Waaagh! and Scourge of Aqshy Brutes go from 3 to 5 Attacks, about 27 damage before the enemy can answer."
+   },
+   {
+    "t": "Prayers and crafting on one block",
+    "x": "Killa Beat adds 1 Damage to a unit's melee weapons, taking most Brute weapons from 2 to 3. Zoggrok Anvilsmasha can add mortal damage on crits. Both last until your next turn, so the block also punishes enemies who attack it."
+   },
+   {
+    "t": "Punishes being attacked",
+    "x": "Once per turn a Scourge of Aqshy Brutes unit that is attacked can gain 1 to hit and wound against that attacker. The enemy must kill it outright or face a stronger reply."
+   }
+  ],
+  "turns": {
+   "early": "Walk forward as one line and use Mighty Destroyers to push one unit 3\" further in each hero phase, yours and the enemy's. Keep the casters in the second row, within 12\" of as many units as possible.",
+   "mid": "Pin the enemy with Ardboyz and Scourge of Aqshy Brutes, then send Brute Ragerz or Weirdbrute Wrekkaz in with a run and a charge. Use a different hero for Ironjawz Waaagh! each round.",
+   "late": "Stay on the centre with the surviving blocks. Da Great Big Green Hand of Gork can move one unit out of combat to a distant objective."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is simple with Ardboyz and a Brutes block, using Mighty Destroyers and a 4\" move. Outpost Resupply is the hard step because enemy objectives are far away. Use Da Great Big Green Hand of Gork to place a block there, leave it still next turn and charge another unit in. Repel the Attackers fits this army well, with three tough units around the centre after the enemy has been cleared."
+   },
+   {
+    "c": "Legend of the Parch",
+    "v": "ok",
+    "x": "Daring Rescue suits the plan: one block holds an enemy in combat, then Brute Ragerz or Weirdbrute Wrekkaz charge and destroy it. Command from the Front is the hard step. All five heroes must be within 9\" of a visible enemy and none may die, including the 6 Health Weirdnob Shaman. Score it once the lines have met. Hero of Legend needs the Megaboss or Zoggrok to join the unit taking a new objective."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Extremely slow",
+    "x": "The whole army moves 4\", and its threat range is the lowest in the sample. Fast opponents can stay away and score on the edges."
+   },
+   {
+    "t": "Buff heroes are soft",
+    "x": "The Weirdnob Shaman has about 7 effective wounds and each Warchanter about 11. Losing them removes the 6+ ward and the prayers."
+   },
+   {
+    "t": "Almost no ranged threat",
+    "x": "Shooting averages 1.7 damage. War machines and casters behind a screen can work unharmed for several rounds."
+   },
+   {
+    "t": "Mortal damage ignores the saves",
+    "x": "The 3+ saves do much of the work. Mortal damage and Rend 2 or more cut through the wall, with only a 6+ ward behind it."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The whole list is INFANTRY, so Weirdfist helps everything except Weirdbrute Wrekkaz, who already have a 5+ ward. Lead Da Brutes has four BRUTE units to choose from. Mega Bossy is the weak choice, as it works only after a 4\" foot hero has charged.",
+  "good": "Melee armies with low or middling Rend that must fight for the centre. They run out of damage before the wall breaks.",
+  "bad": "Fast armies that play wide, and lists with strong mortal damage or long range shooting that remove the small heroes.",
+  "id": "SAGT 2026|1|Weirdfist"
+ },
+ {
+  "k": 2,
+  "title": "Kragnos and Maw-Krusha lead the Brute charge",
+  "win": "Two large monsters and three BRUTE units attack together in one wave. Kragnos gives everyone near him a third charge dice, which makes the formation bonus likely and brings the slow infantry into reach. The list accepts average toughness to have damage in four phases. It went 5-0-0 at QUIMERA 6.",
+  "strengths": [
+   {
+    "t": "Reliable charges with extra Attacks",
+    "x": "Within 12\" of Kragnos, units charge on 3D6. Scourge of Aqshy Brutes, Weirdbrute Wrekkaz and Brute Ragerz gain an Attack on an unmodified 8+, about 84% likely on three dice. Ironjawz Waaagh! adds one more, so the Brutes rise from 16 to about 27 damage."
+   },
+   {
+    "t": "Two monsters worth fearing",
+    "x": "Kragnos averages 23.9 melee damage and the Megaboss on Maw-Krusha 16.1. Big 'Un adds Rend to the Maw-Krusha's fists and roar. Each enemy unit the Megaboss destroys gives him a token for more Attacks until the end of the next turn."
+   },
+   {
+    "t": "Mortal damage on the charge",
+    "x": "Kragnos hits everything next to him with Rampaging Destruction on a 2+. Hulking Brute deals up to D3, or up to D6 if the Megaboss rolls an unmodified 8+, which the third dice helps. Destructive Bulk can then carry him over the front line and into another unit."
+   },
+   {
+    "t": "Infantry that outruns its 4\" Move",
+    "x": "Brute Ragerz and Weirdbrute Wrekkaz can run and still charge. Mighty Destroyers adds 3\" in the hero phase, and Da Great Big Green Hand of Gork can set one unit up 24\" from the Weirdnob Shaman. Brute Ragerz then fight with STRIKE-FIRST."
+   },
+   {
+    "t": "Buffs for one decisive block",
+    "x": "The Warchanter can add 1 Damage with Killa Beat, and Zoggrok Anvilsmasha can give mortal damage on crits on a 4+. On Scourge of Aqshy Brutes this turns the charge into a kill on most targets. Zoggrok's hits with his choppa also remove a target's wards for the battle."
+   }
+  ],
+  "turns": {
+   "early": "Advance behind terrain with Kragnos in the centre and the three BRUTE units inside his 12\". Use Mighty Destroyers in both hero phases to gain ground.",
+   "mid": "Charge together in round 2 or 3 with Ironjawz Waaagh!, sending Kragnos at the toughest target and the Megaboss at INFANTRY. Pass the weaker targets to Weirdbrute Wrekkaz and Brute Ragerz.",
+   "late": "Hold with Kragnos, who counts for 15 Control until damaged, and whatever Brutes remain. The Megaboss hunts isolated units on the flanks."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Master of Arms is a strength. Mighty 'Eadbutt hits in the hero phase, Weird Skullz or the Maw-Krusha's roar in the shooting phase, Kragnos or Hulking Brute in the charge phase, then combat. Break Their Defences is the hard step: use Kragnos, or place Brutes near the hideout with Da Great Big Green Hand of Gork. No Survivors fits the main charge, which often destroys two units, if the hideout is already held."
+   },
+   {
+    "c": "Flanking Firestorm",
+    "v": "hard",
+    "x": "Ambuscade works once Kragnos and the Megaboss on Maw-Krusha have pushed past your territory and each takes a target. Surround the Enemy is the hard step, because only these two move 10\" and both are needed in the middle. Placing a unit near a corner with the Hand of Gork a turn early can replace one of them. Claim What's Yours is realistic after a winning charge, with either monster as the HERO."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Few units and low Control",
+    "x": "There are eight units with 48 Control, and nearly a third of that is Kragnos. Wide maps and many cheap enemies are awkward."
+   },
+   {
+    "t": "Kragnos must stay central",
+    "x": "If he dies or moves away, charges drop to two dice and the formation bonus to about 42%. Keep the BRUTE units within 12\" before charging."
+   },
+   {
+    "t": "Average toughness",
+    "x": "Effective wounds are at percentile 35, and the Brute Ragerz have 21.6 on a 5+ save. A failed charge leaves them open to shooting and counter-charges."
+   },
+   {
+    "t": "Support heroes are easy kills",
+    "x": "The Weirdnob Shaman and Warchanter have 6 and 9 effective wounds, and they supply the teleport, the heal and the extra Damage."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The formation works on all three non-hero units, and Kragnos makes it trigger often. The Warchanter, Weirdnob Shaman and Zoggrok all have a strong target in Scourge of Aqshy Brutes. Hulking Brute gains from the third charge dice too, and the extra dice from Get 'Em Beat is the only overlap.",
+  "good": "Elite melee armies and monsters. Kragnos can deal heavy mortal damage to a MONSTER, and the rest arrives in the same turn.",
+  "bad": "Screening armies with long range shooting, and wide hordes that keep more bodies on objectives than it can kill.",
+  "id": "QUIMERA 6 – AOS GT|1|Ironjawz Brawl"
+ }
+]

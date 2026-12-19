@@ -1,0 +1,258 @@
+[
+ {
+  "k": 0,
+  "title": "Kurnoth anvils, hit-and-run monsters, full support",
+  "win": "Two blocks of 6 Kurnoth Hunters take the middle under the Warsong Revenant's ward and prayers, while Belthanos and Drycha Hamadreth choose where the other fights happen. The list has tools for both turns: one block wants to charge, the other wants to be charged. It won Worlds 2026 with 8-1-0, with one more small unit than it can afford now.",
+  "strengths": [
+   {
+    "t": "Two Kurnoth blocks with opposite jobs",
+    "x": "The Greatswords average 23.4 damage on the charge and add up to 6 mortal damage through Crashing Impact, on a 3+ per model in combat. The Greatscythes average 16.9, gain Rend against chargers, and Tanglethorn Thickets deals mortal damage back. Whichever side starts the fight, one block is in its best role."
+   },
+   {
+    "t": "Layers of protection on the same units",
+    "x": "Each block has about 54 effective wounds with the Warsong Revenant's 6+ ward. Hunter's Endurance then lowers incoming Rend by 1 inside the overgrowth, and Song of the Lost lowers wound rolls against one unit on a chanting roll of 4. Once per battle Aspect of Heartwood brings back a full Hunter to each block near the Greatscythes."
+   },
+   {
+    "t": "Support that stacks on the Greatswords",
+    "x": "Song of War adds 1 Rend on a chanting roll of 5. Jade Thorns or Slay the Trespassers! adds 1 to wound rolls. If a friendly unit or Wyldwood fell in the previous turn, Memories of the Fallen adds an attack per model as well."
+   },
+   {
+    "t": "Belthanos fights and leaves",
+    "x": "Belthanos charges for 11.4 damage, adds up to 3 mortal damage with Rhythm of the Chase on a 2+, then Huntmaster's Strike returns him to the overgrowth at the end of that turn. Near him, Kurnoth units also move 8\" instead of 6\"."
+   },
+   {
+    "t": "Drycha threatens from a distance",
+    "x": "Merciless Ambush can put Drycha Hamadreth next to an enemy near any terrain feature with an overgrown token, if the 2D6 roll gives enough reach. Enemies within 9\" of her cannot run or retreat, and Enrage the Spites can hurt three units on a casting roll of 7."
+   }
+  ],
+  "turns": {
+   "early": "Walk both Kurnoth blocks towards the middle with the Warsong Revenant and Branchwych behind them, and add Wyldwoods with Reclaimed by Nature. The Gossamid Archers screen, shoot and drift away with Zephyrspites.",
+   "mid": "Let the enemy hit the Greatscythes or an Archers unit, then charge with the Greatswords under Song of War and a wound bonus. Belthanos and Drycha Hamadreth remove support pieces on the flanks, and Fury of the Forest gives a block STRIKE-FIRST in the enemy turn if it faces only one unit.",
+   "late": "With enough tokens the overgrowth covers most of the board, so Belthanos can reappear near a thin objective and Endless Growth reaches every unit. The surviving Kurnoth block brings the Control."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is easy in round 1 with the two Gossamid Archers units, which move 12\". For Outpost Resupply, a unit that took an enemy objective the turn before must stand still while Belthanos, Drycha Hamadreth or the Greatswords charge onto it, so expect round 3. Repel the Attackers is the hard step: it needs three of only 8 units near the centre and out of combat, best done with a Kurnoth block, an Archers unit and a hero after the middle is cleared."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "For Search Every Inch, send one Gossamid Archers unit to each far quarter and cover the near ones with the Branchwych and a Kurnoth block, all more than 9\" from the centre. Choose a small enemy HERO as fugitive: Belthanos and Drycha Hamadreth can reach and kill it, which completes Quick Pursuit. Bring Them in is the hardest, because it needs three units on one objective outside your territory."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Few units to spare",
+    "x": "There are 8 units and total Control is 48, at percentile 20. The two Gossamid Archers units screen, score and die first, so losing both early hurts the cards. The Land Awakens can return 3 models of each once, for a command point."
+   },
+   {
+    "t": "The support heroes are fragile",
+    "x": "The Warsong Revenant has about 10 effective wounds and the Branchwych 7. Seed of Rebirth saves the Warsong Revenant from the first killing blow on a 3+, but only once. Without the Warsong Revenant the army loses the ward and both key prayers, so keep both close behind a Kurnoth block."
+   },
+   {
+    "t": "Strength depends on terrain tokens",
+    "x": "Hunter's Endurance, Endless Growth, Fury of the Forest and Merciless Ambush all need the overgrowth or overgrown terrain. An opponent who controls terrain features slows its spread."
+   },
+   {
+    "t": "Slow main force",
+    "x": "The Kurnoth blocks hold half of the Control and most of the damage, and they move 6\" or 8\". An enemy that stays wide can make them walk for two rounds."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Glade Defenders, the prayers and the Branchwych's bonuses work on every unit here, and the Kurnoth blocks use all of them. Belthanos and Aspect of Heartwood have the two KURNOTHI blocks as targets.",
+  "good": "Melee armies that must come to the middle: they meet the Greatscythes first, then the Greatswords with extra Rend.",
+  "bad": "Long range shooting and repeated mortal damage, which thin the Hunters before they fight, and wide armies with many small units that out-score 8 units.",
+  "id": "Worlds 2026|1|Glade Defenders"
+ },
+ {
+  "k": 1,
+  "title": "Two Greatsword blocks with a regrowing screen",
+  "win": "Twelve Kurnoth Hunters with Greatswords do the killing and everything else keeps them alive, boosted and close to the enemy. Dryads and Spite-Revenants die first, come back at half strength, and their deaths give the Greatswords more attacks. It averages 76.8 melee damage with a 6+ ward over most of the army.",
+  "strengths": [
+   {
+    "t": "Two equal hammers",
+    "x": "Each Greatswords block averages 23.4 damage, plus Crashing Impact for up to 6 mortal damage on the charge, and has about 54 effective wounds. The opponent cannot solve the army by stopping one of them."
+   },
+   {
+    "t": "A screen that pays when it dies",
+    "x": "Dryads are harder to hit and wound inside the overgrowth. When a unit falls, Memories of the Fallen gives a Greatswords block an extra attack in the next turn, and The Land Awakens can bring back half of the Dryads, Spite-Revenants or Gossamid Archers for a command point."
+   },
+   {
+    "t": "Layered protection on the blocks",
+    "x": "The Warsong Revenant gives a 6+ ward within 12\" and can chant Song of the Lost to lower enemy wound rolls. Hunter's Endurance takes a point of Rend off attacks in the overgrowth. Together they turn an average 4+ save into a real anvil."
+   },
+   {
+    "t": "Offensive prayer and spells",
+    "x": "Song of War adds a point of Rend to a block, or to two on a chanting roll of 10+. Slay the Trespassers! or Jade Thorns adds 1 to wound rolls. The Greatswords start at 3+ to hit and wound with Rend 1, so each bonus counts on 25 attacks."
+   },
+   {
+    "t": "One surprise redeploy",
+    "x": "Once per battle Realmroot Guide moves the Spirit of Durthu and one nearby Greatswords block to any overgrown area more than 9\" from enemies. Durthu can also put a non-flying INFANTRY or CAVALRY unit on STRIKE-LAST with a 3+."
+   }
+  ],
+  "turns": {
+   "early": "Dryads take the near objectives and block charges while the Greatswords stay just behind with the Warsong Revenant. Add Wyldwoods with Reclaimed by Nature so the overgrowth grows.",
+   "mid": "Let the enemy break the screen, then charge with both blocks in your turn with Song of War and a wound bonus. Use Realmroot Guide if the enemy refuses the middle.",
+   "late": "Replacement Dryads and Spite-Revenants retake empty objectives while the remaining Greatswords finish what is left. The healing of Endless Growth reaches more units as the overgrowth expands."
+  },
+  "tactics": [
+   {
+    "c": "Flanking Firestorm",
+    "v": "ok",
+    "x": "Ambuscade suits Dryads and Gossamid Archers holding two objectives or terrain features past the middle, usually in round 2. Surround the Enemy needs two units already near far corners: Spite-Revenants can Shadowcreep there one turn early and the Archers fly the other side. Claim What's Yours is the hard step, since a HERO must be wholly in enemy territory and most heroes move 6\"; plan it around Realmroot Guide with the Spirit of Durthu."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Two Dryads units, the Gossamid Archers and Spite-Revenants give four spare units for Search Every Inch, and one may arrive by Shadowcreep. Quick Pursuit is easiest if the fugitive is a HERO that has to come forward, as the army itself is slow. Bring Them in follows late with three units on one central objective, if it lies outside your territory."
+   }
+  ],
+  "weak": [
+   {
+    "t": "It walks",
+    "x": "Only one unit moves 10\" or more and the threat range is at percentile 15. Opponents who stay away and score on the flanks make the Greatswords spend two turns walking."
+   },
+   {
+    "t": "The support heroes are fragile",
+    "x": "The Warsong Revenant has about 10 effective wounds and each Branchwych 7. Losing the Warsong Revenant removes the ward and the prayers for the whole army."
+   },
+   {
+    "t": "No fast answer to shooting",
+    "x": "Shooting damage is 5.3 in total. Armies that fire from range get free turns at the blocks, and the 5+ save screen does not last long against them."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Glade Defenders, the prayers and the wound bonuses all land on the two Greatswords blocks. The second Branchwych is partly redundant, because Slay the Trespassers! works once per turn for the army; she is there as a second caster.",
+  "good": "Melee infantry and cavalry that must break the Dryads to score, because they end up in charge range of 12 Hunters.",
+  "bad": "Fast, shooting or flying armies that go around the screen and remove the Warsong Revenant early.",
+  "id": "Fowl Play 2026: AoS Teams|2|Glade Defenders"
+ },
+ {
+  "k": 2,
+  "title": "Alarielle and three healing monsters",
+  "win": "Four big characters take short fights, then heal in the overgrowth at the end of every turn, yours and the enemy's. There are only 7 units and the toughness figure is low, so the list wins by picking fights, not by standing in line. It went 5-0-0 at Grudgefest 2026.",
+  "strengths": [
+   {
+    "t": "Guaranteed healing every turn",
+    "x": "Nature's Titans makes Endless Growth heal 3 on each of the four monsters in the overgrowth, with no roll, at the end of any turn. Over a full round that is up to 6 per monster. Alarielle adds 2D6 to herself in any hero phase, so half measures against her are wasted."
+   },
+   {
+    "t": "Alarielle has to be killed twice",
+    "x": "Alarielle the Everqueen has 36 effective wounds with a 5+ ward. Once per battle she can return as a replacement with 8 damage points, more than 9\" from enemies, ready to score or fight again."
+   },
+   {
+    "t": "Damage in every phase",
+    "x": "Metamorphosis and Enrage the Spites hurt units in the hero phase, Alarielle's spear and the Spirit of Durthu shoot, Living Battering Ram can deal up to 6 mortal damage in the charge phase, and then they fight. Targets are weakened before the swords matter."
+   },
+   {
+    "t": "Control over who fights",
+    "x": "The Spirit of Durthu puts one non-flying INFANTRY or CAVALRY unit on STRIKE-LAST with a 3+. Enemies within 9\" of Drycha Hamadreth cannot run or retreat, while The Dwindling lets your own units retreat without damage and charge again."
+   },
+   {
+    "t": "Very mobile for a monster list",
+    "x": "Alarielle moves 14\", Belthanos 12\" and Drycha Hamadreth 10\". Belthanos leaves combat with Huntmaster's Strike, Drycha can jump next to overgrown terrain with Merciless Ambush, and Realmroot Guide moves Durthu once."
+   }
+  ],
+  "turns": {
+   "early": "Spread overgrown tokens and keep the monsters healthy. Use Gossamid Archers and Spite-Revenants to take the near objectives, and cast Metamorphosis and Enrage the Spites only if Alarielle and Drycha Hamadreth are safe.",
+   "mid": "Pick one flank and hit it with Alarielle the Everqueen plus Belthanos or Durthu, with Song of War for extra Rend. Finish in the overgrowth so Endless Growth repairs everyone.",
+   "late": "Bring Alarielle back near the objective that matters if she fell. Use Belthanos and Drycha Hamadreth to clear the last holders, because the list has little Control to contest with."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Master of Arms is the best step: Enrage the Spites or Metamorphosis in the hero phase, shooting from Durthu, Alarielle or the Gossamid Archers, Living Battering Ram in the charge phase, then combat. Only three of those need to hit the same unit. Break Their Defences needs Alarielle's 10 Control on the terrain feature the opponent chose as hideout. No Survivors is the hard one, because you must hold it and destroy two units in the same turn."
+   },
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall is simple with Gossamid Archers and Belthanos in round 1. For Outpost Resupply, Spite-Revenants can Shadowcreep onto an enemy objective near terrain, then stand still next turn while a monster charges onto it. Repel the Attackers is the hard step: three of only 7 units must be near the centre and out of combat."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Almost no bodies",
+    "x": "Total Control is 37, at percentile 4, across 7 units. Armies with many cheap units can out-score it even while losing fights."
+   },
+   {
+    "t": "Healing needs position and survival",
+    "x": "Endless Growth only reaches units wholly within the overgrowth, and Alarielle has a large base to fit. Burst damage that kills a monster in one turn ignores all the healing."
+   },
+   {
+    "t": "One character is a third of the army",
+    "x": "Alarielle the Everqueen costs 660 points. If she dies early and her replacement is trapped or shot at once, the remaining monsters cannot cover the board."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The formation helps four of the seven units, worth most of the points, and Alarielle's effects help the rest. The Warsong Revenant's 6+ ward and prayers cover the units without their own ward, so nothing notable is wasted.",
+  "good": "Elite armies with few units and medium damage: the monsters survive the first exchange, heal and win the second.",
+  "bad": "Hordes that flood objectives, and lists that can deal 15 or more damage to one monster in a single turn.",
+  "id": "Grudgefest 2026|1|Lords of the Clan"
+ },
+ {
+  "k": 3,
+  "title": "Walking forest: seven monsters that rise again",
+  "win": "Seven tree monsters stand on objectives under a 5+ ward, and those that fall can come back beside an Awakened Wyldwood in the enemy movement phase. The aim is to make every objective cost the opponent two kills. At Worlds 2026 it won 4 and lost 4, so treat it as a solid but slow list.",
+  "strengths": [
+   {
+    "t": "Dead trees return",
+    "x": "Roused to Fury sets up a destroyed MONSTER within 9\" of an enemy near a Wyldwood, with 6 damage points on it. It costs a command point and the Wyldwood. The Treelord Ancient can do the same for a Treelord in your turn, though it comes back with only 4 Health left."
+   },
+   {
+    "t": "5+ ward across the line",
+    "x": "Protection of the Everqueen gives a 5+ ward within 12\" of The Lady of Vines until your next turn. It needs a casting roll of 7, with +1 in the overgrowth. A Treelord then goes from 28 to about 42 effective wounds."
+   },
+   {
+    "t": "Deployment traps",
+    "x": "Up to half the army can wait in reserve as dormant MONSTERS, and Elder Authority plants two more Wyldwoods, one of them anywhere that is clear. An enemy that walks within 9\" of one can meet a fresh Spirit of Durthu in its own movement phase. Call Forth the Forest plants more on a casting roll of 6."
+   },
+   {
+    "t": "Constant small disruption",
+    "x": "The army fires 15.4 shooting damage at short range. Each turn one Treelord can lower a target's hit rolls with Lash and Tangle, and Strangling Grasp can slay one low Health model. Each Spirit of Durthu can attempt STRIKE-LAST, but only one per turn."
+   },
+   {
+    "t": "A general that never settles",
+    "x": "The general heals 3 at the end of every turn with Rejuvenating Companions. Ancient Might lets him charge out of a fight into a new one, so holding him with a cheap unit does not work."
+   }
+  ],
+  "turns": {
+   "early": "Hold one or two monsters dormant and plant Wyldwoods near the objectives the enemy wants. Advance the rest around The Lady of Vines and keep the ward up.",
+   "mid": "Answer enemy moves with Roused to Fury, then charge in your own turn with both Spirits of Durthu. The Treelord Ancient adds to hit rolls for trees in his combat range on a 3+.",
+   "late": "Use the remaining Wyldwoods to bring back dead monsters on contested objectives. Each monster can only be replaced once, so save the best ones for the rounds that decide the game."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is free for two Treelords side by side by round 1 or 2. Outpost Resupply suits Roused to Fury: a monster that rises near an enemy objective in the enemy turn can stand still in yours while a Spirit of Durthu charges in. Repel the Attackers asks for three trees at the centre and out of combat, which is the hard step because the enemy chooses to engage them."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "ok",
+    "x": "Search Every Inch needs a unit in each quarter from an army with Move 6\", so use a risen monster for a far quarter and the 3 Kurnoth Hunters for a near one. Quick Pursuit is the hard step: a fugitive HERO can stay away from slow trees, so choose one that has to fight. Bring Them in works well once three monsters share one objective outside your territory."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Nothing is fast",
+    "x": "No unit moves 10\" and the threat range is at percentile 12. If the enemy stays more than 9\" from the Wyldwoods, dormant monsters stay in reserve, and those still there at the start of round 4 are destroyed."
+   },
+   {
+    "t": "Average damage for the points",
+    "x": "No unit averages 14 melee damage and the whole army averages 59.4. A heavily armoured or healing enemy can hold an objective against two trees."
+   },
+   {
+    "t": "The Lady of Vines carries the defence",
+    "x": "The ward is hers alone and the spell can be unbound. Protect her from shooting and from being dragged into the front line."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The Army of Renown rules are about MONSTERS and Wyldwoods, and seven of the eight units are MONSTERS. The 3 Kurnoth Hunters with Greatswords miss most of it and act as an objective runner, with an extra move from Vital Rangers at the end of your turn.",
+  "good": "Melee armies that must walk past the Wyldwoods to score and that deal damage in steady amounts.",
+  "bad": "Fast armies that score at the edges, and Rend 2 or mortal damage lists that kill a tree per turn faster than it can be replaced.",
+  "id": "Worlds 2026|233|lords-of-the-clan"
+ }
+]

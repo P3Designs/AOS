@@ -1,0 +1,191 @@
+[
+ {
+  "k": 0,
+  "title": "Chosen hammer, Warriors anvil, recycled Darkoath",
+  "win": "Twenty Chaos Warriors hold the objective that matters, ten Chaos Chosen delete whatever contests it, and three cheap Darkoath units keep scoring around the edges. Be'lakor switches off the enemy's best unit for a turn while the Chosen set up their fight. Control is higher than 84% of tournament lists, so opponents have to come in and break the infantry.",
+  "strengths": [
+   {
+    "t": "Chosen that fight twice",
+    "x": "The Chaos Chosen average 24 damage against a 4+ save, and once per battle they fight a second time in the same phase for about 48 in total. Pledging them to Khorne first adds an Attack to every model."
+   },
+   {
+    "t": "The target cannot call for help",
+    "x": "The Dread Banner stops units in combat with the Chosen from using commands, so there is no All-Out Defence against the big fight. Binding Damnation (cast on 7+, 12\" range) can also leave that unit with STRIKE-LAST."
+   },
+   {
+    "t": "Warriors that get better with fury",
+    "x": "The Chaos Warriors have about 80 effective wounds and 20 Control. They gain a 6+ ward at fury 1 and an extra point of Rend against chargers at fury 4. At fury 7 they strike first if they stayed put, and Brand of Apoplexy raises their Damage to 2."
+   },
+   {
+    "t": "Be'lakor buys a whole turn",
+    "x": "Once per battle, in the enemy hero phase, he makes every ability of one unit fail on a 3+ until your next turn. In the enemy combat phase Deadly Trap can also give him and two units next to him STRIKE-FIRST, each on a 4+."
+   },
+   {
+    "t": "Dead Darkoath come back",
+    "x": "While Gunnar or Singri Brand lives, Rally the Tribes returns one destroyed Marauders or Savagers unit each turn with 5 models, near any table edge and only 3\" from the enemy. That is three extra bodies for back objectives and quarters."
+   }
+  ],
+  "turns": {
+   "early": "Run the Darkoath Marauders into the open as screens and walk the Chaos Warriors onto the nearest central objective. Keep the Chosen within 12\" of the Sorcerer Lord and out of charge range.",
+   "mid": "Use Be'lakor's once per battle ability when the enemy wants to charge, then send the Chosen in with Daemonic Speed for a third charge dice and fight twice. Let the screens die so Rally the Tribes has targets.",
+   "late": "Bring back Marauders and Savagers near weakly held objectives, and leave the Warriors in the middle with the 5+ ward from Oracular Visions."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall is a job for the two Darkoath Marauders units, usually with a run in round 1 or a walk in round 2. Outpost Resupply works if a returned Darkoath unit can be placed on an enemy objective close to a table edge, since it has not moved, while Be'lakor or another unit charges onto it. Repel the Attackers is the hard one, because the Warriors and Chosen are normally fighting when they reach the centre."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "For Search Every Inch, Be'lakor and Singri Brand take the far quarters, Savagers and Marauders the near ones, and a unit returned by Rally the Tribes can fill one gap. Quick Pursuit needs three free units within 12\" of the fugitive, or Be'lakor and the Chosen can kill it. Bring Them in is simple once the fugitive is dead, with Warriors, Sorcerer Lord and a Darkoath unit on one objective outside your territory. The quarters are the slow step for units with Move 5\"."
+   }
+  ],
+  "weak": [
+   {
+    "t": "One real hammer, and it walks",
+    "x": "Only the Chosen deal more than 14 damage and they move 5\". Screen them badly or lose them to shooting and the list stops killing."
+   },
+   {
+    "t": "Fragile support",
+    "x": "The Chaos Sorcerer Lord has about 7 effective wounds and carries the ward, Daemonic Speed and Binding Damnation. Keep him well behind the Warriors."
+   },
+   {
+    "t": "The Darkoath engine can be turned off",
+    "x": "Rally the Tribes needs Gunnar or Singri Brand alive, with about 7 and 5 effective wounds. Opponents who hunt them end the recycling."
+   }
+  ],
+  "fit": "mixed",
+  "fitx": "The spells, ward and pledges fit the Warriors and Chosen well, but Rally the Tribes only touches three cheap screening units. Eye of the Gods is close to wasted because its only legal target is the Chaos Sorcerer Lord, who should not be fighting.",
+  "good": "Melee armies that rely on one or two big units. Be'lakor freezes one, the Dread Banner denies its commands and the Chosen finish it.",
+  "bad": "Fast shooting armies and lists with many small units. They stay away from a Move 5\" hammer, kill the support heroes and give the double fight nothing worth hitting.",
+  "id": "The Badass Iron-Slog of '26: Age of Sigmar One Day GT|1|Darkoath Horde"
+ },
+ {
+  "k": 1,
+  "title": "Be'lakor's recycled daemons with an artillery trio",
+  "win": "Be'lakor sits inside a crowd of Bloodletters and becomes very hard to kill, while destroyed daemons walk back on beside him. The list trades slowly on the middle objectives and uses its war machines to take commands away from the unit that could break the line. Damage is below average, so the win comes from outlasting the opponent.",
+  "strengths": [
+   {
+    "t": "Be'lakor is a true anchor",
+    "x": "Near Bloodletters or Bloodcrushers he has a 4+ ward on top of a 4+ save that Rend cannot change, so 14 Health lasts a long time. Each successful ward costs the nearby unit 1 damage, which the Bloodletters are cheap enough to pay."
+   },
+   {
+    "t": "Bloodletters return in two ways",
+    "x": "A Bloodletters unit in combat regains D3 models at the end of every turn. Once destroyed, it comes back at half size within 12\" of Be'lakor in any movement phase, yours or the opponent's, one unit per turn."
+   },
+   {
+    "t": "Two activations in a row",
+    "x": "When the Centaurion Marshal fights, a Bloodletters, Bloodcrushers or Chaos Furies unit beside him can fight straight after with +1 to hit. The block of 20 averages about 16 damage before that bonus, with critical hits that deal mortal damage."
+   },
+   {
+    "t": "Commands disappear",
+    "x": "The Tormentor Bombard stops its target using commands until your next turn on a 3+, from 30\" away. Eternus cancels commands within 12\" on a 5+, or a 4+ if the unit is fighting Chaos Furies."
+   },
+   {
+    "t": "Eternus refuses to stay dead",
+    "x": "After he is destroyed, every movement phase gives a 2D6 roll that succeeds on a 7+ while Be'lakor lives. He returns anywhere more than 9\" from the enemy, which threatens back objectives."
+   }
+  ],
+  "turns": {
+   "early": "Advance the Bloodletters with Be'lakor and the Centaurion Marshal in the same bubble. Chaos Furies take loose objectives while the Bombard and Rocket Battery fire at the first unit to come forward.",
+   "mid": "Fight on the central objective, with Bestow Favour adding 5 to one unit's control score and 1 to a daemon unit's save. Dread Marshal adds 1 to three units' charge rolls, and the Marshal chains into the big Bloodletters block.",
+   "late": "Feed destroyed Bloodletters and Bloodcrushers back in near Be'lakor and keep rolling for Eternus to appear near an enemy objective."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall is easy for the two Chaos Furies units, which move 12\" and fly. For Outpost Resupply, returned Bloodletters or a returning Eternus can be placed on an enemy objective without moving, then Furies or Bloodcrushers charge onto it. Repel the Attackers is the hard step, since Be'lakor and his Bloodletters want to be in combat at the centre. Sneaky Little Devils lets Furies step out of combat on a 3+."
+   },
+   {
+    "c": "Smokescreen",
+    "v": "hard",
+    "x": "Keep the Enemy Close suits the army: the 20 Bloodletters with Bestow Favour win an objective that the enemy is still contesting. Feign Weakness is the hard step, because your losses in your own turn must exceed enemy losses. Chaos Furies thrown into a strong unit are the best bait. Execute the Plan then needs every objective in enemy territory, which asks a lot of infantry that move 5\"."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Everything depends on Be'lakor",
+    "x": "Daemonic Reinforcements, Bestow Favour and the bonus to Eternus's return all need him. He has no protection beyond his ward against mortal damage, so keep him close to daemons at all times."
+   },
+   {
+    "t": "Low killing power",
+    "x": "Melee damage is at the 34th percentile and only one unit averages more than 14. A very tough block can simply stand on the objective."
+   },
+   {
+    "t": "Bloodletters have poor saves",
+    "x": "A 5+ save and 6+ ward melt to volume attacks and shooting. If a full block dies in one turn, only half of it returns, and only once."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Be'lakor's ward, Bestow Favour, Daemonic Reinforcements and the Centaurion Marshal all work on the Bloodletters and Bloodcrushers. Storm of Blackened Blades is mostly wasted, since Eternus is the only legal target here, and the artillery regiment gets none of the army buffs.",
+  "good": "Melee armies that bring a few elite units into the middle. They lose commands, grind through returning Bloodletters and never quite finish Be'lakor.",
+  "bad": "Armies with heavy mortal damage or enough shooting to strip the Bloodletters away from Be'lakor. Once he stands alone, his 4+ ward is gone.",
+  "id": "AOSFF S3 – Ligue 2 IDF/C Aller|5|legion-of-the-first-prince"
+ },
+ {
+  "k": 2,
+  "title": "Chaos Lord's charge with returning Wilderfiends",
+  "win": "Three separate threats arrive together: the Chaos Chosen, six Ogroid Theridons and the Chaos Lord on Karkadrak. The Chosen and the Lord can each fight twice in their big turn, so one good combat phase usually removes the enemy's best two units. Darkoath Wilderfiends die on the flanks and come back at full strength.",
+  "strengths": [
+   {
+    "t": "A big burst turn",
+    "x": "The Chosen average 24 damage and fight twice once per battle. Deathmonger lets the Chaos Lord do the same for about 9 each time, and the Ogroid Theridons go from Damage 2 to 3 for one turn, lifting their 14 average by about half."
+   },
+   {
+    "t": "The hammer gets delivered",
+    "x": "Drive the Legions Forward adds 2 to the charge rolls of the Chaos Lord, the Chosen and the Gorebeast Chariot in the same turn. The Dread Banner then stops the units fighting the Chosen from using commands."
+   },
+   {
+    "t": "Wilderfiends come back whole",
+    "x": "Rally the Tribes returns half the models rounded up, so a single Darkoath Wilderfiend returns complete, with 9 Health and a 5+ ward. It can appear 3\" from the enemy near any table edge and threaten a short charge straight away."
+   },
+   {
+    "t": "The Lord can ascend",
+    "x": "Eye of the Gods suits the Chaos Lord, because each fight gives him D3 points and Deathmonger gives two fights in a phase. At 8 points he heals fully and gains a 5+ ward, or is replaced by a Daemon Prince."
+   },
+   {
+    "t": "A stubborn Daemon Prince",
+    "x": "With Darkflame Pendant, every attack on the Daemon Prince loses 1 Damage, on a 3+ save and 10 Health. He holds a flank alone and gains STRIKE-FIRST on a 4+ each combat phase."
+   }
+  ],
+  "turns": {
+   "early": "Use the Darkoath Marauders, Gorebeast Chariot and Wilderfiends to take space while the Chosen stay near the Chaos Sorcerer Lord. Pledge the Chosen to Khorne early.",
+   "mid": "Spend Drive the Legions Forward, the Chosen's second fight, Deathmonger and the Theridons' damage boost in one turn. Aim them at two or three units that hold the centre.",
+   "late": "Return the Wilderfiends behind enemy lines and use the Daemon Prince and surviving Theridons to clear objectives. Total Control is low, so kill first and then step on."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall goes to the Gorebeast Chariot and a Wilderfiend, or the Chaos Lord, all fast enough in round 1. For Outpost Resupply, a returned Marauders unit near an edge objective has not moved, and a Wilderfiend or the Chaos Lord charges in beside it. Repel the Attackers is the hard step: three units free of combat at the centre only happens after the burst turn has cleared it."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch has many candidates: Singri Brand at 12\", the Gorebeast Chariot, two Wilderfiends, plus one unit returned by Rally the Tribes. Quick Pursuit can be solved by killing the fugitive with the Chaos Lord or by putting three of the fast pieces within 12\" of it. Bring Them in needs three units on one objective, which twelve units can afford. Reaching the far quarters is the step that takes planning."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Control is thin",
+    "x": "Total Control sits at the 29th percentile, and each Wilderfiend counts as 1. If the burst turn does not clear an objective, a horde outscores the list."
+   },
+   {
+    "t": "One big turn, then much less",
+    "x": "Most multipliers are once per battle. Screens that absorb the first charge leave the Chosen and Chaos Lord with STRIKE-LAST and nothing left in reserve."
+   },
+   {
+    "t": "Little magic",
+    "x": "With no spell lore, the Chaos Sorcerer Lord relies on Mystic Shield or a manifestation to unlock the 5+ ward. If the cast fails, the Chosen only get a 6+."
+   }
+  ],
+  "fit": "mixed",
+  "fitx": "The Chaos Lord, Sorcerer Lord and Eye of the Gods all serve the Chosen, and Rally the Tribes is excellent with the Wilderfiends. The Ogroid Theridons are the odd piece: they lack the WARRIORS OF CHAOS keyword, so the Chaos Lord's charge bonus and the Sorcerer Lord's ward cannot target them.",
+  "good": "Elite melee armies with few units. They lose two or three pieces in the burst turn and have nothing cheap to feed it.",
+  "bad": "Hordes and well layered screens, which waste the once per battle abilities, and shooting armies that thin the Chosen before they arrive.",
+  "id": "AOSFF S3 – L3 Centre : Aller|1|Darkoath Horde"
+ }
+]

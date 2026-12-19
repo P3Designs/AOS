@@ -1,0 +1,250 @@
+[
+ {
+  "k": 0,
+  "title": "Five charging monsters, every one a WIZARD",
+  "win": "Five monster heroes with 8\" to 12\" Move threaten a wide area and bring six levels of WIZARD with them. They shut down one key enemy with STRIKE-LAST or weaker Rend, kill it, then heal and go again. Total Control is low at 53, so the list wins by removing the units that hold objectives. It went 5-0-0 at Devon Destruction 2026.",
+  "strengths": [
+   {
+    "t": "Damage that arrives early",
+    "x": "Prince Vhordrai averages 17.8 damage, Ushoran, Mortarch of Delusion 14 and Radukar the Beast 13.7 on the charge. Vhordrai moves 12\", Ushoran 10\", and Radukar can creep D6\" at the end of any turn while out of combat, even into a fight. The opponent has to screen against several angles at once."
+   },
+   {
+    "t": "It controls who fights first",
+    "x": "Quickblood gives Prince Vhordrai STRIKE-FIRST through the enemy turn as well as yours. Prison of Grief can push a target within 12\" to STRIKE-LAST, and Shroudcage Fragment can do the same to up to three units fighting Ushoran. Shroudcage needs a roll above the target's Control, so it works on a 2+ against Control 1 troops and is poor against monsters."
+   },
+   {
+    "t": "Two auras that blunt enemy Rend",
+    "x": "Lauka Vai, Mother of Nightmares and the Vengorian Lord each take a point of Rend from melee weapons fighting them. Placed beside Vhordrai on his 3+ save, they make an elite unit swing with less Rend at every target it fights."
+   },
+   {
+    "t": "The monsters recover after each fight",
+    "x": "The Hunger heals every VAMPIRE that fought by D3, or 2D3 if it destroyed a unit. Festering Feast adds another D3 to the Soulblight monsters near the Vengorian Lord if his attacks did damage. Half-hearted trades therefore favour you."
+   },
+   {
+    "t": "Six casting levels",
+    "x": "The four VAMPIRE casters add 1 to casting while out of combat. That supports Prison of Grief, Waste Away and the Prince's Quickblood in the same hero phase, and The Queen's Dictat can add D3 Attacks to the Vengorian Lord's Rend 3 talons."
+   }
+  ],
+  "turns": {
+   "early": "Keep the monsters behind Fell Bats, Morbheg Knights and Cryptguard, and take the near objectives with Deathrattle Skeletons. Vhordrai can shoot at 10\" while you wait for the opponent to come into range.",
+   "mid": "Send two or three monsters into one flank together. Put STRIKE-LAST on the unit that hits hardest and keep a Rend aura beside Vhordrai.",
+   "late": "Use the healed monsters, at Control 5 each, to clear and take the weakly held objectives. Endless Legions can bring back five Deathrattle Skeletons to hold ground at home."
+  },
+  "tactics": [
+   {
+    "c": "Flanking Firestorm",
+    "v": "good",
+    "x": "Ambuscade suits Fell Bats and Morbheg Knights, who both fly 12\", with a monster to make control certain. Surround the Enemy sends those same two units to different corners, so keep them alive. Claim What's Yours is the hard step: a monster hero in enemy territory is easy, but you must first kill enough to have more units there than the enemy."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch uses Deathrattle Skeletons at home and Fell Bats, Morbheg Knights or any monster in the other quarters. For Quick Pursuit, pick a fugitive that Vhordrai or Ushoran can reach and kill it. Bring Them in is the hard step afterwards, because three units on one outside objective ties up much of a 10 unit army."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Low Control",
+    "x": "Total Control is 53, and Fell Bats count as 1 at most. Hordes can simply outnumber the monsters on objectives until they are killed."
+   },
+   {
+    "t": "The four vampire monsters lack a good ward",
+    "x": "They have only 6+ wards. The Vengorian Lord and Lauka Vai have 26.4 effective wounds each on 4+ saves, so focused shooting or mortal damage removes one per turn."
+   },
+   {
+    "t": "Losing Vhordrai changes the maths",
+    "x": "He is 450 points and the top damage piece. His claws also drop from 7 to 5 Attacks at 10 damage. Do not let him charge alone."
+   }
+  ],
+  "fit": "mixed",
+  "fitx": "The formation and The Hunger serve the four VAMPIRE monsters well. Vhordrai's Saint of Slaughter has no target, Ushoran gets nothing from the formation, and Cryptguard cannot use Royal Bodyguard because the only Flesh-eater hero here is a MONSTER. The Wight King supports only 10 Deathrattle Skeletons.",
+  "good": "Elite melee armies with a few important units. STRIKE-LAST and reduced Rend take the sting out of one while several monsters kill it.",
+  "bad": "Hordes with far more Control, and shooting armies that remove one 4+ save monster each turn before contact.",
+  "id": "Devon Destruction 2026|1|Bacchanal of Blood"
+ },
+ {
+  "k": 1,
+  "title": "Barrow Guard anvil with a double Blood Knights hammer",
+  "win": "Two blocks of 20 Barrow Guard walk onto the middle objectives and refuse to leave, while two Blood Knights units wait behind them for the turn that decides the game. The list is tougher than 87% of tournament lists and hits harder than 97% of them, so opponents cannot safely ignore either half.",
+  "strengths": [
+   {
+    "t": "Hard to lift off objectives",
+    "x": "Each Barrow Guard block brings 20 Control and about 45 effective wounds, and improves to a 5+ ward while the Wight King or Necromancer stands within its combat range. Deathly Invocation returns up to three models to each undamaged block once per turn, so anything short of a full wipe is partly undone."
+   },
+   {
+    "t": "A charge phase that feeds itself",
+    "x": "Each Vampire Lord on Nightmare Steed can re-roll its charge, then send a Blood Knights unit within 12\" in straight after with re-rolls of its own. In combat the Lord gives them an extra point of Rend. The formation adds 1 to wound rolls on units that already average 13.5 damage each."
+   },
+   {
+    "t": "The infantry can also kill",
+    "x": "The Necromancer lets one Barrow Guard block fight twice in your combat phase, about 32 damage in total against a 4+ save. The second fight comes with STRIKE-LAST, so expect a reply first. The Wight King can also activate a block straight after he fights, with 1 added to its hit rolls."
+   },
+   {
+    "t": "Magic that protects the fight",
+    "x": "With five levels of WIZARD the list can force STRIKE-LAST with Prison of Grief or take a point of Damage off a key enemy's melee weapons with Waste Away. Both reach only 12\", so the Lords and monsters must be close to cast them."
+   }
+  ],
+  "turns": {
+   "early": "Walk the Barrow Guard forward with the Wight King and Necromancer in support, and place extra Cursed Sepulchres for later replacement units. Keep the Blood Knights out of range and use Fell Bats to touch empty objectives or block charge lanes.",
+   "mid": "Once the enemy commits to the Barrow Guard, send a Vampire Lord on Nightmare Steed and its Blood Knights into the unit that matters most. Add Lauka Vai or the Vengorian Lord to lower incoming Rend.",
+   "late": "Bring back a destroyed Barrow Guard block at 10 models with Endless Legions, near a hero or a Cursed Sepulchre, and win on Control."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall can be done in round 1 by the two Blood Knights units, or by the Barrow Guard if they deploy on the edge and advance. Outpost Resupply wants a block that stays still on an enemy objective while Blood Knights charge onto it, usually from round 3. Repel the Attackers is the hard step: three units near the centre and out of combat is awkward for an army that wants to fight there."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Two Fell Bats units, a Vampire Lord on Nightmare Steed and a unit at home cover the four quarters for Search Every Inch. For Quick Pursuit, the fast units can get within 12\" of the fugitive or simply kill it. Bring Them in is the hard step and follows from the blocks and their heroes sharing one objective outside your territory."
+   }
+  ],
+  "weak": [
+   {
+    "t": "The anvil depends on two small heroes",
+    "x": "The Wight King has 12 to 15 effective wounds and the Necromancer relies on passing damage to nearby skeletons. Lose both and the 5+ ward goes, along with the double fight."
+   },
+   {
+    "t": "No shooting and slow infantry",
+    "x": "The Barrow Guard move 4\" and nothing shoots, so an opponent who holds back and plays the edges can score while they walk."
+   },
+   {
+    "t": "High Rend and mortal damage",
+    "x": "A 4+ save is average. Elite units with Rend 2 or more, or repeated mortal damage, remove whole ranks before healing matters."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The formation rewards charging VAMPIRE units, which are six of the units here, and the Wight King and Necromancer work directly for the Barrow Guard. The only weak choice is The Incarnadine Killers, whose small move matters little on a 4\" block that wants to stay put.",
+  "good": "Melee armies that must come to the middle: they hit the Barrow Guard first and take the Blood Knights in return.",
+  "bad": "Fast shooting armies and lists that can pick off the Wight King and Necromancer from a distance.",
+  "id": "AoS Winter Wound-erland presented by Carolina Reavers|3|Bacchanal of Blood"
+ },
+ {
+  "k": 2,
+  "title": "Two heavy cavalry hammers behind Prince Vhordrai",
+  "win": "Ten Blood Knights, ten Barrow Knights, sixteen Askurgan Trueblades and Prince Vhordrai each average at least 15 damage on the charge. The army is also tougher than 87% of tournament lists. With only 2 drops it often finishes deploying first, then pushes forward as one heavy front that is hard to trade with.",
+  "strengths": [
+   {
+    "t": "Blood Knights as the main hammer",
+    "x": "The unit averages 26.3 damage, and the formation adds 1 to wound rolls when it charges. The Vampire Lord on Nightmare Steed can pull it into combat straight after his own charge, with re-rolls, and then adds 1 to the Rend of its Templar Weapons."
+   },
+   {
+    "t": "Kills make the army stronger",
+    "x": "When Blood Knights, Trueblades or the Vampire Lord destroy a unit in melee within 12\" of Vhordrai, Saint of Slaughter gives them a permanent bonus. An extra point of Damage on ten Blood Knights is the prize. Different bonuses can be collected over several turns."
+   },
+   {
+    "t": "Barrow Knights that stay on the table",
+    "x": "They bring 67.5 effective wounds. Beside the Wight Lord on Skeletal Steed both gain a 5+ ward, and the unit returns a model at the end of each turn. Deathly Invocation can add another model or heal 3 in the hero phase."
+   },
+   {
+    "t": "Tools against monsters and big attackers",
+    "x": "Sixteen Trueblades can force STRIKE-LAST in one combat per turn, needing only a 2+ with their two Cursebloods. They gain Rend and hit better against MONSTERS. The Never-Dead can make every unmodified 5+ save succeed for a turn, whatever the Rend, for one rage dice."
+   },
+   {
+    "t": "Back-to-back activations",
+    "x": "After the Wight Lord on Skeletal Steed fights, the Barrow Knights beside him can fight at once. He also adds 1 to their charge rolls within 12\"."
+   }
+  ],
+  "turns": {
+   "early": "Let Dire Wolves screen and take an early objective while the cavalry stays just outside enemy threat range. Advance the Barrow Knights with the Wight Lord as the front line.",
+   "mid": "Charge the Blood Knights and Vampire Lord on Nightmare Steed into a unit they can destroy, with Vhordrai within 12\" to hand out the bonus. Trueblades follow to lock down the counter-attack.",
+   "late": "Grind with the healed Barrow Knights and the improved Blood Knights. Endless Legions can return five Barrow Knights near a hero or a Cursed Sepulchre."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is easy in round 1 with Blood Knights and Barrow Knights, who move 12\" and 10\". Outpost Resupply works when Barrow Knights stay on an enemy objective and Blood Knights charge an enemy near it. Repel the Attackers is the hard step, because three of only seven units must stand at the centre out of combat."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "ok",
+    "x": "Search Every Inch is the hard step: four of seven units must split into separate quarters. Dire Wolves, the Wight Lord, the Vampire Lord and Vhordrai can do it in round 1 or 2, but the hammers lose their support for a turn. Quick Pursuit is best solved by killing the fugitive with Vhordrai or Blood Knights. Bring Them in then needs three units on one outside objective, which the main push provides."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Only seven units",
+    "x": "The unit count is lower than 96% of tournament lists. There is one cheap screen, the Dire Wolves, and every unit sent to score is missing from the fight."
+   },
+   {
+    "t": "Support pieces are easy to reach",
+    "x": "The Wight Lord carries the Barrow Knights' 5+ ward and the Vampire Lord carries the Blood Knights' Rend. Each has around 17 to 21 effective wounds and must stand close to the fight."
+   },
+   {
+    "t": "Modest magic and shooting",
+    "x": "There are two WIZARD levels and 2.6 shooting damage, so the list relies on reaching combat. Screens that absorb the first Blood Knights charge cost it a full turn."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The formation helps four units, including the Blood Knights and Trueblades, and the Wight Lord exists for the Barrow Knights. The Vampire Lord and Vhordrai both improve the Blood Knights. The Barrow Knights and Dire Wolves get nothing from the formation, which is acceptable because other rules support them.",
+  "good": "Elite armies and monster lists that want to brawl. This army survives the first hit better than most and answers with several strong charges.",
+  "bad": "Armies with many cheap units that feed screens to the Blood Knights and score in several places at once.",
+  "id": "Dead and Burrowed|2|Bacchanal of Blood"
+ },
+ {
+  "k": 3,
+  "title": "Sixty Barrow Guard, each block with its own hero",
+  "win": "Three blocks of 20 Barrow Guard take the objectives and grow back while the Cannonade Cogfort shoots from behind. Total Control of 96 beats 95% of tournament lists. The opponent has to destroy whole blocks in one go, because damaged ones are topped up every turn.",
+  "strengths": [
+   {
+    "t": "Three 5+ ward blocks at once",
+    "x": "Guardians of the King works with any Soulblight INFANTRY hero within combat range. The Wight King, the Necromancer and Blades of the Hollow King each qualify, so every block can have its own 5+ ward, and Blades share it."
+   },
+   {
+    "t": "Up to nine models back each turn",
+    "x": "Deathly Invocation can target all three Barrow Guard blocks within 12\" of one hero, returning up to three models to each undamaged one. It works once in every turn, including the enemy's. A destroyed block can return at 10 models through Endless Legions."
+   },
+   {
+    "t": "Paired charges multiply mortal damage",
+    "x": "Deathmarch makes hits of 5+ critical when two DEATHRATTLE units charge the same enemy. Barrow Guard crits cause mortal damage, so two blocks in one target do far more than their 15.9 damage each suggests against good saves."
+   },
+   {
+    "t": "A block that fights twice",
+    "x": "Vanhel's Danse Macabre gives one block two fights in your combat phase, the second with STRIKE-LAST. The Wight King can activate another block right after he fights. Enemies on the centre face three block attacks in a single phase."
+   },
+   {
+    "t": "A gun the enemy must deal with",
+    "x": "The Cannonade Cogfort averages 11.8 shooting damage at up to 24\" and has about 50 effective wounds. Its Full Power! re-rolls help the main cannon, at the risk of damaging itself."
+   }
+  ],
+  "turns": {
+   "early": "Advance the blocks together with their heroes and use the extra Cursed Sepulchres as forward return points. Let the Cogfort fire at support heroes or fast scorers, and keep Vargheists and Fell Bats for empty objectives.",
+   "mid": "Hold two objectives with separate blocks, then charge two blocks into the same enemy for the 5+ crits. Use Blades of the Hollow King to subtract 1 from wound rolls against one block in your turn.",
+   "late": "Return a lost block with Endless Legions and stay ahead on Control. Amulet of Graves can replace a missing Cursed Sepulchre closer to the action."
+  },
+  "tactics": [
+   {
+    "c": "Flanking Firestorm",
+    "v": "ok",
+    "x": "Ambuscade needs two different units on targets well outside your territory: Fell Bats and Vargheists reach early, then blocks take over. Surround the Enemy is the hard step and depends on those two fliers. Vargheists can use Death's Descent to reach a corner, but must wait a turn because units set up that turn do not count. Claim What's Yours can use the Cogfort as the HERO, since Full Throttle! raises its Move to 10\"."
+   },
+   {
+    "c": "Smokescreen",
+    "v": "ok",
+    "x": "Keep the Enemy Close is natural: a 20 Control block wins an objective while an enemy still contests it. Feign Weakness is the hard step, because your healing works against losing units in your own turn. Plan a turn where weak pieces such as Fell Bats or Deathrattle Skeletons attack something deadly and you kill nothing. Execute the Plan needs blocks on every objective in enemy territory, so start walking early."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Very slow",
+    "x": "The blocks move 4\" and the army's threat range is lower than 93% of lists. A mobile enemy can choose the fights and score behind you."
+   },
+   {
+    "t": "Support heroes matter",
+    "x": "The Necromancer and Wight King have 10 and 15 effective wounds. Killing them removes wards, the second fight and the Necromancer's extra power level from Eternal Thrall."
+   },
+   {
+    "t": "A wiped block skips the healing",
+    "x": "Deathly Invocation does nothing for a unit destroyed in one turn. High Rend attacks and mass mortal damage are the danger, and each block can be replaced only once."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Deathmarch, both small heroes and the army healing all serve the Barrow Guard, and Eternal Thrall has a legal partner in the Wight King. The Cogfort stands outside this engine: Special Ammunition and Launch Countermeasures! do nothing here because no unit can be under orders.",
+  "good": "Melee armies with moderate damage that must take the centre. They rarely clear a full block in one turn, and the models come back.",
+  "bad": "Fast armies that avoid the blocks, and high Rend or mortal damage lists that can erase 20 models in a turn.",
+  "id": "Siege of York V: A Fistmas Miracle|2|Deathmarch"
+ }
+]

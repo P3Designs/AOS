@@ -1,0 +1,195 @@
+[
+ {
+  "k": 0,
+  "title": "Grenadier gunline with a Cavaliers counter-punch",
+  "win": "Two blocks of 20 Freeguild Grenadiers shoot at 10\", charge and then fight in a chain behind one hero. Their short range and Move 5\" would normally be a problem, but a free 6\" move in your hero phase gets one block there early. The shooting is stronger than 87% of tournament lists, and it comes with 10 Freeguild Cavaliers to finish what the guns weaken.",
+  "strengths": [
+   {
+    "t": "One Grenadiers block can do huge damage",
+    "x": "A block averages 14 melee damage on its own. The Alchemite Warforger can add mortal damage on critical hits (3+) and an extra attack with High Star's Light (6+ to cast), Pontifex Zenestra adds a point of Damage on the charge, and Cosmopolitan Leader adds 1 to wound rolls. If all four land on a full block that reaches combat, the average is close to 60."
+   },
+   {
+    "t": "Three activations in a row",
+    "x": "With Into Them, You Dogs! a hero fights first and two units under orders can follow at once. The usual chain is the Freeguild Cavalier-Marshal, the Cavaliers and a Grenadiers block. The opponent may lose three fights before choosing a unit."
+   },
+   {
+    "t": "Real threat range on slow infantry",
+    "x": "Dawnbringer Crusade moves one infantry unit 6\" in your hero phase if it starts wholly in your territory. With the normal 5\" move and a 10\" gun, a Grenadiers block threatens about 21\" before it charges."
+   },
+   {
+    "t": "Guns that still work under pressure",
+    "x": "Under orders, the Freeguild Fusiliers shoot while in combat and lower the Rend of attacks against them. Take Aim! adds 1 to hit rolls for one unit, and the Fusil-Major gives the same bonus to everything under orders that shoots his target. Use them on different jobs, since hit bonuses stop at +1."
+   },
+   {
+    "t": "Infantry that fights and leaves",
+    "x": "Jorvan Kreel can lift a nearby infantry unit out of combat right after it fights and place it close by. The enemy unit it just hit may have nobody left to strike back at."
+   }
+  ],
+  "turns": {
+   "early": "Use Form Up! around Jorvan Kreel and the Fusil-Major, hold the Cavaliers back and let the Fusiliers and long guns thin the nearest unit. Push one Grenadiers block out with Dawnbringer Crusade if the target is worth it.",
+   "mid": "Stack the Warforger and Zenestra buffs on one Grenadiers block and send it in with the Cavalier-Marshal and Cavaliers. If the Cavaliers are still stuck in combat later, Storm of Steel lets them charge again.",
+   "late": "The second Grenadiers block and the Fusiliers hold objectives with 20 Control each. Cinders and Ashes adds mortal damage to enemies that contest the same one."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Affray is natural here: the guns damage a unit in the shooting phase, Run Down the Foe adds mortal damage on a 2+ in the charge phase, and the Cavaliers finish in combat. For the hideout, the Cavaliers are the only fast unit with real Control, so they go first and a Grenadiers block follows. Domination suits the turn when both hammers connect, since it needs two kills as well as the hideout. The second step is the hard one at Move 5\"."
+   },
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall is simple in round 1 or 2 with the Cavaliers and Cavalier-Marshal, or with a block helped by Dawnbringer Crusade. Outpost Resupply is the hard step: a unit must stand still on an enemy objective while another charges onto it, so plan it for round 3 or later. Repel the Attackers is realistic, because Jorvan Kreel can pull infantry out of combat near the centre."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Grenadiers are fragile",
+    "x": "A block has about 30 effective wounds, a 4+ save and no ward. Long-range shooting or a first charge can halve it before it fires at 10\"."
+   },
+   {
+    "t": "The buffs sit on small heroes",
+    "x": "The Alchemite Warforger has 6 effective wounds and is the only WIZARD. His spell and crucible both need a dice roll, so the 60 damage turn is a best case."
+   },
+   {
+    "t": "Five drops",
+    "x": "Most opponents finish deploying first and choose who takes the first turn. Deploy the Grenadiers so that going first or second is acceptable."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Swift Reinforcements moves infantry, and four of the main units are infantry. Zenestra, the Warforger and the Fusil-Major all have valid targets. The free move only starts from your own territory, so it loses value after the first rounds.",
+  "good": "Melee armies that walk forward and big single targets: they take the shooting first, then a buffed Grenadiers charge.",
+  "bad": "Long-range shooting and fast armies that strike the infantry before it is in range, and armies that can kill the Warforger early.",
+  "id": "AOSFF S3 – Ligue 2 PACA Aller|2|Swift Reinforcements"
+ },
+ {
+  "k": 1,
+  "title": "Cavaliers counter-charge with a Cogfort anchor",
+  "win": "The list offers a tough front of Cavaliers, Gallants and a Cannonade Cogfort, then punishes whoever charges it. Two units of 10 Freeguild Cavaliers have 60 effective wounds each, and one of them can charge again while already in combat, even in the opponent's turn. Two drops usually let you choose who goes first, which matters a lot for a counter-punching army.",
+  "strengths": [
+   {
+    "t": "Charging the line costs the attacker Rend",
+    "x": "While the Freeguild Gallants are under orders, other units wholly within 12\" of them gain a point of Rend against enemies that charged. Hurl Them Back! can add another to one unit. Cavaliers then reach Rend 3 on their swords in the opponent's turn."
+   },
+   {
+    "t": "Cavaliers are never stuck",
+    "x": "Storm of Steel lets Cavaliers that are already in combat charge again, in either player's turn, and they can take the Freeguild Cavalier-Marshal with them. It is automatic under orders. The charge brings back their extra Damage, and the Marshal's Run Down the Foe adds D3 mortal damage per target on a 2+."
+   },
+   {
+    "t": "Two charges for one command",
+    "x": "When the Marshal uses Counter-charge and reaches combat, a nearby Cavaliers unit can charge straight after with re-rolls. The opponent's own charge phase stops being safe."
+   },
+   {
+    "t": "Gallants and Steelhelms hold the middle",
+    "x": "Gallants that have not charged gain an attack and a point of Damage, which takes them from 4.7 to about 14 damage. With Twin-Tailed Comet of Honour they also add 5 to their control score. A Steelhelms unit under orders can force one enemy to hit it and spare the Cavaliers."
+   },
+   {
+    "t": "The Cogfort hurts at range",
+    "x": "The Cannonade Cogfort has 50 effective wounds, 10 Control and 11.8 shooting damage. About half of that comes from the 24\" cannon, the rest needs targets within 12\"."
+   }
+  ],
+  "turns": {
+   "early": "Set the Gallants and Steelhelms on the near objectives with the Cavaliers behind them, all under orders from two Form Up! groups. The Cogfort shoots whatever comes to 24\" and its other guns wait for 12\".",
+   "mid": "Let the enemy charge the Gallants, then answer with the Marshal and Cavaliers in the same charge phase. Throngs of the Faithful adds 1 to wound rolls against the unit that just chose to fight.",
+   "late": "The Cavaliers push onto the far objectives while the Gallants stay put. Emerald Lifeswarm can return one Cavalier a turn if the Alchemite Warforger casts it on a 6+."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Affray is the best step: the Cogfort damages a unit in the shooting phase, Run Down the Foe does it in the charge phase on a 2+, and the Cavaliers do it in combat. The hideout needs Cavaliers deep in enemy territory, usually from round 2. Domination, two kills plus the hideout, is the hard step and wants both Cavaliers units charging in one turn."
+   },
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall is easy with the Marshal and Cavaliers just past your line in round 1. Outpost Resupply is the hard step, since one unit must stay still on an enemy objective while another charges onto it. A Cavaliers unit that survived there since last turn can be the still one. Repel the Attackers suits the Gallants, Steelhelms and Cogfort near the centre, as long as the enemy leaves them out of combat."
+   }
+  ],
+  "weak": [
+   {
+    "t": "No wards and almost no healing",
+    "x": "Everything relies on 3+ saves. Rend 2 or more and mortal damage go straight through, and no unit here has a ward."
+   },
+   {
+    "t": "Few bodies and modest Control",
+    "x": "Eight units and 64 Control is thin once a Cavaliers unit dies. Keep the Steelhelms alive for objectives."
+   },
+   {
+    "t": "The Cogfort fades early",
+    "x": "At 10 damage points its Control halves and its stomp weakens. Heat tokens can add damage that ward rolls cannot stop, so only use the expensive Full Power! effects when they win something."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Zealous Hordes adds 1 to wound rolls against units that fight you, and the Gallants add Rend against chargers. Both reward the same plan. Only Beloved Leader depends on the opponent, as it just removes penalties to hit and wound rolls.",
+  "good": "Melee armies that need to charge: they hit 3+ saves, then face Cavaliers charging in their own turn.",
+  "bad": "Shooting and magic-heavy armies that stay away, and elites with high Rend that ignore the 3+ saves.",
+  "id": "Worlds 2026|6|Zealous Hordes"
+ },
+ {
+  "k": 2,
+  "title": "Tahlia Vedra, double Cavaliers and Gotrek",
+  "win": "Two units of 10 Freeguild Cavaliers and Tahlia Vedra cross the board together and strike on one chosen turn. Tahlia can add 1 to hit and wound rolls for every nearby unit once per battle, which lifts each Cavaliers unit from 16 to about 25 damage. Gotrek Gurnisson walks up the middle as a second problem.",
+  "strengths": [
+   {
+    "t": "One decisive combat phase",
+    "x": "Lead from the Front works once and covers every SIGMARITE unit wholly within 12\" of Tahlia while she is in combat. Cast High Star's Light on a Cavaliers unit before that fight for an extra attack per sword."
+   },
+   {
+    "t": "A heavy hero with the horses",
+    "x": "The Freeguild Cavalier-Marshal carries The Last Blade of Embergard, which gives his sword 7 attacks at Rend 3. Into Them, You Dogs! then lets two units under orders fight right after him."
+   },
+   {
+    "t": "Cavaliers that charge out of turn",
+    "x": "Storm of Steel sends one engaged Cavaliers unit and the Marshal into another charge, in any charge phase. A failed first fight still leads to a second one with full charge damage."
+   },
+   {
+    "t": "Gotrek stops a heavy unit",
+    "x": "Gotrek Gurnisson has a 3+ ward and 15.1 damage, with 2 extra attacks while he fights a HERO or MONSTER. The first time he would die he stays on a 3+."
+   },
+   {
+    "t": "Small tricks that win objectives",
+    "x": "The Command Corps can add 5 to a unit's control score, stop an enemy from healing or return a slain Cavalier, each on a 3+. Tahlia can also move an infantry unit in the enemy hero phase and put it under orders."
+   }
+  ],
+  "turns": {
+   "early": "Advance the Steelhelms as a screen with one free 6\" move from Dawnbringer Crusade, and keep Tahlia and the Cavaliers outside enemy threat range. Gotrek starts walking at once.",
+   "mid": "Send the Marshal, both Cavaliers and Tahlia in on the same turn, with Lead from the Front and Cosmopolitan Leader covering as many as possible.",
+   "late": "The surviving Cavaliers take the far objectives. Steelhelms with the Adjutants' 5 extra Control hold the near ones."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall is simple with two Steelhelms units, or with a Cavaliers unit and the Marshal. Outpost Resupply wants one unit resting on an enemy objective and Cavaliers charging onto it, and it is the hard step because the army moves forward every turn. Repel the Attackers can use Gotrek, Steelhelms and the Command Corps near the centre once it is clear."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch is covered by Tahlia at 12\", a Cavaliers unit or the Marshal, and two Steelhelms or Command Corps units for the near quarters. For Quick Pursuit, pick a hero that Tahlia and the Cavaliers can reach, and kill it. Bring Them in then needs three units on one far objective, which is the hard step because the small units are slow."
+   }
+  ],
+  "weak": [
+   {
+    "t": "One-use peak",
+    "x": "If Lead from the Front is spent on a partial charge, the second wave is ordinary Cavaliers. Keep Tahlia safe until both units can reach."
+   },
+   {
+    "t": "No long range and little magic",
+    "x": "Shooting is in the bottom 8% of lists and there is one level of WIZARD. An opponent who stays back chooses the fights."
+   },
+   {
+    "t": "Gotrek is slow and alone",
+    "x": "He moves 4\" and receives no orders, spells or buffs from this army. A fast opponent walks around him."
+   },
+   {
+    "t": "Very small support units",
+    "x": "The Whisperblade has 3 effective wounds and the Auxiliaries 6. They die to any spare shooting."
+   }
+  ],
+  "fit": "poor",
+  "fitx": "Swift Reinforcements only moves non-hero infantry, so it does nothing for Tahlia, the Cavaliers, the Marshal or Gotrek, who are most of the points. Scriptures of Sigmar is wasted too, because there is no PRIEST. The hero buffs themselves do suit the Cavaliers.",
+  "good": "Melee armies and lists built around one big hero or monster, which Gotrek and Tahlia can both fight.",
+  "bad": "Shooting armies and fast, spread-out armies that avoid the one big charge.",
+  "id": "Everwinter 2026: Age of Sigmar|13|Swift Reinforcements"
+ }
+]

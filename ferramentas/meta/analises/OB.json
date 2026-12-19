@@ -1,0 +1,191 @@
+[
+ {
+  "k": 0,
+  "title": "Twin Mortek Crawlers feeding STRIKE-LAST",
+  "win": "Two Mortek Crawlers pound one unit and usually leave it with STRIKE-LAST, then Immortis Guard and Necropolis Stalkers charge it and fight first. Shooting is higher than 83% of tournament lists, while the infantry heals behind its own Triaxes. The fight starts at 24\" and is finished in the centre, where the slow infantry is strongest.",
+  "strengths": [
+   {
+    "t": "Artillery that sets up the fight",
+    "x": "If all of a Crawler's shots go into one unit, Deathly Barrage can give it STRIKE-LAST on a 4+. Fire one Crawler first, then roll for the second on the same target with the Mortisan Ossifector within 12\", and that becomes a 2+."
+   },
+   {
+    "t": "Shooting twice in a turn",
+    "x": "When the Liege-Mortek fights, a Crawler or the Triaxes within 12\" can shoot straight after with +1 to hit, at a unit he is fighting. It also works in the enemy's combat phase."
+   },
+   {
+    "t": "Immortis Guard with critical chains",
+    "x": "Perpetually Empowered Weapons gives the Immortis Guard two hits per critical. Empower Nadirite Weapons (cast on 5+) then makes their critical hits land on 5s and 6s, on a unit that already averages 13 damage."
+   },
+   {
+    "t": "Triaxes break objectives",
+    "x": "After shooting one unit the Mortek Triaxes place a Balefire Brazier on it. Enemy units around it lose 3 Control and the next attempt to heal it is cancelled, while the Triaxes bring 20 Control of their own."
+   },
+   {
+    "t": "A deep repair kit",
+    "x": "A Rally near the Mortisan Boneshaper rolls nine dice instead of six, and the Banner of Old Ossia lets points heal other units or return an Immortis or Stalker. The Boneshaper also replaces a destroyed Triaxes unit at half size."
+   }
+  ],
+  "turns": {
+   "early": "Place the Crawlers where they see the centre and walk everything else forward. The formation makes every run count as at least 4\". The Teratic Cohort takes its free move before the battle and screens.",
+   "mid": "Pick one target a turn: both Crawlers, then the charge by Immortis Guard or Stalkers with Pitiless Assault for +1 to wound. Drain Vitality takes 1 off its save if a wizard is within 12\".",
+   "late": "Rally near the Boneshaper each hero phase and hold with the Triaxes and Immortis Guard. Once the Scourge of Aqshy Mortis Reapers are in combat, they can jump in the charge phase to a HERO within 12\"."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall goes to the Teratic Cohort and the Necropolis Stalkers, both Move 7\", helped by the Cohort's early move. Outpost Resupply is the hard step for an army with no unit at Move 10\" or more. The Stalkers must first reach the enemy objective, stay there, and let another unit charge in. Repel the Attackers suits it late, with the Mortisans and Triaxes standing at a cleared centre."
+   },
+   {
+    "c": "Smokescreen",
+    "v": "hard",
+    "x": "Keep the Enemy Close is good: Triaxes bring 20 Control and a Brazier removes 3 from enemies on the objective. Feign Weakness is awkward, because the list wants to kill in its own turn, so throw the Teratic Cohort or Reapers into a strong unit on a quiet turn. Execute the Plan is the hard step, since slow infantry rarely takes every objective in enemy territory."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Very slow",
+    "x": "No unit has Move 10\" or more and the average threat range is at the 10th percentile. An opponent who spreads out can score on the far side untouched."
+   },
+   {
+    "t": "500 points in two machines",
+    "x": "Each Mortek Crawler has about 22 effective wounds. Fast units that reach them stop the STRIKE-LAST plan, so keep the Cohort and Reapers close in round 1."
+   },
+   {
+    "t": "Discipline runs out",
+    "x": "Only one hero gives points each round, 5 if it is the Liege-Mortek. If he dies, the next best gives 2, and the extra wards and wound bonuses dry up."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The Ossifector and Liege-Mortek serve the Crawlers, the Boneshaper serves the Triaxes and the spells serve the Immortis Guard. The formation helps every slow unit but adds nothing once the armies are fighting.",
+  "good": "Elite armies with one or two key units that must cross the table. They are shot, forced to strike last and then charged.",
+  "bad": "Fast armies with many small units, and anything that can appear near the Crawlers outside the range of the Bone-tithe Nexus.",
+  "id": "Georgia Masters Sigmar Teams|2|Remorseless Conquerors"
+ },
+ {
+  "k": 1,
+  "title": "Ushoran as the hammer for a bone line",
+  "win": "A compact bone line of Immortis Guard, Triaxes and Mortek Guard holds the middle while Ushoran and the Morbheg Knights provide the speed the faction lacks. Ushoran hits for 14 and makes enemies strike last, so the Immortis Guard can follow him in. It went 4-0-1 in a team event and finished first.",
+  "strengths": [
+   {
+    "t": "A line that repairs itself",
+    "x": "The Mortisan Boneshaper can replace a destroyed Mortek Guard or Mortek Triaxes unit at half size. Rally near him rolls nine dice, and the Banner of Old Ossia lets points heal neighbours or return an Immortis Guard model."
+   },
+   {
+    "t": "Immortis Guard that hold and kill",
+    "x": "They have about 58 effective wounds and a 3+ save. Mortek Guard next to them take 1 off incoming Rend once per phase, and near the Liege-Mortek every bone infantry unit ignores the first damage point of the combat phase."
+   },
+   {
+    "t": "Ushoran disrupts the enemy",
+    "x": "Shroudcage Fragment can force STRIKE-LAST on up to three units fighting him, if a dice beats their Control. Glimpse of Delusion makes an enemy model hit another enemy unit, which is strongest against powerful single models."
+   },
+   {
+    "t": "Two units that move freely",
+    "x": "The Mortis Reapers can jump from one terrain feature to another each turn, and once per turn deal D3 mortal damage on a 2+ to every enemy in combat, then move 6\". The Knights fly 12\"."
+   },
+   {
+    "t": "A choice with no good answer",
+    "x": "Scourge of Aqshy Vokmortian forces the opponent to take D6 mortal damage on a unit that can no longer heal, or to give you a benefit such as 4 more discipline points or +5 Control on an objective."
+   }
+  ],
+  "turns": {
+   "early": "Move the bone line up together, using the formation so runs cover at least 4\". Keep Ushoran behind it and send the Mortis Reapers to terrain on a flank.",
+   "mid": "Ushoran and the Immortis Guard attack the same part of the enemy line, with Empower Nadirite Weapons on the Guard. The Triaxes shoot again after the Liege-Mortek fights, with +1 to hit.",
+   "late": "Use Rally and the Boneshaper to keep 10 to 20 cheap bodies on each central objective, and let the Reapers and Knights collect the open ones."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall is simple for Ushoran and the Morbheg Knights in round 1. Outpost Resupply has a neat route: the Mortis Reapers jump to terrain beside an enemy objective, which is not a move, and Ushoran or the Knights charge in. Repel the Attackers is the hard step, with Triaxes, Mortek Guard and a Mortisan at the centre once it is clear."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch is comfortable: the Reapers jump into one quarter, the Knights fly to another, and foot units cover home. Quick Pursuit can end with Ushoran killing the fugitive, or with three free units within 12\". Bring Them in asks for three units on one objective outside your territory, which the bone line does by round 3. The second step is the hard one if the fugitive stays deep behind a screen."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Two armies in one",
+    "x": "Ushoran, Cryptguard and Knights cannot spend discipline points or use the formation. Once they leave, the bone line has only the Immortis Guard as a threat."
+   },
+   {
+    "t": "Ushoran carries the offence",
+    "x": "He is the only unit that averages 14 damage. At 10 damage his talons drop from 8 to 4 Attacks, and only the Rally command can heal him."
+   },
+   {
+    "t": "Slow centre",
+    "x": "Triaxes and Mortek Guard move 4\". An opponent who moves the fight to the edges leaves 30 bodies standing in the wrong place."
+   }
+  ],
+  "fit": "mixed",
+  "fitx": "The bone half is coherent, with spells, Boneshaper and Liege-Mortek all supporting units in the list. The Summerking's Entourage gets none of it, Ushoran's own delusion has no effect here, and Royal Bodyguard has no valid hero to protect.",
+  "good": "Armies that must fight for the centre with low Control elites or powerful single models, where Ushoran's tricks work best.",
+  "bad": "Fast armies that avoid the line, and shooting lists that bring Ushoran to 10 damage before he charges.",
+  "id": "Old Town Throwdown Teams 2026|1|Remorseless Conquerors"
+ },
+ {
+  "k": 2,
+  "title": "Double Immortis Guard wall with constant repairs",
+  "win": "Two units of six Immortis Guard walk to the centre behind a 3+ save and are repaired every turn. The Liege-Mortek leads from the front because most attacks against him simply fail. The list is tougher than 87% of tournament lists, and twelve units let it score while the wall holds.",
+  "strengths": [
+   {
+    "t": "Two elite anvils",
+    "x": "Each Immortis Guard unit has about 58 effective wounds and a 3+ save. Immaculate Defender removes the first damage point per infantry unit in combat, and Inviolate Legions buys a 5+ ward against one enemy unit's attacks."
+   },
+   {
+    "t": "Models come back",
+    "x": "The Gothizzar Harvester returns one slain model each turn, so a full 4 Health Immortis Guard. It refills at the end of a turn if dead enemy units give it a 4+, with +1 if it fought."
+   },
+   {
+    "t": "The Liege-Mortek can be bait",
+    "x": "Shard of Necris makes attacks fail on a hit roll of 1 to 4 if he did not charge. When he fights, the Triaxes or Mortek Guard within 12\" can shoot or fight straight after with +1 to hit."
+   },
+   {
+    "t": "Layers of debuffs",
+    "x": "The Mortisan Soulreaper takes 1 from wound rolls of units fighting him and can earn extra discipline points with Necrotic Blast, and Drain Vitality can take 1 from a unit's hit rolls and saves. Mortek Guard reduce incoming Rend by 1 for units beside them once per phase."
+   },
+   {
+    "t": "Hit and run pieces",
+    "x": "Kavalos Deathriders charge, deal D3 mortal damage and ride 10\" away instead of fighting. The Mortis Reapers jump between terrain features, and can damage everything around them and step out at the end of a turn."
+   }
+  ],
+  "turns": {
+   "early": "March with the formation's minimum 4\" runs and send the Teratic Cohort and Deathriders ahead as screens. Vokmortian follows behind them, because within 12\" he can stop other enemy units buffing one target in their own hero phase.",
+   "mid": "Put both Immortis Guard units on the centre with the Liege-Mortek between them. One has two hits per critical already, so Empower Nadirite Weapons makes it crit on 5s and 6s, and Pitiless Assault adds 1 to wound.",
+   "late": "Heal with the Harvester and Rally, keep the Triaxes on an objective and use Deathriders and Reapers to steal the empty ones."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall goes to the Kavalos Deathriders and the Teratic Cohort, who also gets a move before the battle. For Outpost Resupply, the Mortis Reapers can jump to terrain near an enemy objective without using a move and the Deathriders charge in. Keep the Deathriders there, since riding away loses the step. Repel the Attackers is the hard step: the spare heroes and Triaxes must reach the centre free of combat."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch uses the fast pieces: Deathriders, Teratic Cohort and a Reapers jump, plus any home unit. Quick Pursuit is the hard step if the fugitive stays deep, because only the Deathriders and Reapers get there quickly. Bring Them in suits the army best, with Immortis Guard, Liege-Mortek and Mortek Guard on one central objective."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Slow damage dealers",
+    "x": "The average threat range is at the 11th percentile and no single unit averages 14 damage. Opponents can choose when to fight and concentrate on one Immortis Guard unit at a time."
+   },
+   {
+    "t": "Mortal damage",
+    "x": "Armour and Shard of Necris do nothing against mortal damage, and the ward is only 6+. Discipline wards apply to attacks alone."
+   },
+   {
+    "t": "Five points to share",
+    "x": "The Liege-Mortek gives 5 discipline points a round for twelve units. When two or three fights happen at once, somebody goes without a ward or wound bonus."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The spells, enhancements and Liege-Mortek all support the Immortis Guard, Triaxes and Mortek Guard. The formation is simple but useful for units that move 4\" and 5\". Deathrider Wedge is only half used, because the mounted hero that doubles its damage is absent.",
+  "good": "Melee armies with Rend 1 that must push the centre. They face two repaired 3+ save units and a hero they can barely hit.",
+  "bad": "Mortal damage, high Rend hammers and fast armies that score around the wall without touching it.",
+  "id": "The Standoff 2026 AoS|2|Remorseless Conquerors"
+ }
+]

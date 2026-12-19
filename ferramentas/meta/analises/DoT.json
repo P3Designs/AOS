@@ -1,0 +1,191 @@
+[
+ {
+  "k": 0,
+  "title": "Tzaangor rush from behind the illusion",
+  "win": "Forty Tzaangors and 6 Tzaangor Enlightened appear close to the enemy and charge with magic helping every step. Up to three units wait masked by illusion, so the opponent does not know which side will be hit. It went 5-0-0 at QUIMERA 6.",
+  "strengths": [
+   {
+    "t": "Charges from a place nobody sees",
+    "x": "Smoke and Mirrors swaps a unit on the board for a hidden one within 6\" of it, in any hero phase, with no 9\" gap from enemies. Send a Chaos Spawn or the Skyfires forward, then swap in 20 Tzaangors who can still move and charge that turn."
+   },
+   {
+    "t": "Long charges hit harder",
+    "x": "With a charge roll of 9 or more, Fated Blades gives the unit an extra attack. Tzaangors go from 3 to 4 attacks and the Enlightened's spears do the same. Fate points can be added to the roll one for one, so save them for the turn that matters."
+   },
+   {
+    "t": "Three hammers with shared support",
+    "x": "The Enlightened average 18 damage and each Tzaangors block 18.1. If the Skyfires wound the target first, all of them add 1 to hit against it. Tzaangors also add 1 to wound when wholly in enemy territory."
+   },
+   {
+    "t": "The Curseling breaks objectives and armour",
+    "x": "The Five Verses of Volarian gives the Curseling 14\" flight. Armour-Bane Curse lowers the target's save in combat and Devolving Aura can cut a unit to 1 Control on a 3+. He can also cast again in the combat phase if he is fighting."
+   },
+   {
+    "t": "Kairos makes one roll certain",
+    "x": "Once per battle round Kairos Fateweaver can replace a casting, hit, wound or save roll near him with a fixed 6, or 9 on two dice. He casts at power level 3 and can cast Fateful Reverse, which gives your units STRIKE-FIRST against a unit that charges them."
+   }
+  ],
+  "turns": {
+   "early": "Hide the Enlightened and one Tzaangors block, and keep the rest near Kairos Fateweaver. Move Spawn and Skyfires forward as anchors for the swap.",
+   "mid": "Choose the turn: shoot with the Skyfires, curse with the Curseling, swap or use Fold Reality, then charge with two or three Warflock units. Spend the fate points on the charge roll.",
+   "late": "Destroyed Chaos Spawn return to the hidden reserve every time and can come back through Fold Reality or Smoke and Mirrors. They hold back quarters while the surviving Tzaangors take objectives."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Master of Arms uses Bolt of Tzeentch in the hero phase, Skyfires or Curseling shooting, then combat, all on the same unit. Break Their Defences suits 20 Tzaangors with 20 Control, with Devolving Aura reducing a defender on the hideout. No Survivors is the hard step: plan it for the turn when two or three hammers charge at once."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Three Chaos Spawn, the Skyfires and the Curseling are cheap or fast enough for the four quarters; only one may be set up in that turn. For Quick Pursuit, choose a small HERO as fugitive and bring three fast units within 12\", or kill it with magic. Bring Them in needs three units on one objective outside your territory, which is the slowest part."
+   }
+  ],
+  "weak": [
+   {
+    "t": "The hammers are thin",
+    "x": "Tzaangors have a 5+ save and 48 effective wounds per block, with no ward. If the charge does not break the enemy, the return blow is heavy."
+   },
+   {
+    "t": "Nine or more is not guaranteed",
+    "x": "A plain 2D6 roll reaches 9 about 28% of the time. Fate points start at zero and come from things going wrong, so in round 1 there may be few or none."
+   },
+   {
+    "t": "Kairos and the Curseling are targets",
+    "x": "Kairos Fateweaver has 28.8 effective wounds and loses power when damaged. Without the two casters the army loses its best tricks."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Fated Blades and the Skyfires' bonus both serve the two Tzaangors blocks and the Enlightened, which are most of the points. The Chaos Spawn gain little from the formation and are there for positions.",
+  "good": "Slow or static armies and lists with one strong centre, since the charge comes from a side they have not covered.",
+  "bad": "Armies with deep screens, STRIKE-FIRST effects or strong counter-attacks, and shooting that removes 5+ save infantry early.",
+  "id": "QUIMERA 6 – AOS GT|1|Fated Blades"
+ },
+ {
+  "k": 1,
+  "title": "Edge walkers around a Lord of Change",
+  "win": "This list scores from positions more than from kills. Hidden units walk on from any table edge each turn, Chaos Spawn never stay dead, and the Lord of Change keeps the Blue Horrors alive in the middle. Melee damage is only at percentile 13, so it wins by tactics cards and tempo.",
+  "strengths": [
+   {
+    "t": "A fresh unit from any edge, every turn",
+    "x": "Hideous Unpredictability puts one hidden unit within 6\" of a table edge in your movement phase, more than 9\" from enemies. A destroyed Chaos Spawn goes back to the hidden reserve, so the source does not dry up."
+   },
+   {
+    "t": "Horrors that refuse to leave",
+    "x": "Twenty Blue Horrors have 20 Control. Dead Horrors can leave Brimstone Horrors on a 3+ at the end of any turn. Near the Lord of Change enemies have -1 to hit, and he can bring back a destroyed Horrors unit at half strength once."
+   },
+   {
+    "t": "Six WIZARD levels",
+    "x": "The Lord of Change adds 1 to his casts and the Curseling can cast during combat. Fold Reality places the hidden Enlightened within 12\" of a caster or Argent Shard in the hero phase, so they can still move and charge."
+   },
+   {
+    "t": "One precise hammer",
+    "x": "The 6 Tzaangor Enlightened move 14\" and average 18 damage on the charge, with a choice between more hits or more Rend. Armour-Bane Curse lowers the target's save first."
+   },
+   {
+    "t": "Annoying to pin down",
+    "x": "The Burning Chariot charges, deals up to 3 mortal damage and can retreat at once without harm. Screamers fly 14\" to block lanes or hunt manifestations."
+   }
+  ],
+  "turns": {
+   "early": "Set the Horrors, Changecaster and Lord of Change on the main objective and hide the Enlightened and a Chaos Spawn. Temporal Manipulation can give one unit a second move towards the Lord of Change.",
+   "mid": "Bring units on at the edges to threaten corners and back objectives. Send the Enlightened and the Daemon Prince into one weakened unit at a time.",
+   "late": "Keep recycling Chaos Spawn and use Summon Daemons of Tzeentch to replace the Horrors or the Burning Chariot. By now the enemy should be split across the table."
+  },
+  "tactics": [
+   {
+    "c": "Flanking Firestorm",
+    "v": "good",
+    "x": "Surround the Enemy is what this list is built for: put units near two far corners one turn early with Hideous Unpredictability or fast flyers, since they may not be set up that same turn. Ambuscade needs two features held past the middle, with Screamers, the Enlightened or the Burning Chariot. Claim What's Yours is the hard step; the Lord of Change can fly in as the HERO, but the enemy must have few units at home."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Two Chaos Spawn, Screamers, the Burning Chariot and the Horrors cover the four quarters early, with one new arrival allowed. Quick Pursuit is fine with several fast units ending within 12\" of the fugitive and out of combat. Bring Them in is the hard step, because the list does not like piling three units into a fight; kill the fugitive with magic instead."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Very little killing power",
+    "x": "Melee damage is at percentile 13 and only the Enlightened go above 14. A durable block on an objective may never be removed."
+   },
+   {
+    "t": "The centre leans on one model",
+    "x": "The Lord of Change gives -1 to hit, the summoning and half the magic. He has 33.6 effective wounds, so strong shooting or a fast assassin can end the plan."
+   },
+   {
+    "t": "Weak Control apart from the Horrors",
+    "x": "Total Control is 47, at percentile 16. Chaos Spawn and Screamers count for 1 each, so they can score cards but cannot hold a contested objective."
+   }
+  ],
+  "fit": "mixed",
+  "fitx": "The formation suits the Chaos Spawn and the Enlightened, and the Lord of Change and Changecaster support the five daemon units. The 240 point Daemon Prince is not a DISCIPLES OF TZEENTCH unit and gets none of the army's rules.",
+  "good": "Slow melee armies with few units, which cannot protect their corners and the middle at the same time.",
+  "bad": "Fast armies with many units that cover the edges, and heavy infantry the list has no means to remove.",
+  "id": "The Standoff 2026 AoS|1|Mutants and Mad Things"
+ },
+ {
+  "k": 2,
+  "title": "Horrors, magic and one Enlightened charge",
+  "win": "Thirty Blue Horrors and the Lord of Change hold the middle and wear the enemy down with spells and 15.2 shooting damage. One unit of 6 Tzaangor Enlightened comes out of hiding to finish the important target. It finished 5-0-0, but melee damage is at percentile 4 and the formation helps only a small part of it.",
+  "strengths": [
+   {
+    "t": "Sticky middle",
+    "x": "The two Blue Horrors units bring 30 Control and can add Brimstone Horrors on a 3+ per dead Horror each turn. The Lord of Change gives them -1 to be hit within 12\" and can bring back each destroyed unit once at half strength."
+   },
+   {
+    "t": "Reliable casting",
+    "x": "The Lord of Change adds 1 to his casting rolls, and Kairic Tome can shift the roll by 1 for any caster wholly within 6\". Six WIZARD levels can cast Bolt of Tzeentch on several targets and Fold Reality in the same phase."
+   },
+   {
+    "t": "The Enlightened arrive where needed",
+    "x": "Fold Reality, Smoke and Mirrors or the Fatemaster's Bound Retinue can place the hidden Enlightened. They average 18 damage, with one more spear attack on a charge roll of 9 or more."
+   },
+   {
+    "t": "Save reduction from several sources",
+    "x": "Armour-Bane Curse, the Screamers' Imperilling Slashes and the Exalted Flamer's Unnatural Heat all lower an enemy save. They matter because the list has one real melee unit and Horrors with no Rend."
+   },
+   {
+    "t": "Heroes that return",
+    "x": "Silver Summoner can replace a destroyed Curseling or Fatemaster near an Argent Shard. The Exalted Flamer pays D6 fate points the first time it dies."
+   }
+  ],
+  "turns": {
+   "early": "Put both Horrors units on the objectives inside the Lord of Change's 12\" and hide the Enlightened, with a Chaos Spawn forward as anchor. Cast at whatever comes into range.",
+   "mid": "Lower the save of one key unit, then charge it with the Enlightened and the Screamers. Use fate points to reach a charge roll of 9.",
+   "late": "Rebuild Horrors with Summon Daemons of Tzeentch and recycle Chaos Spawn through Fold Reality. The win comes from the cards and from holding two objectives."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall is simple with the Screamers and the Lord of Change, or with both Horrors units in round 1 or 2. For Outpost Resupply, a unit placed by Smoke and Mirrors has not used a MOVE ability, so it can hold the objective while the Enlightened charge onto it; this is the hard step as it needs a forward unit. Repel the Attackers suits two Horrors units and the Lord of Change at the centre if the enemy has not engaged them."
+   },
+   {
+    "c": "Flanking Firestorm",
+    "v": "ok",
+    "x": "Ambuscade can use the Screamers and a Horrors unit on two features past the middle. Surround the Enemy needs the Screamers and the Enlightened or a Chaos Spawn near two far corners without being set up that turn. Claim What's Yours is the hard step, as the Lord of Change must leave the Horrors and go into enemy territory."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Lowest tier of melee damage",
+    "x": "The army averages 39.9 melee damage and 18 of it comes from the Enlightened. If they fail a charge or die, nothing else can clear an objective."
+   },
+   {
+    "t": "Fragile outside the bubble",
+    "x": "Effective wounds are at percentile 11. The Horrors have a 6+ save, so Rend hardly matters and simple volume of attacks removes them."
+   },
+   {
+    "t": "Unused rules",
+    "x": "The Exalted Flamer's Heart of the Inferno has no flamer unit to improve. Fated Blades rewards charging, and most of the army wants to stand still and shoot."
+   }
+  ],
+  "fit": "poor",
+  "fitx": "Fated Blades only matters for units that charge with their own melee weapons, which here means the Enlightened, about a fifth of the points. The Horrors, Exalted Flamer and casters gain nothing from it, and Heart of the Inferno has no target.",
+  "good": "Slow melee armies that must walk through spells and shooting to reach the middle.",
+  "bad": "Armies with many attacks or fast shooting, which clear Horrors quickly and reach the Lord of Change.",
+  "id": "AoS Aarhus Hold|2|Fated Blades"
+ }
+]

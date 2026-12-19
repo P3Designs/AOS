@@ -1,0 +1,65 @@
+[
+ {
+  "k": 0,
+  "title": "Kroak's healing wall with a Kroxigor hammer",
+  "win": "Lord Kroak, a Sunblood Pack and two units of Saurus Warriors form a block that is tougher than 93% of tournament lists. Kroak then loads wards, Rend or returning models onto whichever unit needs them. Six Kroxigor Warspawned do the killing, and two Hunters of Huanchi units score at the edges.",
+  "strengths": [
+   {
+    "t": "Layered durability",
+    "x": "The Sunblood Pack ignores the first damage point each phase on every Saurus and Kroxigor unit within 12\". Saurus Warriors add 1 to their save when they have not charged, for 47 effective wounds a unit. Kroak can also give one unit a 5+ ward with a spell."
+   },
+   {
+    "t": "Kroak casts above the field",
+    "x": "He has three spells, 2 added to each casting roll, and counts one extra asterism. Might of the Old Ones starts with two effects and grows with each stage of the plan. Awaken the Ley Lines, completed by casting and praying, suits him and the priest."
+   },
+   {
+    "t": "One unit stacked into a real hammer",
+    "x": "The Kroxigor average 16.7 damage. They add 1 Attack after charging or on an objective you control. Empower Celestite adds 1 Rend, and Bite of Chotec gives Crit (2 Hits), so a single charge can break an elite unit."
+   },
+   {
+    "t": "Charges against you are unreliable",
+    "x": "The Bastiladon makes one charging unit within 12\" choose between failing and taking mortal damage. Hunters can cut a charge to one dice on a 3+ after shooting a unit. Blessed Tetaxi also makes shooting at units wholly within 12\" less accurate."
+   },
+   {
+    "t": "Destroyed units come back",
+    "x": "Celestial Reinforcements returns half of any destroyed unit that is neither hero nor monster, and the spell has no once per battle limit. Kroak himself survives his first death with 12 Health and can still cast and unbind."
+   }
+  ],
+  "turns": {
+   "early": "Advance the two Saurus Warriors units to the nearest objectives with Kroak, the Saurus Guard and the Sunblood Pack behind. Bring the Hunters in near the corners or on lonely terrain.",
+   "mid": "Let the enemy charge the Warriors. Then hit back with the Kroxigor under Empower Celestite and Might of the Old Ones for a 5+ ward and 1 more on the charge roll.",
+   "late": "Return a lost unit near Kroak and keep both central objectives. With three or more asterisms, abilities such as Coils of Sotek reach two units per round."
+  },
+  "tactics": [
+   {
+    "c": "Flanking Firestorm",
+    "v": "good",
+    "x": "Ambuscade needs two units deep enough on different objectives or terrain, and units set up that turn do not count. Place the Hunters in round 1 and score in round 2. Surround the Enemy uses the same trick near two corners, with Tetaxi at Move 14\" as a spare. Claim What's Yours is the hard step for a slow army: Tetaxi is the realistic hero, and the enemy must be short of units."
+   },
+   {
+    "c": "Smokescreen",
+    "v": "ok",
+    "x": "Keep the Enemy Close is nearly free, as Saurus Warriors hold an objective while the enemy contests it. Feign Weakness is the awkward step, because you must lose more units than you kill in your own turn. A weak Hunters unit charging into a strong enemy is the usual price. Execute the Plan needs every objective in enemy territory, so it is a late goal after the Kroxigor win their fight."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Slow and short ranged",
+    "x": "Average threat range is 13\", shorter than 86% of lists, and only Tetaxi moves 10\" or more. Agile Skirmishers gives D6\" to three units out of combat at the end of your turn, which helps but does not replace speed."
+   },
+   {
+    "t": "One real damage source",
+    "x": "Apart from the Kroxigor no unit averages 7 damage. If they are screened or shot down early, the list can hold but cannot remove anything."
+   },
+   {
+    "t": "The wall depends on the Sunblood Pack",
+    "x": "It has 34 effective wounds and protects everything near it. Losing it, or drawing the block wider than 12\", makes the Saurus and Kroxigor noticeably easier to kill."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The formation helps any three units, which a slow infantry block uses every turn. Kroak's spells, the Saurus Guard's ward for infantry heroes and the Sunblood Pack's protection all have the right targets. Nothing important is wasted.",
+  "good": "Melee armies with many small hits, which lose damage to every layer of protection and must fight in the middle.",
+  "bad": "Fast armies that score around the block, and shooting or magic strong enough to remove the Kroxigor or shut down Kroak's casting.",
+  "id": "Georgia Masters Sigmar Teams|2|Swiftfeather Warhost"
+ }
+]

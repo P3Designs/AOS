@@ -1,0 +1,191 @@
+[
+ {
+  "k": 0,
+  "title": "120 Crypt Ghouls, 80 of them from the board edge",
+  "win": "Two blocks of 40 Crypt Ghouls can wait off the table with the Abhorrant Gorewarden and arrive with a realistic charge, while the third block marches up with Ushoran. Control is higher than 99% of tournament lists, so every objective they touch changes hands. The opponent has to clear 120 bodies before thinking about scoring.",
+  "strengths": [
+   {
+    "t": "Reserve charge that really connects",
+    "x": "Believe Defenders of the Kingdom and Ghouls that arrived with the Gorewarden add 2 to charge rolls while near a HERO. A 9\" gap then needs about a 7, and Cruel Taskmaster re-rolls it for one block."
+   },
+   {
+    "t": "Control nobody can match",
+    "x": "Each block counts 40 Control, for 137 in total. A handful of surviving Ghouls still contests against elite units, and Muster Guard puts 3 back each turn through the Royal Decapitator."
+   },
+   {
+    "t": "Hordes that hurt",
+    "x": "With an ABHORRANT or the Decapitator within 12\" the Ghouls have Rend, and each block averages 18 damage. Feeding Frenzy, once per battle, takes them from 2 to 3 Attacks each around a HERO who is in combat."
+   },
+   {
+    "t": "Extra damage at the end of every turn",
+    "x": "The formation makes each SERFS unit in combat pile in again and deal D3 mortal damage on a 2+. It works in the enemy turn too, and the extra pile in pulls more models onto objectives."
+   },
+   {
+    "t": "Ushoran controls the mood and the fight",
+    "x": "He shifts each delusion roll by 1, so the army usually gets the delusion it wants. Shroudcage Fragment can force STRIKE-LAST on up to three units in combat with him, which works best on units with low Control."
+   }
+  ],
+  "turns": {
+   "early": "With only two drops you often choose who goes first. Walk Ushoran and one Crypt Ghouls block up the middle behind the Morbheg Knights, and bring the Gorewarden with the other two blocks in as soon as there is an objective to take.",
+   "mid": "Pin the enemy in its own half with the two arriving blocks and spend Feeding Frenzy when Ushoran is in combat near them. The Abhorrant Cardinal gives the key block a 5+ ward with Charnel Conviction.",
+   "late": "Summon Loyal Subjects returns a dead block with 20 models near a table edge. Keep it and Ushoran on objectives and let Control win."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall goes to Ushoran and the Morbheg Knights, who move 10\" and 12\". Outpost Resupply suits the reserves: one Ghouls block can arrive touching an enemy objective, if there is room 9\" from the enemy, and another unit charges onto it. Repel the Attackers is the awkward step, since blocks this large rarely stay out of combat. Use the Cardinal, the Decapitator and a fresh block."
+   },
+   {
+    "c": "Smokescreen",
+    "v": "good",
+    "x": "Keep the Enemy Close is natural: 40 Control on an objective the enemy still touches. Feign Weakness is usually the hard step, but the Royal Decapitator can do it on demand. He executes one INFANTRY model beside him, and the Abhorrant Cardinal counts, so in a turn with no enemy units destroyed it scores. Execute the Plan then uses the returning block and the Gorewarden's group to flood enemy territory."
+   }
+  ],
+  "weak": [
+   {
+    "t": "No save to speak of",
+    "x": "Crypt Ghouls have a 6+ save and 6+ ward, about 48 effective wounds per 40 models. Attacks in volume and repeated shooting remove blocks before they earn their points."
+   },
+   {
+    "t": "Heroes are the switch",
+    "x": "The Ghouls lose their Rend and charge bonuses without heroes nearby. The Gorewarden has about 10 effective wounds and the Cardinal 6, so hide both behind bodies."
+   },
+   {
+    "t": "Space for 80 Ghouls",
+    "x": "Both blocks must land wholly within 12\" of the Gorewarden and more than 9\" from the enemy. A spread out opponent can leave no landing zone for a full block."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The formation, Cruel Taskmaster, Royal Approval and Charnel Feast all work on the three Crypt Ghouls blocks, which are the heart of the list. Only the Morbheg Knights sit outside the formation.",
+  "good": "Elite armies with few models and few attacks. They cannot kill 120 Ghouls quickly and lose every objective on Control.",
+  "bad": "Armies with high volume attacks or area mortal damage, and shooting lists that remove the heroes from behind the Ghouls.",
+  "id": "AOSFF S3 – Ligue 2 PACA Aller|1|The Royal Hunt"
+ },
+ {
+  "k": 1,
+  "title": "Six flying monsters that run and charge",
+  "win": "Six monsters with Move 12\" cross the table and pick the fight. The Royal Terrorgheists near the Zombie Dragon can run and still charge, so almost nothing is out of reach from round 1 or 2. The list kills support pieces and isolated units first, then uses speed to score where the enemy is not.",
+  "strengths": [
+   {
+    "t": "Run, then charge with a bonus",
+    "x": "Within 12\" of the Abhorrant Ghoul King on Royal Zombie Dragon, the Terrorgheists can charge after a run. If the army believes For the Kingdom! they also add 2 to the charge roll, for a threat well beyond 20\"."
+   },
+   {
+    "t": "Two delusions, two gears",
+    "x": "For the Kingdom! gets the monsters in, and A Majestic Menagerie adds 1 Attack to their Companion weapons near a HERO. Feeding Frenzy adds another for one turn, taking each Terrorgheist's maw from 3 to 5 Attacks."
+   },
+   {
+    "t": "Every Terrorgheist screams",
+    "x": "Normally one Shriek of Terror is allowed per turn. The formation lets each Terrorgheist near a HERO use it, so a large infantry unit can take several rounds of mortal damage and lose 1 from its hit rolls."
+   },
+   {
+    "t": "Mortal damage against hard targets",
+    "x": "Maws and talons turn critical hits into mortal damage, so good saves help less. The Ghoul King on Royal Terrorgheist is also a PRIEST thanks to Charnel Vestments and can use Excommunication! to cancel save bonuses."
+   },
+   {
+    "t": "A monster hunting screen",
+    "x": "Royal Beastflayers stop enemy MONSTERS in combat with them using RAMPAGE abilities and reduce their Damage by 1. They protect the home objective from the one unit type that could flatten it."
+   }
+  ],
+  "turns": {
+   "early": "Only two drops, so you often pick the turn order. Keep all monsters within 12\" of a Ghoul King, take far objectives and punish any unit left outside its screen.",
+   "mid": "Commit three or four monsters into one side of the enemy army in the same turn, with Feeding Frenzy and Cruel Taskmaster on the charge that matters. Use Royal Blood to heal both Ghoul Kings.",
+   "late": "Stop trading and fly. Damaged Terrorgheists drop to 4 talon Attacks at 10 damage, so use them for quarters and empty objectives."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "hard",
+    "x": "Form a Wall is possible in round 1 with two Terrorgheists side by side, though their large bases must fit completely inside the 6\" strip. Outpost Resupply needs one monster to sit on an enemy objective for a turn while another charges onto it, and 5 Control each makes holding it the hard step. Repel the Attackers is realistic late, when three free monsters can fly back to the centre."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch is almost free, since four flyers reach four quarters in round 1 or 2. Quick Pursuit is also easy: three monsters land within 12\" of the fugitive or simply kill it. Bring Them in wants three monsters on one objective outside your territory. The hard part is doing this while they stay near the Ghoul Kings for their bonuses."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Poor staying power",
+    "x": "Effective wounds are at the 11th percentile. A 4+ save and a 6+ ward do not survive high Rend, so each monster gets one good trade."
+   },
+   {
+    "t": "Almost no Control",
+    "x": "A total of 42 is the 11th percentile. A single infantry block of 10 with a hero beats two monsters on an objective, so the enemy there must die."
+   },
+   {
+    "t": "Hero bubbles",
+    "x": "Run and charge, extra Attacks and the repeated Shriek of Terror all need a HERO within 12\". Losing the Zombie Dragon king removes most of the speed."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The formation, both Ghoul Kings and Cruel Taskmaster all support the Royal Terrorgheists. The Royal Decapitator is a minor passenger, because the monsters fly out of his 12\" aura after the first turn.",
+  "good": "Infantry armies with slow support heroes and few anti-monster attacks. Repeated Shriek of Terror and flying charges break them up.",
+  "bad": "High Rend shooting and elite units that strike first. Dense objective blocks with ward saves also outlast and outscore the monsters.",
+  "id": "AOSFF S3 – L3 IDF : Aller|2|Royal Menagerie"
+ },
+ {
+  "k": 2,
+  "title": "Three Morbheg Knights lances with a Ghoul anvil",
+  "win": "Eighteen Morbheg Knights in three units hit in waves while 60 Crypt Ghouls sit on the objectives. The formation gives the charging KNIGHTS an extra point of Rend, and melee damage is higher than 97% of tournament lists. Opponents must answer three fast lances and a 40 Control block at once.",
+  "strengths": [
+   {
+    "t": "Charges with extra Rend",
+    "x": "Each Morbheg Knights unit averages 15 damage on the charge with the formation, and Crypt Horrors add 20. All four are KNIGHTS, so all four benefit while a HERO is within 12\"."
+   },
+   {
+    "t": "One more bonus on top",
+    "x": "A Glorious Banquet gives +1 to hit to units that charged near a HERO. Deranged Transformation gives one INFANTRY or CAVALRY unit +2\" Move and +1 to wound, and Excommunication! removes save bonuses from the target."
+   },
+   {
+    "t": "Hit, leave, hit again",
+    "x": "At the end of the enemy turn Predator Knights deals D3 mortal damage and lets one Morbheg Knights unit retreat for free. It can then charge again in your next turn and collect the charge bonuses a second time."
+   },
+   {
+    "t": "Ghouls hold while the Knights hunt",
+    "x": "The block of 40 brings 40 Control and averages 18 damage with Rend near a hero. Vassals, to Arms! lets one Crypt Ghouls block fight right after the Abhorrant Ghoul King with +1 to wound."
+   },
+   {
+    "t": "Losses come back",
+    "x": "Summon Loyal Subjects returns a destroyed KNIGHTS or SERFS unit at half size near a table edge. Muster Guard returns one Knight, one Horror or three Ghouls each turn."
+   }
+  ],
+  "turns": {
+   "early": "Hold the Morbheg Knights just behind the Crypt Ghouls so heroes on foot stay within 12\" of their targets. With two drops you often decide who goes first, and giving the turn away can bring the enemy into range.",
+   "mid": "Charge with two Knights units and the Crypt Horrors together, with Feeding Frenzy if a HERO can also reach combat. Keep the third Knights unit for the counter punch or for an open objective.",
+   "late": "Cycle one Knights unit through Predator Knights and bring back a destroyed one at half size. The Ghouls stay on the middle objectives to the end."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is easy in round 1 with two Morbheg Knights units, which fly 12\". Outpost Resupply needs a unit that stays still on an enemy objective while another charges, so land one Knights unit there early and charge with the next. Repel the Attackers is the hard step, but Ghouls, Cardinal and Decapitator can stand at the centre once the Knights have cleared it."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Two Morbheg Knights units take the far quarters for Search Every Inch, while the small Ghouls block and a hero cover home. Quick Pursuit is usually solved by killing the fugitive with a Knights charge, or by three free units within 12\". Bring Them in then needs three units on one objective outside your territory, with Ghouls, Horrors and a foot hero. That last step is the slow one, because the foot units move 6\" or 7\"."
+   }
+  ],
+  "weak": [
+   {
+    "t": "The heroes are slow",
+    "x": "The Knights fly 12\" and the heroes walk 6\". Charges beyond a hero's 12\" reach lose the extra Rend, which is worth several wounds per unit."
+   },
+   {
+    "t": "Soft support characters",
+    "x": "Cardinal, Ghoul King and Decapitator have 6 to 7 effective wounds each. Keep them inside the Ghouls, or the bonuses and Summon Loyal Subjects stop."
+   },
+   {
+    "t": "Weak after the charge",
+    "x": "Lances lose Damage and the formation Rend when they did not charge. A Knights unit stuck in a long fight with a tough anvil is wasted, and only one per turn gets the free retreat."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The formation covers three Morbheg Knights units and the Crypt Horrors, which is most of the damage. The Ghoul King and Cardinal support both halves of the army, and Cruel Taskmaster adds a re-roll to one charge.",
+  "good": "Armies with medium saves that must walk to the objectives. The Knights choose the fight and the extra Rend cuts through a 4+ or 3+ save.",
+  "bad": "Units that strike first, strong counter chargers and shooting aimed at the small heroes. Very tough ward blocks also survive the first charge and then grind the Knights.",
+  "id": "Fowl Play 2026: AoS Teams|2|Knightly Echelon"
+ }
+]

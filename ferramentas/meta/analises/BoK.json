@@ -1,0 +1,254 @@
+[
+ {
+  "k": 0,
+  "title": "Mortals and daemons that fight in pairs",
+  "win": "Two blocks of 20 hold the middle and four cavalry units with a Bloodthirster strike around them. The formation links the two halves: each time you fight first with a daemon, a nearby mortal unit can fight straight after. Toughness is at percentile 98 and melee damage at 93, a rare mix.",
+  "strengths": [
+   {
+    "t": "Two activations before the enemy answers",
+    "x": "Butchers of Nations lets a BLOODBOUND unit fight right after a DAEMON unit, once per turn. Bloodletters or the Bloodthirster go first, then Blood Warriors or Mighty Skullcrushers within 12\" follow. The opponent may lose a key unit, or be too damaged to answer, before its first activation."
+   },
+   {
+    "t": "Two anvils of a different kind",
+    "x": "The 20 Blood Warriors have 80 effective wounds on a 3+ save and get better as they lose models, up to double attacks at 16 slain. The 20 Bloodletters have Brass Flesh, so their saves of 5+ always hold whatever the Rend. Each block brings 20 Control."
+   },
+   {
+    "t": "Extra attacks for both halves",
+    "x": "While the Wrathmongers are in combat, mortals within 12\" gain an attack: Blood Warriors go from 3 to 4. In the same phase Commander of Tyrants gives one daemon unit an attack, so Bloodletters go from 2 to 3."
+   },
+   {
+    "t": "Heavy cavalry that is hard to remove",
+    "x": "Each Mighty Skullcrushers unit has a 2+ save and 45 effective wounds for 190 points. It averages 12 damage on the charge and adds up to D3 mortal damage with Slaughterous Charge."
+   },
+   {
+    "t": "A real hero killer",
+    "x": "The Wrath of Khorne Bloodthirster flies 12\", rolls 8 dice for mortal damage against an enemy HERO in combat, about 4 on average, and Ar'gath stops that HERO's ward rolls."
+   }
+  ],
+  "turns": {
+   "early": "Move the Blood Warriors and Bloodletters up, with Frenzied Taskmaster giving one of them an extra D6\" from the Bloodthirster. Cavalry takes the side objectives.",
+   "mid": "Charge with Bloodcrushers, Skullcrushers and the Bloodthirster around the infantry fight, and keep a daemon and a mortal unit within 12\" of each other for the double activation. Uncontrollable Rage gives one unit the matching Blood-Drenched bonus on a chanting roll of 4.",
+   "late": "Deaths on both sides have paid for Blood Tithe abilities, so Slaughter Triumphant or Cleave Wide the Grin of Khorne may be active. The two infantry blocks win the Control count."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is done in round 1 by two cavalry units with Move 10\". Outpost Resupply works when an infantry block or Skullcrushers that took an enemy objective stay there and another cavalry unit charges onto it, usually round 3. Repel the Attackers is the hard step, because the infantry at the centre is normally in combat; clear the enemy first."
+   },
+   {
+    "c": "Legend of the Parch",
+    "v": "ok",
+    "x": "Daring Rescue is natural: Blood Warriors hold a unit in combat, then Skullcrushers or the Bloodthirster charge and destroy it. Command from the Front is the risky step, as the list has only two heroes and both must be within 9\" of an enemy and survive. Hero of Legend then suits the Bloodthirster, who can fly to a weak objective."
+   }
+  ],
+  "weak": [
+   {
+    "t": "The Slaughterpriest is a weak link",
+    "x": "He has about 7 effective wounds, is the only PRIEST and the general, and is needed for Command from the Front. Keep him within the combat range of an infantry block so shooting struggles to reach him."
+   },
+   {
+    "t": "Slow infantry core",
+    "x": "Blood Warriors and Bloodletters hold 40 of the Control and move 5\". If the opponent pulls back, the cavalry ends up fighting alone."
+   },
+   {
+    "t": "Mortal damage and Rend on the cavalry",
+    "x": "Skullcrushers rely on the 2+ save and have only 15 Health. Mortal damage goes through it, and the Wrathmongers die quickly if they are exposed."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Khornate Legion needs both DAEMON and BLOODBOUND units, and the list has four of the first and five of the second. The one limit is that the link works once per turn.",
+  "good": "Melee armies that fight for the centre, above all those that depend on one or two heroes.",
+  "bad": "Fast shooting or mortal damage armies that avoid the blocks and kill the Slaughterpriest and Wrathmongers first.",
+  "id": "AOSFF S3 – Ligue3 ARA C  : Aller|1|Khornate Legion"
+ },
+ {
+  "k": 1,
+  "title": "Sixty Blood Warriors on the objectives",
+  "win": "Three blocks of 20 Blood Warriors walk onto three objectives and have to be killed there. They hit better against enemies on objectives you do not control, and they get stronger as models die. The army sits at percentile 98 for toughness and 96 for melee damage.",
+  "strengths": [
+   {
+    "t": "Wounds on every objective",
+    "x": "Each Blood Warriors block has 80 effective wounds and 20 Control, and there are three. Most armies can remove one in a turn if they commit fully, which leaves the other two scoring."
+   },
+   {
+    "t": "Half-dead blocks are more dangerous",
+    "x": "Only the Worthy improves a block as it loses models: hit rolls at 4 slain, wound rolls at 8, and double attacks at 16. Weak attacks into them make the problem worse, so the opponent has to finish what it starts."
+   },
+   {
+    "t": "One very large combat phase",
+    "x": "Once per battle Rage of Khorne gives every mortal unit an extra attack. With Wrathmongers in combat nearby, Blood Warriors go from 3 attacks to 5 each. A block averages 21 damage before either bonus."
+   },
+   {
+    "t": "Permanent bonus at the key point",
+    "x": "The Realmgore Ritualist marks one objective or terrain feature once per battle, and mortals within 12\" of it add 1 to wound rolls for the rest of the game. Tireless Conquerors adds 1 to hit against enemies on objectives you do not hold."
+   },
+   {
+    "t": "Small units for the small jobs",
+    "x": "Karanak can teleport each turn to more than 6\" from his chosen enemy HERO, Singri Brand rides 12\", and Gunnar Brand and The Oathsworn Kin hold the back. This frees all three blocks to go forward."
+   }
+  ],
+  "turns": {
+   "early": "Advance the three blocks in a line, with the Bloodsecrator using Frenzied Taskmaster to push one an extra D6\". Skullcrushers take the exposed flank.",
+   "mid": "Place Desecrating Blood Runes where the main fight will be. Bring the Wrathmongers into combat next to two blocks and use Rage of Khorne in that phase.",
+   "late": "The surviving blocks keep objectives on Control. Rally near the Bloodsecrator rolls 3 extra dice, so a unit out of combat can return a couple of models."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall needs two Blood Warriors blocks just outside your territory, or the Skullcrushers with Singri Brand if speed matters. For Outpost Resupply, leave a block on a captured enemy objective and charge with the Skullcrushers. Repel the Attackers is the hard step: the blocks reach the centre easily but usually end in combat there."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "ok",
+    "x": "Search Every Inch uses Karanak, Singri Brand, The Oathsworn Kin and a block, so it does not cost the main plan much; only one of them may be set up that turn. Quick Pursuit is the hard step for an army with Move 5\", unless the fugitive HERO comes to fight. Bring Them in suits three large units on a central objective once the fugitive is dead."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Very slow",
+    "x": "The threat range is at percentile 10 and only two units move 10\" or more. A mobile enemy can choose which block to fight and leave the others out."
+   },
+   {
+    "t": "High Rend and mortal damage",
+    "x": "The plan rests on a 3+ save with 2 Health per model. Rend 2 or more cuts each block's life sharply, and a full wipe in one turn skips the late bonuses."
+   },
+   {
+    "t": "Small support pieces",
+    "x": "Wrathmongers have 18 effective wounds, the Bloodsecrator 12 and the Realmgore Ritualist 6. Without them the blocks only hit at their basic level."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The formation, Realmgore Ritualist, Bloodsecrator and Wrathmongers all buff BLOODBOUND units, which are the bulk of the list. Brand's Oathbound gets none of that, and Karanak lacks the hound escort part of his rules; both are in for board coverage.",
+  "good": "Melee armies with Rend 1 that need to take objectives, because they grind into three blocks that improve with losses.",
+  "bad": "Fast, shooting or high Rend elite armies that destroy one block at a time while staying away from the other two.",
+  "id": "Raccoon Rumble 2026 Age of Sigmar|6|Bloodbound Warhorde"
+ },
+ {
+  "k": 2,
+  "title": "Seventeen Khorne heroes in one wave",
+  "win": "Seventeen single-model heroes advance as one mass and then have one huge combat phase, with every attack count raised together. Any hero can kill something, so there is no obvious target to remove first. It went 5-0-0 at Krampus Klash.",
+  "strengths": [
+   {
+    "t": "Army-wide extra attacks",
+    "x": "The Scarring Blade costs its Slaughterpriest D3 damage and gives that many attacks to every friendly Gorechosen unit for the turn. Once per battle Rage of Khorne adds one more. With an average roll a Deathbringer goes from 4 attacks to 7."
+   },
+   {
+    "t": "Axes that convert into mortal damage",
+    "x": "Deathbringers swing Damage 3 axes. Legendary Slayers lets their critical hits deal 3 mortal damage each, or you can pick their own two hits instead when the target has a poor save. Near the Mighty Lord of Khorne they also add 1 to wound rolls. Nine of them average 5.6 each before the extra attacks."
+   },
+   {
+    "t": "Prayers hit units already fighting",
+    "x": "There are four PRIESTS. Cowed and Broken rolls 8 dice for about 4 mortal damage and Eruption of Apoplexy deals D6, both on a chanting roll of 4 against an enemy in combat within 12\". Skin of Brass takes a point of Rend off one of your heroes."
+   },
+   {
+    "t": "Activation tricks",
+    "x": "The Mighty Lord of Khorne gives STRIKE-FIRST to one INFANTRY HERO in your combat phase. The Skullgrinder can put an enemy on STRIKE-LAST, but only if a dice does not exceed the target's Control characteristic, so it suits monsters more than infantry."
+   },
+   {
+    "t": "Seventeen separate problems",
+    "x": "Each hero has a 6+ ward and a 5+ chance to survive the first killing blow. Overkill on a 120 point model is wasted damage, and Deathbringers can cancel commands within 8\" on a 5+."
+   }
+  ],
+  "turns": {
+   "early": "Walk forward together with the Mighty Lord of Khorne and the Scarring Blade Slaughterpriest in the second line. Leave a few heroes at home or towards the quarters for scoring.",
+   "mid": "Engage across a wide front in the same turn, then use Scarring Blade and Rage of Khorne together. Use prayers on whatever is already in combat, in your hero phase.",
+   "late": "The Mighty Lord of Khorne with Crowned in Butchery adds 20 Control while in combat, enough to take an objective from a horde. Killer of Kings can remove one last large model at the end of a turn."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is one of the easiest steps for this list: any two of 17 units just outside your territory, in round 1 or 2. Outpost Resupply needs one hero to stay on an enemy objective while another charges onto it, realistic from round 3 because of Move 5\". Repel the Attackers is comfortable, as three spare heroes can stay near the centre behind the fighting line."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "ok",
+    "x": "Search Every Inch has plenty of spare bodies, but walking into the two far quarters at 5\" takes until round 2 or 3 and is the hard step. Quick Pursuit needs three heroes out of combat within 12\" of the fugitive, or simply its death. Bring Them in is strong here, since surrounding a HERO with three units is what the army does anyway."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Nothing protects them from shooting",
+    "x": "Guarded Hero needs a nearby unit that is not a HERO, and the list has none. Shooting armies can pick the Scarring Blade Slaughterpriest, who has about 9 effective wounds."
+   },
+   {
+    "t": "The slowest threat in the field",
+    "x": "No unit moves more than 5\" and the threat range is at percentile 4. A patient enemy gets two free rounds."
+   },
+   {
+    "t": "Low Control spread thin",
+    "x": "Total Control is 40, at percentile 9. Outside the Mighty Lord of Khorne's objective, a block of 20 ordinary infantry outscores several heroes."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Every rule of the Army of Renown applies to every unit, and the heroes who buff others buff INFANTRY heroes. The second Bloodsecrator repeats Rage of Khorne, which works once per battle, so it mostly brings 5 Control.",
+  "good": "Elite melee armies and monsters that come to fight: they cannot kill enough heroes in one activation and then face mortal damage from many sides.",
+  "bad": "Shooting and fast armies, and large hordes that win on Control while losing models slowly.",
+  "id": "Krampus Klash AOS GT|1|gorechosen-champions"
+ },
+ {
+  "k": 3,
+  "title": "Five Bloodthirsters, five charges",
+  "win": "Five flying MONSTER heroes choose one half of the table and arrive together, usually in round 2. The threat range is at percentile 99, so the opponent cannot hide valuable units. There are only five units, so every charge must count.",
+  "strengths": [
+   {
+    "t": "Reach nobody else has",
+    "x": "Every unit flies 12\" and Beckon the Hunt gives one charge per turn a third dice, keeping the best two. Deployment mistakes in the enemy line are punished in the first two rounds."
+   },
+   {
+    "t": "One turn of extreme damage",
+    "x": "Unrivalled Battlelust gives an extra attack to every Bloodthirster within 12\", once per battle, and Commander of Tyrants adds another to one of them. These are weapons with Rend 2 and Damage 4 or 5, so each extra attack is a large step."
+   },
+   {
+    "t": "Good tools for each target",
+    "x": "The two Insensate Rage models gain Rend against INFANTRY and one Shattering Charge per turn adds 3 mortal damage to it. The Unfettered Fury pair gains Rend against MONSTERS, and Ensnaring Lash weakens one. The Wrath of Khorne Bloodthirster deals about 4 mortal damage to a HERO."
+   },
+   {
+    "t": "It shuts down the enemy's answers",
+    "x": "Bellow of Hatred stops commands from units in combat with one Bloodthirster, so no defensive command in that fight. Mage-Eaters can unbind one spell aimed at them each turn on a 3+. Enemies near the Crown of the Slaughterborn cannot heal or return models."
+   },
+   {
+    "t": "Follow-up moves",
+    "x": "At the end of your turn Drawn by Blood moves one Bloodthirster 2D6\" if it destroyed a unit, onto an objective or into a damaged enemy."
+   }
+  ],
+  "turns": {
+   "early": "Stay out of range, or take an early charge with Beckon the Hunt if a key unit is exposed. The Price of Mercy deals 1 mortal damage on a 2+ to those that neither charged nor fought, so waiting has a small cost.",
+   "mid": "Commit at least three Bloodthirsters within 12\" of the Insensate Rage general and use Unrivalled Battlelust. Aim to remove two units at once, then move one model with Drawn by Blood.",
+   "late": "Born of Butchery may return a dead Bloodthirster, but it needs eight results of 3+ on a number of dice equal to the round plus all destroyed units. Below about 12 dice it is unlikely."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Master of Arms works with three phases on one unit: Lash of Khorne or Hellfire Breath in the shooting phase, Shattering Charge in the charge phase, and then combat. The target must survive the first two, so pick something solid. Break Their Defences means clearing the terrain feature the opponent chose, as Control is only 5 per model. No Survivors is the hard step and belongs in the Unrivalled Battlelust turn."
+   },
+   {
+    "c": "Legend of the Parch",
+    "v": "good",
+    "x": "For Daring Rescue, leave one Bloodthirster in combat and send a fresh one in to destroy that enemy. Command from the Front is the awkward step: all are heroes, so all must be within 9\" of an enemy and none may die that turn. Hero of Legend is easy for a list where every unit is a flying HERO, if the objective has been cleared."
+   }
+  ],
+  "weak": [
+   {
+    "t": "It cannot hold the board",
+    "x": "Five units and 25 Control are the lowest values among tournament lists. Against many units you must kill quickly or you lose on points."
+   },
+   {
+    "t": "Each loss is 20% of the army",
+    "x": "Effective wounds are at percentile 12 and attacks drop once a model has 10 damage points. Focused high Rend or mortal damage removes one per turn."
+   },
+   {
+    "t": "Cheap screens waste the charge",
+    "x": "A thin line of expendable units takes the hit and leaves the Bloodthirsters exposed. Use the two Unfettered Fury models and shooting to clear a path first."
+   }
+  ],
+  "fit": "good",
+  "fitx": "All army rules and both enhancements work on all five units. The duplicates share once per turn abilities, so only one Beckon the Hunt and one Shattering Charge happen each turn.",
+  "good": "Elite or hero-based armies with few units and weak screens, because the valuable targets are within reach from the start.",
+  "bad": "Hordes, deep screens and durable blocks that keep scoring while the Bloodthirsters kill one unit at a time.",
+  "id": "Worlds 2026|73|the-baleful-lords"
+ }
+]

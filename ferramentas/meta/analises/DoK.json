@@ -1,0 +1,199 @@
+[
+ {
+  "k": 0,
+  "title": "Morathi and the Shadow Queen with fragile blades",
+  "win": "Morathi-Khaine and The Shadow Queen cost 770 points and everything else exists to create kills around them. Each blood rite lets Morathi heal, hide, move The Shadow Queen again or raise their Control. The list is among the most fragile at tournaments, tougher than only 5%, so it wins by choosing fights and by being hard to see.",
+  "strengths": [
+   {
+    "t": "Blood rites become extra moves",
+    "x": "After any blood rite, The Iron Heart of Khaine can move The Shadow Queen 12\" in the middle of a phase, or let her retreat. A kill on one flank can put her on an objective on the other, and a second rite in the same turn can raise her Control to 15."
+   },
+   {
+    "t": "She can fight in your hero phase",
+    "x": "If The Shadow Queen starts your turn in combat near Morathi, Surge of Hatred (7+ to cast) lets her fight at once and again in the combat phase. She averages 13.3 damage each time and gains critical hits on 5+ against a hero or monster she has constricted."
+   },
+   {
+    "t": "Blood Sisters with three buffs",
+    "x": "The base is 14 damage. Dance of Doom adds an attack, Catechism of Murder at 7+ makes critical hits come on 5+, and Mindrazor adds a point of Damage on the charge. Together they average about 41, with much of it mortal damage."
+   },
+   {
+    "t": "Shooting has few targets",
+    "x": "With Coven of Blood, a unit standing fully on an objective you control cannot be seen from more than 9\" away. That protects the Witch Aelves and Blood Sisters between charges."
+   },
+   {
+    "t": "The queen can come back",
+    "x": "After three uses of Blessings of Khaine, a destroyed Morathi-Khaine or Shadow Queen can be replaced once, if the other is still alive."
+   }
+  ],
+  "turns": {
+   "early": "Hold near objectives with whole units on them so they stay out of sight, and build ritual points with both queens. Use the Khainite Shadowstalkers and Khinerai Heartrenders to kill something weak, because the first blood rite starts everything.",
+   "mid": "The anointed Slaughter Queen charges and pulls the Witch Aelves or Blood Sisters in with Strident War Cry. The Shadow Queen joins where a kill is certain and uses the rite to move on.",
+   "late": "With three blessings used you can bring back a lost half of Morathi. The Shadow Queen decides one objective by herself with Control 10, or 15 after a rite."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall works in round 1 with the Sisters of Slaughter and Witch Aelves, or the Blood Sisters at 8\". Outpost Resupply can use Khainite Shadowstalkers that arrived on an enemy objective in an earlier turn and then stay still, while The Shadow Queen or Blood Sisters charge onto it. Repel the Attackers is the hard step, as three fragile units must stand near the centre out of combat."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch is comfortable: Khinerai Heartrenders at 12\", The Shadow Queen at 12\", Shadowstalkers placed with Shadow Leap as the one unit allowed to arrive this turn, and the Hag Queen at home. For Quick Pursuit, pick a hero The Shadow Queen can hunt and kill it. Bring Them in is the hard step, because three units on one far objective leaves few elsewhere."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Very low durability",
+    "x": "162 effective wounds in total. Witch Aelves have a 6+ save and 24 effective wounds for 20 models, so they must charge first or stay hidden."
+   },
+   {
+    "t": "Morathi must live",
+    "x": "She has 14.4 effective wounds. Without her there are no extra moves, no Surge of Hatred and no Mindrazor, since she is the only WIZARD."
+   },
+   {
+    "t": "It needs the first kill",
+    "x": "No rite means no blessing. Cheap screens that die away from objectives, to a unit that is not anointed, usually give you nothing."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Coven of Blood protects every unit, the two PRIEST heroes feed the Blood Sisters and Witch Aelves, and Morathi powers The Shadow Queen. The anointed hero has to be the Slaughter Queen or Hag Queen, who are weak fighters, so Strident War Cry carries some risk.",
+  "good": "Shooting armies with range over 9\" and armies built around one hero or monster, which The Shadow Queen can constrict and kill.",
+  "bad": "Hordes and cheap screens that absorb the first strike, and fast melee armies that reach the Witch Aelves before they charge.",
+  "id": "OKO – Age of Sigmar Grand Tournament|1|Coven of Blood"
+ },
+ {
+  "k": 1,
+  "title": "Khinerai hit and run with two Bloodwrack Shrines",
+  "win": "Four small or medium Khinerai units score from the edges while two Bloodwrack Shrines, bows and javelins wear down one target at a time. Shooting is above 87% of tournament lists and no opponent can pin the army easily. It avoids long fights, since its melee is in the bottom 4%.",
+  "strengths": [
+   {
+    "t": "Fast units everywhere",
+    "x": "Four Khinerai units fly 12\". One Khinerai Heartrenders unit a turn can also move 2D6\" after it shoots, and the Khinerai Lifetakers can leave combat with a 12\" move, with mortal damage on what they cross on a 2+. They take a corner or quarter and go."
+   },
+   {
+    "t": "Two shrines, two Avatars",
+    "x": "Each Bloodwrack Shrine has 5.6 shooting damage at 15\" and can cast Born of Slaughter on a 6+ to bring an Avatar of Khaine, one per turn up to a total of two. Each Avatar gains attacks with the number of blessings you have used, up to 3 more."
+   },
+   {
+    "t": "Shooting that also cripples",
+    "x": "Bloodwrack Shrine hits can cut a unit to 1 Control on a 3+ once a model dies. Blood Stalkers take a dice from a target's charge roll on a 3+. The Bloodwrack Medusa adds D3 mortal damage on a 2+, with extra if a model falls."
+   },
+   {
+    "t": "An Ironscale with every blessing",
+    "x": "Anoint the Melusai Ironscale: Honoured among Sects gives her all blessings at once, so she hits better, moves 11\" and has a 5+ ward when she charges. Strident War Cry then brings the Blood Sisters in behind her with re-rolls, for 14 damage."
+   },
+   {
+    "t": "Losses come back",
+    "x": "Units on objectives regain models at the end of every turn with Final Frenzy: up to D3 for Khinerai, one for Blood Sisters or Blood Stalkers. A single surviving Heartrender is worth protecting."
+   }
+  ],
+  "turns": {
+   "early": "Place the Shrine near the Shrine of Dark Tribute for the casting re-roll and summon an Avatar of Khaine. Heartrenders take shots at weak units contesting objectives, because those kills give blood rites.",
+   "mid": "Activate a Place of Power to raise your fury level, which improves the odds of Frenzied Slaughter. It adds an attack to a unit's weapons, including the javelins of 10 Heartrenders. The Blood Sisters wait for a wounded target.",
+   "late": "Spread the Khinerai over objectives for Final Frenzy and for corners. Use the Avatars and Blood Sisters to break whatever still holds."
+  },
+  "tactics": [
+   {
+    "c": "Flanking Firestorm",
+    "v": "good",
+    "x": "Ambuscade only asks two different units to hold two places beyond your territory, which Khinerai do by round 2. Surround the Enemy is the best step of the list: two 12\" flyers reach two corners with no help. Claim What's Yours is the hard one, since it needs a hero in enemy territory, normally the Melusai Ironscale or Bloodwrack Medusa, with more units there than the enemy."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch is almost free with Khinerai in three quarters and a shrine or Blood Stalkers in the fourth. For Quick Pursuit, three Khinerai within 12\" of the fugitive and out of combat is simple, or the guns remove the hero. Bring Them in is the hard step while the hero lives, because three units must fight it. Killing it first turns the step into holding an objective with three units."
+   }
+  ],
+  "weak": [
+   {
+    "t": "One real melee unit",
+    "x": "The Blood Sisters are the only heavy hitters, and this version dropped a second unit of them for more Khinerai. Spend them only on a target that is already damaged."
+   },
+   {
+    "t": "Little Control",
+    "x": "54 Control in total. A block of 20 infantry on an objective needs to be shot off, as it cannot be outnumbered."
+   },
+   {
+    "t": "Frenzied Slaughter starts slowly",
+    "x": "The roll must be lower than your fury level, which starts at 1 or 2. At level 3 it works one time in three, at level 5 two in three."
+   },
+   {
+    "t": "5+ saves across the army",
+    "x": "The small Khinerai units have 14.4 effective wounds each. Any shooting army trades well against them."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Fervent Ritualists heals exactly the kind of small units this list spreads over objectives, and the Ironscale has Blood Sisters and Heartrenders to buff. Blessings that improve melee do little for half the army, and Witchbrew is minor on 5+ saves.",
+  "good": "Slow melee armies and lists of a few expensive units, which lose Control to Agonising Spasms and cannot catch the Khinerai.",
+  "bad": "Large infantry blocks that sit on objectives, and shooting armies with more range than 18\".",
+  "id": "Worlds 2026|38|Fervent Ritualists"
+ },
+ {
+  "k": 2,
+  "title": "Double Blood Sisters under the Cauldron",
+  "win": "Two units of 10 Blood Sisters advance inside the aura of the Slaughter Queen on Cauldron of Blood, which takes their save to 4+ and each unit to 54 effective wounds. The Melusai Ironscale charges first and brings one of them in behind her. Cheap Sisters of Slaughter hold the objectives and regrow.",
+  "strengths": [
+   {
+    "t": "A tougher kind of Khaine army",
+    "x": "The Cauldron improves the save of every infantry unit wholly within 12\". Total effective wounds reach 244.8, above 55% of lists, with a 6+ ward on every Daughters of Khaine unit."
+   },
+   {
+    "t": "A free second charge with re-rolls",
+    "x": "Anoint the Scourge of Aqshy Melusai Ironscale. When she charges, Strident War Cry lets a Blood Sisters unit charge straight after with re-rolls, even in the enemy turn if she used Counter-charge."
+   },
+   {
+    "t": "Mortal damage in volume",
+    "x": "Blood Sisters inflict mortal damage on critical hits and average 14 per unit. Dance of Doom adds an attack and Mindrazor a point of Damage on the charge, which takes one unit to about 31."
+   },
+   {
+    "t": "Enemies fight last",
+    "x": "Crystal Touch can give one infantry or cavalry unit STRIKE-LAST each turn. It needs a roll equal to or under the target's Health, so it is poor against 1-Health infantry, a coin flip at 3 Health and better above that."
+   },
+   {
+    "t": "Objectives refill every turn",
+    "x": "Final Frenzy returns up to D3 Sisters of Slaughter and one Blood Sister to units on objectives, in both players' turns. Rally near the Cauldron gets three extra dice."
+   }
+  ],
+  "turns": {
+   "early": "Move as one bubble around the Cauldron and put the Sisters of Slaughter on the nearest objectives. The Doomfire Warlocks cast and stay out of reach, and The Twistweald shoots and screens.",
+   "mid": "The Melusai Ironscale and one Blood Sisters unit hit first, with the second Blood Sisters unit ready for the reply. The Khinerai Lifetakers finish wounded units, then leave combat with their 12\" move.",
+   "late": "Sisters of Slaughter keep returning on your objectives. The Cauldron has 9.6 damage itself and can join the last fights."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is easy with the two Sisters of Slaughter units, or Blood Sisters at 8\". Outpost Resupply needs a unit that stays still on an enemy objective while Blood Sisters charge onto it, and this is the hard step before round 3. Repel the Attackers suits the bubble, with the Cauldron, Sisters of Slaughter and a hero close to the centre."
+   },
+   {
+    "c": "Flanking Firestorm",
+    "v": "good",
+    "x": "Ambuscade comes from Sisters of Slaughter or The Twistweald on one place and Blood Sisters on another, by round 2 or 3. Surround the Enemy belongs to the Doomfire Warlocks at 14\" and the Khinerai Lifetakers at 12\", so do not spend them early. Claim What's Yours is the hard step: the Ironscale must be wholly in enemy territory with the Blood Sisters outnumbering what is left."
+   }
+  ],
+  "weak": [
+   {
+    "t": "The Cauldron moves 6\"",
+    "x": "Blood Sisters that charge more than 12\" ahead lose the better save and drop to a 5+. Choose charges that keep the rear models close."
+   },
+   {
+    "t": "Almost no shooting",
+    "x": "3.8 shooting damage. The army cannot remove a screen without charging it, and a screen wastes the Ironscale's follow-up."
+   },
+   {
+    "t": "Weak into cheap infantry",
+    "x": "Crystal Touch rarely works on 1-Health models, and 10 Control per Blood Sisters unit loses to a block of 20."
+   },
+   {
+    "t": "Mortal damage",
+    "x": "The better save does nothing against it, and a 6+ ward is thin protection for 3-Health models."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Fervent Ritualists, the Cauldron and the Ironscale all serve the Blood Sisters and Sisters of Slaughter, the core of the points. The Twisted Branch regiment gets none of these buffs and is there for screening, shooting and slowing one enemy.",
+  "good": "Elite melee armies with several Health per model, since Crystal Touch and mortal damage both work well on them.",
+  "bad": "Shooting armies that pick off the small heroes, and hordes that bury objectives in bodies.",
+  "id": "Everwinter 2026: Age of Sigmar|1|Fervent Ritualists"
+ }
+]

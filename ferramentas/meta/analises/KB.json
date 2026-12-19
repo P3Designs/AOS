@@ -1,0 +1,191 @@
+[
+ {
+  "k": 0,
+  "title": "Gutrippaz wall with hidden crossbows and flying bosses",
+  "win": "Two blocks of 20 Gutrippaz stand on the objectives while Man-skewer Boltboyz and the Beast-skewer Killbow shoot from terrain where nobody beyond 12\" can see them. Dirty tricks then spoil the enemy's best turn. The list wins on Control (more than 85% of tournament lists) and on interference, because its melee damage is below average.",
+  "strengths": [
+   {
+    "t": "Crossbows the enemy cannot see",
+    "x": "Swamp Shroud hides any unit wholly within 3\" of terrain from enemies more than 12\" away. Six Boltboyz and the Killbow shoot at 18\" and 24\" from there, and both hit better if they stay still. Together they average about 9 damage a turn, and each Killbow bolt that gets through on a MONSTER deals a fixed 6."
+   },
+   {
+    "t": "Two big blocks that are awkward to hit",
+    "x": "Each Gutrippaz block has 20 Control and about 48 effective wounds. Scare Taktikz takes 1 from the hit rolls of non-HERO attackers on a 3+, and Mork's Kunnin' can lift one block to a 4+ save until your next turn."
+   },
+   {
+    "t": "Gutrippaz that suddenly hurt",
+    "x": "Venom-Encrusted Weapons doubles the chance of a crit on one block, and those crits are mortal damage. A block goes from about 11 damage to about 16 against a 4+ save, most of it ignoring armour."
+   },
+   {
+    "t": "It ruins the enemy's charge",
+    "x": "Lethal Surprise removes the Charge damage bonus and deals D3 to a charging unit. Noisy Racket then gives one enemy STRIKE-LAST, so the target takes your attacks first. These are dirty trick rolls: 2+ for the first in a round, 3+ for the second, 4+ for the third."
+   },
+   {
+    "t": "Strong anti-magic and a wide debuff",
+    "x": "Gobsprakk unbinds with 3D6 in place of 2D6 and damages the caster whenever he succeeds. The Snatchaboss on Sludgeraker Beast can give its venom to the Boltboyz, who wound up to three enemies at range. Festering Wounds then weakens each target's wound rolls on a 2+."
+   }
+  ],
+  "turns": {
+   "early": "Put the Gutrippaz on the near and central objectives and the Boltboyz and Killbow in terrain with a clear view. Hobgrot Slittaz screen the front, and Gobsprakk casts from 18\" without joining the fight.",
+   "mid": "Let the enemy charge the Gutrippaz, answer with Noisy Racket and Venom-Encrusted Weapons, then bring the Killaboss on Corpse-rippa Vulcha and the Breaka-boss on Mirebrute Troggoth into whatever is stuck there.",
+   "late": "Win on Control with what remains of the blocks. Use Sneaky Sneakin' to drop the Hobgrot Slittaz or Boltboyz beside an undefended objective or hideout."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Master of Arms is easy: Strangle Hex or Da Black Pit in the hero phase, crossbows in the shooting phase, Vulcha Dive or melee after that, all on one large enemy unit. Break Their Defences suits Sneaky Sneakin', which can place a small unit wholly within 3\" of the hideout if enemies are more than 9\" away. No Survivors is the hard step, since no unit here averages 14 damage and you need two kills in one turn while holding the hideout."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch uses Gobsprakk and the Killaboss on Corpse-rippa Vulcha in the far quarters (both fly 12\"), plus a home unit and one teleported unit. Quick Pursuit works by killing the fugitive with Strangle Hex, the Killbow and Boltboyz, or by having three units within 12\" of it. Bring Them in is the hard step: with the fugitive dead you still need three units on one objective outside your territory, and the Gutrippaz move 5\"."
+   }
+  ],
+  "weak": [
+   {
+    "t": "No real hammer",
+    "x": "The best single unit averages 12.1 damage. A heavily armoured or warded anvil can sit on an objective and outlast everything here."
+   },
+   {
+    "t": "Dirty tricks run out",
+    "x": "The third trick in a round needs a 4+ and the next ones a 5+, and there is no Skaregob Totem to help. Choose early whether Noisy Racket or the teleport matters more."
+   },
+   {
+    "t": "The blocks melt to Rend",
+    "x": "The Gutrippaz have a 5+ save and no ward. High Rend or mass attacks clear 20 of them quickly, so keep Mork's Kunnin' and the Swampcalla Shaman with Pot-grot near the block that will be hit."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Swamp Shroud serves the Boltboyz, the Killbow and the Shaman fully. It does less for 20 Gutrippaz or the big monsters, which rarely fit wholly within 3\" of terrain. The Shaman's Foul Elixirs, the Vulcha's Redeploy help and the venom tricks all have good targets.",
+  "good": "Wizard-heavy armies and melee armies built on one big charge, because Gobsprakk punishes spells and Noisy Racket stops their key unit from striking on time. Shooting armies with long range also lose targets to Swamp Shroud.",
+  "bad": "Tough elites with a good save and a ward, and fast armies that get within 12\" of the crossbows early.",
+  "id": "I GT Equipos GUARHAMMAR|1|Kruleboyz Klaw"
+ },
+ {
+  "k": 1,
+  "title": "Kragnos sends Monsta-killaz in on three dice",
+  "win": "Kragnos, the End of Empires is the centre of the plan: he hits for about 24, and every unit wholly within 12\" of him rolls an extra dice to charge. Three units of Monsta-killaz walk beside him and become a real threat despite moving 5\". One or two enemy units are forced to fight last, so Kragnos usually gets his damage in first.",
+  "strengths": [
+   {
+    "t": "3D6 charges for slow infantry",
+    "x": "With Kragnos close, Monsta-killaz charge on three dice, about 10\" on average. Added to a 5\" move they reach units that expect another turn of safety."
+   },
+   {
+    "t": "Two ways to force STRIKE-LAST",
+    "x": "Noisy Racket works on any enemy fighting your units, and Bait and Trap adds a second one against a MONSTER on a 3+, or 2+ if it is already damaged. Against two monsters you can shut down both in the same phase."
+   },
+   {
+    "t": "Built to kill monsters",
+    "x": "Monsta-killaz gain a point of Rend against MONSTERS and can cancel a rampage within 6\" on a 2+. Kragnos can multiply two dice into mortal damage on a monster, about 10 on average, unless the roll totals 7."
+   },
+   {
+    "t": "Heroes that stay alive",
+    "x": "Kragnos has about 40 effective wounds with a 5+ ward, and Mork's Kunnin' raises his save to 3+. The Snatchaboss on Sludgeraker Beast with Tattermask ignores every unmodified hit roll of 1 to 3, so units that hit on a 3+ lose a quarter of their hits."
+   },
+   {
+    "t": "Tricks are more reliable here",
+    "x": "The Skaregob Totem adds 1 to dirty trick rolls for units wholly within 12\", or 18\" with the Murknob with Belcha-banna on top as the Shouty Boss. Early tricks near home then rarely fail, though a Murknob on the Totem cannot follow the army with his ward."
+   }
+  ],
+  "turns": {
+   "early": "Advance as one group: Kragnos in the middle, Monsta-killaz around him, the Murknob close enough for the 6+ ward. Boltboyz shoot from terrain near the Skaregob Totem. With 2 drops you often choose who goes first.",
+   "mid": "Charge with Kragnos and the block of 14 Monsta-killaz together. Put the Killaboss on Great Gnashtoof on an objective you do not own yet, which adds 1 to hit for units wholly within 12\", Kragnos included.",
+   "late": "The two units of 7 Monsta-killaz can teleport with Sneaky Sneakin' to a lost objective. Sly 'Un moves the Snatchaboss across the table once, at the end of any turn."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Master of Arms: Strangle Hex in the hero phase, Boltboyz in the shooting phase, Rampaging Destruction in the charge phase, then melee on the same unit. For Break Their Defences, teleport 7 Monsta-killaz beside the hideout or walk Kragnos onto it with 15 Control. No Survivors is the hard step, since only Kragnos kills a solid unit alone and he must do it near the hideout."
+   },
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is simple in round 1 with Gobsprakk and Kragnos, or two Monsta-killaz units that started on the line. Outpost Resupply has a neat answer: a unit placed by Sneaky Sneakin' has not used a MOVE ability, so it can land by an objective that is close to terrain while Kragnos or another unit charges onto it. Repel the Attackers is the hard step, because three units must stand at the centre out of combat while the army wants to fight there."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Too much rests on Kragnos",
+    "x": "He costs a large share of the points and gives the army its speed and its only damage above 14. If he is tied up by a cheap unit, or dies, the Monsta-killaz are back to 5\" and two dice. Clear screens with Boltboyz and spells first."
+   },
+   {
+    "t": "Little shooting and light magic",
+    "x": "Boltboyz average 6.7 damage and Gobsprakk is the only WIZARD. Enemies that refuse combat are hard to punish."
+   },
+   {
+    "t": "Ordinary into infantry",
+    "x": "Outside of MONSTER targets the Monsta-killaz have Rend 1 and Damage 1. Large blocks with a ward absorb the 14 for several turns."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Kragnos, the Murknob, the Killaboss on Great Gnashtoof and the dirty tricks all serve the Monsta-killaz. Swamp Shroud is the weakest part: it protects the Boltboyz and the units waiting in terrain, and does little once the army advances.",
+  "good": "Monster armies, which meet STRIKE-LAST twice, extra Rend and cancelled rampages. Melee armies that come to Kragnos also suit it.",
+  "bad": "Hordes that can screen Kragnos for several turns, and fast shooting armies that stay out of his range.",
+  "id": "Raccoon Rumble 2026 Age of Sigmar|16|Kruleboyz Klaw"
+ },
+ {
+  "k": 2,
+  "title": "Thirteen-unit trick army with Gutrippaz as the hammer",
+  "win": "Thirteen units give this list more pieces than 93% of tournament lists, and several can be picked up and placed elsewhere. It covers objectives and tactics while Gutrippaz and 20 Hobgrot Slittaz hold the ground. The Scourge of Aqshy Killaboss with Stab-grot turns the Gutrippaz into a proper hammer on the turn that matters.",
+  "strengths": [
+   {
+    "t": "Gutrippaz fight straight after their boss",
+    "x": "When the Killaboss with Stab-grot fights, Jump 'Em, Ladz, Or Else! lets the nearby Gutrippaz go next with an extra attack each. That is about 17 damage against a 4+ save. If Venom-Encrusted Weapons worked on them that turn it becomes about 24, mostly mortal."
+   },
+   {
+    "t": "Teleports in both hero phases",
+    "x": "Sneaky Sneakin' can be used in the enemy hero phase too. Monsta-killaz or Boltboyz moved then count as already in place on your turn, so Boltboyz still get their bonus to hit for standing still, and the unit counts for tactics that exclude units set up that turn."
+   },
+   {
+    "t": "One turn of near safety",
+    "x": "Mork's Eye Pebble gives every Kruleboyz unit wholly within 12\" of the Breaka-boss on Mirebrute Troggoth a 5+ ward for a turn, once per battle. Outside that turn the Murknob with Belcha-banna gives a 6+ ward."
+   },
+   {
+    "t": "Hidden guns and spare pieces",
+    "x": "Two Boltboyz units and the Beast-skewer Killbow shoot from terrain, unseen from beyond 12\" thanks to Swamp Shroud. With the Hobgrot Slittaz grenades the list averages 14.5 shooting damage, above two thirds of lists."
+   },
+   {
+    "t": "Bosses that cannot be pinned",
+    "x": "The Killaboss on Great Gnashtoof can retreat for free on a 3+ with Slippery Skumbag, and can leave one table edge and return on another. The Breaka-boss can also relocate once with Sly 'Un."
+   }
+  ],
+  "turns": {
+   "early": "Cover the near objectives with the Gutrippaz and Hobgrot Slittaz, keep the Boltboyz in terrain, and start Surround the Enemy or Search Every Inch with Gobsprakk and the Killaboss on Great Gnashtoof.",
+   "mid": "Take the enemy charge inside the Breaka-boss bubble, use Mork's Eye Pebble and Noisy Racket, then hit back with the Killaboss with Stab-grot and the Gutrippaz.",
+   "late": "Teleport Monsta-killaz and small units onto thin objectives each turn. With 13 units something is usually left to score."
+  },
+  "tactics": [
+   {
+    "c": "Flanking Firestorm",
+    "v": "good",
+    "x": "Ambuscade works with Gobsprakk, the Killaboss on Great Gnashtoof or a unit teleported in the enemy hero phase, each on its own objective or terrain piece more than 6\" from your territory. Surround the Enemy uses the same pieces at two corners, and the teleport in the enemy turn beats the rule against units set up this turn. Claim What's Yours is the hard step, needing more units than the enemy in their territory plus a HERO. The unit count helps from round 3."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch is easy with 13 units: Gobsprakk and the Gnashtoof boss go far, others stay home. Quick Pursuit works with three small units within 12\" of the fugitive, or by killing it with Strangle Hex and crossbows. Bring Them in is the hard step, but an INFANTRY fugitive in combat with the Killaboss on Great Gnashtoof can be dragged towards your other units, up to 2D6\"."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Weak when the Gutrippaz are gone",
+    "x": "No other unit averages more than 7.9 damage. Protect the Gutrippaz and keep the Killaboss with Stab-grot, a 5\" hero with about 11 effective wounds, within reach of them."
+   },
+   {
+    "t": "Slow main body",
+    "x": "Only two units move 10\" or more. The core walks 5\", and the teleport moves only one infantry unit of 10 models or fewer per turn."
+   },
+   {
+    "t": "Many easy kills",
+    "x": "Boltboyz units of 3, the Killbow and the foot heroes all die to one attack. Area damage and fast hunters strip the pieces that score tactics."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The Stab-grot boss, the Murknob, the Pebble and the formation all have good targets. Swampboss Skumdrekk also earns his place, since the Hobgrot Slittaz near him get mortal crits on their knives and wound one chosen enemy unit more easily. Mork's Eye Pebble sits on a hero that moves 5\", so the bubble must be planned early.",
+  "good": "Small elite armies, which cannot cover every objective and tactic, and armies whose plan is one large charge.",
+  "bad": "Shooting that reaches inside 12\" and fast armies with many attacks, since the small units and foot heroes fall first.",
+  "id": "Turicum Bash der vierte – Grand Tournament|4|Kruleboyz Klaw"
+ }
+]

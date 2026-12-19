@@ -1,0 +1,254 @@
+[
+ {
+  "k": 0,
+  "title": "Ward wall of Harridans with Kurdoss's firing line",
+  "win": "Two blocks of 20 Dreadscythe Harridans sit on objectives, ignore Rend and shrug off small hits, while the Scourge of Aqshy Black Coach and Kurdoss pick off what comes near. The list is tougher than 95% of tournament lists and slowly strips the enemy of Control. It went 8-0-1 at Worlds by being very hard to shift and scoring steadily.",
+  "strengths": [
+   {
+    "t": "Very hard to lift",
+    "x": "Each Harridans block has about 83 effective wounds, with a 5+ ward and a save that Rend cannot reduce. The Krulghast Cruciator also cancels the first damage point each unit within 12\" takes in every phase, which ruins chip damage."
+   },
+   {
+    "t": "Enemy Control shrinks every round",
+    "x": "Enemy units fighting any of these ghosts lose Control equal to the round number. By round 4 a typical unit of five or ten models can fall to almost nothing, while the Harridans keep 20 each."
+   },
+   {
+    "t": "A combat bubble that stacks",
+    "x": "Within 12\" of the right heroes a block can gain +1 to hit from the Chainghasts on a 3+, and +1 to wound from the Guardian of Souls on a 3+. Lightshard of the Harvest Moon adds 1 Attack to everything near the Knight of Shrouds for one turn."
+   },
+   {
+    "t": "Two fights in a row",
+    "x": "When the Knight of Shrouds fights, a Harridans block within 3\" can fight immediately after with +1 to hit. The enemy cannot answer in between."
+   },
+   {
+    "t": "It goes where it likes",
+    "x": "One unit per turn can teleport more than 9\" from the enemy, and another can leave combat with a Move plus D6 and still charge."
+   }
+  ],
+  "turns": {
+   "early": "Float both Harridans blocks and the Cruciator onto the middle objectives. Shadowy Aura hides infantry near him from anything more than 9\" away, so the support heroes can cross safely.",
+   "mid": "Let the enemy charge into the blocks, then answer with the Black Coach on three charge dice and Kurdoss beside it. Spend the Lightshard when both Harridans blocks are fighting near the Knight of Shrouds.",
+   "late": "Teleport a block to the hideout or a weak objective. Up to three units near a Nexus of Grief recover up to 3 Health at the end of every turn."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "ok",
+    "x": "Master of Arms fits well: Craventhrone Guard, Cruciator and Lord Vitriolic damage a unit in the shooting phase. Kurdoss charges it and orders the Guard to shoot again in the charge phase, and combat is the third phase. For Break Their Defences, teleport a Harridans block near the hideout and let 20 Control take it. No Survivors is the hard step, because destroying two units in one turn is a lot to ask from below average damage."
+   },
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is simple in round 1, since every unit moves at least 8\" and flies. Outpost Resupply is a specialty: a teleported block has not used a move, so place it on an enemy objective and charge in the Black Coach or Kurdoss. Repel the Attackers is the hardest step, but the cheap heroes and Chainghasts can gather at the centre behind the Harridans."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Low damage",
+    "x": "Melee output is at the 25th percentile. Armies that also sit on objectives with high Control can force a long grind that the list does not always win."
+   },
+   {
+    "t": "The Cruciator is the key",
+    "x": "He has about 16 effective wounds, and both the damage reduction and Shadowy Aura are his. Attacks from within 9\" or mortal damage can reach him, so keep him behind a block."
+   },
+   {
+    "t": "Volume and mortal damage",
+    "x": "The save is only 6+, so Rend 0 attacks in large numbers hurt as much as elite ones. Anything that removes wards halves the durability."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Chainghasts, Knight of Shrouds, Guardian of Souls and Cruciator all improve the Harridans, and the formation helps any unit stuck in combat. Kurdoss has his Craventhrone Guard to command.",
+  "good": "High Rend elite armies with few attacks. Their Rend is ignored and their Control drains away in combat.",
+  "bad": "Hordes with many attacks and armies that deal repeated mortal damage or switch off wards.",
+  "id": "Worlds 2026|3|Quicksilver Gheists"
+ },
+ {
+  "k": 1,
+  "title": "Pyregheist flames and mortal scythes",
+  "win": "Two Pyregheists units burn a target at 10\", the Scriptor Mortis marks it, and the Grimghast Reapers finish it with mortal damage. The whole army ignores Rend and most of it sits under the Cruciator's protection, so the enemy loses the exchange at close range. Effective wounds are higher than 96% of tournament lists.",
+  "strengths": [
+   {
+    "t": "Damage in shooting and in combat",
+    "x": "The Pyregheists average 17 shooting damage together at 10\" and can fire while in combat. Vanish and Reappear lets one unit in combat move away, or into a new fight, and still shoot."
+   },
+   {
+    "t": "Marked for mortal damage",
+    "x": "The Scriptor Mortis marks a unit within 18\" on a 3+ for the rest of the battle. INFANTRY that put all attacks into it turn critical hits into mortal damage, which suits 20 Grimghast Reapers and the Harridans."
+   },
+   {
+    "t": "Punishes big units",
+    "x": "Reaped Like Corn rolls a dice for every model in an enemy unit: 6s deal 1 mortal damage, or 5s and 6s against 20 or more models. It happens on top of the Reapers' 12 average damage."
+   },
+   {
+    "t": "Hard to remove",
+    "x": "The Reapers have about 83 effective wounds and the large Pyregheists unit 67, all with a 5+ ward. The Cruciator ignores the first damage point per unit in each phase within 12\"."
+   },
+   {
+    "t": "Wards can be switched off",
+    "x": "Lord Vitriolic can stop a unit within 10\" making ward rolls for the turn, automatically if his vial hurt it, otherwise on a 3+. Use him before the Reapers fight a warded target."
+   }
+  ],
+  "turns": {
+   "early": "Advance in one group under the Cruciator, with Shadowy Aura hiding the Scriptor and other heroes from distant shooters. Bring the Pyregheists to 10\" without offering an easy charge.",
+   "mid": "Mark one key unit, burn it with both Pyregheists units, then charge the Reapers and Black Coach into it. Cowards and Deserters can move the Reapers 8\" out of the fight on a 3+ afterwards.",
+   "late": "Pyregheists holding objectives can add up to 3 Control and deal damage with Light a Pyre once per turn. Teleport one unit to the open objective and keep healing near a Nexus of Grief."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Master of Arms is the best fit in the faction: Scriptor Mortis in the hero phase, Pyregheists in the shooting phase, Reapers or Black Coach in combat. For Break Their Defences, teleport the Harridans near the hideout or drive the Black Coach there. No Survivors is the hard step, but the Pyregheists on one target and the Reapers on another give a real chance of two kills."
+   },
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is easy in round 1 with two units that fly 8\". Outpost Resupply uses the teleport: a placed unit counts as not having moved, and the Black Coach charges onto the same objective with three dice. Repel the Attackers is the hard step and works best with Spirit Hosts, Guardian of Souls and Scriptor Mortis sneaking into the centre late."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Short reach",
+    "x": "Nearly all shooting is 10\" to 12\". Enemies with longer range or fast chargers decide when the fight starts."
+   },
+   {
+    "t": "Weak in a long melee",
+    "x": "Melee damage is at the 14th percentile. If the Reapers are tied up by a throwaway unit, the rest of the army struggles to kill elite blocks."
+   },
+   {
+    "t": "Support heroes matter",
+    "x": "Cruciator, Scriptor Mortis and Guardian have 13 to 16 effective wounds. Shadowy Aura stops working within 9\", so fast flyers can reach them."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The Scriptor Mortis and Guardian of Souls help the Reapers and Harridans, and the formation frees a trapped shooting unit. Lightshard of the Harvest Moon sits on the Scriptor, who must enter combat to use it, which is a risky choice.",
+  "good": "Infantry hordes and medium elites that must come within 10\". Flames, Reaped Like Corn and the mark all get good value.",
+  "bad": "Long range shooting and armies with several fast hammers, which can hit the Pyregheists before they fire.",
+  "id": "Raccoon Rumble 2026 Age of Sigmar|3|Quicksilver Gheists"
+ },
+ {
+  "k": 2,
+  "title": "Nagash ritual behind two blocks of 20",
+  "win": "Nagash spends round 1 almost untouchable, then spends the rest of the game casting up to nine spells a turn. Bladegheist Revenants and Dreadscythe Harridans hold the objectives in front of him and he repairs them every hero phase. The list is tougher than 91% of tournament lists and wins by attrition and magic.",
+  "strengths": [
+   {
+    "t": "Nagash pays off every turn",
+    "x": "He adds 2 to his casting rolls until he miscasts, and a miscast does not stop him. Invocation of Nagash can be cast again and again, each time on a different unit: return 3 Health of models, move a friendly unit 3\" or deal D3 mortal damage to an enemy."
+   },
+   {
+    "t": "A block that barely takes damage",
+    "x": "The Will of Nagash (cast on 8+ before his bonus) makes attacks against one INFANTRY unit fail if the hit or wound dice shows 1 to 3. Only about a quarter of attacks get through before the save and ward."
+   },
+   {
+    "t": "A full unit returned",
+    "x": "Once per battle Nagash brings back a destroyed unit at full size, so the opponent may have to kill 20 Bladegheist Revenants or 20 Harridans twice. He must be within 12\" of where they land."
+   },
+   {
+    "t": "Objectives that are hard to contest",
+    "x": "Enemies cannot finish a charge within 1/2\" of the Bladegheists on an objective you control unless the dice show 7 or more. In your own turn Divine Terror takes 3 from a unit's control score, and it can be cast on several units."
+   },
+   {
+    "t": "Protected heroes and long reach",
+    "x": "Spirit Hosts give infantry heroes next to them a 4+ ward. Damned Vessel lets Nagash measure spells from the Krulghast Cruciator up to 18\" away, so he threatens units far beyond his own position."
+   }
+  ],
+  "turns": {
+   "early": "Nagash cannot move in round 1 and has a 3+ ward, so cast from the ritual site through the Cruciator. Push both blocks onto the nearest objectives and heal them.",
+   "mid": "Nagash moves 6\" in round 2 and stays near the ritual site, and is free from round 3. Put The Will of Nagash on the block that will be attacked and use several Invocations on damaged enemies.",
+   "late": "Walk Nagash into the centre with 10 Control. Hand of Dust gives an even chance to destroy an enemy HERO or MONSTER in combat with him each turn, and one dead block can come back whole."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "hard",
+    "x": "Master of Arms is close to automatic: Invocation or the Scriptor Mortis in the hero phase, Cruciator or Lord Vitriolic in the shooting phase, a block in combat. Break Their Defences needs a Move 8\" block on the hideout, realistic from round 3 with Invocation adding 3\". No Survivors is the hard step, because melee damage is at the 8th percentile and two kills in one turn depend on Nagash's mortal damage."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "ok",
+    "x": "Search Every Inch is the hard step with only seven units, since Spirit Hosts, Scriptor Mortis and Lord Vitriolic must spread out while a block takes the last quarter. Quick Pursuit suits Nagash, who can finish a weakened fugitive with mortal damage, or use Hand of Dust if it is in combat with him. Bring Them in then asks for a block and two heroes on one objective outside your territory."
+   }
+  ],
+  "weak": [
+   {
+    "t": "750 points with a weak spot",
+    "x": "At 10 damage Nagash loses 3 power levels. The round 1 and 2 ward bonus is gone by round 3, so high Damage attacks on him then are the main danger."
+   },
+   {
+    "t": "Only seven units",
+    "x": "Losing a hero leaves gaps on objectives and tactics. The small heroes must hide near the Spirit Hosts, which themselves have about 19 effective wounds."
+   },
+   {
+    "t": "Little damage in melee",
+    "x": "Both blocks average about 13 damage each on the charge. An enemy with strong healing or anti-magic can sit and trade evenly."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Nagash's healing, replacement and The Will of Nagash all work on the two infantry blocks, and the Cruciator and Spirit Hosts protect the heroes. The Scriptor Mortis's mark improves both blocks as well.",
+  "good": "Elite melee armies that need many successful hits on one unit. The Will of Nagash and constant healing undo their best turn.",
+  "bad": "Magic-heavy armies with strong unbinding, and lists with fast high Damage units that can reach Nagash from round 3.",
+  "id": "Frozen Empires AoS 2026|3|the-eternal-nightmare"
+ },
+ {
+  "k": 3,
+  "title": "Sixty Reapers and a crossbow line",
+  "win": "Three blocks of 20 Grimghast Reapers cover the objectives and each one takes about 83 effective wounds to shift. Twenty-five Craventhrone Guard shoot from behind them at 16\". With more toughness than 99% of tournament lists and only two drops, the army often chooses the turn order and then refuses to leave.",
+  "strengths": [
+   {
+    "t": "Toughness in three places",
+    "x": "Every Reapers block has 40 Health, a 5+ ward and a save that Rend cannot change. The Krulghast Cruciator also cancels the first damage point per unit in each phase within 12\"."
+   },
+   {
+    "t": "Healing three units a turn",
+    "x": "Ruler of the Spectral Hosts treats three units within 12\" of the Cruciator in each of your hero phases. Each rolls a D3 and recovers 2 or 3 Health unless the roll is 1. Half finished kills rarely stay half finished."
+   },
+   {
+    "t": "The big Lightshard turn",
+    "x": "Once per battle every unit near the Cruciator gains 1 Attack if he is in combat. Reapers go from 2 to 3 Attacks, so two blocks in range jump from about 25 to roughly 36 damage."
+   },
+   {
+    "t": "Hordes die to the scythes",
+    "x": "Reaped Like Corn lets each block roll a dice per enemy model for mortal damage, and units of 20 or more suffer on 5s and 6s. Anti-INFANTRY Rend makes the normal attacks better against the same targets."
+   },
+   {
+    "t": "Teleports and escapes",
+    "x": "One unit per turn can teleport more than 9\" from the enemy, and another can fly out of combat and still shoot or charge. One Craventhrone Guard unit a turn can also slip out of combat on a D3 roll of 2 or 3, dealing that much mortal damage."
+   }
+  ],
+  "turns": {
+   "early": "Take the middle with all three Reapers blocks and keep the crossbows 12\" to 16\" from their targets. Reikenor scouts a flank and casts Wrench Souls to push a block further.",
+   "mid": "Hold still and let the enemy break on the Reapers, then use the Lightshard when two blocks and the Cruciator are in combat together. The Craventhrone Guard remove weak support units.",
+   "late": "Teleport a Reapers block or a Craventhrone unit to a corner or back objective. Mounting Dread cuts the Control of enemies in combat by 4 or 5, so 20 models win almost any objective."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is easy in round 1 with two Craventhrone Guard units or Reikenor and the small unit. Outpost Resupply is natural: teleport a Reapers block onto an enemy objective, where it counts as not having moved, and charge with Reikenor or a second block. Repel the Attackers is the hard step, since the Reapers will be fighting near the centre. Use the Craventhrone Guard and Cruciator."
+   },
+   {
+    "c": "Flanking Firestorm",
+    "v": "ok",
+    "x": "Ambuscade comes in round 2, with two blocks on central objectives or terrain more than 6\" from home. For Surround the Enemy, teleport the five Craventhrone Guard near one corner a turn early and fly Reikenor to the other. Claim What's Yours is the hard step: the list has eight units and only two heroes, and one of them must be wholly inside enemy territory."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Low melee output",
+    "x": "Melee damage is at the 16th percentile outside the Lightshard turn. Heavily armoured cavalry and monsters can stand in front of the Reapers for rounds."
+   },
+   {
+    "t": "Two heroes, one wizard",
+    "x": "The Cruciator holds the healing, the damage reduction and the Lightshard on about 16 effective wounds. He also has to enter combat for the big turn, which exposes him."
+   },
+   {
+    "t": "No Nexus of Grief",
+    "x": "The list as recorded brings no faction terrain, so it misses the end of turn healing and the command denial that Nighthaunt armies usually rely on."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Ruler of the Spectral Hosts, the Lightshard and the Cruciator's aura all work on the Reapers, and the formation frees any trapped block. What is missing is the Nexus of Grief, which leaves Sepulchral Apparitions without a use.",
+  "good": "Infantry armies and hordes, where Reaped Like Corn and Anti-INFANTRY both count. High Rend elites also lose their main advantage.",
+  "bad": "Monsters and cavalry with many attacks, armies that deal mortal damage in volume, and shooting aimed at the Cruciator once he leaves cover.",
+  "id": "Everwinter 2026: Age of Sigmar|11|Quicksilver Gheists"
+ }
+]

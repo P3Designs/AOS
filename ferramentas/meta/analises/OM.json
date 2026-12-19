@@ -1,0 +1,321 @@
+[
+ {
+  "k": 0,
+  "title": "Ironguts bodyguard, Maulbeasts and fifteen hunters",
+  "win": "Two hammers do the killing: 6 Ironguts led by the Tyrant and 4 Maulbeast Cavalry. Two units of Hunters with Sabrefangs shoot the target first and hold the objectives, while the Butcher adds a spell and a ward. Both hammers can use Bull Charge in the same turn, so one enemy unit takes shooting, mortal damage and heavy melee before it can recover.",
+  "strengths": [
+   {
+    "t": "Ironguts that hit hard and last",
+    "x": "With the Tyrant or Butcher beside them, the Ironguts and that hero have a 5+ ward, for about 54 effective wounds on six models. Brawlerguts lets them fight straight after the Tyrant with 1 more to hit, lifting about 20 damage to about 26 against a 4+ save. Key to the Larder lets them ignore penalties to hit and wound near him."
+   },
+   {
+    "t": "Two Bull Charges in one turn",
+    "x": "Displays of Might lets the Ironguts use Bull Charge even after the Maulbeast Cavalry have used it. Each model close to the target deals 1 mortal damage on a 2+, so full units average about 5 from the Ironguts and 3 from the cavalry before any fighting."
+   },
+   {
+    "t": "Shincruncher makes Bull Charge worse",
+    "x": "If the Butcher casts it on a unit within 12\", that unit takes D3 mortal damage each time it ends a move. Bull Charge counts as making the target move. Two Bull Charges into the same unit trigger it twice."
+   },
+   {
+    "t": "Ranged damage with Control attached",
+    "x": "The two Hunters units average 12.9 damage at 15\", more than 64% of lists, and gain Rend against MONSTERS. They also bring 30 of the army's 64 Control and about 72 effective wounds, so the shooters are the scorers too."
+   },
+   {
+    "t": "Cavalry that win the exchange",
+    "x": "Maulbeast Cavalry average 26.9 damage with about 56 effective wounds. An enemy that charges them loses its Charge bonus, and when they charge, Shock and Gore takes 1 from the target's wound rolls on a 3+."
+   }
+  ],
+  "turns": {
+   "early": "Start one Hunters unit in terrain near the middle with Through the Frosts, knowing it cannot move in the first turn. Frost Sabres run for distant quarters. The Ironguts walk with the Tyrant and Butcher.",
+   "mid": "Shoot one unit with both Hunters units, cast Shincruncher or Blood Feast, then charge with the Maulbeast Cavalry and Ironguts and use both Bull Charges. For each enemy unit destroyed, Feast of Bloodshed moves one unit that is out of combat 3\".",
+   "late": "Ogors that fought carry an Eat 'Em Alive bonus. Steaming Brains takes the larger Hunters unit from 20 to 40 Control at full strength, or the Ironguts from 12 to 24."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Master of Arms comes naturally: Hunters shoot a unit, Maulbeast Cavalry or Ironguts use Bull Charge on it, then fight it. Break Their Defences falls to the cavalry at 10\", or to a Hunters unit walking up from forward terrain. No Survivors is the hard step, because only two units average 14 damage or more and one must also finish on the hideout."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch is the job of the two Frost Sabres, which move 9\" into the far quarters while the Hunters units cover the near ones, usually by round 2. Quick Pursuit works with three units near the fugitive, or by killing it with crossbows and cavalry. Bring Them in is the hard step: three units must share one far objective, and the hammers are often still fighting."
+   }
+  ],
+  "weak": [
+   {
+    "t": "One hero runs the Ironguts",
+    "x": "If the Tyrant dies, the Ironguts lose the extra hit bonus, the early activation and Key to the Larder. Keep him inside their combat range, where he also has the 5+ ward."
+   },
+   {
+    "t": "Only two real hammers",
+    "x": "Melee damage is close to average for tournament lists (55th percentile). If the Maulbeast Cavalry or Ironguts are wasted on a cheap screen, the rest of the army cannot replace them."
+   },
+   {
+    "t": "One spell and one unbind",
+    "x": "The Butcher has a single WIZARD level and Shincruncher reaches only 12\". Magic-heavy armies get most of their spells through."
+   },
+   {
+    "t": "Fragile runners and a slow core",
+    "x": "Frost Sabres have about 6 effective wounds and count for at most 1 control per unit. Apart from them and the cavalry, everything moves 6\" and nothing arrives from reserve."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Tyrant, Key to the Larder and the Ironguts form one package, and the Butcher's spells, ward and Shincruncher support both hammers. The formation's 3\" move is modest but any unit can use it. The prayer lore does nothing without a PRIEST, and Jaws of the Beast has no BEASTCLAW HERO to lead it.",
+  "good": "Melee armies and monsters that come forward, because they walk into crossbows, two Bull Charges and a warded Ironguts unit.",
+  "bad": "Magic-heavy armies, long range shooting that outreaches 15\", and hordes with enough screens to absorb both charges.",
+  "id": "Batalha de Corvos XXI|1|Hunger-Filled Tribe"
+ },
+ {
+  "k": 1,
+  "title": "Twenty Gluttons and a Butcher on the middle",
+  "win": "Two blocks of 10 Gluttons take the middle, supported by a Butcher who reduces damage every phase. They have 181 total Health behind them, more than 96% of tournament lists, and heal when they bite. Three crossbow units and a Gorger Mawpack pull the enemy apart while the Gluttons hold 20 Control each.",
+  "strengths": [
+   {
+    "t": "Layered protection on the Gluttons",
+    "x": "Each block has about 60 effective wounds, with a 4+ save in any turn it did not charge. A Choice Cut ignores the first damage point each phase on every OGOR INFANTRY unit wholly within 12\" of the Butcher, and Trogg-Guts gives one unit a 6+ ward on a 3+."
+   },
+   {
+    "t": "The wall also kills",
+    "x": "A block averages 22.8 damage on the charge against a 4+ save. Bull Charge with 10 Gluttons in reach adds up to 10 dice, each a mortal on a 2+. Blood Feast gives one block 1 more to hit."
+   },
+   {
+    "t": "Healing and lasting upgrades",
+    "x": "A unit that fought can use Eat 'Em Alive for D3 mortal damage and a bonus that lasts the battle, then the formation heals it D3. Raw and Bloody Flesh makes a block resist Rend, and Crunchy Bones gives it extra hits on crits."
+   },
+   {
+    "t": "Pressure from three places at once",
+    "x": "Gorger Mawpack arrive at an edge, one Hunters unit can start in terrain outside your lines, and Jaws of the Beast can hold back the Bloodpelt Hunter with the Hunters from his regiment. The shooting averages 16 damage, above 70% of lists."
+   },
+   {
+    "t": "A trap with a forced move",
+    "x": "Shincruncher deals D3 each time its target ends a move. Bull Charge counts as making the enemy move, so it triggers that damage in your charge phase. The spell reaches 12\" and needs to be cast first."
+   }
+  ],
+  "turns": {
+   "early": "Walk both Gluttons blocks forward with the Butcher between them and keep them from charging so they save on a 4+. Shoot with the Hunters and the Bloodpelt Hunter.",
+   "mid": "Bring the Gorger Mawpack onto a weak flank. Charge one Gluttons block with Blood Feast and Bull Charge while the other holds its objective.",
+   "late": "Upgraded Gluttons with Steaming Brains reach 40 Control at full strength. Hunters take the side objectives."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Master of Arms: shoot a unit with the Hunters, hit it with Bull Charge, then fight it with Gluttons. Break Their Defences depends on where the hideout is; Gorger Mawpack can arrive beside one near a table edge. No Survivors is the hard step, because the Gluttons move 6\" and are often far from the hideout when they make their kills."
+   },
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is easy in round 1 or 2 with two Hunters units, or the Butcher and Bloodpelt Hunter, just outside your line. For Outpost Resupply, Gorger Mawpack placed near an enemy objective have not used a MOVE ability, so a Hunters or Gluttons charge onto the same objective completes it. Repel the Attackers is the hard step: the Gluttons and Butcher do go to the centre, but the enemy must be cleared off them first."
+   }
+  ],
+  "weak": [
+   {
+    "t": "The Butcher holds it together",
+    "x": "He has 11.5 effective wounds and cannot run. Without him the damage reduction, the ward, Blood Feast and all magic stop. Keep him within a Gluttons unit's combat range."
+   },
+   {
+    "t": "Slow and easy to avoid",
+    "x": "No unit moves 10\" or more. An army that stays away and plays the edges can make the Gluttons walk all game."
+   },
+   {
+    "t": "High Rend, high damage",
+    "x": "A Choice Cut only stops one point per phase. Elite units with Rend 2 and Damage 3 remove several Gluttons at a time."
+   }
+  ],
+  "fit": "good",
+  "fitx": "A Choice Cut, Trogg-Guts and the formation's healing apply to nearly the whole army, since almost everything is OGOR INFANTRY. The Head Butcher role on the Mawpit widens its damage range, but leaving the Butcher there takes him away from the Gluttons.",
+  "good": "Armies that rely on many small hits or Rend 1, and melee armies that must come to the middle. They struggle to remove 10 Gluttons before the heal.",
+  "bad": "Fast armies that avoid the centre, and elites or shooting with high Rend.",
+  "id": "Bastion Grand Tournament – Novembre|1|Maw-Cult Fanatics"
+ },
+ {
+  "k": 2,
+  "title": "Four giants, first-turn pressure behind Kragnos",
+  "win": "The whole army is four units, and three of them move 10\". Redd the Maw pushes or upgrades one, Kragnos, the End of Empires gives the rest three dice to charge, and the list can reach the enemy in the first turn. It wins by breaking the army in front of it early, because it has too few units to win slowly.",
+  "strengths": [
+   {
+    "t": "An explosive first charge",
+    "x": "Redd can give Maulbeast Cavalry Slick Innards in the hero phase, before they have fought. They can then run and still charge. If they end the run wholly within 12\" of Kragnos, that charge is 3D6, and Tyrant on Glutthorn lets one charge per turn re-roll a dice."
+   },
+   {
+    "t": "Kragnos can be moved twice",
+    "x": "The Maw Opens, if cast, moves a unit D3+3\" in the hero phase towards the enemy. On Kragnos that means about 5\", then 10\", then a 3D6 charge. He averages 23.9 damage before his mortal damage."
+   },
+   {
+    "t": "Enemy strikes back late and weak",
+    "x": "Glutthorn Stampede gives STRIKE-LAST on a 4+, or 3+ against INFANTRY. Shock and Gore takes 1 from another target's wound rolls on a 3+. The first reply is often reduced."
+   },
+   {
+    "t": "Four units that take time to kill",
+    "x": "Each has between 38 and 56 effective wounds, with 5+ wards on Kragnos and Redd and a 6+ on the Tyrant. The Tyrant's Carvalox Hide gives a 4+ ward against spells, prayers and manifestations, and Kragnos ignores spells aimed at him on a 3+."
+   },
+   {
+    "t": "Punishes lone chargers",
+    "x": "With Horn Toss the Tyrant on Glutthorn moves a single-model enemy that charged, placing it beside himself with D3 mortal damage on a 2+. It can pull a monster off an objective or away from Kragnos."
+   }
+  ],
+  "turns": {
+   "early": "Decide in round 1 whether the charge is on. If it is, use Redd's hero phase for Slick Innards and The Maw Opens and send Kragnos and the Maulbeast Cavalry. If it is screened, kill the screen with one unit only.",
+   "mid": "Keep Kragnos and Tyrant on Glutthorn on separate objectives but close enough to share charge bonuses. Redd follows and heals units in combat with The Maw Opens.",
+   "late": "Kragnos (15 Control), Redd and the Tyrant (10 each) can each hold one objective. Every lost unit is a quarter of the army."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Master of Arms uses the charge phase (Bull Charge or Rampaging Destruction), melee, and Eat 'Em Alive or the Mawpit in the End of Turn phase. Break Their Defences is easy for Kragnos at 15 Control once he is in the enemy half. No Survivors is the hard step but suits this army, since three units average over 14 damage; one has to finish on the hideout."
+   },
+   {
+    "c": "Siege of Ashes",
+    "v": "hard",
+    "x": "Form a Wall needs two of the four units just outside your line. Use Tyrant on Glutthorn and Maulbeast Cavalry, as Redd's base is very wide for a 6\" strip, but it costs the early charge. Outpost Resupply requires one unit to stay still on an enemy objective while another charges, which takes half the army. Repel the Attackers asks for three of four units idle at the centre and is the hardest step."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Four units cannot be everywhere",
+    "x": "Control is 47, below 84% of lists, and total Health is in the bottom 2%. Opponents can give up one objective and score the others."
+   },
+   {
+    "t": "Screens break the alpha",
+    "x": "Cheap units in front take the charge and leave the hammers exposed. There is no shooting to remove them first."
+   },
+   {
+    "t": "Losing one piece is a disaster",
+    "x": "Without Kragnos the charges drop to two dice. Without Redd there is no magic. Do not send either alone into focused high Rend attacks."
+   }
+  ],
+  "fit": "mixed",
+  "fitx": "Redd's ward aura is for INFANTRY and MAWSEEKERS, and he is the only one here. His hero phase upgrade can only go to the Maulbeast Cavalry, and Kragnos is not an OGOR, so he gets neither Eat 'Em Alive nor the formation heal. Redd's spells and the Kragnos charge aura do fit.",
+  "good": "Small elite armies and monster lists that cannot spare screens, and spell-based damage, which struggles against Kragnos and the Tyrant.",
+  "bad": "Hordes with layers of cheap units and armies with many mobile scorers.",
+  "id": "Mad Alpacalypse 2026 Age of Sigmar Major|4|Maw-Cult Fanatics"
+ },
+ {
+  "k": 3,
+  "title": "One-drop Maulbeast rush with Gorgers on the flanks",
+  "win": "Every unit is a hammer. Two units of 4 Maulbeast Cavalry and Tyrant on Glutthorn charge the front while two Gorger Mawpack arrive from the edges. The list averages 97.1 melee damage, more than 95% of tournament lists, and as a single drop it usually chooses who takes the first turn.",
+  "strengths": [
+   {
+    "t": "You pick the tempo",
+    "x": "One drop means you normally finish deploying first and decide the first turn. You can charge early, or hand over the turn and hit whatever steps forward."
+   },
+   {
+    "t": "Five threats at the same time",
+    "x": "Each Maulbeast unit averages 26.9 damage and has about 56 effective wounds on a 3+ save. Each Gorger Mawpack averages 14.4 and appears near an edge, more than 9\" away. Few armies can block both the front and the back."
+   },
+   {
+    "t": "Reliable, damaging charges",
+    "x": "Pitiless Warlord re-rolls one dice in a charge per turn for a unit wholly within 12\" of the Tyrant. Bull Charge then shifts the target and deals about 3 mortals from a full Maulbeast unit."
+   },
+   {
+    "t": "The reply is blunted",
+    "x": "The Tyrant can give STRIKE-LAST on a 4+, or 3+ against INFANTRY. Shock and Gore lowers one target's wound rolls on a 3+, and anyone who charges the Maulbeast Cavalry loses their Charge bonus."
+   },
+   {
+    "t": "Gets better after each fight",
+    "x": "All five units are OGOR, so any that fought can use Eat 'Em Alive for D3 mortal damage and heal D3 from the formation. Slick Innards lets Maulbeast Cavalry run and charge for the rest of the game."
+   }
+  ],
+  "turns": {
+   "early": "Keep the cavalry and Tyrant together, just out of the enemy's reach, and leave both Gorger Mawpack in reserve. Charge in round 1 only if the target is worth it and the screen is thin.",
+   "mid": "Arrive with the Gorger Mawpack in the same turn that both Maulbeast units charge. Aim for two dead units, then pick Slick Innards or Raw and Bloody Flesh.",
+   "late": "Run and charge with the cavalry to clear objectives. Steaming Brains raises a full Maulbeast unit from 12 to 20 Control."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Master of Arms needs the charge phase with Bull Charge, melee, and then Eat 'Em Alive or the Mawpit in the End of Turn phase, because there is no shooting or magic. Any surviving large target will do. For Break Their Defences, send Gorger Mawpack or a Maulbeast unit to the hideout. No Survivors is the hard step on paper, though five hammers give a fair chance from round 2 or 3."
+   },
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall takes the Tyrant and a Maulbeast unit just outside your line in round 1, which also sets up the charge. For Outpost Resupply, Gorger Mawpack placed near an enemy objective by an edge have not used a MOVE ability, so the Maulbeast charge onto it finishes the step. Repel the Attackers is the hard step: three of five units standing at the centre out of combat is the opposite of this plan."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Five units and no tactic runners",
+    "x": "Every loss removes a hammer and a scorer. Do not trade a Maulbeast unit for a cheap screen."
+   },
+   {
+    "t": "No shooting, magic or unbinds",
+    "x": "The list has no answer to casters or gun lines until it makes contact. Use the 3+ save and terrain on the approach."
+   },
+   {
+    "t": "Gorgers die fast when the charge fails",
+    "x": "They have a 6+ save, a 6+ ward and about 30 effective wounds each. A missed 9\" charge leaves them alone in front of the enemy."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The formation heal and the Tyrant's charge re-roll serve all five units. The spell and prayer lores have no caster and do nothing, but the plan never relied on them. Carvalox Hide and Dreaded Far and Wide both help a leader who wants to be in combat.",
+  "good": "Elite infantry and shooting armies with few screens, which cannot stop two cavalry units and two edge arrivals in one turn.",
+  "bad": "Deep hordes that swallow the first charge, and magic-heavy armies that can cast without being challenged.",
+  "id": "Clash of Swords 10 | AoS Event|1|Maw-Cult Fanatics"
+ },
+ {
+  "k": 4,
+  "title": "Redd's warded pack with Gorgers and crossbows",
+  "win": "Redd the Maw makes the whole infantry army hard to kill: his followers gain wards, small hits are ignored near a Bloodpelt Hunter, and units that bite heal afterwards. The list is tougher than 73% of tournament lists and still carries 14.2 shooting damage. It grinds out the middle and lets the Gorger Mawpack strike the flanks.",
+  "strengths": [
+   {
+    "t": "Several layers of protection",
+    "x": "Wholly within 12\" of Redd, the Gluttons and Hunters have a 6+ ward and Gorger Mawpack have a 5+. A Choice Cut on a Bloodpelt Hunter also ignores the first damage point each phase on OGOR INFANTRY wholly within 12\". The 10 Gluttons reach about 72 effective wounds."
+   },
+   {
+    "t": "Upgrades before the first fight",
+    "x": "Redd can let one unit use Eat 'Em Alive in the hero phase without having fought. Gluttons can start round 1 with Raw and Bloody Flesh, or Gorger Mawpack with Slick Innards to run and charge."
+   },
+   {
+    "t": "Healing at both ends of the turn",
+    "x": "The Maw Opens, if cast on Gorger Mawpack in combat, deals 3 mortal damage to each enemy fighting them and heals 3. At the end of the turn the formation heals D3 to every unit that used Eat 'Em Alive."
+   },
+   {
+    "t": "Focused crossbow fire",
+    "x": "When a Bloodpelt Hunter damages a target, the other BEASTCLAW shooters add 1 to hit against it. Two heroes and two Hunters units average 14.2 damage, and all of them improve against MONSTERS."
+   },
+   {
+    "t": "Flexible arrival",
+    "x": "Both Gorger Mawpack can wait in reserve and appear near an edge. Jaws of the Beast can do the same for the second Bloodpelt Hunter and the Hunters in his regiment. One Hunters unit can also start in forward terrain."
+   }
+  ],
+  "turns": {
+   "early": "Advance Redd, the Gluttons and the hero with A Choice Cut together. Upgrade the Gluttons in the first hero phase and shoot from behind them.",
+   "mid": "Keep one Gorger Mawpack near Redd as a 5+ ward counter-hammer and send the other to a flank. The Gluttons take the main objective and hit with Bull Charge.",
+   "late": "Redd holds 10 Control with about 40 effective wounds. Upgraded units win the last objectives with Steaming Brains."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Master of Arms is one of the easiest here: The Maw Opens on a unit already in combat, crossbows, Bull Charge and melee give four phases. Break Their Defences suits a Gorger Mawpack arriving near a hideout by an edge. No Survivors is the hard step, because most of the army moves 6\" and the kills often happen in the middle."
+   },
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is simple with the two Hunters units, or a Hunters unit and a Bloodpelt Hunter, just over your line. Outpost Resupply works when one Gorger Mawpack is set up by an enemy objective, which uses no MOVE ability, and another unit charges onto it. Repel the Attackers is the hard step but realistic, since Redd, the Gluttons and the heroes all want the centre and only need a turn out of combat."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Nothing is fast",
+    "x": "No unit moves 10\" or more, and the average threat range is lower than 87% of lists. An opponent who keeps away decides where the fighting happens."
+   },
+   {
+    "t": "Leaving Redd weakens the army",
+    "x": "Gorger Mawpack that arrive at an edge drop to their own 6+ ward and leave the A Choice Cut bubble. They are easy to kill if the charge fails."
+   },
+   {
+    "t": "Support heroes are light",
+    "x": "Each Bloodpelt Hunter has about 11.5 effective wounds. The one with A Choice Cut cannot run and should stay inside a friendly unit's combat range."
+   }
+  ],
+  "fit": "good",
+  "fitx": "This is the list that uses Redd fully: all the other units are OGOR INFANTRY for his wards and upgrades, and both Gorger Mawpack are MAWSEEKERS. The Bloodpelt Hunter's bonus has two Hunters units to help. The only tension is that flanking Gorgers leave the auras.",
+  "good": "Armies of many weak attacks and slow melee armies, which cannot get through wards, ignored damage and healing.",
+  "bad": "Fast armies that spread out, and high Rend or high damage elites that kill a unit before it can heal.",
+  "id": "Worlds 2026|51|Maw-Cult Fanatics"
+ }
+]

@@ -1,0 +1,321 @@
+[
+ {
+  "k": 0,
+  "title": "Drake cavalry strike with a deep striking gunline",
+  "win": "Four Desolators and the Stormdrake Guard charge with a good chance of STRIKE-FIRST, while six Vanguard-Raptors and 20 Vanquishers arrive from the Celestial Realm where the enemy is open. Each part threatens a different target: Desolators and Vanquishers kill units with many models, Yndrasta kills monsters, the Raptors kill heroes. That spread of threats took it to seven wins at Worlds.",
+  "strengths": [
+   {
+    "t": "The main charge often strikes first",
+    "x": "Lightning Echelon gives one charging Extremis unit STRIKE-FIRST on a 3+ each combat phase. The Desolators average 19 damage into units of ten or more models. Veterans of Amberstone Watch also removes STRIKE-FIRST from enemies in combat with them."
+   },
+   {
+    "t": "Two waves from reserve",
+    "x": "Almost half the army can start in the Celestial Realm and land more than 9\" away. If the Knight-Relictor lands too, Shock and Awe makes him and units arriving within 12\" harder to hit for that round. Vanquishers and Raptors both use this well."
+   },
+   {
+    "t": "A specialist for every target",
+    "x": "Longstrike bolts average 10.8 damage at 18\" with Rend 2, and can pick guarded heroes if the unit has stayed still. Yndrasta doubles her spear's Damage against MONSTERS and rolls three dice to charge. Vanquishers gain 1 Damage into units of five or more."
+   },
+   {
+    "t": "Prayers that fit the infantry",
+    "x": "The Relictor can chant Bless Weapons on a Vanquishers unit, going from two attacks to three per model. Healing Storm repairs the drakes and Translocation moves any unit he can see within 12\". The Pennant can add 1 to a chant for one rage dice."
+   },
+   {
+    "t": "Second lives and teleports",
+    "x": "Heavens-Sent returns half of a destroyed unit of Desolators, Vanquishers or Raptors once per battle. The Stormreach Portal moves one non-MONSTER unit each turn if it starts wholly within 6\"."
+   }
+  ],
+  "turns": {
+   "early": "Deploy Yndrasta, the drakes and Gryph-hounds as the visible half and hide behind terrain. Land the Raptors first if a key target is exposed, but remember they cannot ignore hero protection on that turn.",
+   "mid": "Charge with the Desolators and the Stormdrake Guard in the same turn, choosing which one tries for STRIKE-FIRST. The drakes can also move 2D6\" in combat on a 3+ and hurt a unit they cross.",
+   "late": "Use Heavens-Sent for a fresh half unit of Vanquishers near an open objective. Yndrasta and the drakes, with 10 Control, claim the far side."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Master of Arms has many sources: Lightning Blast from the Knight-Arcanum, Longstrike bolts, then a charge on the same unit. The spell only reaches the closest visible enemy, so this is the fiddly part. Break Their Defences suits 10 Vanquishers landed near the hideout. No Survivors is hard but realistic when the Desolators and drakes attack different damaged units."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch uses the Gryph-hounds, the drakes, a home unit and one unit that drops that turn. Quick Pursuit needs three units within 12\" of the fugitive, and units can land just outside 9\" to do that. Bring Them in is hardest if the hero survives. Yndrasta and the Raptors are the tools to kill it first."
+   }
+  ],
+  "weak": [
+   {
+    "t": "The hammer is only two units",
+    "x": "Desolators have 40 effective wounds and the drakes 36. If they are blocked by screens or lose the charge, the remaining damage is mostly Vanquishers at Move 5\"."
+   },
+   {
+    "t": "No ward on most of the army",
+    "x": "Only Yndrasta has a ward. High Rend and mortal damage go through the 3+ saves quickly, so keep the Desolators out of sight until they charge."
+   },
+   {
+    "t": "Support heroes are easy to isolate",
+    "x": "The Relictor and Arcanum have 12 effective wounds each and walk 5\". Keep both next to a non-hero unit against shooting."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The formation serves the Desolators and Stormdrake Guard, which are the units meant to charge. Bless Weapons and Shock and Awe support the Vanquishers. The Knight-Arcanum's summoning bonus has the Manifestations of the Storm to use.",
+  "good": "Hordes and medium infantry, which take extra damage from Desolators and Vanquishers, and monster armies that must deal with Yndrasta.",
+  "bad": "Armies with deep screens that keep the drop zones far away, and durable elites of fewer than five models, where several damage bonuses do not apply.",
+  "id": "Worlds 2026|36|Lightning Echelon"
+ },
+ {
+  "k": 1,
+  "title": "Reclusians that fight twice, Questors on the objective",
+  "win": "The plan puts three heroes behind one unit of six Reclusians and lets it fight two times in a turn. Meanwhile two units of Questor Soulsworn lock down a chosen objective and 16 models shoot at 18\". It won all five of its games in a team event, where an army with such a clear role is easy to pair.",
+  "strengths": [
+   {
+    "t": "One unit that fights twice",
+    "x": "The Lord-Terminos attacks, then the Reclusians can fight straight after him with 1 better to hit. Once per battle the Lord-Vigilant lets them fight a second time, with STRIKE-LAST. That is about 30 damage from a 14.8 damage unit, before any other bonus."
+   },
+   {
+    "t": "The chain can start before the enemy moves",
+    "x": "Quicksilver Draught gives the Lord-Terminos STRIKE-FIRST for one turn. The opponent may face his 6.2 average damage and a full Reclusians attack before choosing a fight. The Lord-Veritant can add 1 Attack with Bless Weapons if the chant is answered."
+   },
+   {
+    "t": "An objective that is hard to take back",
+    "x": "Both Questor Soulsworn units get a 5+ ward and 3 extra control on the marked objective. Together that is 12 models, 72 effective wounds before the ward and a control score of 18. Each unit can relocate there once per battle."
+   },
+   {
+    "t": "Shooting that helps the whole army",
+    "x": "Vigilors that damage a target add 1 to hit rolls for every Stormcast attack against it that turn. Fire them first, then the Raptors, then charge. The two units average 17 damage with Rend 1 and 2."
+   },
+   {
+    "t": "Ruination units resist and recover",
+    "x": "Ancient Aura gives one Ruination unit a 5+ ward each turn. Near Tornus the Redeemed, a Rally on the Reclusians gains 3 extra points, which is a guaranteed model back. Once per turn, an enemy ability that picks a Ruination unit can fail on a resistance roll of 4+."
+   }
+  ],
+  "turns": {
+   "early": "Mark a centre or enemy objective for the Questors and send one or both there with Relictor Soulguide. Keep the Reclusians, Lord-Terminos and Lord-Vigilant together behind them.",
+   "mid": "Shoot a target with the Vigilors first, then charge it with the Lord-Terminos and the Reclusians. Spend Quicksilver Draught and Deliver Judgement in the same turn if the target is worth it.",
+   "late": "The Questors hold, Tornus rallies the Reclusians if they are out of combat, and Heavens-Sent brings back half of one destroyed unit on an empty flank."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "ok",
+    "x": "Master of Arms is awkward without hero phase damage. Shoot a unit, fight it, then use Power Through or Eruption of Fury at the end of the turn. Break Their Defences is simpler: a Questors unit can teleport close to the hideout and walk on next turn, or the Vanquishers drop in. No Survivors fits the turn when the Reclusians fight twice and the shooting kills a second unit."
+   },
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall works in round 1 with Vigilors and any other unit near the border. Outpost Resupply is very natural if the marked objective is in enemy territory: one Questors unit stays still and the other unit, Tornus or the Lord-Vigilant charges. Repel the Attackers is the hard step, as it needs a centre free of enemies and three slow units already there."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Too much depends on six Reclusians",
+    "x": "Two support heroes have no other legal target for their main ability. If the Reclusians are shot down or screened, about 520 points do far less. Keep them hidden until the charge."
+   },
+   {
+    "t": "Slow army",
+    "x": "Average threat range is 13.1\", shorter than 85% of lists. Only Tornus and the Lord-Vigilant move 12\", so teleports must be spent with care."
+   },
+   {
+    "t": "The Questors are strong in one place only",
+    "x": "The Questors have no ward away from the marked objective. An opponent can ignore it and win on the other objectives."
+   }
+  ],
+  "fit": "mixed",
+  "fitx": "The formation, the Lord-Terminos and the Lord-Vigilant help Ruination units, and only the Reclusians are a non-hero unit of that type. The combination works, but Questors, Raptors and Vigilors gain nothing from it. Lore of the Storm has no WIZARD to cast it.",
+  "good": "Melee armies that must take a central objective. They attack Questors with a ward and then receive the Reclusians.",
+  "bad": "Fast armies that refuse the centre and shooting that can reduce the Reclusians before they charge.",
+  "id": "Old Town Throwdown Teams 2026|2|Sentinels of the Bleak Citadels"
+ },
+ {
+  "k": 2,
+  "title": "Karazai and Glutthorn, two monsters at your throat",
+  "win": "Karazai, the Tyrant on Glutthorn and the Maulbeast Cavalry all charge from 10\" to 12\" moves, and behind them Neave and the Annihilators arrive on the flanks. It hits harder than 92% of lists, so an opponent rarely has enough to deal with every threat. The smaller units score while the enemy is busy, and it won its event with five wins.",
+  "strengths": [
+   {
+    "t": "Four hammers in one turn",
+    "x": "Karazai averages 16.3 damage, the Tyrant 14.5, the Maulbeast Cavalry 14 and three Annihilators 13.9. Charging together they cover two or three targets. The first three move 10\" or more, so this can happen in round 2."
+   },
+   {
+    "t": "Karazai grows angrier when hurt",
+    "x": "With 5 damage points he gains 1 Attack on each melee weapon, and 2 from 10 onwards. He has 60 effective wounds, so the enemy passes through those stages on the way to killing him. Their Finest Hour can add 1 to his save and wound rolls for a turn."
+   },
+   {
+    "t": "Enemy replies are weakened",
+    "x": "Karazai takes 1 Attack from a unit in combat. The Maulbeast Cavalry subtracts 1 from wound rolls on a 3+, and the Tyrant gives STRIKE-LAST on a 4+, with 1 added against infantry. The Maulbeasts also cancel the enemy's bonus for charging."
+   },
+   {
+    "t": "Neave hits and leaves",
+    "x": "She averages 7.8 damage, more against heroes, and on a 3+ jumps back beside her Companions when they are out of combat. With her inside their combat range, both have a 5+ ward. Lorai can also shield them from most shooting if her spell is cast."
+   },
+   {
+    "t": "Annihilators arrive with an impact",
+    "x": "Coming from the Celestial Realm, they roll to do up to 3 mortal damage to each of three units within 10\". If they roll 8 or more to charge, one target gets STRIKE-LAST."
+   }
+  ],
+  "turns": {
+   "early": "Advance the monsters behind cover and let Gryph-hounds block routes or hold an outer objective. Keep the Annihilators in reserve, or drop them early to punish a tight deployment.",
+   "mid": "Charge with the Tyrant and the Maulbeast Cavalry together, as he can re-roll one charge dice for either. Send Karazai into the unit with the most attacks and use the Stormdrake Guard on the side.",
+   "late": "A damaged Karazai is at his most dangerous, so give him one last charge. The Tyrant's 10 Control and the drakes' 10 decide objectives."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Master of Arms can use Annihilators' impact in the movement phase, breath weapons in the shooting phase and any charge for the third. Break Their Defences suits the Tyrant with 10 Control or the drakes. No Survivors is the hard step, yet this is one of the better lists for it, with four units that each average about 14 damage or better."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch works with the Gryph-hounds and the drakes on the far side, then Neave and the Praetors or Companions nearer home. Quick Pursuit is usually solved by killing the fugitive, and Neave has extra Damage against heroes. Bring Them in is the hard one, since three units must reach the same objective or the living hero."
+   }
+  ],
+  "weak": [
+   {
+    "t": "The big pieces have no ward by default",
+    "x": "Karazai, the Tyrant and the Maulbeasts rely on 3+ saves. High Rend, mortal damage or a first strike can remove one before it fights."
+   },
+   {
+    "t": "Praetors struggle to keep up",
+    "x": "They can bond with Karazai for a 5+ ward, but only within 3\" of him. They move 5\" and he moves 12\", so you choose between speed and protection."
+   },
+   {
+    "t": "Ogors outside the support network",
+    "x": "The Tyrant and Maulbeasts take no Stormcast buff, and the Tyrant's big attack loses dice after 10 damage."
+   }
+  ],
+  "fit": "poor",
+  "fitx": "Vanguard Wing can only move Neave, who already has her own teleport, so the formation adds very little. There is no PRIEST for the prayers and no Stormcast WIZARD for the spell lore. The strength comes from good individual units.",
+  "good": "Slow infantry and shooting armies with weak screens. They cannot kill three large threats before contact.",
+  "bad": "Armies with STRIKE-FIRST or heavy Rend 2 and 3 damage, and wide screens that make each hammer waste a turn.",
+  "id": "Skulls GT 2026: Age of Sigmar|1|Vanguard Wing"
+ },
+ {
+  "k": 3,
+  "title": "Annihilator bomb: 21 hammers from the sky",
+  "win": "Bastian Carthalos calls Annihilators down as close as 3\" from the enemy, and they hit harder than 99% of tournament lists. Each six-model unit averages 26.4 damage on the charge. The plan is to destroy so much in one or two turns that 29 Control is enough afterwards.",
+  "strengths": [
+   {
+    "t": "A charge that rarely fails",
+    "x": "Summon the Storm places one unit per turn within 6\" of Bastian and more than 3\" from the enemy. The charge is then close to automatic. Other units can still land at 9\" with Scions of the Storm."
+   },
+   {
+    "t": "Damage before the fight",
+    "x": "Annihilators that land can do up to 3 mortal damage to each of three units within 10\", on a D3 roll of 2+. This also works with Summon the Storm. Three units landing together can soften the whole front line."
+   },
+   {
+    "t": "Gardus turns it into an alpha strike",
+    "x": "Once per battle he adds 1 to charge rolls and 1 Attack for three infantry units wholly within 6\". A six-model unit goes from 26.4 to nearly 35 average damage. If he charges too, Stormcast units within 12\" get a 5+ ward for the turn."
+   },
+   {
+    "t": "Free accuracy and late STRIKE-LAST",
+    "x": "Bastian makes All-out Attack free for units within 12\", which matters on weapons that hit on 3+. An unmodified charge roll of 8 or more gives one target STRIKE-LAST, so that unit normally waits until your hammers have fought."
+   },
+   {
+    "t": "Units in combat can charge again",
+    "x": "Punch Through lets one infantry unit already in combat make a new charge, even through enemy models. An Annihilators unit stuck on a screen can reach the target behind it."
+   }
+  ],
+  "turns": {
+   "early": "Use Castellan of Azyr to push infantry on the board forward before round 1. Walk Bastian and Gardus up under cover and keep up to half the army in the Celestial Realm.",
+   "mid": "Summon one unit at 3\", land others at 9\" and spend Saintly Assault for those near Gardus. The Lord-Imperatant can move up to three units that landed by Scions another D3\".",
+   "late": "The Celestant-Prime can arrive closer each round, 7\" away in round 3, and flies 12\" to finish a weak flank. The Stormreach Portal rescues Annihilators left far from the fight."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall is easy in round 1 for two infantry units moved up by Castellan of Azyr. Outpost Resupply works by landing one Annihilators unit near an enemy objective, then charging a second in on a later turn while the first stands still. Repel the Attackers is the hard step, because units near the centre are normally in combat until it is cleared."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "ok",
+    "x": "Search Every Inch is the hard step with eight units, seven of them slow, since only one of the four can arrive that turn. Place reserves in the far quarters a turn early. Quick Pursuit is much easier: three units can land more than 9\" and within 12\" of the fugitive. After that, the hammers kill it and three units can share an objective."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Very low Control",
+    "x": "29 Control is below 99% of lists, and the whole army is eight units. Losing one Annihilators unit early means giving up an objective for the game."
+   },
+   {
+    "t": "Move 4\" after landing",
+    "x": "Units that clear their target are stranded. A good opponent feeds them a cheap screen and scores elsewhere, so pick landing spots next to objectives."
+   },
+   {
+    "t": "Bastian must be in position",
+    "x": "Summon the Storm needs him on the battlefield before the turn it is used. He has 24 effective wounds and a 5+ ward, moves 5\" and will be the first target."
+   },
+   {
+    "t": "No magic at all",
+    "x": "There is no WIZARD or PRIEST, so enemy spells are never unbound and slowing effects on Bastian or Gardus always land if cast."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The Army of Renown rules, Bastian, Gardus and the Lord-Imperatant all point at the same thing: landing infantry and making it hit. Thegn of Bellicos is the only weak choice, since the Lord-Imperatant is a minor fighter.",
+  "good": "Armies that castle up or march in tight blocks, and elites or monsters that can be reached. Rend 2 and Damage 3 removes them in one activation.",
+  "bad": "Wide armies with cheap screens and high Control, and fast shooting that kills Bastian before the drop.",
+  "id": "OKO – Age of Sigmar Grand Tournament|7|heroes-of-the-first-forged"
+ },
+ {
+  "k": 4,
+  "title": "Karazai with a bodyguard and six flying heroes",
+  "win": "Karazai takes the centre with six Praetors beside him for a 5+ ward, while three Knight-Azyros and Tornus claim the rest of the board. Yndrasta and the Celestant-Prime strike whatever is left exposed. It trades raw damage for a very hard main piece and more mobility than 97% of lists.",
+  "strengths": [
+   {
+    "t": "A dragon that keeps healing",
+    "x": "Karazai has 60 effective wounds before the Praetors' 5+ ward. The Knight-Vexillor, Healing Storm, Tornus and each Azyros can heal D3 in the right phase, mostly on a 3+. An opponent needs to kill him in one turn."
+   },
+   {
+    "t": "Damage makes him worse to face",
+    "x": "At 5 damage points his melee weapons gain 1 Attack, and at 10 they gain 2. He starts at 16.3 average damage. It can be right to leave him slightly wounded and save the healing for other units."
+   },
+   {
+    "t": "The centre fight is played at a discount",
+    "x": "Karazai removes 1 Attack from a unit in combat. Tornus or an Azyros beside him can also subtract 1 from its hit rolls on a 3+. Their Finest Hour adds 1 to one unit's save for your turn."
+   },
+   {
+    "t": "Control from single models",
+    "x": "Each Azyros, Tornus and the Vexillor has 5 Control. Four of them fly 12\", so a lone hero can take an empty objective from a small unit. Staunch Defender adds 3 to every unit on a home objective while that Azyros stays there."
+   },
+   {
+    "t": "Two hunters with wards",
+    "x": "Yndrasta doubles her spear's Damage against monsters and charges with three dice. The Celestant-Prime averages 12.3 damage and can drop in 8\" away in round 2 or 7\" in round 3."
+   }
+  ],
+  "turns": {
+   "early": "Send the Azyros and Tornus to the side objectives and walk Karazai with the Praetors at their pace. The Celestant-Prime and perhaps the Vigilors wait in the Celestial Realm.",
+   "mid": "Karazai charges the unit that the Vigilors have marked for better hit rolls. Yndrasta takes a monster or hero, and the Celestant-Prime lands where the counter-charge would come from.",
+   "late": "Healing keeps Karazai on the centre. Surviving flyers spread out again and use 5 Control each to hold or steal objectives."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "ok",
+    "x": "Master of Arms needs shooting, melee and one more phase. Karazai's breath, his charge and then Power Through at the end of the turn is the cleanest route, against a target with less than 20 Health. Break Their Defences is easy for a flying hero with 5 Control. No Survivors is the hard step, as only Karazai, Yndrasta and the Celestant-Prime reliably kill."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch is available from round 1 with four 5 Control flyers and a home unit. Quick Pursuit is equally easy, as three Azyros can sit within 12\" of the fugitive out of combat. Bring Them in can be done either way: three flyers charge the hero, or Yndrasta and Karazai kill it and three units join on one objective."
+   }
+  ],
+  "weak": [
+   {
+    "t": "The heroes die one at a time",
+    "x": "Each Azyros has 12 effective wounds and no ward unless the formation picks it. Shooting can remove one per turn, and with few non-hero units they get little protection."
+   },
+   {
+    "t": "The Praetors slow Karazai down",
+    "x": "The ward needs him within 3\" of them. They move 5\" and he moves 12\". Charge far with him and he loses it."
+   },
+   {
+    "t": "Moderate damage",
+    "x": "About 70 with everything charging is only a little above average. A wide, durable army can accept the fight in the centre and win on numbers."
+   }
+  ],
+  "fit": "mixed",
+  "fitx": "The Praetors, the Vexillor and the healing heroes all serve Karazai well. The formation is the weak link: it gives a 5+ ward to one small Ruination hero per turn. Light in the Dark, carried by all three Azyros, has no valid target in this army.",
+  "good": "Monster armies and elite armies with few units. Yndrasta and Karazai win those fights while the flyers take the outer objectives.",
+  "bad": "Mass shooting that picks off single heroes and hordes that put far more than 5 Control on each objective.",
+  "id": "PubHammer Open 7|3|Sentinels of the Bleak Citadels"
+ }
+]

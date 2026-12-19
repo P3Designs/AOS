@@ -1,0 +1,191 @@
+[
+ {
+  "k": 0,
+  "title": "Wind archers, Eltharion on call, Gotrek in the middle",
+  "win": "Sevireth and the Hurakan Spirit of the Wind pick off what matters from 15\" while almost nothing can catch them. The Light of Eltharion appears in any fight that starts, and Gotrek walks up the centre as the threat nobody wants to charge. The list has very few wounds, so it wins by control of where and when combat happens. It finished second at Worlds.",
+  "strengths": [
+   {
+    "t": "A 33\" shooting threat that runs away",
+    "x": "Sevireth and the Spirit of the Wind move 18\" and shoot 15\", for 10.4 average damage with high Rend. One of them per turn can then move D6\" plus 2 for each wind rune, so the reply often falls short."
+   },
+   {
+    "t": "Eltharion fights wherever you are",
+    "x": "In any combat phase, The Light of Eltharion can leave the open board and join a friendly Lumineth unit already in combat, at any distance. He counts as having charged. With a 3+ save, a 4+ ward and 12.2 damage, he turns a raid on a weak unit into a trap."
+   },
+   {
+    "t": "Strike order swings your way",
+    "x": "If the Spirit of the Wind damages a unit with its bow, a 3+ gives that unit STRIKE-LAST for the turn. Sevireth can also take 1 off wound rolls for up to three units within 6\", each on a D3 roll of 2+. Dawnriders and Gotrek then fight before a crippled target."
+   },
+   {
+    "t": "Runes solve a different problem each round",
+    "x": "Varinor helps a key charge, Ydriliqi takes 2 off enemy charge rolls nearby, Alaithi gives a 5+ ward and Oreali makes units harder to hit. The Scinari Calligrave can swap one depicted rune, and Acolyte of the Runes adds a hero as an extra target."
+   },
+   {
+    "t": "Gotrek needs no help",
+    "x": "He averages 15.1 damage with a 3+ ward, and gains 2 Attacks for each enemy hero or monster in combat with him. The first time he would die, a 3+ keeps him standing."
+   }
+  ],
+  "turns": {
+   "early": "Shoot with Sevireth and the Spirit at the edge of range and step back. Start Gotrek up the centre at once, as he moves only 4\", and use the Ydrilan Riverblades to appear near a board edge.",
+   "mid": "When the enemy commits, bring Eltharion into that fight and charge the Dawnriders into a target under STRIKE-LAST. The Hurakan Windmage can spend Windleap so the HURAKAN units run and still shoot.",
+   "late": "Few units are left on both sides by now. Use 18\" moves, the Riverblades and Transporting Vortex to take objectives the enemy can no longer reach."
+  },
+  "tactics": [
+   {
+    "c": "Flanking Firestorm",
+    "v": "good",
+    "x": "For Ambuscade, Sevireth, the Spirit and the Dawnriders each reach a separate objective or terrain feature from round 1. For Surround the Enemy, set up Riverblades near a corner a turn early, as units set up that turn do not count, and fly the Spirit to another. Claim What's Yours is the hard step: wait until the enemy is down to a few units, then use Sevireth as the hero."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch needs four units in four quarters, and one may arrive that turn, so Riverblades, the Dawnriders and a flyer cover it. Quick Pursuit often ends by killing the fugitive, since Sevireth and the Spirit focus a hero well. Bring Them in then asks for three units on one objective outside your territory, which is the risky step for such a fragile army."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Very few wounds",
+    "x": "156 effective wounds is less than 98% of lists. Riverblades, Windmage and Calligrave die to any serious attention, so each lost unit costs a scoring piece."
+   },
+   {
+    "t": "Losing Sevireth changes everything",
+    "x": "He gives nearby HURAKAN units the wind rune bonuses and is a third of the shooting. Keep him out of range of enemy shooting and use the Ancient Spirits protection when he must stay close."
+   },
+   {
+    "t": "Gotrek is slow and gets no support",
+    "x": "He moves 4\" and is outside the Lumineth keyword, so runes, Transporting Vortex and Ancient Spirits all miss him. Fast opponents can walk around him."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The formation works through Sevireth and the Spirit of the Wind, both MONSTERS, and protects Lumineth units within 12\". The Windmage and Sevireth both feed the HURAKAN pieces. Only Gotrek sits outside every buff, and he is taken to work alone.",
+  "good": "Elite melee armies and lists built on one or two monsters or heroes. They are kited, slowed and then meet Eltharion and Gotrek on bad terms.",
+  "bad": "Long range shooting and repeated mortal damage, because there are few wounds to spend. Wide hordes also hurt, since 43 Control cannot contest many objectives.",
+  "id": "Worlds 2026|2|Aelementor Guardians"
+ },
+ {
+  "k": 1,
+  "title": "Two-drop wind shooting with a teleporting toolbox",
+  "win": "Two drops make it likely that you decide who goes first. Sevireth, the Spirit of the Wind and the Windchargers then shoot from a distance while Ydrilan Riverblades and Eltharion arrive wherever there is an opening. It wins on position, denial and small efficient trades, with less damage than almost any other list in combat.",
+  "strengths": [
+   {
+    "t": "Mobile shooting with real Rend",
+    "x": "Sevireth, the Spirit of the Wind and the Windchargers move 14\" to 18\" and average 14.8 damage between them. The whole list shoots harder than 91% of tournament lists. One of the two big archers can step away after firing each turn."
+   },
+   {
+    "t": "Windchargers gain range from Sevireth",
+    "x": "While they are wholly within 12\" of him, they count one extra wind rune. With a single Oreali depicted their bows go from 12\" to 18\", on a unit that moves 14\" and auto-wounds on critical hits."
+   },
+   {
+    "t": "A safe answer to any charge",
+    "x": "Eltharion can join any Lumineth unit in combat from anywhere, in your turn or theirs. Auralan Wardens that have not charged ignore the enemy's extra charge damage, so they are a good place to take the hit before he arrives."
+   },
+   {
+    "t": "The Warsages attack command points",
+    "x": "If cast, Total Eclipse taxes the first command an enemy unit uses within 18\": it costs an extra point or fails. They can take a 4+ ward and a second spell, or add the round number to the Damage of a five attack weapon. From round 3 that second choice is a genuine hammer."
+   },
+   {
+    "t": "Protection you can place where needed",
+    "x": "Realmshield gives a 5+ ward within 12\" of the caster and Focused Erosion takes 1 off a unit's Rend. Silver Wand helps the Calligrave cast, and the Shrine Luminor re-rolls once per turn if someone is guarding it."
+   }
+  ],
+  "turns": {
+   "early": "Choose the turn order, shoot the fastest enemy unit and stay outside its charge range. Hold the Wardens on a near objective inside the Realmshield bubble.",
+   "mid": "Remove one Riverblades unit from danger each turn with Travel the Waterways and place it behind the enemy. Let the opponent attack the Wardens, then answer with Eltharion and the Warsages.",
+   "late": "The Warsages become dangerous as the round number grows, and can heal D6 and relocate at the end of a turn in which they killed models. Use that and the Riverblades to take distant objectives."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall is simple in round 1 with Wardens and Riverblades. Outpost Resupply needs a still unit on an enemy objective and a charging one. Riverblades can land near it a turn early, and Eltharion counts as charging when he joins them in combat. That step is the hard one, since Riverblades have 12 effective wounds. Repel the Attackers is possible with three mobile units if the centre is free."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Riverblades, Windchargers and a flyer cover the quarters for Search Every Inch, with the Wardens at home. Quick Pursuit suits three shooting units that want to stay within 12\" and out of combat, or they simply kill the fugitive. Bring Them in is harder because three fragile units must stand on the same objective."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Almost no melee punch",
+    "x": "41 damage with every unit charging is below 95% of lists, and 12.2 of it is Eltharion. A tough block that reaches the middle will stay there."
+   },
+   {
+    "t": "Fragile throughout",
+    "x": "158.5 effective wounds is tougher than only 3% of lists. Spread the units so that a single charge cannot reach two of them."
+   },
+   {
+    "t": "Spells have to be cast",
+    "x": "There are two wizards, with one spare power level if the Warsages choose it. A magic-heavy opponent can unbind Realmshield or Focused Erosion on the turn you need them."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Sevireth and the Spirit of the Wind carry the formation, and Windchargers gain from Sevireth's runes. The Calligrave, Silver Wand and Acolyte of the Runes all support the rune plan. No major piece lacks a target.",
+  "good": "Slow melee armies and lists that need commands to work. They lose units before contact and pay extra for the command they need most.",
+  "bad": "Durable armies that walk onto objectives and ignore Rend 1, and faster shooting armies that can hit Sevireth first.",
+  "id": "Worlds 2026|33|Aelementor Guardians"
+ },
+ {
+  "k": 2,
+  "title": "Three stone giants with wind archer support",
+  "win": "Avalenor and two Spirits of the Mountain take the centre and grow stronger each time the mountain rune is depicted. Sevireth shoots over them and Eltharion joins the fight that matters. It is a strong core in an army with only 28 Control, and its 4-0-4 result reflects that.",
+  "strengths": [
+   {
+    "t": "Mountain runes add attacks and wards",
+    "x": "Each depicted Alaithi gives every stone giant 1 more Attack, with 4 or 5 Damage per hit. The round it is used it also gives a 5+ ward to two units per copy. Writing it twice protects four units that round."
+   },
+   {
+    "t": "Avalenor is the centre of the engine",
+    "x": "The Spirits count one extra mountain rune while wholly within 12\" of him, which is included in their 8.6 damage. If he has not charged, on a 3+ he can force nearby enemy models to attack him in place of his neighbours."
+   },
+   {
+    "t": "The Windmage moves a mountain",
+    "x": "Transporting Vortex can place any Lumineth unit out of combat, MONSTERS included, more than 9\" from the enemy. Elemental Push adds up to 5\". Silver Wand improves the Windmage's casting, so a Move 6\" giant can still surprise a flank."
+   },
+   {
+    "t": "Charging in is expensive",
+    "x": "A Spirit can use Rain of Stone once per turn, with 2 added to the roll against a unit that charged. The Stonemage's Raise the Earth can make an objective cost D6 mortal damage for each non-FLY unit that moves while contesting it. That also affects your own giants."
+   },
+   {
+    "t": "Rune combinations cover the Control gap",
+    "x": "With the mountain rune active through Avalenor, depicting Oreali gives a chosen Spirit 5 extra control and makes it harder to hit. This doubles its score for that round."
+   }
+  ],
+  "turns": {
+   "early": "Walk the three giants up together inside 12\" of Avalenor and depict Alaithi early. Sevireth and the Starshard Ballista thin out light units that could steal objectives.",
+   "mid": "Take the centre with Realmshield or the mountain rune active. Let the enemy charge, then bring in Eltharion beside the giant under attack.",
+   "late": "Use Transporting Vortex on a surviving Spirit and Sevireth's 18\" move to reach objectives outside the main fight. By now several mountain runes make each giant hit much harder."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall works in round 1 with the Stonemage and Ballista or two giants, if their bases fit inside the 6\" strip. Outpost Resupply is hard: the giants are slow, so a Spirit must be placed near an enemy objective by magic and survive before Eltharion or Sevireth charges in. Repel the Attackers suits three giants in the centre, but only after they have killed everything in contact."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "hard",
+    "x": "Search Every Inch is already awkward with eight units and only two that fly. Sevireth, the Windmage, the Ballista at home and one Spirit moved by Vortex can do it. Quick Pursuit asks for three units close to the hero, so killing it with Sevireth's shooting is more realistic. Bring Them in then works if three giants share a centre objective."
+   }
+  ],
+  "weak": [
+   {
+    "t": "The lowest Control in the field",
+    "x": "28 Control is at the very bottom of 627 lists. Cheap infantry can hold objectives against a giant that has not yet killed them."
+   },
+   {
+    "t": "Tough pieces, few of them",
+    "x": "The total is 158 effective wounds, tougher than only 3% of lists. Rend 2 or more and mortal damage go through the 3+ saves, and the giants have no ward until a rune or spell provides it."
+   },
+   {
+    "t": "Slow and reliant on two casters",
+    "x": "Six of the eight units move 6\". The Windmage has 6 effective wounds and the Stonemage 7.5, so losing them ends the teleports and the ward bubble."
+   }
+  ],
+  "fit": "mixed",
+  "fitx": "The formation and Avalenor support the giants well. Some rules have no target: the Stonemage's Strength of Stone only works on Stoneguard, the Ballista's Scryhawks only works near Sentinels, and Windleap has only Sevireth as a worthwhile partner.",
+  "good": "Melee armies with low Rend and few bodies. They must fight the giants in the centre and pay for charging in.",
+  "bad": "Hordes and wide, fast armies that outscore 28 Control, plus shooting with high Rend that can focus one giant per turn.",
+  "id": "Worlds 2026|234|Aelementor Guardians"
+ }
+]

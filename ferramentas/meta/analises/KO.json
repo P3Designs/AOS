@@ -1,0 +1,191 @@
+[
+ {
+  "k": 0,
+  "title": "Ironclad gunline that drops a whole regiment at once",
+  "win": "The Arkanaut Ironclad carries the Arkanaut Admiral, the Null-Khemist and 20 Arkanaut Company, so one drop from the clouds puts guns, bodies and 20 Control wherever the enemy is thin. It shoots harder than 97% of tournament lists and has bombs on top, while the two skyvessels hold 96 of its 224 effective wounds behind a 2+ save. It wins by picking the range and the objective every turn, because it cannot win a long melee.",
+  "strengths": [
+   {
+    "t": "A full regiment in one deep strike",
+    "x": "Flying High can put the Ironclad and everything else in its regiment in reserve. The cargo is 22 models in three units, exactly its Transport Capacity. They land outside 9\", and the Company adds 7.2 shooting damage at 15\" on arrival."
+   },
+   {
+    "t": "Every buff goes into the biggest gun",
+    "x": "Brokk's regiment has its own Great Endrinwork, so The Flagship can give one to the Ironclad. The Admiral then adds 1 Attack to its ranged weapons and re-rolls one hit roll each time it shoots. That improves an average of 8.9 damage at 24\"."
+   },
+   {
+    "t": "Damage outside the shooting phase",
+    "x": "Flying over a ground unit with the Ironclad rolls 10 dice for mortal damage on 4+, the Frigate rolls 6. That is about 5 and 3 extra damage each turn that ignores saves, and the shooting figure does not include it."
+   },
+   {
+    "t": "The Frigate delivers the melee",
+    "x": "Assault Boat lets the Frigate charge with the Vongrim Salvagers and Brokk on board and gives one of them STRIKE-FIRST. Brokk adds 1 Attack to two SKYFARER units beside him. On a 3+ the flaregun gives the Salvagers Rend 2 and 1 better to hit against a unit on a nearby objective."
+   },
+   {
+    "t": "Hard to pin down",
+    "x": "Six of the eight units move 10\" or more, and cargo moves with its ship. Once per battle Brokk lets up to three skyvessels run and still shoot. Skywardens can step out of combat for free at the end of a turn on a D3 roll of 2+."
+   }
+  ],
+  "turns": {
+   "early": "Deploy Brokk and the Frigate group out of range and keep the Ironclad regiment in the clouds. Bring it down where bombs, guns and the Company can remove one key unit, or hold it a turn if the enemy has screened the board.",
+   "mid": "Send the Frigate in with the Salvagers and Brokk against a unit the guns have already hurt. Keep the Admiral within 12\" of the Ironclad and the Company within 6\" of it for the penalty to enemy hit rolls.",
+   "late": "Pick up the Company or the Salvagers and fly them to the objective that decides the score. The Ironclad can return to the Zontari Endrin Dock for a 4+ chance to heal 3."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "ok",
+    "x": "Master of Arms suits this army well: bomb a ground unit in the movement phase, shoot it, then hit it in combat with Brokk or the Salvagers. Against FLY targets the bombs do not work, so use Timed Charges at the end of the turn as the third phase. Break Their Defences is a job for the Ironclad and its 20 Company models. No Survivors is the hard step, because killing two units in one turn needs both to be damaged first."
+   },
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall takes the Salvagers and Skywardens just over the line in round 1. Outpost Resupply needs a unit already sitting on an enemy objective, so land the Company there a turn earlier, then charge the Frigate group onto it. Repel the Attackers is easy for three flying units if the centre is clear, and hard if the enemy has a solid block on it."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Very low melee output",
+    "x": "All units charging average only 34 damage, less than 97% of lists. If the guns fail to break an elite block by round 3, nothing here can shift it."
+   },
+   {
+    "t": "Two ships hold the plan together",
+    "x": "Losing the Ironclad strands the Company at Move 4\" and leaves the Admiral with little to support. After 10 damage points its main cannon also loses attacks."
+   },
+   {
+    "t": "Few units and little Control",
+    "x": "Eight units and 52 Control, with 20 of that on one Health models at a 4+ save. Keep the Company out of reach of area damage and fast chargers."
+   }
+  ],
+  "fit": "mixed",
+  "fitx": "The support heroes fit: the Admiral boosts the Ironclad and Brokk boosts the SKYFARER melee units. The Endrineers Guild formation is the thin part, as it only hands one artefact to the Admiral or the Null-Khemist and does nothing for the ships or troops.",
+  "good": "Slow infantry and cavalry armies without FLY. They take bombs and cannon fire for two turns and struggle to catch the units that matter.",
+  "bad": "Tough elites with a good save or ward, and fast armies that reach the ships in round 1 or 2. Long range high Rend shooting also wins the trade against two big targets.",
+  "id": "II GT Malaka en Guerra de 2d6 Store|1|Endrineers Guild Expeditionary Force"
+ },
+ {
+  "k": 1,
+  "title": "Twin Frigates and 15 Endrinriggers, all in the air",
+  "win": "Every unit moves 10\" or more, so the army chooses each fight and each objective. Two Frigates charge with cargo on board, shoot, and are patched up by 15 Endrinriggers at the end of every turn. It wins by trading distance and repairs for points, and it won all five games at its event.",
+  "strengths": [
+   {
+    "t": "The fastest list in the pack",
+    "x": "All nine units move 10\" or more, the top score among 627 lists. Its average threat range of 18.9\" beats 99% of them. Scoring edges, corners and hideouts costs no special resource."
+   },
+   {
+    "t": "Two charges that carry passengers",
+    "x": "Assault Boat has no army limit, so each Frigate can charge in the same turn. One carries 10 Vongrim Salvagers plus Brokk, the other two units of 6 Endrinriggers. Each boat also gives one passenger unit STRIKE-FIRST."
+   },
+   {
+    "t": "Repairs that keep the ships flying",
+    "x": "Each Endrinrigger model rolls at the end of any turn, yours and the opponent's. A unit of 6 heals about 4 damage on a skyvessel next to it, and all 15 heal about 10. A Frigate has 14 Health and a 2+ save, so damage that fails to finish a ship rarely lasts."
+   },
+   {
+    "t": "Salvagers hit above their numbers",
+    "x": "Brokk adds 1 Attack to two units beside him. The flaregun works on a 3+ and gives Salvagers Rend 2 and better hit rolls against a unit contesting an objective within 9\". With Crit (2 Hits) that lifts each unit well above its 9.2 average."
+   },
+   {
+    "t": "A one-turn answer to wards",
+    "x": "The Null-Khemist's Celestium Burst Grenade stops ward rolls on one unit within 12\" for a whole turn. Use it on the turn both Frigates arrive, with shooting first and combat after."
+   }
+  ],
+  "turns": {
+   "early": "Keep one Frigate and its cargo in the clouds with Flying High and the rest behind cover. Use the Salvagers to take the near objectives and the small Endrinriggers unit to stay beside a Frigate.",
+   "mid": "Soften one unit with about 34 points of shooting across the army, then land both Assault Boats on it and its neighbour. Leave the Endrinriggers within 3\" of the ships at the end of the turn so the repairs happen.",
+   "late": "Retreat what is left of the fight and spread. Bold As Brass takes the Null-Khemist to a control score of 7, so it can flip a weakly held objective alone."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "ok",
+    "x": "Form a Wall is automatic in round 1 with two Salvagers units. Outpost Resupply works by leaving one unit still on an enemy objective and charging a Frigate and its cargo onto it. It is the hard step, since light units must survive an enemy turn there. Repel the Attackers only needs three flyers near an empty centre."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch is available in round 1 or 2: nine fast units cover four quarters easily. Quick Pursuit is just as natural, with three Endrinriggers or Salvagers units within 12\" of the fugitive and out of combat. Bring Them in is the harder step and normally needs the hero dead first, then three units on one objective outside your territory."
+   }
+  ],
+  "weak": [
+   {
+    "t": "The formation adds nothing",
+    "x": "Rapid Redeployment Squadron only improves a gunship that this list does not take. You play without a formation bonus against armies that have one."
+   },
+   {
+    "t": "Little damage against elites",
+    "x": "Melee averages 36 across the whole army and shooting 34. A heavy block with a 3+ save and a ward can absorb a full turn of both."
+   },
+   {
+    "t": "Cargo is soft once the ships are gone",
+    "x": "Salvagers have 2 Health and a 4+ save. If a Frigate falls, its passengers lose the delivery and the penalty to enemy hit rolls. Protect the first ship that gets hurt."
+   }
+  ],
+  "fit": "poor",
+  "fitx": "The formation only affects Grundstok Gunhaulers and there are none, so it does nothing at all. The rest is coherent: Endrinriggers repair the Frigates, Brokk supports the SKYFARER units, and only Artycle 15, Point 4 on three Endrinriggers is a small waste.",
+  "good": "Slow hordes and melee blocks that rely on being charged. This list scores around them and picks off the edges.",
+  "bad": "Accurate long range shooting that kills a Frigate in one turn, before Endrinriggers can roll, and fast flying armies that deny it the space.",
+  "id": "I GT Catalunya Age of Sigmar|1|Rapid Redeployment Squadron"
+ },
+ {
+  "k": 2,
+  "title": "Thirty warded Salvagers behind a repaired Ironclad",
+  "win": "Thirty Vongrim Salvagers sit on objectives with a 6+ ward while the Ironclad and the Grundstok Thunderers shoot whatever comes to move them. Twelve Endrinriggers and the Endrinmaster keep putting damage back into the Ironclad. The opponent has to clear fast, cheap units from several objectives under heavy fire.",
+  "strengths": [
+   {
+    "t": "The formation suits the bodies on the board",
+    "x": "Pioneers and Scavengers gives all three Salvagers units a 6+ ward while they contest an objective. They bring 30 Control and 90 effective wounds before that ward counts, move 12\" and cost little to lose."
+   },
+   {
+    "t": "An Ironclad that will not stay damaged",
+    "x": "The Endrinmaster heals 3 on a 2+ in your hero phase. Each 6-model Endrinriggers unit heals about 4 at the end of any turn. With an 18 Health body and a 2+ save, an opponent has to kill it in a single turn or start again."
+   },
+   {
+    "t": "A ship that shoots from anywhere",
+    "x": "The Endrinmaster also lets the Ironclad run or retreat and still shoot, with no mortal damage from retreating. Tying it up in combat does not silence its 8.9 average damage at 24\"."
+   },
+   {
+    "t": "Thunderers change the objective maths",
+    "x": "If all their shots go into one unit and a dice plus the damage beats its Control characteristic, they either remove its wards or cap its control score at 1 until your next turn. The Codewright can add 5 to the control score of up to three SKYFARER units on 3+ rolls, so a contested objective can swing by a wide margin."
+   },
+   {
+    "t": "Salvagers can fight for what they hold",
+    "x": "The flaregun needs a 3+ and then gives Salvagers Rend 2 and 1 better to hit against a unit contesting the chosen objective. The Artycle 15, Point 4 unit averages 11.5 damage before that. Choose the same objective for all three units."
+   }
+  ],
+  "turns": {
+   "early": "Put Salvagers on the nearest objectives and keep the Endrinriggers within 3\" of the Ironclad. Fly over a ground unit for 10 dice of mortal damage and shoot the fastest threat.",
+   "mid": "Use the Thunderers to remove a ward or a control score before the fight. Charge two Salvagers units into the same objective with the flaregun and leave the third holding ground.",
+   "late": "The surviving Salvagers spread to empty objectives with Codewright support. The Ironclad can carry the Thunderers and the Endrinmaster to the flank that still matters."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall takes two Salvagers units in round 1. For Outpost Resupply, one Salvagers unit holds an enemy objective without moving, helped by the 6+ ward, and another charges onto it. That middle step is the hard one because the first unit must survive. Repel the Attackers is simple with six fast units if the centre has been cleared."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Salvagers and Endrinriggers reach all four quarters in round 1 or 2 for Search Every Inch. Quick Pursuit needs three units within 12\" of the fugitive and out of combat, which five flying infantry units handle. Bring Them in is the tough one: use the Ironclad and Celestium Burst Grenade to kill the hero, then pile three Salvagers units onto one objective."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Poor damage into heavy armour",
+    "x": "Total melee is 42 damage with everything charging, lower than 92% of lists. Salvagers without the flaregun have Rend 1 and one Damage."
+   },
+   {
+    "t": "The Ironclad bubble is crowded",
+    "x": "Repairs, the Endrinmaster's order and cover for the infantry all need units close to the ship. Area damage and a fast charge into that cluster hurt several pieces at once."
+   },
+   {
+    "t": "Small heroes at Move 4\"",
+    "x": "The Codewright has 10 effective wounds and the Endrinmaster 12. They fall behind or get picked off if they are not carried by the ship or screened."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The formation wards 30 models that are there to stand on objectives, the Endrinmaster and Endrinriggers repair the only ship, and the Codewright can support any unit except the Ironclad. Nothing significant is wasted.",
+  "good": "Infantry and midfield armies that fight over objectives. The list has enough bodies, control tricks and shooting to win those exchanges over several turns.",
+  "bad": "High damage alpha strikes that remove the Ironclad in one turn, and armies of tough monsters or heavy elites that ignore Rend 1 attacks.",
+  "id": "Mad Alpacalypse 2026 Age of Sigmar Major|3|Pioneers and Scavengers"
+ }
+]

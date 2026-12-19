@@ -1,0 +1,199 @@
+[
+ {
+  "k": 0,
+  "title": "Taar's armoured gun line that gets stronger each round",
+  "win": "This is the toughest kind of list there is: 435 effective wounds, the highest band among tournament lists, spread over 15 units. It stands on objectives, removes pieces with artillery, and improves every round through Rising Fire. Opponents who cannot break it by round 3 face an army that hits better and better while their own is shrinking.",
+  "strengths": [
+   {
+    "t": "Armour across the whole table",
+    "x": "Four Dominator Engines have a 2+ save and about 48 effective wounds each, and every WAR MACHINE, Urak Taar included, has a 6+ ward from Masterful Daemonworks. Killing one engine often takes a full turn from a dedicated hammer."
+   },
+   {
+    "t": "The first point of damage does not count",
+    "x": "The Ashen Elder cancels the first damage point each unit takes in every phase while it stands within 6\". Reinforce Daemonsteel does the same within 12\" of a caster. The two do not add up, but they cover different parts of the line and blunt scattered mortal damage."
+   },
+   {
+    "t": "Rising Fire rewards patience",
+    "x": "From round 2 the army's weapons have Crit (2 Hits), and from round 4 they crit on 5+. The artillery gains most, since both Deathshrieker Rocket Batteries and the Tormentor Bombard only roll a few dice."
+   },
+   {
+    "t": "Infantry that comes back at the edge",
+    "x": "Dread Ranks Unbroken returns one destroyed Infernal Cohort per turn with five models, near any battlefield edge. There are four Cohorts, so this threatens corners and far objectives for most of the game."
+   },
+   {
+    "t": "Guns that choose the problem",
+    "x": "One Rocket Battery per turn does 5 damage a shot to a MONSTER or WAR MACHINE, with Rend 3. The Bombard can also stop its target from using commands on a 3+."
+   }
+  ],
+  "turns": {
+   "early": "Walk the Cohorts onto the near objectives and keep the guns covered by the Ashen Elder and a Daemonsmith. Shoot the fastest threat first, because the army moves 4\" to 6\" apart from Urak Taar.",
+   "mid": "Push the Dominator Engines onto the middle objectives and let the enemy charge them. Urak Taar flies 10\" and finishes damaged units, adding D3 mortal damage when he charges.",
+   "late": "Use Dread Ranks Unbroken to bring Cohorts in at the edges for objectives. With crits on 5+ from round 4, even the engines and spears become dangerous."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "ok",
+    "x": "Master of Arms fits well: Curse of Stone or Lava Storm in the hero phase, artillery in the shooting phase, then Urak Taar or a Dominator Engine in combat on the same unit. Break Their Defences needs a unit on the enemy hideout, which takes time at 4\" to 6\" unless Urak Taar or a returning Cohort gets there. No Survivors is the hard step, because two kills in one turn is a lot for an army in the 9th percentile for melee damage."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "With 15 units, Search Every Inch costs little: Urak Taar flies to one far quarter, and one Cohort returned at the edge is allowed to cover the other. Quick Pursuit works by shooting the fugitive, so choose a fragile hero in range of the guns. Bring Them in is the slow step, with Cohorts and engines gathering on one middle objective, usually from round 3."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Low damage early",
+    "x": "Melee damage is in the 9th percentile and no unit averages 14. Before Rising Fire starts in round 2 the list cannot punish an opponent who takes the far objectives."
+   },
+   {
+    "t": "Slow feet",
+    "x": "Only Urak Taar moves 10\" or more. If the middle is lost early, walking back into it takes two turns."
+   },
+   {
+    "t": "Little daemonic power",
+    "x": "The Army of Renown replaces the normal faction rules, so points only come from Cohorts on objectives you control, on a 3+. The engines and the Ashen Elder's range will usually run at or near their basic level."
+   },
+   {
+    "t": "The support heroes are small",
+    "x": "The Ashen Elder and the plain Daemonsmith have about 10 effective wounds each. Keep them behind the engines."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Rising Fire and the 6+ ward reach nearly every point in the list, and the Daemonsmiths have eight WAR MACHINES to repair. The Ashen Elder's Extract Power does nothing here, because this army has no way to place desolation tokens.",
+  "good": "Armies that rely on small hits, mortal damage or light shooting, and monster armies that walk into the rockets.",
+  "bad": "Fast armies that score early and avoid the engines, and elite units with Rend 2 or more and several points of damage per hit.",
+  "id": "Worlds 2026|104|taars-grand-forgehost"
+ },
+ {
+  "k": 1,
+  "title": "Bull Centaurs stampede, the hardest charge around",
+  "win": "Thirty cavalry models charge every turn. The list does 134 melee damage against a 4+ save, the top of the tournament field, and Unholy Stampede lets units leave a fight and charge again to get their extra damage back. It wins by destroying most of the enemy before its own low Control becomes a problem.",
+  "strengths": [
+   {
+    "t": "Every unit is a hammer",
+    "x": "Each Bull Centaurs unit averages 30 damage on the charge and each Anointed Sentinels unit 17. An opponent can screen or kill one of them and still be hit by four more."
+   },
+   {
+    "t": "Retreat and charge again",
+    "x": "While the Daemonsmith on Infernal Taurus is within 12\", the cavalry can RETREAT without mortal damage and still charge. That renews the +1 Damage on every weapon and lets a unit swap a poor fight for a better one."
+   },
+   {
+    "t": "Speed from daemonic power",
+    "x": "Every daemonic power point adds 1\" of Move through the formation and 1 to the unit's charge roll. Reserves of Daemonic Power hands 2 points to one unit in round 1, so it moves 12\" and adds 2 to its charge."
+   },
+   {
+    "t": "Focus on one enemy unit",
+    "x": "An Eye for Weakness adds 1 to wound rolls against a visible unit within 18\", for all your cavalry. It takes a Bull Centaurs unit from 30 to about 35 damage."
+   },
+   {
+    "t": "A counter-charge that fights first",
+    "x": "Anointed Sentinels that use the Counter-charge command gain STRIKE-FIRST for that turn. Keep one unit just behind the Bull Centaurs to punish whoever charges them."
+   }
+  ],
+  "turns": {
+   "early": "Place desolation tokens on terrain near your line and stay just out of threat range. If the enemy deploys forward, give one Bull Centaurs unit 2 power points and charge in round 1.",
+   "mid": "Keep all the cavalry wholly within 12\" of the Taurus and send two units into each target. Retreat and charge again next turn, with An Eye for Weakness on the toughest unit.",
+   "late": "Spread out to take objectives from what is left. By now the enemy should have few scoring units, which makes up for your low Control."
+  },
+  "tactics": [
+   {
+    "c": "Flanking Firestorm",
+    "v": "ok",
+    "x": "Ambuscade is easy: two cavalry units on two terrain features or objectives past the 6\" line by round 1 or 2. Surround the Enemy costs two units at far corners, a third of the army, so use Anointed Sentinels that have just cleared a flank. Claim What's Yours is the hard step with six units, and only works once the enemy has been thinned out, with the Taurus flying in as the HERO."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "ok",
+    "x": "Search Every Inch is the hard step: four of six units must split over the quarters, away from the 12\" bubble around the Taurus. Do it in round 1 if the enemy cannot punish it. After that the card gets easier, because killing the fugitive scores Quick Pursuit, and Bring Them in needs three units in combat with it or sharing one objective."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Almost no Control",
+    "x": "Total Control is 35, in the 2nd percentile. A full unit of six counts 6, so ten basic infantry hold an objective against it."
+   },
+   {
+    "t": "One hero carries the army",
+    "x": "The only hero and caster is the Daemonsmith on Infernal Taurus, with 30 effective wounds. If he falls, the retreat and charge trick and the wound bonus are gone."
+   },
+   {
+    "t": "Average toughness, no healing",
+    "x": "Each cavalry unit has 36 effective wounds behind a 4+ save and no ward. The list is in the 28th percentile for toughness, so trades must go your way from the first one."
+   },
+   {
+    "t": "Tokens need units out of combat",
+    "x": "A unit must contest terrain or an objective while out of combat to place a desolation token. An army that is always fighting will often be short of power points."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The formation, the Taurus and An Eye for Weakness all work on the cavalry, which is almost the whole list. The prayer lore is wasted, since there is no PRIEST.",
+  "good": "Elite and monster armies with few units, and slow melee armies that let you choose the first charge.",
+  "bad": "Armies with many cheap units to screen with, and units with STRIKE-FIRST or strong shooting that break a Centaur unit before it connects.",
+  "id": "SAGT 2026|5|The Bullfather’s Horns"
+ },
+ {
+  "k": 2,
+  "title": "Combined arms: Hashut guns, a wall and one hammer",
+  "win": "Infantry and Hobgrotz hold the near objectives, the guns weaken whatever approaches, and six Bull Centaurs finish the job. The list does a bit of everything, and its 13 units and 81 Control (86th percentile) make it very good at scoring.",
+  "strengths": [
+   {
+    "t": "Two units start where you need them",
+    "x": "Horn of the Bullfather moves one unit and one Hobgrotz Vandalz unit to any battlefield edge before the game, more than 9\" from the enemy. Bull Centaurs or the Infernal Razers can begin on a flank, with Hobgrotz beside them to score."
+   },
+   {
+    "t": "Razers that grow with daemonic power",
+    "x": "Infernal Razers with Blunderbusses gain 1 Rend per power point, and the formation gives them Crit (2 Hits) at 2 points. With both, ten models go from about 6 to roughly 12 damage at 18\" against a 4+ save."
+   },
+   {
+    "t": "Guns with different jobs",
+    "x": "The Tormentor Bombard hits infantry and cavalry with Rend 2 at 30\". One Deathshrieker Rocket Battery per turn does 5 damage a shot to a MONSTER or WAR MACHINE."
+   },
+   {
+    "t": "One hammer nobody can ignore",
+    "x": "Bull Centaurs do 30 damage on the charge. The Ashen Elder can chant Furnace Blessing to add a point of Rend to them before they go in."
+   },
+   {
+    "t": "Power moves to where it is needed",
+    "x": "In the enemy hero phase Urak Taar can take up to 3 power points from units that have already fired and give them to an Infernal Cohort on an objective. Two points give that Cohort a 5+ ward."
+   }
+  ],
+  "turns": {
+   "early": "Use Horn of the Bullfather for a flank threat, place desolation tokens and load power on the Razers and one Rocket Battery. Hobgrotz and Cohorts take the nearest objectives.",
+   "mid": "Shoot one unit down, then charge it with the Bull Centaurs and Urak Taar. The Ashen Elder stays close to the infantry so each unit ignores the first damage point in every phase.",
+   "late": "With 13 units there should be enough left to sit on three objectives. The guns only need to clear the last scoring units."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall takes a Hobgrotz unit and the Cohort with Hashutite Blades, whose run is never lower than 4\". For Outpost Resupply, Hobgrotz that start on a far edge walk onto an enemy objective, stand still the turn after, and are joined by a Bull Centaurs charge. Repel the Attackers is the slowest step: Cohorts and Hobgrotz must reach the centre after the guns have cleared it."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "The Hobgrotz moved by the Horn, Urak Taar, the Bull Centaurs and any gun at home cover the four quarters for Search Every Inch. Quick Pursuit is done by shooting a fragile fugitive. Bring Them in is the hard step, since three units must gather on one objective outside your territory and most of them move 4\"."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Not enough daemonic power for everyone",
+    "x": "The formation needs 2 points on each shooting unit, and points must be shared with the Cohorts' wards. In rounds 1 and 2 only one or two units will work at full effect."
+   },
+   {
+    "t": "Only one real melee threat",
+    "x": "The Bull Centaurs are the only unit with 14 or more damage. Lose them early and the enemy can walk onto objectives safely."
+   },
+   {
+    "t": "Slow guns and thin screens",
+    "x": "The guns have about 19 effective wounds each and move 4\". The Hobgrotz in front have 12 and cannot receive power points."
+   }
+  ],
+  "fit": "mixed",
+  "fitx": "Castigation Battery helps the two Rocket Batteries, the Bombard and the Razers, about a third of the points. Urak Taar and the Daemonsmith already have Crit (2 Hits) on their ranged weapons, and the melee units gain nothing.",
+  "good": "Slow infantry and monster armies that have to cross the table under fire.",
+  "bad": "Fast armies and units that arrive close to the guns, since only one unit can hit back hard. Long-range shooting that outranges the Razers is also a problem.",
+  "id": "LEIPZIG MAJOR 3er-TEAMS AoS|1|Castigation Battery"
+ }
+]

@@ -1,0 +1,199 @@
+[
+ {
+  "k": 0,
+  "title": "Eels that charge every turn, with Reavers support",
+  "win": "Akhelian Morrsarr Guard, Akhelian Ishlaen Guard and an Akhelian Leviadon fight as one pack around Mathaela and the Ikon of the Storm. Every buff touches their Companion weapons, and the Ikon lets them leave combat and charge again in the same turn. Threat range is higher than 99% of tournament lists and two drops usually give you the choice of first turn.",
+  "strengths": [
+   {
+    "t": "Retreat and charge again",
+    "x": "Units wholly within 12\" of the Ikon of the Storm take no damage from retreating and can still charge. The Morrsarr Guard get their charge damage and Biovoltaic Blast again, and the Ishlaen Guard get their 5+ ward again. Enemies in combat with the Ikon cannot retreat."
+   },
+   {
+    "t": "Stacked Companion weapons",
+    "x": "The formation adds 1 to hit for these weapons. Siren Song of the Abyss adds an attack to three units near Mathaela in each combat phase, worth about 8 more damage across the Morrsarr Guard, Ishlaen Guard and Leviadon. The Morrsarr Guard alone start at 20.4."
+   },
+   {
+    "t": "Ishlaen Guard that do not die",
+    "x": "With Ironshell Barnacles they have 72 effective wounds. They take a point of Rend off every attack, have a 5+ ward when they charge or stay within 6\" of the Leviadon, and lower one enemy's Attacks on a 3+."
+   },
+   {
+    "t": "Ambush from an unexpected side",
+    "x": "Unpredictable Tide or Steed of Tides (6+ to cast) can place a unit near the Isharann Soulscryer more than 7\" from the enemy. A 7\" charge is far easier than the usual 9\"."
+   },
+   {
+    "t": "One objective goes quiet",
+    "x": "Abyssal Dweller marks an objective within 18\" of the Soulscryer for the rest of the battle. Enemies that contest it cannot run, retreat or charge, so your eels pick the next fight there."
+   }
+  ],
+  "turns": {
+   "early": "Choose a tide sequence in round 1. Concealing Tide protects against shooting and leads to STRIKE-FIRST in round 3, while Unpredictable Tide starts the ambush line. Mark the objective the enemy needs once the Soulscryer is within 18\", and let the Reavers shoot after the Leviadon with Twin Tides.",
+   "mid": "Charge with the Morrsarr Guard and Ishlaen Guard together, inside 12\" of both Mathaela and the Ikon. Next turn they retreat and charge again.",
+   "late": "Round 3 or later brings STRIKE-FIRST or mortal damage on critical hits, depending on the sequence. The eels then move 14\" to the open objectives."
+  },
+  "tactics": [
+   {
+    "c": "Flanking Firestorm",
+    "v": "good",
+    "x": "Ambuscade is simple with two fast units on different places beyond your territory. Surround the Enemy suits the Akhelian Allopex at 12\" and one eel unit, or a unit moved by tide the turn before, because units set up this turn do not count. Claim What's Yours is the hard step: it needs a hero wholly in enemy territory, so bring Mathaela at Move 10\" with the eels after they have cleared it."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch can use the Allopex, an eel unit, one Reavers unit placed by tide or spell and a second Reavers unit at home. For Quick Pursuit, choose a fugitive the Morrsarr Guard can reach and kill it. Bring Them in is the hard step, since three of only nine units must share one objective outside your territory."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Low Control",
+    "x": "45 in total, and six eels bring only 6. Win objectives by killing what stands on them."
+   },
+   {
+    "t": "Two heroes hold it together",
+    "x": "Mathaela has 10.8 effective wounds and the Ikon 13.5. Without them there is no extra attack and no charging after a retreat."
+   },
+   {
+    "t": "Slow tides, fast battle",
+    "x": "The strong third tide only comes after two others in order. If the fight is decided in round 2 you never see it."
+   },
+   {
+    "t": "Reavers are light",
+    "x": "Each unit has 18 effective wounds and 5.8 shooting damage at 12\". This version has 10 fewer than the tournament list."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Akhelian Beastmasters, Mathaela and Lifekelp Pod all serve the same Akhelian cavalry and the Leviadon. The Soulscryer and Abyssal Dweller add movement and control. Only the Namarti Reavers sit outside the formation, and they are linked to it by Twin Tides.",
+  "good": "Melee armies with moderate Rend and slow armies, which get charged on both sides of their own turn.",
+  "bad": "Large infantry blocks on objectives and armies that can shoot or magic Mathaela and the Ikon away.",
+  "id": "Worlds 2026|35|Akhelian Beastmasters"
+ },
+ {
+  "k": 1,
+  "title": "Three Ishlaen Guard walls around a Leviadon",
+  "win": "Three units of 6 Akhelian Ishlaen Guard and an Akhelian Leviadon cross the board and lock the enemy in its own half. The eels are fast, take a 5+ ward when they charge and strip attacks from what they fight. They then retreat and charge again beside the Ikon of the Storm, so the ward returns each turn.",
+  "strengths": [
+   {
+    "t": "Tough and fast at the same time",
+    "x": "270.3 effective wounds is above 74% of lists, and nearly all of it moves 10\" to 14\" with FLY. Threat range is the highest in the sample."
+   },
+   {
+    "t": "The ward is there when needed",
+    "x": "Ishlaen Guard have a 5+ ward on the turn they charge. In the enemy turn they get the same ward while wholly within 6\" of the Leviadon, so keep at least one unit inside it."
+   },
+   {
+    "t": "Enemies lose attacks",
+    "x": "Each Ishlaen Guard unit can take an attack off the weapons of one enemy in each combat phase, on a 3+. Three units can do it to three enemies. Weapons with few attacks suffer most."
+   },
+   {
+    "t": "Steady damage every turn",
+    "x": "Each unit averages 14.9. Siren Song of the Abyss can cover all three near Mathaela for about 10 more damage in total. The Ikon's Whirlpool's Fury lets them retreat without damage and charge again."
+   },
+   {
+    "t": "Healing between fights",
+    "x": "Lifekelp Pod heals D3 on each cavalry unit close to the Ikon in every movement phase, the opponent's included. It repairs wounded eels but does not bring back dead ones."
+   }
+  ],
+  "turns": {
+   "early": "Move up behind Concealing Tide, which lowers hit rolls against units that did not charge that turn. With two drops and 14\" eels you decide where the first contact happens.",
+   "mid": "Send two Ishlaen Guard units and the Leviadon into the centre with Mathaela and the Ikon close behind. Keep the third unit for a flank or for a wounded target.",
+   "late": "Sea's Embrace gives STRIKE-FIRST in round 3 if you followed the sequence. After that, spread the eels over whatever the enemy can no longer contest."
+  },
+  "tactics": [
+   {
+    "c": "Flanking Firestorm",
+    "v": "good",
+    "x": "Ambuscade works in round 1 or 2 with two eel units on separate objectives beyond your territory. Surround the Enemy needs two 14\" units at two corners, which costs you two of only seven units for a turn. Claim What's Yours is the hard step, though Mathaela moves 10\" and flies, so she can follow the eels into enemy territory once it is thin."
+   },
+   {
+    "c": "Legend of the Parch",
+    "v": "good",
+    "x": "Daring Rescue fits the plan: one eel unit holds an enemy in combat for a turn, then another unit charges and kills it. The same unit can even retreat near the Ikon and charge again. Command from the Front needs Mathaela and the Ikon both alive and within 9\" of a visible enemy, which matches where they stand anyway. Hero of Legend is the hard step, because a hero must help take a new objective with very little Control behind it."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Control is the real problem",
+    "x": "37 in total, lower than 96% of lists. One block of 20 infantry outscores two eel units on an objective, so you must kill it."
+   },
+   {
+    "t": "Seven units",
+    "x": "Losing one Ishlaen Guard unit costs a sixth of the points and a scoring unit. Avoid fights that only trade evenly."
+   },
+   {
+    "t": "Mathaela is the only WIZARD",
+    "x": "One spell a turn and 10.8 effective wounds. She is also the source of the extra attacks, so do not expose her just for Command from the Front."
+   },
+   {
+    "t": "No single knockout blow",
+    "x": "14.9 damage per unit grinds well but does not remove a tough 3+ save unit in one charge. Expect two turns."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Nearly every point is Akhelian with Companion weapons, so the formation, Mathaela and the Ikon all apply. The single Namarti Reavers unit is there for an objective and one Twin Tides volley.",
+  "good": "Monsters and elites with few, strong attacks, which lose the most from Biovoltaic Barrier.",
+  "bad": "Hordes that hold objectives with numbers, and armies with repeated mortal damage.",
+  "id": "END TIMES TEAM TOURNAMENT 2026|1|Akhelian Beastmasters"
+ },
+ {
+  "k": 2,
+  "title": "Reavers volleys behind Leviadon and eels",
+  "win": "Three units of 10 Namarti Reavers shoot behind an Akhelian Leviadon and a screen of eels. Shooting is above 90% of tournament lists, and the Isharann Tidecaster can stop enemies from shooting back at more than 12\". When the enemy finally charges, the Leviadon forces it to fight on bad terms.",
+  "strengths": [
+   {
+    "t": "Short-range shooting that adds up",
+    "x": "Each Reavers unit averages 5.8 damage at 12\". If the Leviadon shoots first, Twin Tides lets one nearby Reavers unit follow at the same target with an extra attack. Merciless Hunters can then lower a ward or cancel save bonuses on the target."
+   },
+   {
+    "t": "The enemy cannot answer at range",
+    "x": "With Creeping Mist, on a 3+, nobody can shoot your army from more than 12\" away until your next turn. The eels and Leviadon control who gets that close."
+   },
+   {
+    "t": "The Leviadon decides the charge",
+    "x": "Aqshian Sea Nettles costs a rage dice and picks a unit that charged and is in combat with the Leviadon. It must put its attacks into the Leviadon, and other enemies wait while it can still fight. The Leviadon has 48 effective wounds to take it."
+   },
+   {
+    "t": "Support for the one big fight",
+    "x": "Tsunami of Terror lowers the save of up to three enemies against combat attacks, with a 7 to cast and 1 added to the Eidolon's roll. Siren Song of the Abyss adds an attack to the Companion weapons of the Leviadon and both eel units."
+   },
+   {
+    "t": "A frozen objective",
+    "x": "The Eidolon uses Abyssal Dweller on one objective. Enemies that contest it cannot run, retreat or charge for the rest of the battle, so they stand in Reavers range."
+   }
+  ],
+  "turns": {
+   "early": "Stay behind Creeping Mist and shoot what comes forward. The Gloomtide Shipwreck adds 1 to saves for infantry and cavalry wholly within 6\", so the Reavers start there.",
+   "mid": "The Leviadon takes the centre and the Ishlaen Guard protect its side. The Morrsarr Guard charge a unit the Reavers have already reduced.",
+   "late": "Use the eels' 14\" move and the Reavers' 10 Control each to take what is left. Steed of Tides can drop one Reavers unit on a distant objective."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "good",
+    "x": "Affray is very reachable: a spell such as Crushing Pressure in the hero phase, then Reavers or Leviadon shooting, then the Morrsarr Guard's blast in the charge phase or any combat attack. The hideout suits Ishlaen Guard at 14\", helped by Reavers once the area is clear. Domination needs two kills in the same turn and the hideout, and that is the hard step with only 50.9 melee damage."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch uses the eels in the far quarters and Reavers in the near ones, with one unit allowed to arrive by Steed of Tides. For Quick Pursuit, kill the fugitive with shooting if it lacks cover from a nearby unit. Otherwise place three units within 12\" and out of combat. Bring Them in is the hard step, and three Reavers units on one objective is the simple way to do it once the hero is dead."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Reavers must come to 12\"",
+    "x": "They have a 5+ save, no ward of their own and 18 effective wounds per unit. Anything that gets past the eels removes one a turn."
+   },
+   {
+    "t": "Melee is thin",
+    "x": "50.9 melee damage is above only 18% of lists. This version has three Morrsarr Guard where the tournament list had six, so the counter-charge is lighter."
+   },
+   {
+    "t": "Creeping Mist can fail",
+    "x": "It needs a 3+ each turn and a Tidecaster with 9 effective wounds. Deploy as if it will fail once."
+   }
+  ],
+  "fit": "mixed",
+  "fitx": "Akhelian Beastmasters only helps the Leviadon, Ishlaen Guard and three Morrsarr Guard, a little under half the points. The Eidolon and 30 Namarti Reavers get nothing from it. The support heroes and Twin Tides still tie both halves together.",
+  "good": "Slow melee armies and shooting armies with long range, which lose their shots to Creeping Mist.",
+  "bad": "Fast melee armies that reach the Reavers in round 1 or 2, and elites with a 3+ save that shrug off Rend 1 arrows.",
+  "id": "AOSFF S3 – L3 Centre : Aller|1|Akhelian Beastmasters"
+ }
+]
