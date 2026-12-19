@@ -71,28 +71,27 @@ export function emJogo(ix, L) {
 export const vidaMax = x => (parseInt(x.u.s[3]) || 1) * (x.ror ? x.m : x.u.t * (x.e.r ? 2 : 1));
 export const estaMorta = (B, x) => { const v = B.vida[x.c]; return v?.u === x.u.id && v.d >= vidaMax(x); };
 
-const achaMani = (ix, f, nome) => { const n = nome.toLowerCase().replace(/’/g, "'").replace(/^summon /, ''); const M = ix.D.mani; return M[`${f}|${n}`] || M[`EnS|${n}`] || Object.values(M).find(m => m.n.toLowerCase().replace(/’/g, "'") === n); };
 
 /** Todas as regras da lista, por grupo. */
 export function grupos(ix, L, B) {
-  const F = ix.f.get(L.f), g = [], de = (l, n) => l?.find(x => x[0] === n)?.[2] || [];
+  const F = R.base(ix, L), g = [], de = (l, n) => l?.find(x => x[0] === n)?.[2] || [];
   const add = (t, ids, x = {}) => ids?.length && g.push({ t, ids, n: 1, ...x });
   const site = `${WAHA}factions/${F.slug}/`;
-  add(F.n, F.h, { sub: 'Battle traits', liga: site });
+  add(F.A?.n || F.n, F.h, { sub: 'Battle traits', liga: site });
   add(L.form, de(F.form, L.form), { sub: 'Battle formation', liga: site });
   const us = new Map();
   for (const x of emJogo(ix, L)) {
     if (B && estaMorta(B, x)) continue;
     const k = x.u.id; if (!us.has(k)) us.set(k, { t: x.u.n, u: x.u.id, n: 0, ids: [...(x.u.h || [])], liga: ligaUnidade(ix, x.u), extra: [] });
     const a = us.get(k); a.n++;
-    for (const m of x.e.m || []) for (const i of R.tabela(ix, L.f, m[0])?.i.find(y => y[0] === m[1])?.[2] || []) { a.ids.push(i); a.extra.push(i); }
+    for (const m of x.e.m || []) for (const i of R.tabela(ix, L, m[0])?.i.find(y => y[0] === m[1])?.[2] || []) { a.ids.push(i); a.extra.push(i); }
   }
   g.push(...[...us.values()].filter(x => x.ids.length));
   add(L.mag, de(F.mag, L.mag), { sub: 'Spell lore', liga: site });
   add(L.ora, de(F.ora, L.ora), { sub: 'Prayer lore', liga: site });
-  const man = de(R.manifestacoes(ix, L.f), L.man);
+  const lm = R.manifestacoes(ix, L).find(x => x[0] === L.man), man = lm?.[2] || [];
   add(L.man, man, { sub: 'Manifestation lore', liga: site });
-  for (const i of man) { const m = achaMani(ix, L.f, ix.D.hab[i][0]); if (m) add(m.n, m.h, { sub: 'Manifestação', liga: WAHA + m.lk, mani: m }); }
+  for (const k of lm?.[3] || []) { const m = ix.D.mani[k]; if (m) add(m.n, m.h, { sub: 'Manifestação', liga: WAHA + m.lk, mani: m }); }
   add(L.terr, F.terr.find(x => x[0] === L.terr)?.[3], { sub: 'Terreno de fação', liga: site });
   const r = L.ror && ix.ror.get(L.ror); if (r) add(r.n, r.h, { sub: 'Regiment of Renown', liga: `${WAHA}factions/${r.lk}` });
   if (B?.plano) add(B.plano, ix.D.planos.find(p => p[0] === B.plano)?.[1], { sub: 'Battleplan', comum: 1 });

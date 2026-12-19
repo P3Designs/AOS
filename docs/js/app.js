@@ -21,7 +21,7 @@ function sanear(l) {
   const ents = a => (Array.isArray(a) ? a : []).slice(0, 60).map(ent).filter(Boolean);
   const regs = (Array.isArray(l.regs) ? l.regs : []).slice(0, 20).map(g => ({ h: ent(g?.h), us: ents(g?.us) })).filter(g => g.h);
   const n = R.novaLista(l.f, [1000, 2000].includes(l.limite) ? l.limite : 2000);
-  return { ...n, id: t(l.id)?.replace(/\W/g, '') || n.id, nome: t(l.nome) || '', form: t(l.form), mag: t(l.mag), ora: t(l.ora), man: t(l.man), terr: t(l.terr), ror: t(l.ror),
+  return { ...n, aor: ix.f.get(l.f).aor.some(a => a.id === l.aor) ? l.aor : null, id: t(l.id)?.replace(/\W/g, '') || n.id, nome: t(l.nome) || '', form: t(l.form), mag: t(l.mag), ora: t(l.ora), man: t(l.man), terr: t(l.terr), ror: t(l.ror),
     fases: (Array.isArray(l.fases) ? l.fases : []).filter(x => ix.f.get(l.f).fases?.includes(x)),
     cartas: (Array.isArray(l.cartas) ? l.cartas : []).filter(c => ix.D.cartas.some(x => x[0] === c)), regs, aux: ents(l.aux),
     geral: Number.isInteger(l.geral) && l.geral >= 0 && l.geral < Math.max(1, regs.length) ? l.geral : 0, mod: +l.mod || Date.now() };
@@ -40,7 +40,7 @@ function aviso(txt, acao, rot = 'Anular') {
 }
 let pilha = [];
 /** Cada folha é uma função que devolve {t, d, fil, c}. Assim pode voltar atrás e redesenhar-se. */
-function abrir(fn) { if (pilha.length) pilha.at(-1).y = folha.querySelector('.fc')?.scrollTop; pilha.push({ fn }); folhaRender(true); if (!folha.open) folha.showModal(); if (AV.innerHTML) folha.append(AV); }
+function abrir(fn) { AV.innerHTML = ''; if (pilha.length) pilha.at(-1).y = folha.querySelector('.fc')?.scrollTop; pilha.push({ fn }); folhaRender(true); if (!folha.open) folha.showModal(); if (AV.innerHTML) folha.append(AV); }
 function voltarFolha() { pilha.pop(); if (!pilha.length) folha.close(); else { folhaRender(true); const c = folha.querySelector('.fc'); if (c) c.scrollTop = pilha.at(-1).y || 0; } }
 function folhaRender(nova) {
   if (!pilha.length) return;
@@ -64,10 +64,10 @@ function inicio() {
   app.innerHTML = `<main class="col inicio"><header><h1 class="marca">Muster</h1>${bIc('menu', 'Opções', 'opcoes')}</header>
     ${listas.length ? `<ul class="listas">${[...listas].sort((a, b) => b.mod - a.mod).map(x => {
       const r = R.resumo(ix, x), e = nErros(x), b = batalhas[x.id];
-      return `<li class="cartao" style="--f:${CORES[x.f]}"><button data-a="abrir" data-id="${esc(x.id)}"><h2>${esc(x.nome || 'Lista sem nome')}</h2><p>${esc(ix.f.get(x.f).n)}</p><div class="barra"><i style="width:${Math.min(100, r.total / x.limite * 100)}%"></i></div></button>
+      return `<li class="cartao" style="--f:${CORES[x.f]}"><button data-a="abrir" data-id="${esc(x.id)}"><h2>${esc(x.nome || 'Lista sem nome')}</h2><p>${esc(ix.f.get(x.f).n)}${x.aor ? `, ${esc(R.aorDe(ix, x)?.n || '')}` : ''}</p><div class="barra"><i style="width:${Math.min(100, r.total / x.limite * 100)}%"></i></div></button>
         <div class="pe"><span><b class="n">${r.total}</b> de ${x.limite}. ${e ? plErros(e) : 'Lista legal'}</span><button class="jogar" data-a="jogar" data-id="${esc(x.id)}">${ic('espadas')}${b ? `Ronda ${b.ronda}` : 'Jogar'}</button></div></li>`;
     }).join('')}</ul>` : '<div class="vazio"><h2>Cria a tua primeira lista</h2><p>Escolhe a fação e a app mostra só as unidades que cabem em cada regimento. Quando fores jogar, o modo de batalha dá-te as regras de cada fase.</p></div>'}
-    <div class="rodape"><span>General's Handbook 2026-27. Pontos verificados a ${esc(dataPt(ix.D.versao.pontos))}. Armies of Renown ainda não incluídos.</span>
+    <div class="rodape"><span>General's Handbook 2026-27. Pontos verificados a ${esc(dataPt(ix.D.versao.pontos))}. Inclui os Armies of Renown.</span>
     <span>Dados: <a href="${WAHA}" rel="noreferrer" target="_blank">powered by Wahapedia</a>. Projeto pessoal, sem ligação à Games Workshop.</span></div></main>
     <div class="flut"><div><button class="b f l" data-a="nova">${ic('mais')}Nova lista</button></div></div>`;
 }
@@ -75,7 +75,7 @@ function inicio() {
 // ---------- editor ----------
 const SLOTS = {
   form: { n: 'Battle formation', l: F => F.form }, mag: { n: 'Spell lore', l: F => F.mag, k: 'WIZARD' }, ora: { n: 'Prayer lore', l: F => F.ora, k: 'PRIEST' },
-  man: { n: 'Manifestation lore', l: F => R.manifestacoes(ix, F.id), k: 'WIZARD|PRIEST' }, terr: { n: 'Terreno de fação', l: F => F.terr },
+  man: { n: 'Manifestation lore', l: F => [...F.man, ...ix.D.universais], k: 'WIZARD|PRIEST' }, terr: { n: 'Terreno de fação', l: F => F.terr },
 };
 const tem = (L, k) => R.entradas(L).some(x => { const s = ix.u.get(x.e.u)?.ks; return s && k.split('|').some(y => s.has(y)); });
 function slot(L, F, c) {
@@ -92,22 +92,22 @@ function linhaU(e, reg, j, maus, chefe) {
 const sec = (t, x, c) => `<section class="sec"><header><h2>${t}</h2>${x ? `<span>${x}</span>` : ''}</header>${c}</section>`;
 
 function editor() {
-  const L = atual, F = ix.f.get(L.f), r = R.resumo(ix, L), ms = R.validar(ix, L), er = ms.filter(m => m.t === 'erro'), av = ms.length - er.length;
+  const L = atual, F = R.base(ix, L), r = R.resumo(ix, L), ms = R.validar(ix, L), er = ms.filter(m => m.t === 'erro'), av = ms.length - er.length;
   document.title = `${L.nome || 'Lista sem nome'} · Muster`; app.style.setProperty('--f', CORES[L.f]);
   const maus = new Set(er.filter(m => m.onde && (m.onde.e || m.onde.j !== undefined)).map(m => `${m.onde.reg}:${m.onde.heroi ? 'h' : m.onde.j}`));
   const foco = document.activeElement?.dataset?.k, rr = L.ror && ix.ror.get(L.ror);
   app.innerHTML = `<header class="faixa"><div class="col"><div class="topo">${bIc('volta', 'Voltar às listas', 'inicio')}<input class="nome" id="nome" data-k="nome" value="${esc(L.nome)}" placeholder="Nome da lista" aria-label="Nome da lista" maxlength="80">${bIc('partilhar', 'Partilhar lista', 'partilhar')}${bIc('menu', 'Opções da lista', 'menu')}</div>
     <div class="pontos"><b class="n">${r.total}</b><span>de ${L.limite} pts<br>${r.resto < 0 ? `${-r.resto} a mais` : `${r.resto} livres`}</span></div><div class="barra"><i style="width:${Math.min(100, r.total / L.limite * 100)}%"></i></div></div></header>
   <main class="col editor">
-    ${sec('Exército', esc(F.n), `<div class="grupo"><button class="linha" data-a="tracos" data-k="tr"><span><small>Battle traits</small><b>${F.h.length} regras da fação</b></span>${ic('seta')}</button>${F.fases ? `<button class="linha${L.fases.length ? '' : ' por'}" data-a="plano-mestre" data-k="gp"><span><small>Great Plan, ${L.fases.length} de 3</small><b>${esc(L.fases.join(', ') || 'Escolher')}</b></span>${ic('seta')}</button>` : ''}${slot(L, F, 'form')}
+    ${sec('Exército', esc(F.n), `<div class="grupo">${F.aor.length ? `<button class="linha" data-a="aor" data-k="ar"><span><small>Army of Renown</small><b>${esc(F.A?.n || 'Nenhum, exército normal')}</b></span>${ic('seta')}</button>` : ''}<button class="linha" data-a="tracos" data-k="tr"><span><small>Battle traits</small><b>${F.h.length} regras ${F.A ? 'do Army of Renown' : 'da fação'}</b></span>${ic('seta')}</button>${F.fases ? `<button class="linha${L.fases.length ? '' : ' por'}" data-a="plano-mestre" data-k="gp"><span><small>Great Plan, ${L.fases.length} de 3</small><b>${esc(L.fases.join(', ') || 'Escolher')}</b></span>${ic('seta')}</button>` : ''}${slot(L, F, 'form')}
       <button class="linha${L.cartas.length ? '' : ' por'}" data-a="cartas" data-k="ct"><span><small>Battle tactics, ${L.cartas.length} de 2</small><b>${esc(L.cartas.join(' e ') || 'Escolher')}</b></span>${ic('seta')}</button></div>`)}
-    ${sec('Regimentos', L.regs.length ? `${L.regs.length} de 5` : '', `${L.regs.map((g, i) => { const o = R.ocupados(ix, g), mx = R.maxUnidades(L, i), ha = (ix.u.get(g.h.u)?.o || []).length;
+    ${sec('Regimentos', L.regs.length ? `${L.regs.length} de 5` : '', `${L.regs.map((g, i) => { const o = R.ocupados(ix, g), mx = R.maxUnidades(L, i), ha = R.lugares(F.A, ix.u.get(g.h.u)).length;
       return `<div class="grupo"><div class="cab"><span>${L.geral === i ? 'General' : `Regimento ${i + 1}`}</span>${L.geral === i ? '' : `<button data-a="general" data-i="${i}">Tornar general</button>`}<span class="n">${r.regs[i]} pts</span></div>${linhaU(g.h, i, undefined, maus, true)}${g.us.map((e, j) => linhaU(e, i, j, maus)).join('')}
         ${ha ? `<button class="mais" data-a="juntar" data-i="${i}" data-k="j${i}"${o >= mx ? ' disabled' : ''}>${o >= mx ? `Regimento cheio (${mx})` : `${ic('mais')}Juntar unidade<span class="mut">${o} de ${mx}</span>`}</button>` : ''}</div>`; }).join('')}
       ${L.regs.length < 5 ? `<button class="mais solta" data-a="novo-reg" data-k="nr">${ic('mais')}${L.regs.length ? 'Novo regimento' : 'Escolher o primeiro herói'}</button>` : ''}`)}
     ${sec('Unidades auxiliares', r.taxa ? `+${r.taxa} pts de sobretaxa` : '', `${L.aux.length ? `<div class="grupo">${L.aux.map((e, j) => linhaU(e, -1, j, maus)).join('')}</div>` : ''}<button class="mais solta" data-a="juntar" data-i="-1" data-k="j-1">${ic('mais')}Juntar auxiliar</button>`)}
-    ${sec('Regiment of Renown', '', `<div class="grupo"><button class="linha${rr ? '' : ' por'}" data-a="ror" data-k="rr"><span><b>${esc(rr ? rr.n : 'Escolher')}</b>${rr ? `<small>${esc(compor(rr))}</small>` : ''}</span>${rr ? `<span class="n">${rr.c}</span>` : ''}${ic('seta')}</button></div>`)}
-    ${F.terr.length ? sec('Terreno', '', `<div class="grupo">${slot(L, F, 'terr')}</div>`) : ''}
+    ${F.A && !F.A.ror && !L.ror ? '' : sec('Regiment of Renown', '', `<div class="grupo"><button class="linha${rr ? '' : ' por'}" data-a="ror" data-k="rr"><span><b>${esc(rr ? rr.n : 'Escolher')}</b>${rr ? `<small>${esc(compor(rr))}</small>` : ''}</span>${rr ? `<span class="n">${rr.c}</span>` : ''}${ic('seta')}</button></div>`)}
+    ${F.terr.length || L.terr ? sec('Terreno', '', `<div class="grupo">${slot(L, F, 'terr')}</div>`) : ''}
     ${sec('Lores', '', `<div class="grupo">${['mag', 'ora', 'man'].map(c => slot(L, F, c)).join('')}</div>`)}
   </main>
   <div class="base"><div><button class="est" data-a="estado" data-k="es"><b class="n">${r.total} / ${L.limite}</b><small class="${er.length ? 'mau' : 'bom'}">${er.length ? plErros(er.length) : 'Lista legal'}</small><small class="mut">${av ? `, ${av} por ver` : ''}</small></button><button class="b f" data-a="jogar">${ic('espadas')}Batalha</button></div></div>`;
@@ -121,11 +121,16 @@ const siteF = () => `${WAHA}factions/${ix.f.get(atual.f).slug}/`;
 const opcao = (sim, a, d, n, sub, pts, ids, liga = siteF()) => `<div class="op${sim ? ' sim' : ''}"><button class="linha" data-a="${a}" ${d} aria-pressed="${sim}"><i class="radio"></i><span><b>${esc(n)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>${pts ? `<span class="n">${pts} pts</span>` : ''}</button>${regrasDe(ids, liga)}</div>`;
 
 function fSlot(c) {
-  return () => { const s = SLOTS[c], L = atual, F = ix.f.get(L.f), v = L[c];
+  return () => { const s = SLOTS[c], L = atual, F = R.base(ix, L), v = L[c];
     const falta = s.k && !tem(L, s.k) ? `<div class="nota">Ainda não tens nenhum ${s.k.replace('|', ' ou ')} na lista para usar isto.</div>` : '';
     return { t: s.n, c: avisoTextos() + falta + s.l(F).map(x => opcao(v === x[0], 'definir', `data-c="${c}" data-v="${esc(x[0])}"`, x[0], c === 'terr' && x[2] ? 'Passa a Legends a 1 de junho de 2027' : '', x[1], c === 'terr' ? x[3] : x[2])).join('') + (v ? `<button class="b p" data-a="definir" data-c="${c}" data-v="">Tirar da lista</button>` : '') }; };
 }
-const fTracos = () => ({ t: 'Battle traits', c: avisoTextos() + introF() + `<div>${regrasDe(ix.f.get(atual.f).h, siteF())}</div>` });
+const fAor = () => { const L = atual, F = ix.f.get(L.f), v = L.aor; return { t: 'Army of Renown', c: avisoTextos() + '<p class="mut">Um Army of Renown troca as regras da tua fação pelas dele e limita as unidades que podes levar.</p>'
+  + `<div class="op${v ? '' : ' sim'}"><button class="linha" data-a="por-aor" data-v="" aria-pressed="${!v}"><i class="radio"></i><span><b>Nenhum</b><small>Exército normal de ${esc(F.n)}</small></span></button></div>`
+  + F.aor.map(a => opcao(v === a.id, 'por-aor', `data-v="${esc(a.id)}"`, a.n, resumoAor(a), 0, v === a.id ? a.h : [])).join('') }; };
+const resumoAor = a => { const n = i => ix.u.get(i).n; return [a.geral ? `General: ${a.geral[0]}.` : '', a.req ? `Obrigatório: ${a.req.map(x => x[0]).join(' e ')}.` : '',
+  a.u.length <= 8 ? `Unidades: ${a.u.map(n).join(', ')}.` : `${a.u.length} unidades possíveis.`, a.ror ? '' : 'Sem Regiments of Renown.', a.semTerr ? 'Sem terreno de fação.' : ''].filter(Boolean).join(' '); };
+const fTracos = () => ({ t: 'Battle traits', c: avisoTextos() + (atual.aor ? '' : introF()) + `<div>${regrasDe(R.base(ix, atual).h, siteF())}</div>` });
 const introF = () => { const t = T.intro(atual.f); return t ? `<div class="hab"><div class="co">${formatar(t)}</div></div>` : ''; };
 const fFases = () => ({ t: 'Great Plan', d: `<span class="n">${atual.fases.length} de 3</span>`, c: avisoTextos() + ix.f.get(atual.f).fases.map(n => { const s = atual.fases.includes(n), t = (T.intro(atual.f) || '').match(new RegExp(`\\*\\*${n}:?\\*\\*:?([^\\n]*)`)); return `<div class="op${s ? ' sim' : ''}"><button class="linha" data-a="fase-plano" data-v="${esc(n)}" data-k="f${esc(n)}" aria-pressed="${s}"><i class="radio"></i><span><b>${esc(n)}</b>${t ? `<small>${esc(t[1].replace(/\*\*/g, '').trim())}</small>` : ''}</span></button></div>`; }).join('') });
 const fCartas = () => ({ t: 'Battle tactics', d: `<span class="n">${atual.cartas.length} de 2</span>`, c: avisoTextos() + ix.D.cartas.map(([n, p]) => { const s = atual.cartas.includes(n); return `<div class="op${s ? ' sim' : ''}"><button class="linha" data-a="carta" data-v="${esc(n)}" data-k="c${esc(n)}" aria-pressed="${s}"${!s && atual.cartas.length > 1 ? ' aria-disabled="true"' : ''}><i class="radio"></i><span><b>${esc(n)}</b>${p.map(([a, b], i) => `<small><b>${a}: ${esc(b)}</b>${esc(T.carta(n, i) || '')}</small>`).join('')}</span></button></div>`; }).join('') });
@@ -160,11 +165,11 @@ function candidatos(reg) {
 const achar = o => { const [r, j] = o.split(':'), g = r === '-1' ? null : atual.regs[+r]; return { r: +r, j: j === 'h' ? 'h' : +j, e: g ? (j === 'h' ? g.h : g.us[+j]) : r === '-1' ? atual.aux[+j] : null }; };
 let onde = null;
 const NT = { 'traço': 'Heroic trait', artefacto: 'Artefact of power' };
-const extras = e => (e.m || []).flatMap(m => R.tabela(ix, atual.f, m[0])?.i.find(y => y[0] === m[1])?.[2] || []);
+const extras = e => (e.m || []).flatMap(m => R.tabela(ix, atual, m[0])?.i.find(y => y[0] === m[1])?.[2] || []);
 function fUnidade(o) {
   return () => { const x = achar(o), e = x.e; if (!e) return null; onde = o;
     const u = ix.u.get(e.u); if (!u) return { t: 'Unidade que já não existe', c: '<p>Esta unidade saiu dos dados mais recentes.</p><button class="b p" data-a="remover">Remover</button>' };
-    const tipos = [...new Set(ix.f.get(atual.f).tab.filter(t => R.podeReceber(u, t)).map(t => t.t))], dup = !R.unico(u) && x.j !== 'h' && !R.impedimento(ix, atual, x.r, u.id);
+    const tipos = [...new Set(R.base(ix, atual).tab.filter(t => R.podeReceber(u, t)).map(t => t.t))], dup = !R.unico(u) && x.j !== 'h' && !R.impedimento(ix, atual, x.r, u.id);
     const op = (u.ref || e.r ? `<label class="troca"><span><b>Reforçar</b><small>${u.t * 2} miniaturas, ${u.c * 2} pts</small></span><input type="checkbox" data-reforco data-k="ref"${e.r ? ' checked' : ''}></label>` : '')
       + tipos.map(t => { const m = (e.m || []).find(y => y[0].startsWith(t + '|')); return `<button class="linha${m ? '' : ' por'}" data-a="melhoria" data-t="${esc(t)}" data-k="m${esc(t)}"><span><small>${esc(NT[t] || t)}</small><b>${esc(m ? m[1] : 'Escolher')}</b></span>${ic('seta')}</button>`; }).join('');
     return { t: u.n, d: `<span class="n">${R.custoUnidade(ix, e)}</span>`, c: (op ? `<div class="grupo">${op}</div>` : R.unico(u) ? '<p class="mut">As unidades UNIQUE não recebem melhorias.</p>' : '') + warscroll(ix, u, extras(e))
@@ -172,7 +177,7 @@ function fUnidade(o) {
 }
 function fMelhoria(o, t) {
   return () => { const e = achar(o).e, u = e && ix.u.get(e.u); if (!u) return null;
-    const m = (e.m || []).find(y => y[0].startsWith(t + '|')), tabs = ix.f.get(atual.f).tab.filter(y => y.t === t && R.podeReceber(u, y)), varias = tabs.some(y => y.varias);
+    const m = (e.m || []).find(y => y[0].startsWith(t + '|')), tabs = R.base(ix, atual).tab.filter(y => y.t === t && R.podeReceber(u, y)), varias = tabs.some(y => y.varias || y.max);
     const outra = varias ? null : R.entradas(atual).find(y => y.e !== e && (y.e.m || []).some(z => z[0].startsWith(t + '|')));
     return { t: NT[t] || t, c: avisoTextos() + (outra ? `<div class="nota">Já tens uma destas em ${esc(ix.u.get(outra.e.u)?.n)}. Se escolheres aqui, sai de lá.</div>` : '') + (m ? '<button class="b p" data-a="por-melhoria" data-v="">Tirar esta melhoria</button>' : '')
       + tabs.map(y => `<h3 class="sub">${esc(y.n)}${y.aq ? ' (Scourge of Aqshy)' : ''}</h3>${y.i.map(i => opcao(m && m[0] === R.chaveTab(y) && m[1] === i[0], 'por-melhoria', `data-t="${esc(t)}" data-v="${esc(JSON.stringify([R.chaveTab(y), i[0]]))}"`, i[0], '', i[1], i[2])).join('')}`).join('') }; };
@@ -218,7 +223,12 @@ const A = {
   criar: b => { const l = R.novaLista(b.dataset.f, limiteNovo); l.nome = ix.f.get(l.f).n; listas.push(l); guardar(); fechar(); ir('#' + l.id, { l: 1 }); },
   abrir: b => ir('#' + b.dataset.id, { l: 1 }), fechar, 'voltar-folha': voltarFolha, opcoes: () => abrir(fOpcoes), menu: () => abrir(fMenu), partilhar: () => abrir(fPartilhar), estado: () => abrir(fEstado),
   jogar: b => ir(`#${b.dataset.id || atual.id}/batalha`, { b: 1 }), 'sair-batalha': () => recuar('#' + atual.id),
-  tracos: () => abrir(fTracos), slot: b => abrir(fSlot(b.dataset.c)), cartas: () => abrir(fCartas), ror: () => abrir(fRor),
+  tracos: () => abrir(fTracos), aor: () => abrir(fAor),
+  'por-aor': b => { const v = b.dataset.v || null; if (v === atual.aor) return fechar(); fechar(); pilha = [];
+    mudar(L => { L.aor = v; L.form = L.mag = L.ora = L.man = null; L.fases = [];
+      const F = R.base(ix, L); if (!F.terr.some(t => t[0] === L.terr)) L.terr = null; if (F.A && !F.A.ror) L.ror = null;
+      if (F.mag.length === 1 && F.A) L.mag = F.mag[0][0]; if (F.ora.length === 1 && F.A) L.ora = F.ora[0][0]; if (F.man.length === 1 && F.A) L.man = F.man[0][0];
+      for (const x of R.entradas(L)) delete x.e.m; }, v ? `Agora é ${ix.f.get(atual.f).aor.find(a => a.id === v).n}` : 'Agora é um exército normal'); }, slot: b => abrir(fSlot(b.dataset.c)), cartas: () => abrir(fCartas), ror: () => abrir(fRor),
   definir: b => { const { c, v } = b.dataset; if (v && atual[c] !== v) pilha = []; mudar(L => { L[c] = v || null; }); if (v) fechar(); else folhaRender(); },
   carta: b => { const c = b.dataset.v, s = atual.cartas.includes(c); if (!s && atual.cartas.length > 1) return aviso('Já escolheste 2. Tira uma primeiro.'); mudar(L => { L.cartas = s ? L.cartas.filter(x => x !== c) : [...L.cartas, c]; }); },
   'plano-mestre': () => abrir(fFases), 'fase-plano': b => { const v = b.dataset.v, s = atual.fases.includes(v); if (!s && atual.fases.length > 2) return aviso('Já escolheste 3. Tira uma primeiro.'); mudar(L => { L.fases = s ? L.fases.filter(x => x !== v) : [...L.fases, v]; }); },
@@ -230,7 +240,8 @@ const A = {
     mudar(L => {
       if (heroi) {
         L.regs.push({ h: { u: u.id }, us: R.obrigatorias(u).filter(l => l.u.length === 1).map(l => ({ u: l.u[0] })) });
-        if (u.ks.has('WARMASTER') && !ix.u.get(L.regs[L.geral]?.h.u)?.ks.has('WARMASTER')) L.geral = L.regs.length - 1;
+        const Ar = R.aorDe(ix, L), g0 = ix.u.get(L.regs[L.geral]?.h.u), chefe = x => x && (R.eWarmaster(Ar, x) || Ar?.geral?.[1].includes(x.id) || Ar?.geralSe?.[1].includes(x.id));
+        if (chefe(u) && !chefe(g0)) L.geral = L.regs.length - 1;
       } else (reg < 0 ? L.aux : L.regs[reg].us).push({ u: u.id });
     });
     if (heroi) fechar(); else if (reg >= 0 && R.ocupados(ix, atual.regs[reg]) >= R.maxUnidades(atual, reg)) { fechar(); aviso('Regimento completo', 'anular'); } else aviso(`${u.n} na lista`, 'anular');
@@ -238,7 +249,7 @@ const A = {
   unidade: b => abrir(fUnidade(b.dataset.o)), melhoria: b => abrir(fMelhoria(onde, b.dataset.t)),
   'por-melhoria': b => { const v = b.dataset.v ? JSON.parse(b.dataset.v) : null, o = onde, e = achar(o).e, t = v ? v[0].split('|')[0] : null, atualT = folha.querySelector('[data-t]')?.dataset.t;
     pilha.pop();
-    mudar(L => { const tipo = t || atualT, varias = ix.f.get(L.f).tab.some(y => y.t === tipo && y.varias);
+    mudar(L => { const tipo = t || atualT, varias = R.base(ix, L).tab.some(y => y.t === tipo && (y.varias || y.max));
       for (const y of R.entradas(L)) if (y.e === e || (v && !varias)) { if (y.e.m) { y.e.m = y.e.m.filter(m => !m[0].startsWith(tipo + '|')); if (!y.e.m.length) delete y.e.m; } }
       if (v) e.m = [...(e.m || []), v]; }); },
   remover: () => { const x = achar(onde), n = ix.u.get(x.e.u)?.n || 'Unidade'; fechar(); pilha = [];
@@ -282,7 +293,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id
 // ---------- rotas ----------
 const redesenhar = () => jogo ? batalha() : atual ? editor() : inicio();
 function rota() {
-  if (folha.open) fechar(); pilha = [];
+  if (folha.open) fechar(); pilha = []; AV.innerHTML = '';
   const h = location.hash.slice(1);
   if (h.startsWith('l=')) {
     let l = null; try { l = sanear(JSON.parse(deb64(h.slice(2)))); } catch { /* link estragado */ }
