@@ -281,7 +281,7 @@ function planos(topo) {
   app.innerHTML = pl.k === null ? P.lista(ix, atual, av, ref, a) : P.detalhe(ix, atual, us, av, pl.k, pl.lado, ref); scrollTo(0, y);
   if (foco) app.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
 }
-const fAnalisar = () => ({ t: 'Analisar a lista', c: `<div class="grupo">${[['matchup', 'Match-up', 'Compara com a lista do adversário, unidade a unidade'], ['planos', 'Battleplans', 'Como a lista se sai nos 12 cenários e quem vai a cada objetivo'], ['abrir-dano', 'Calculadora de dano', 'Uma unidade contra outra']].map(([a, t, d]) => `<button class="linha" data-a="${a}"><span><b>${t}</b><small>${d}</small></span>${ic('seta')}</button>`).join('')}</div>` });
+const fAnalisar = () => ({ t: 'Analisar a lista', c: `<div class="grupo">${[['matchup', 'Match-up', 'Compara com a lista do adversário, unidade a unidade'], ['planos', 'Battleplans', 'Como a lista se sai nos 12 cenários e quem vai a cada objetivo'], ['abrir-dano', 'Calculadora de dano', 'O dano de uma unidade contra cada Save e Ward']].map(([a, t, d]) => `<button class="linha" data-a="${a}"><span><b>${t}</b><small>${d}</small></span>${ic('seta')}</button>`).join('')}</div>` });
 let colado = '', falhasA = [];
 const fAdv = () => { const os = listas.filter(l => l !== atual), li = (v, n, s, p) => `<button class="linha" data-a="mu-por" data-v="${esc(v)}"><span><b>${esc(n)}</b><small>${esc(s)}</small></span><span class="n">${p}</span></button>`;
   return { t: 'Adversário', c: `<h3 class="sub">Colar uma lista</h3><textarea id="colar" class="proc" rows="6" placeholder="Cola aqui o texto da lista, ou um link do Muster" aria-label="Texto da lista do adversário">${esc(colado)}</textarea><div class="acoes"><button class="b f" data-a="mu-ler">Ler lista</button><button class="b" data-a="mu-vazia">Escolher à mão</button></div>`
@@ -353,7 +353,7 @@ const A = {
   'dano-por': b => { const { u, r, t, c } = b.dataset, dl = escD.f.startsWith('l:') ? escD.f.slice(2) : null, l = escD.l === 'a' ? dl : null; if (escD.l === 'm') { const a = advs.find(x => x.id === mu.adv); a.us.push({ u, ...(r ? { r: 1 } : {}), ...(+t ? { tot: +t } : {}) }); a.f ||= ix.u.get(u).f; guardarA(); matchup(); return voltarFolha(); } fechar(); contaD(C => { X.por(ix, C, escD.l, u, r, +t, deOnde(porId(dl), u, c)); if (l) C.lista = l; }); },
   'dano-usar': b => { contaD(C => X.por(ix, C, 'a', b.dataset.u, b.dataset.r, +b.dataset.t, deOnde(porId(C.lista), b.dataset.u, b.dataset.c))); scrollTo(0, 0); },
   'dano-trocar': () => contaD(C => X.trocar(ix, C)), 'dano-fase': b => contaD(C => { C.fase = b.dataset.v; }),
-  'dano-alt': b => contaD(C => { C.a.alt = +b.dataset.v; }), 'dano-crit': b => contaD(C => { C.a.crit = b.dataset.v; }),
+  'dano-tirar': () => contaD(C => { C.d = { u: null }; }), 'dano-tipo': b => contaD(C => { C.tipo = b.dataset.v; }), 'dano-alt': b => contaD(C => { C.a.alt = +b.dataset.v; }), 'dano-crit': b => contaD(C => { C.a.crit = b.dataset.v; }),
   'dano-ward': b => contaD(C => { if (b.dataset.v === '') delete C.d.ward; else C.d.ward = +b.dataset.v; }), 'dano-lista': b => contaD(C => { C.lista = C.lista === b.dataset.v ? null : b.dataset.v; }),
   'dano-mais': b => contaD(C => { const { l, c, n } = b.dataset, x = C[l], u = ix.u.get(x.u), tot = x.tot || X.tamanho(u, x.r);
     if (c[0] === 'q') { const i = +c.slice(1), v = X.equipamento(u, { ...x, u })[i]; x.q = { ...x.q, [i]: Math.max(0, v + +n) }; }
