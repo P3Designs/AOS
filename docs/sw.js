@@ -1,5 +1,5 @@
 // Abre logo da cópia guardada. Uma versão nova instala-se por trás e a app pergunta se queres mudar.
-const CACHE = 'muster-4';
+const CACHE = 'muster-5';
 const BASE = ['./', 'index.html', 'estilo.css', 'dados.json', 'js/app.js', 'js/regras.js', 'js/textos.js', 'js/batalha.js', 'js/ui.js', 'manifest.webmanifest', 'icones/192.png', 'icones/180.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE.map(u => new Request(u, { cache: 'reload' }))))));
 self.addEventListener('activate', e => e.waitUntil(
