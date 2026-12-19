@@ -12,8 +12,8 @@
 - Ao publicar, subir o número de `CACHE` em `docs/sw.js`.
 - Armies of Renown: restrições em `ferramentas/armies.py`, regras lidas das páginas. Os que são Legends ficam de fora (lista no topo do ficheiro).
 - Não há Node nesta máquina. Testes: `testes/correr.sh`.
-- Calculadora de dano: `docs/js/dano.js` (probabilidades exatas). As habilidades das unidades não entram sozinhas, são bónus que o jogador liga. Equipamento misto e Battle Damaged em `ferramentas/equipamento.py`.
-- Match-ups: `docs/js/matchup.js`. Cruza duas listas só em dano; lê listas coladas de outras apps. Se mudar o formato de `R.texto`, o teste de ida e volta em `testes/matchup.mjs` avisa.
+- Calculadora de dano: `docs/js/dano.js` (probabilidades exatas). Equipamento misto e Battle Damaged em `ferramentas/equipamento.py`.
+- Match-ups: `docs/js/matchup.js`. Cruza duas listas só em dano, com as habilidades sempre ativas; lê listas coladas de outras apps. Se mudar o formato de `R.texto`, o teste de ida e volta em `testes/matchup.mjs` avisa.
 - Battleplans: `docs/js/planos.js`. Mapas em polegadas lidos das imagens da Wahapedia (o teste de simetria confirma-os); pesos e dicas são estimativas próprias, escritas por palavras nossas, sem textos da GW.
 - Sugestões de jogadas: `docs/js/jogadas.js`, separador Jogadas do modo de batalha. O jogador marca distâncias, objetivos e dano; as dicas das battle tactics são palavras nossas, não textos da GW.
 - Listas sugeridas: `ferramentas/meta/` (modelo, gerador, ajustes de regras) escreve `docs/sugestoes.json`. Fonte: The Generals Hub, que o permite no robots.txt. **Não usar listhammer.info**: o robots.txt exclui o Claude e proíbe recolha em /players/, /events/ e /list/.
@@ -21,5 +21,5 @@
 - Quando sair uma atualização de pontos ou regras: pôr os pontos antigos como referência em `modelo.mjs` (`ANTES`) e rever `ajustes.mjs`.
 - Em Khorne, para o utilizador: monster mash é The Baleful Lords, mista é Bloodthirster com Bloodletters e mortais num exército normal, hero hammer é Gorechosen Champions. Listas de extremos rendem mais em torneios de equipas.
 - Partidas: `docs/js/historico.js`, guardadas em `muster.historico`. No Placar, as rondas têm só pontos de objetivos e as battle tactics (5 pontos cada) somam-se à parte. Não mudar a forma de um registo `v: 1` sem tratar dos antigos em `sanear`.
-- O utilizador pediu para deixar de lado, por agora, a ideia de pôr as habilidades das unidades a contar nas contas.
+- Habilidades nas contas: tabela escrita à mão em `ferramentas/efeitos.py` (só números e palavras nossas), lida por `docs/js/efeitos.js`. Feito para Khorne e Slaves to Darkness; as outras 23 fações só avançam depois de o utilizador confirmar os números destas. O que está sempre ativo conta sozinho, o que depende de uma escolha é um botão, e o que não se consegue calcular bem fica em "Não contado", nunca adivinhado. As listas sugeridas (`ferramentas/meta/`) ainda não usam isto: quando usarem, repetir o teste com as listas do Worlds.
 - Battle tactics: `docs/js/tacticas.js`. Os pesos vêm do texto das cartas e de 604 listas de torneio. O par sugerido coincide com o do jogador em 42% das listas (31% dizendo sempre o par mais comum), mas não ganha mais: não o apresentar como vantagem.
