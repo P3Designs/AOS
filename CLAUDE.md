@@ -16,3 +16,7 @@
 - Match-ups: `docs/js/matchup.js`. Cruza duas listas só em dano; lê listas coladas de outras apps. Se mudar o formato de `R.texto`, o teste de ida e volta em `testes/matchup.mjs` avisa.
 - Battleplans: `docs/js/planos.js`. Mapas em polegadas lidos das imagens da Wahapedia (o teste de simetria confirma-os); pesos e dicas são estimativas próprias, escritas por palavras nossas, sem textos da GW.
 - Sugestões de jogadas: `docs/js/jogadas.js`, separador Jogadas do modo de batalha. O jogador marca distâncias, objetivos e dano; as dicas das battle tactics são palavras nossas, não textos da GW.
+- Listas sugeridas: `ferramentas/meta/` (modelo, gerador, ajustes de regras) escreve `docs/sugestoes.json`. Fonte: The Generals Hub, que o permite no robots.txt. **Não usar listhammer.info**: o robots.txt exclui o Claude e proíbe recolha em /players/, /events/ e /list/.
+- A nota das listas tem sinal fraco (correlação 0,16 com as vitórias em listas não vistas do Worlds). Não a apresentar como certeza. Ao mudar o modelo, repetir esse teste.
+- Quando sair uma atualização de pontos ou regras: pôr os pontos antigos como referência em `modelo.mjs` (`ANTES`) e rever `ajustes.mjs`.
+- Em Khorne, para o utilizador: monster mash é The Baleful Lords, mista é Bloodthirster com Bloodletters e mortais num exército normal, hero hammer é Gorechosen Champions. Listas de extremos rendem mais em torneios de equipas.
