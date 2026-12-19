@@ -353,7 +353,7 @@ const A = {
   'dano-por': b => { const { u, r, t, c } = b.dataset, dl = escD.f.startsWith('l:') ? escD.f.slice(2) : null, l = escD.l === 'a' ? dl : null; if (escD.l === 'm') { const a = advs.find(x => x.id === mu.adv); a.us.push({ u, ...(r ? { r: 1 } : {}), ...(+t ? { tot: +t } : {}) }); a.f ||= ix.u.get(u).f; guardarA(); matchup(); return voltarFolha(); } fechar(); contaD(C => { X.por(ix, C, escD.l, u, r, +t, deOnde(porId(dl), u, c)); if (l) C.lista = l; }); },
   'dano-usar': b => { contaD(C => X.por(ix, C, 'a', b.dataset.u, b.dataset.r, +b.dataset.t, deOnde(porId(C.lista), b.dataset.u, b.dataset.c))); scrollTo(0, 0); },
   'dano-trocar': () => contaD(C => X.trocar(ix, C)), 'dano-fase': b => contaD(C => { C.fase = b.dataset.v; }),
-  'dano-tirar': () => contaD(C => { C.d = { u: null }; }), 'dano-tipo': b => contaD(C => { C.tipo = b.dataset.v; }), 'dano-alt': b => contaD(C => { C.a.alt = +b.dataset.v; }), 'dano-crit': b => contaD(C => { C.a.crit = b.dataset.v; }),
+  'dano-wl': b => contaD(C => { C.wl = +b.dataset.v; }), 'dano-tirar': () => contaD(C => { C.d = { u: null }; }), 'dano-tipo': b => contaD(C => { C.tipo = b.dataset.v; }), 'dano-alt': b => contaD(C => { C.a.alt = +b.dataset.v; }), 'dano-crit': b => contaD(C => { C.a.crit = b.dataset.v; }),
   'dano-ward': b => contaD(C => { if (b.dataset.v === '') delete C.d.ward; else C.d.ward = +b.dataset.v; }), 'dano-lista': b => contaD(C => { C.lista = C.lista === b.dataset.v ? null : b.dataset.v; }),
   'dano-mais': b => contaD(C => { const { l, c, n } = b.dataset, x = C[l], u = ix.u.get(x.u), tot = x.tot || X.tamanho(u, x.r);
     if (c[0] === 'q') { const i = +c.slice(1), v = X.equipamento(u, { ...x, u })[i]; x.q = { ...x.q, [i]: Math.max(0, v + +n) }; }

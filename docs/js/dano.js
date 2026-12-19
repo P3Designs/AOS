@@ -146,6 +146,7 @@ const TIPOS = ['Crit (2 Hits)', 'Crit (Auto-wound)', 'Crit (Mortal)'];
 export function sanear(ix, C) {
   if (C?.v !== 1 || !C.a || !C.d) return novo();
   if (!TIPOS_ALVO.includes(C.tipo || '')) delete C.tipo;
+  if (!WARDS.includes(C.wl || 0)) delete C.wl;
   for (const l of ['a', 'd']) { if (!ix.u.has(C[l].u)) C[l] = { u: null }; if (C[l].cx) C[l].cx = E.sanearCtx(ix, C[l].cx); if (C[l].m && !Array.isArray(C[l].m)) delete C[l].m; if (C[l].ef && typeof C[l].ef !== 'object') delete C[l].ef; }
   return C;
 }
@@ -166,17 +167,17 @@ const habs = (ix, x, l) => E.possiveis(ix, ix.u.get(x.u), l, { ctx: x.cx || null
 const limiar = (ix, u) => u.bd?.[0] || E.possiveis(ix, u, 'a', {}).flatMap(y => y.l).find(y => y.se?.fer)?.se.fer || 0;
 const obj = (ix, x, l) => { const u = ix.u.get(x.u); return { ...x, u, sofrido: x.ferida ? limiar(ix, u) : 0, fx: E.ligados(ix, u, l, { ctx: x.cx || null, m: x.m, esc: x.ef }) }; };
 export const resultado = (ix, C) => C.a.u && C.d.u ? calcular(obj(ix, C.a, 'a'), obj(ix, C.d, 'd'), C.fase) : null;
-export const SAVES = [2, 3, 4, 5, 6], WARDS = [0, 6, 5, 4], TIPOS_ALVO = ['', 'INFANTRY', 'CAVALRY', 'BEAST', 'MONSTER', 'HERO', 'charge'];
+export const SAVES = [2, 3, 4, 5, 6], WARDS = [0, 6, 5, 4, 3], TIPOS_ALVO = ['', 'INFANTRY', 'CAVALRY', 'BEAST', 'MONSTER', 'HERO', 'charge'];
 /** Alvo só com um save e um ward: 10 miniaturas, sem habilidades, com a keyword pedida. */
 const manequim = (save, tipo) => ({ u: { s: ['', `${save}+`, '1', '1', ''], t: 10, ks: new Set(tipo && tipo !== 'charge' ? [tipo] : []), w: [], k: [] }, carga: tipo === 'charge' });
 /** Dano médio do atacante escolhido contra cada save (linhas) e ward (colunas). */
 export const porSave = (ix, C) => { const A = obj(ix, C.a, 'a'); return SAVES.map(s => WARDS.map(w => calcular(A, { ...manequim(s, C.tipo), ward: w }, C.fase).media)); };
-/** O mesmo para a lista inteira, sem ward. */
+/** O mesmo para a lista inteira, com o ward escolhido em C.wl. */
 export function listaPorSave(ix, L, C) {
   const cx = B.contexto(ix, L), vistas = new Set();
   return B.emJogo(ix, L).filter(x => { const k = `${x.u.id}|${x.e.r || ''}|${x.ror ? x.m : ''}|${x.ms || ''}`; return temFase(x.u, C.fase) && !vistas.has(k) && vistas.add(k); }).map(x => {
     const A = { u: x.u, r: x.e.r, tot: x.ror ? x.m : undefined, carga: C.a.carga, aoa: C.a.aoa, fx: E.ligados(ix, x.u, 'a', { ctx: cx, m: x.ms }) };
-    return { u: x.u, r: x.e.r, ms: (x.ms || []).filter(i => ix.D.ef?.[x.u.f]?.h[i]).map(i => ix.D.hab[i][0]), d: SAVES.map(s => calcular(A, { ...manequim(s, C.tipo), ward: 0 }, C.fase).media) };
+    return { u: x.u, r: x.e.r, ms: (x.ms || []).filter(i => ix.D.ef?.[x.u.f]?.h[i]).map(i => ix.D.hab[i][0]), d: SAVES.map(s => calcular(A, { ...manequim(s, C.tipo), ward: C.wl || 0 }, C.fase).media) };
   }).filter((x, i, l) => l.findIndex(y => y.u === x.u && y.r === x.r && `${y.d}` === `${x.d}`) === i).sort((a, b) => b.d[2] - a.d[2]);
 }
 /** Liga ou desliga uma habilidade. Num grupo (as Pledges) só fica uma. */
@@ -255,7 +256,7 @@ export function ecra(ix, C, listas) {
     ${a ? sec('Bónus', `<div class="grupo">${troca('a', 'carga', A.carga, 'Fez charge neste turno')}${troca('a', 'aoa', A.aoa, 'All-out Attack', '+1 para acertar, também nas armas Companion')}${limiar(ix, a) ? troca('a', 'ferida', A.ferida, a.bd ? 'Battle Damaged' : 'Já tem dano', `Tem ${limiar(ix, a)} ou mais de dano`) : ''}</div>
       <h3 class="sub">Modificadores</h3><div class="grupo">${passo('a', 'acerto', A.acerto || 0, 'Hit roll', ...LIMITES.acerto)}${passo('a', 'ferir', A.ferir || 0, 'Wound roll', ...LIMITES.ferir)}${passo('a', 'ataques', A.ataques || 0, 'Attacks', ...LIMITES.ataques)}${passo('a', 'rend', A.rend || 0, 'Rend', ...LIMITES.rend)}${passo('a', 'dano', A.dano || 0, 'Damage', ...LIMITES.dano)}${troca('a', 'crit5', A.crit5, 'Crítico com 5+', 'Só muda o dano em armas com Crit')}
         <div class="troca alta"><span><b>Dar às armas</b></span>${tiras('dano-crit', [['', 'Nada'], ...TIPOS.map(t => [t, t])], A.crit || '')}</div></div><p class="mut nt">Estes bónus não contam para as armas Companion.</p>${secHabs(ix, C, 'a')}`) : ''}
-    ${a ? sec('A tua lista', listas.length ? `${tiras('dano-lista', listas.map(l => [l.id, l.nome || 'Lista sem nome']), C.lista)}${ls.length ? `${grelhaS(['Save', ...SAVES.map(x => `${x}+`)], ls.map(x => [esc(x.u.n) + (x.r ? ' (reforçada)' : '') + (ls.some(y => y !== x && y.u === x.u) && x.ms.length ? `<small>${esc(x.ms.join(', '))}</small>` : ''), x.d]), Math.max(...ls.flatMap(x => x.d)))}<p class="mut nt">Dano médio sem ward, com todas as miniaturas. Usa o charge, o All-out Attack e o tipo de alvo escolhidos em cima.</p>` : L ? `<p class="mut">Ninguém nesta lista ataca de ${C.fase === 'tiro' ? 'longe' : 'perto'}.</p>` : ''}` : '<p class="mut">Quando tiveres uma lista, vês aqui o dano de todas as unidades dela.</p>') : ''}
+    ${a ? sec('A tua lista', listas.length ? `${tiras('dano-lista', listas.map(l => [l.id, l.nome || 'Lista sem nome']), C.lista)}${ls.length ? `<h3 class="sub">Ward do alvo</h3>${tiras('dano-wl', WARDS.map(w => [String(w), w ? `${w}+` : 'Sem ward']), String(C.wl || 0))}${grelhaS(['Save', ...SAVES.map(x => `${x}+`)], ls.map(x => [esc(x.u.n) + (x.r ? ' (reforçada)' : '') + (ls.some(y => y !== x && y.u === x.u) && x.ms.length ? `<small>${esc(x.ms.join(', '))}</small>` : ''), x.d]), Math.max(...ls.flatMap(x => x.d)))}<p class="mut nt">Dano médio ${C.wl ? `contra ward ${C.wl}+` : 'sem ward'}, com todas as miniaturas. Usa o charge, o All-out Attack e o tipo de alvo escolhidos em cima.</p>` : L ? `<p class="mut">Ninguém nesta lista ataca de ${C.fase === 'tiro' ? 'longe' : 'perto'}.</p>` : ''}` : '<p class="mut">Quando tiveres uma lista, vês aqui o dano de todas as unidades dela.</p>') : ''}
     ${a ? sec('Uma unidade concreta', `<p class="mut nt">Opcional. Conta também as habilidades e o Health do alvo.</p>${lado(ix, C, 'd')}${r ? `<button class="mais" data-a="dano-tirar">Tirar o alvo</button>
       <div class="grupo probs">${barras(r, d)}</div><div class="grupo"><table class="mini"><thead><tr><th>Arma</th><th>Minis</th><th>Ataques</th><th>Dano médio</th></tr></thead><tbody>${r.armas.map(x => `<tr><td><b>${esc(x.n)}</b>${x.i < 0 ? '<small>Dano mortal</small>' : a.w[x.i][7] ? `<small>${esc(a.w[x.i][7])}</small>` : ''}</td><td>${x.q ?? '-'}</td><td>${x.i < 0 ? '-' : num(x.atq)}</td><td><b>${num(x.dano)}</b></td></tr>`).join('') || '<tr><td colspan="4">Nenhuma miniatura com armas desta fase.</td></tr>'}</tbody></table></div>
       <h3 class="sub">Defesa do alvo</h3><div class="grupo">${troca('d', 'carga', D.carga, 'Fez charge neste turno', 'Conta para Anti-charge')}${troca('d', 'aod', D.aod, 'All-out Defence', '+1 para salvar')}${troca('d', 'acerto', D.acerto, '−1 para acertar', 'Cover e habilidades semelhantes')}</div>${secHabs(ix, C, 'd')}
