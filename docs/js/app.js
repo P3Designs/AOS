@@ -95,7 +95,7 @@ function slot(L, F, c) {
 function linhaU(e, reg, j, maus, chefe) {
   const u = ix.u.get(e.u), o = `${reg}:${j ?? 'h'}`, mau = maus.has(o) ? ' erro' : '';
   if (!u) return `<button class="linha erro" data-a="unidade" data-o="${o}"><span><b>Unit no longer in the data</b></span></button>`;
-  const n = u.t * (e.r ? 2 : 1), d = [n > 1 ? `${n} models${e.r ? ', reinforced' : ''}` : '', ...(e.m || []).map(m => m[1])].filter(Boolean);
+  const n = u.t * (e.r ? 2 : 1), d = [n > 1 ? `${n} models${e.r ? ', reinforced' : u.ref ? ', normal size' : ''}` : '', ...(e.m || []).map(m => m[1])].filter(Boolean);
   return `<button class="linha${chefe ? ' chefe' : ''}${mau}" data-a="unidade" data-o="${o}" data-k="u${o}"><span><b>${esc(u.n)}</b>${d.length ? `<small>${esc(d.join(', '))}</small>` : ''}</span><span class="n">${R.custoUnidade(ix, e)}</span>${ic('seta')}</button>`;
 }
 const sec = (t, x, c) => `<section class="sec"><header><h2>${t}</h2>${x ? `<span>${x}</span>` : ''}</header>${c}</section>`;
@@ -122,7 +122,7 @@ function editor() {
   <div class="base"><div><button class="est" data-a="estado" data-k="es"><b class="n">${r.total} / ${L.limite}</b><small class="${er.length ? 'mau' : 'bom'}">${er.length ? plErros(er.length) : 'Legal list'}</small><small class="mut">${av ? `, ${av} to check` : ''}</small></button><button class="b" data-a="analisar">Analyse</button><button class="b f" data-a="jogar">${ic('espadas')}Battle</button></div></div>`;
   if (foco) app.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
 }
-const compor = r => r.comp.map(c => (c[1] > 1 ? c[1] + '× ' : '') + c[0] + (c[3] > 1 ? ` (${c[3]})` : '')).join(', ');
+const compor = r => r.comp.map(c => (c[1] > 1 ? c[1] + '× ' : '') + c[0] + (c[3] > 1 ? ` ×${c[3]}` : '')).join(', ');
 
 // ---------- folhas do editor ----------
 const regrasDe = (ids, liga) => ids?.length ? ids.map(i => habilidade(ix, i, { liga })).join('') : '';

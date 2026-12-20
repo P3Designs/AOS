@@ -53,7 +53,7 @@ export function entradas(L) {
 export const custoUnidade = (ix, e) => (ix.u.get(e.u)?.c || 0) * (e.r ? 2 : 1);
 
 export function tabela(ix, L, chave) { return base(ix, L).tab.find(t => chaveTab(t) === chave); }
-const ptsDe = (lista, nome) => lista?.find(x => x[0] === nome)?.[1] || 0;
+export const ptsDe = (lista, nome) => lista?.find(x => x[0] === nome)?.[1] || 0;
 export const sobretaxa = n => n > 1 ? 20 * (n - 1) * n / 2 : 0;
 export const manifestacoes = (ix, L) => [...base(ix, L).man, ...ix.D.universais];
 
