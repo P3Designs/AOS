@@ -81,7 +81,7 @@
    },
    {
     "t": "Commands disappear",
-    "x": "The Tormentor Bombard stops its target using commands until your next turn on a 3+, from 30\" away. Eternus cancels commands within 12\" on a 5+, or a 4+ if the unit is fighting Chaos Furies."
+    "x": "The Tormentor Bombard stops its target using commands until your next turn on a 3+, from 30\" away. With Display of Total Power, up to three more units close to that target face the same roll. The first use is free. Eternus cancels commands within 12\" on a 5+, or a 4+ if the unit is fighting Chaos Furies."
    },
    {
     "t": "Eternus refuses to stay dead",
@@ -89,7 +89,7 @@
    }
   ],
   "turns": {
-   "early": "Advance the Bloodletters with Be'lakor and the Centaurion Marshal in the same bubble. Chaos Furies take loose objectives while the Bombard and Rocket Battery fire at the first unit to come forward.",
+   "early": "Advance the Bloodletters with Be'lakor and the Centaurion Marshal in the same bubble. Chaos Furies take loose objectives while the Bombard and Rocket Battery fire together at the first unit to come forward, above all if other enemies stand close to it.",
    "mid": "Fight on the central objective, with Bestow Favour adding 5 to one unit's control score and 1 to a daemon unit's save. Dread Marshal adds 1 to three units' charge rolls, and the Marshal chains into the big Bloodletters block.",
    "late": "Feed destroyed Bloodletters and Bloodcrushers back in near Be'lakor and keep rolling for Eternus to appear near an enemy objective."
   },
@@ -120,7 +120,7 @@
    }
   ],
   "fit": "good",
-  "fitx": "Be'lakor's ward, Bestow Favour, Daemonic Reinforcements and the Centaurion Marshal all work on the Bloodletters and Bloodcrushers. Storm of Blackened Blades is mostly wasted, since Eternus is the only legal target here, and the artillery regiment gets none of the army buffs.",
+  "fitx": "Be'lakor's ward, Bestow Favour, Daemonic Reinforcements and the Centaurion Marshal all work on the Bloodletters and Bloodcrushers. Storm of Blackened Blades is mostly wasted, since Eternus is the only legal target here, and the artillery regiment gets none of the army buffs. The Daemonsmith's spell protects only himself and the two war machines.",
   "good": "Melee armies that bring a few elite units into the middle. They lose commands, grind through returning Bloodletters and never quite finish Be'lakor.",
   "bad": "Armies with heavy mortal damage or enough shooting to strip the Bloodletters away from Be'lakor. Once he stands alone, his 4+ ward is gone.",
   "id": "AOSFF S3 – Ligue 2 IDF/C Aller|5|legion-of-the-first-prince"

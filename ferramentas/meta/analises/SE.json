@@ -128,11 +128,11 @@
  {
   "k": 2,
   "title": "Karazai and Glutthorn, two monsters at your throat",
-  "win": "Karazai, the Tyrant on Glutthorn and the Maulbeast Cavalry all charge from 10\" to 12\" moves, and behind them Neave and the Annihilators arrive on the flanks. It hits harder than 92% of lists, so an opponent rarely has enough to deal with every threat. The smaller units score while the enemy is busy, and it won its event with five wins.",
+  "win": "Karazai, the Tyrant on Glutthorn and the Maulbeast Cavalry give the enemy three large threats at once. Karazai flies in from the front at 12\", the two ogor units can walk on together from a table edge, and the Annihilators drop from the sky. It hits harder than 92% of lists, so an opponent rarely has enough to deal with every threat. The smaller units score while the enemy is busy, and it won its event with five wins.",
   "strengths": [
    {
     "t": "Four hammers in one turn",
-    "x": "Karazai averages 16.3 damage, the Tyrant 14.5, the Maulbeast Cavalry 14 and three Annihilators 13.9. Charging together they cover two or three targets. The first three move 10\" or more, so this can happen in round 2."
+    "x": "Karazai averages 16.3 damage, the Tyrant 14.5, the Maulbeast Cavalry 14 and three Annihilators 13.9. Charging together they cover two or three targets. The first three move 10\" or more, and the ogors can also start in reserve and arrive near a table edge, so all of this can happen in round 2."
    },
    {
     "t": "Karazai grows angrier when hurt",
@@ -152,8 +152,8 @@
    }
   ],
   "turns": {
-   "early": "Advance the monsters behind cover and let Gryph-hounds block routes or hold an outer objective. Keep the Annihilators in reserve, or drop them early to punish a tight deployment.",
-   "mid": "Charge with the Tyrant and the Maulbeast Cavalry together, as he can re-roll one charge dice for either. Send Karazai into the unit with the most attacks and use the Stormdrake Guard on the side.",
+   "early": "Advance the monsters behind cover and let Gryph-hounds block routes or hold an outer objective. Decide the ogors' place before the game: in reserve they are safe from shooting and the enemy must guard every edge, on the table they can charge sooner. Keep the Annihilators in reserve, or drop them early to punish a tight deployment.",
+   "mid": "Charge with the Tyrant and the Maulbeast Cavalry together. If they walk on from the edge they start more than 9\" away, and the Tyrant can re-roll one charge dice for only one of them. Send Karazai into the unit with the most attacks and use the Stormdrake Guard on the side.",
    "late": "A damaged Karazai is at his most dangerous, so give him one last charge. The Tyrant's 10 Control and the drakes' 10 decide objectives."
   },
   "tactics": [
@@ -183,7 +183,7 @@
    }
   ],
   "fit": "poor",
-  "fitx": "Vanguard Wing can only move Neave, who already has her own teleport, so the formation adds very little. There is no PRIEST for the prayers and no Stormcast WIZARD for the spell lore. The strength comes from good individual units.",
+  "fitx": "Vanguard Wing can only move Neave, who already has her own teleport, so the formation adds very little. There is no PRIEST for the prayers and no Stormcast WIZARD for the spell lore. The strength comes from good individual units and from how many of them can start off the table.",
   "good": "Slow infantry and shooting armies with weak screens. They cannot kill three large threats before contact.",
   "bad": "Armies with STRIKE-FIRST or heavy Rend 2 and 3 damage, and wide screens that make each hammer waste a turn.",
   "id": "Skulls GT 2026: Age of Sigmar|1|Vanguard Wing"

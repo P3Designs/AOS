@@ -65,7 +65,7 @@
  {
   "k": 1,
   "title": "Ushoran as the hammer for a bone line",
-  "win": "A compact bone line of Immortis Guard, Triaxes and Mortek Guard holds the middle while Ushoran and the Morbheg Knights provide the speed the faction lacks. Ushoran hits for 14 and makes enemies strike last, so the Immortis Guard can follow him in. It went 4-0-1 in a team event and finished first.",
+  "win": "A compact bone line of Immortis Guard, Triaxes and Mortek Guard holds the middle while Ushoran and the Morbheg Knights provide the speed the faction lacks. Ushoran hits for about 17 and makes enemies strike last, so the Immortis Guard can follow him in. It went 4-0-1 in a team event and finished first.",
   "strengths": [
    {
     "t": "A line that repairs itself",
@@ -77,11 +77,11 @@
    },
    {
     "t": "Ushoran disrupts the enemy",
-    "x": "Shroudcage Fragment can force STRIKE-LAST on up to three units fighting him, if a dice beats their Control. Glimpse of Delusion makes an enemy model hit another enemy unit, which is strongest against powerful single models."
+    "x": "Shroudcage Fragment can force STRIKE-LAST on up to three units fighting him, if a dice beats their Control. His aura also gives the Cryptguard and Knights near him an extra attack. Glimpse of Delusion makes an enemy model hit another enemy unit, which is strongest against powerful single models."
    },
    {
     "t": "Two units that move freely",
-    "x": "The Mortis Reapers can jump from one terrain feature to another each turn, and once per turn deal D3 mortal damage on a 2+ to every enemy in combat, then move 6\". The Knights fly 12\"."
+    "x": "The Mortis Reapers can jump from one terrain feature to another each turn, and once per turn deal D3 mortal damage on a 2+ to every enemy in combat, then move 6\". The Knights fly 12\", or 14\" with Ushoran's spell on them."
    },
    {
     "t": "A choice with no good answer",
@@ -91,7 +91,7 @@
   "turns": {
    "early": "Move the bone line up together, using the formation so runs cover at least 4\". Keep Ushoran behind it and send the Mortis Reapers to terrain on a flank.",
    "mid": "Ushoran and the Immortis Guard attack the same part of the enemy line, with Empower Nadirite Weapons on the Guard. The Triaxes shoot again after the Liege-Mortek fights, with +1 to hit.",
-   "late": "Use Rally and the Boneshaper to keep 10 to 20 cheap bodies on each central objective, and let the Reapers and Knights collect the open ones."
+   "late": "Use Rally and the Boneshaper to keep 10 to 20 cheap bodies on each central objective, and let the Reapers and Knights collect the open ones. Ushoran can bring the Cryptguard or the Knights back once at half size on a table edge, which helps with a far objective."
   },
   "tactics": [
    {
@@ -112,7 +112,7 @@
    },
    {
     "t": "Ushoran carries the offence",
-    "x": "He is the only unit that averages 14 damage. At 10 damage his talons drop from 8 to 4 Attacks, and only the Rally command can heal him."
+    "x": "He is the only unit that averages more than 14 damage, and his two companion units lose their extra attack without him. At 10 damage his talons drop from 8 to 4 Attacks, and only the Rally command can heal him."
    },
    {
     "t": "Slow centre",
@@ -120,7 +120,7 @@
    }
   ],
   "fit": "mixed",
-  "fitx": "The bone half is coherent, with spells, Boneshaper and Liege-Mortek all supporting units in the list. The Summerking's Entourage gets none of it, Ushoran's own delusion has no effect here, and Royal Bodyguard has no valid hero to protect.",
+  "fitx": "The bone half is coherent, with spells, Boneshaper and Liege-Mortek all supporting units in the list. The Summerking's Entourage gets none of it and works as its own small force around Ushoran, Ushoran's own delusion has no effect here, and Royal Bodyguard has no valid hero to protect.",
   "good": "Armies that must fight for the centre with low Control elites or powerful single models, where Ushoran's tricks work best.",
   "bad": "Fast armies that avoid the line, and shooting lists that bring Ushoran to 10 damage before he charges.",
   "id": "Old Town Throwdown Teams 2026|1|Remorseless Conquerors"

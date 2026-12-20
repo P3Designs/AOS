@@ -81,7 +81,7 @@
    },
    {
     "t": "Shooting that forces a response",
-    "x": "The list averages 21.5 shooting damage, more than 82% of lists. The Cogfort supplies 11.8 at up to 24\" and the Rockguts throw boulders at 10\". Enemies who refuse to come close still lose units."
+    "x": "The list averages 21.5 shooting damage, more than 82% of lists. The Cogfort supplies 11.8 at up to 24\" and the Rockguts throw boulders at 10\". Enemies who refuse to come close still lose units, and the Cogfort can make one nearby Rockgut unit impossible to shoot each turn."
    },
    {
     "t": "Moon timing for the main clash",
@@ -90,7 +90,7 @@
   ],
   "turns": {
    "early": "Move the Rockguts onto the nearest objectives with Trugg in the middle. The Cogfort shoots fast scorers and support heroes, and Creeping Gloom can hide one Rockgut unit from distant shooters.",
-   "mid": "Use the two protected moon rounds to take the centre with three Rockgut units. Trugg's bonus should cover the units that charge.",
+   "mid": "Use the two protected moon rounds to take the centre with three Rockgut units. Trugg's bonus should cover the units that charge, and the Cogfort can add 1 to wound rolls or 10 Control for one of them if it stays within 12\".",
    "late": "Return the first lost Rockgut unit from the Loonshrine to guard your side, while the remaining units stay on the middle objectives."
   },
   "tactics": [
@@ -124,7 +124,7 @@
    }
   ],
   "fit": "good",
-  "fitx": "Troggherd, Trugg and the moon's Rend reduction all work on five of the six units. The Cogfort is separate and gets none of it. Its Special Ammunition and Launch Countermeasures! are wasted because no unit can be under orders.",
+  "fitx": "Troggherd, Trugg and the moon's Rend reduction all work on five of the six units. The Cogfort gets none of it, but Mercenary Attitudes helps one Rockgut unit a turn. Its Special Ammunition and Launch Countermeasures! are wasted because no unit can be under orders.",
   "good": "Melee armies with Rend 1 or low damage, which cannot remove full models quickly. It also copes with slow armies that the Cogfort can shoot.",
   "bad": "Fast armies with many units that score wide, magic-heavy armies, and high Rend shooting that targets Trugg first.",
   "id": "The Outriders: MK GT #02|2|Troggherd"

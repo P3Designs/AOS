@@ -85,7 +85,7 @@
    },
    {
     "t": "Small units for the small jobs",
-    "x": "Karanak can teleport each turn to more than 6\" from his chosen enemy HERO, Singri Brand rides 12\", and Gunnar Brand and The Oathsworn Kin hold the back. This frees all three blocks to go forward."
+    "x": "Karanak can teleport each turn to more than 6\" from his chosen enemy HERO, Singri Brand rides 12\", and Gunnar Brand and The Oathsworn Kin hold the back. This frees all three blocks to go forward. If Gunnar kills a HERO, his regiment heals 5 and gains an attack for the rest of the battle, so send him at a weak one."
    }
   ],
   "turns": {
@@ -120,7 +120,7 @@
    }
   ],
   "fit": "good",
-  "fitx": "The formation, Realmgore Ritualist, Bloodsecrator and Wrathmongers all buff BLOODBOUND units, which are the bulk of the list. Brand's Oathbound gets none of that, and Karanak lacks the hound escort part of his rules; both are in for board coverage.",
+  "fitx": "The formation, Realmgore Ritualist, Bloodsecrator and Wrathmongers all buff BLOODBOUND units, which are the bulk of the list. Brand's Oathbound gets none of that and grows only from Gunnar's own kills, and Karanak lacks the hound escort part of his rules; both are in for board coverage.",
   "good": "Melee armies with Rend 1 that need to take objectives, because they grind into three blocks that improve with losses.",
   "bad": "Fast, shooting or high Rend elite armies that destroy one block at a time while staying away from the other two.",
   "id": "Raccoon Rumble 2026 Age of Sigmar|6|Bloodbound Warhorde"

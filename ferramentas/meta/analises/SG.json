@@ -6,7 +6,7 @@
   "strengths": [
    {
     "t": "Damage that arrives early",
-    "x": "Prince Vhordrai averages 17.8 damage, Ushoran, Mortarch of Delusion 14 and Radukar the Beast 13.7 on the charge. Vhordrai moves 12\", Ushoran 10\", and Radukar can creep D6\" at the end of any turn while out of combat, even into a fight. The opponent has to screen against several angles at once."
+    "x": "Prince Vhordrai averages 17.8 damage, Ushoran, Mortarch of Delusion 16.9 and Radukar the Beast 13.7 on the charge. Vhordrai moves 12\", Ushoran 10\", and Radukar can creep D6\" at the end of any turn while out of combat, even into a fight. The opponent has to screen against several angles at once."
    },
    {
     "t": "It controls who fights first",
@@ -27,8 +27,8 @@
   ],
   "turns": {
    "early": "Keep the monsters behind Fell Bats, Morbheg Knights and Cryptguard, and take the near objectives with Deathrattle Skeletons. Vhordrai can shoot at 10\" while you wait for the opponent to come into range.",
-   "mid": "Send two or three monsters into one flank together. Put STRIKE-LAST on the unit that hits hardest and keep a Rend aura beside Vhordrai.",
-   "late": "Use the healed monsters, at Control 5 each, to clear and take the weakly held objectives. Endless Legions can bring back five Deathrattle Skeletons to hold ground at home."
+   "mid": "Send two or three monsters into one flank together. Cryptguard and Morbheg Knights gain an attack close to Ushoran, so let them follow him in. Put STRIKE-LAST on the unit that hits hardest and keep a Rend aura beside Vhordrai.",
+   "late": "Use the healed monsters, at Control 5 each, to clear and take the weakly held objectives. Endless Legions can bring back five Deathrattle Skeletons to hold ground at home, and Ushoran can return half of a lost Cryptguard or Morbheg Knights unit on a table edge once."
   },
   "tactics": [
    {
@@ -57,7 +57,7 @@
    }
   ],
   "fit": "mixed",
-  "fitx": "The formation and The Hunger serve the four VAMPIRE monsters well. Vhordrai's Saint of Slaughter has no target, Ushoran gets nothing from the formation, and Cryptguard cannot use Royal Bodyguard because the only Flesh-eater hero here is a MONSTER. The Wight King supports only 10 Deathrattle Skeletons.",
+  "fitx": "The formation and The Hunger serve the four VAMPIRE monsters well. Vhordrai's Saint of Slaughter has no target, Ushoran gets nothing from the formation and supports only his own two units, and Cryptguard cannot use Royal Bodyguard because the only Flesh-eater hero here is a MONSTER. The Wight King supports only 10 Deathrattle Skeletons.",
   "good": "Elite melee armies with a few important units. STRIKE-LAST and reduced Rend take the sting out of one while several monsters kill it.",
   "bad": "Hordes with far more Control, and shooting armies that remove one 4+ save monster each turn before contact.",
   "id": "Devon Destruction 2026|1|Bacchanal of Blood"
@@ -207,12 +207,12 @@
    },
    {
     "t": "A gun the enemy must deal with",
-    "x": "The Cannonade Cogfort averages 11.8 shooting damage at up to 24\" and has about 50 effective wounds. Its Full Power! re-rolls help the main cannon, at the risk of damaging itself."
+    "x": "The Cannonade Cogfort averages 11.8 shooting damage at up to 24\" and has about 50 effective wounds. Each turn it can also help one nearby block: 10 more Control, a better wound roll or charge, or safety from shooting. Its Full Power! re-rolls help the main cannon, at the risk of damaging itself."
    }
   ],
   "turns": {
    "early": "Advance the blocks together with their heroes and use the extra Cursed Sepulchres as forward return points. Let the Cogfort fire at support heroes or fast scorers, and keep Vargheists and Fell Bats for empty objectives.",
-   "mid": "Hold two objectives with separate blocks, then charge two blocks into the same enemy for the 5+ crits. Use Blades of the Hollow King to subtract 1 from wound rolls against one block in your turn.",
+   "mid": "Hold two objectives with separate blocks, then charge two blocks into the same enemy for the 5+ crits. A block within 12\" of the Cogfort can add 1 to its charge or wound rolls. Use Blades of the Hollow King to subtract 1 from wound rolls against one block in your turn.",
    "late": "Return a lost block with Endless Legions and stay ahead on Control. Amulet of Graves can replace a missing Cursed Sepulchre closer to the action."
   },
   "tactics": [
@@ -242,7 +242,7 @@
    }
   ],
   "fit": "good",
-  "fitx": "Deathmarch, both small heroes and the army healing all serve the Barrow Guard, and Eternal Thrall has a legal partner in the Wight King. The Cogfort stands outside this engine: Special Ammunition and Launch Countermeasures! do nothing here because no unit can be under orders.",
+  "fitx": "Deathmarch, both small heroes and the army healing all serve the Barrow Guard, and Eternal Thrall has a legal partner in the Wight King. The Cogfort gets none of this, though Mercenary Attitudes lets it support one block a turn. Its Special Ammunition and Launch Countermeasures! do nothing here because no unit can be under orders.",
   "good": "Melee armies with moderate damage that must take the centre. They rarely clear a full block in one turn, and the models come back.",
   "bad": "Fast armies that avoid the blocks, and high Rend or mortal damage lists that can erase 20 models in a turn.",
   "id": "Siege of York V: A Fistmas Miracle|2|Deathmarch"

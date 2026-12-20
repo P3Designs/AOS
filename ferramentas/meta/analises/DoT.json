@@ -76,8 +76,8 @@
     "x": "Twenty Blue Horrors have 20 Control. Dead Horrors can leave Brimstone Horrors on a 3+ at the end of any turn. Near the Lord of Change enemies have -1 to hit, and he can bring back a destroyed Horrors unit at half strength once."
    },
    {
-    "t": "Six WIZARD levels",
-    "x": "The Lord of Change adds 1 to his casts and the Curseling can cast during combat. Fold Reality places the hidden Enlightened within 12\" of a caster or Argent Shard in the hero phase, so they can still move and charge."
+    "t": "Seven WIZARD levels",
+    "x": "The Lord of Change adds 1 to his casts, the Daemon Prince gains a level in this army, and the Curseling can cast during combat. Fold Reality places the hidden Enlightened within 12\" of a caster or Argent Shard in the hero phase, so they can still move and charge."
    },
    {
     "t": "One precise hammer",
@@ -120,7 +120,7 @@
    }
   ],
   "fit": "mixed",
-  "fitx": "The formation suits the Chaos Spawn and the Enlightened, and the Lord of Change and Changecaster support the five daemon units. The 240 point Daemon Prince is not a DISCIPLES OF TZEENTCH unit and gets none of the army's rules.",
+  "fitx": "The formation suits the Chaos Spawn and the Enlightened, and the Lord of Change and Changecaster support the five daemon units. The Daemon Prince becomes a DISCIPLES OF TZEENTCH unit through his regiment, so he can cast, hide like the others and spend fate points. At 240 points he is still an expensive fighter for 7 damage.",
   "good": "Slow melee armies with few units, which cannot protect their corners and the middle at the same time.",
   "bad": "Fast armies with many units that cover the edges, and heavy infantry the list has no means to remove.",
   "id": "The Standoff 2026 AoS|1|Mutants and Mad Things"

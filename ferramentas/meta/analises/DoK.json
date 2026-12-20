@@ -152,11 +152,11 @@
    },
    {
     "t": "Objectives refill every turn",
-    "x": "Final Frenzy returns up to D3 Sisters of Slaughter and one Blood Sister to units on objectives, in both players' turns. Rally near the Cauldron gets three extra dice."
+    "x": "Final Frenzy returns up to D3 Sisters of Slaughter and one Blood Sister to units on objectives, in both players' turns. Rally near the Cauldron gets three extra dice, and the Branchwych can heal up to 3 damage on a unit near her."
    }
   ],
   "turns": {
-   "early": "Move as one bubble around the Cauldron and put the Sisters of Slaughter on the nearest objectives. The Doomfire Warlocks cast and stay out of reach, and The Twistweald shoots and screens.",
+   "early": "Move as one bubble around the Cauldron and put the Sisters of Slaughter on the nearest objectives. The Doomfire Warlocks cast and stay out of reach, and The Twistweald shoots and screens. After both armies deploy, the regiment can still move to a terrain feature more than 9\" from the enemy, so use it to answer the enemy setup.",
    "mid": "The Melusai Ironscale and one Blood Sisters unit hit first, with the second Blood Sisters unit ready for the reply. The Khinerai Lifetakers finish wounded units, then leave combat with their 12\" move.",
    "late": "Sisters of Slaughter keep returning on your objectives. The Cauldron has 9.6 damage itself and can join the last fights."
   },
@@ -191,7 +191,7 @@
    }
   ],
   "fit": "good",
-  "fitx": "Fervent Ritualists, the Cauldron and the Ironscale all serve the Blood Sisters and Sisters of Slaughter, the core of the points. The Twisted Branch regiment gets none of these buffs and is there for screening, shooting and slowing one enemy.",
+  "fitx": "Fervent Ritualists, the Cauldron and the Ironscale all serve the Blood Sisters and Sisters of Slaughter, the core of the points. The Twisted Branch regiment gets none of these buffs. It is there for late placement, healing, screening and slowing one enemy.",
   "good": "Elite melee armies with several Health per model, since Crystal Touch and mortal damage both work well on them.",
   "bad": "Shooting armies that pick off the small heroes, and hordes that bury objectives in bodies.",
   "id": "Everwinter 2026: Age of Sigmar|1|Fervent Ritualists"
