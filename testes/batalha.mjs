@@ -36,5 +36,9 @@ const a = JSON.stringify([j.ronda, j.fase, j.metade, j.meu]); for (let i = 0; i 
 let n = 0; while (B.seguinte(j) && n++ < 200); eq('acaba na ronda 5', [j.ronda, j.metade, B.FASES[j.fase][0]], [5, 1, 'fim']);
 const x = B.emJogo(ix, L)[0]; j.vida[x.c] = { u: x.u.id, d: 14 }; eq('destruída sai das regras', [B.estaMorta(j, x), B.grupos(ix, L, j).some(g => g.t.startsWith('Be’lakor'))], [true, false]);
 for (const v of ['fases', 'unidades', 'placar']) for (let f = 0; f < 9; f++) { const h = B.ecra(ix, L, { ...B.nova(L), vista: v, fase: f }); if (/undefined|NaN|\[object/.test(h)) { mau++; print('FALHOU ecrã', v, f, h.match(/.{60}(undefined|NaN|\[object).{40}/)?.[0]); } else ok++; }
+{ const b = B.nova(L), v = []; do v.push(B.FASES[b.fase][0] + b.ronda + +b.meu); while (B.avancar(b) && v.length < 99); eq('66 passos, sem parar no início do turno', [v.length, v.some(x => x.startsWith('turno'))], [66, false]);
+  const w = [v.at(-1)]; while (B.recuar(b)) w.push(B.FASES[b.fase][0] + b.ronda + +b.meu); eq('recuar faz o mesmo caminho', w.reverse().filter(x => !/ronda|deploy/.test(x)).join(), v.filter(x => !/ronda|deploy/.test(x)).join()); }
+{ const b = { ...B.nova(L), fase: 3 }, h = f => B.ecra(ix, L, { ...b, ...f }), man = B.grupos(ix, L).find(g => g.mani).mani.n, hm = B.grupos(ix, L).find(g => g.mani).ids.map(i => D.hab[i][0])[0], todas = f => [3, 4, 5, 6, 7, 8].map(x => h({ ...f, fase: x })).join('');
+  eq('manifestation só aparece em jogo', [todas({}).includes('>' + hm + '<'), todas({ mani: { [man]: 1 } }).includes('>' + hm + '<') || !B.quandoSeUsa(Object.values(D.hab).find(x => x[0] === hm)).fases.some(x => x !== 'sempre')], [false, true]); }
 eq('unidades dos RoR ligadas', D.ror.flatMap(r => r.comp.filter(c => !c[2]).map(c => r.n + ': ' + c[0])).filter(x => !/Sigil Conv|Accursed Refl|Coven of Thryx|Gnarlmaw|Mask of the Deceiver/.test(x)), []);
 print(`${ok} testes de batalha passaram, ${mau} falharam`);
