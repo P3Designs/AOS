@@ -26,6 +26,7 @@ function origens(ix, f) {
   for (const u of ix.D.u) if (u.f === f) for (const i of u.h || []) por(i, { u: u.id, n: u.n });
   const blocos = (B, A) => { for (const i of B.h) por(i, { t: 'regra', n: A ? A.n : '', A }); for (const [k, t] of [['form', 'Battle formation'], ['mag', 'Spell lore'], ['ora', 'Prayer lore']]) for (const x of B[k] || []) for (const i of x[2]) por(i, { t: 'regra', n: k === 'form' ? x[0] : t, A, form: k === 'form' }); if (!A) for (const x of B.terr || []) for (const i of x[3]) por(i, { t: 'regra', n: x[0], form: true }); for (const t of B.tab) for (const x of t.i) for (const i of x[2]) por(i, { t: 'melhoria', n: t.t === 'traço' ? 'Heroic trait' : t.t === 'artefacto' ? 'Artefact of power' : t.t, tab: t, A }); };
   blocos(F); for (const A of F.aor || []) blocos(A, A);
+  for (const r of ix.D.ror) for (const i of r.h || []) por(i, { t: 'ror', n: r.n, us: r.comp.map(c => c[2]) }); // habilidades dos Regiments of Renown
   return c[f] = o;
 }
 /**
@@ -41,17 +42,17 @@ export function possiveis(ix, u, lado, { ctx = null, m = [], esc = {} } = {}) {
     let l = todos.filter(x => x.l === lado && serve(u, x.para)); if (!l.length) continue;
     const os = O[id] || []; let nota = '', sempre = true, extra = false, fixo = false;
     if (meu.has(id)) { if (os[0]?.u && l[0].para && !serve(u, l[0].para)) continue; } // do próprio warscroll
-    else if (!mesma) continue;
-    else if (m.includes(id)) { nota = os[0]?.n || ''; fixo = true; }
+    else if (m.includes(id)) { nota = os[0]?.n || ''; fixo = !os.some(o => o.t === 'ror'); }
+    else if (!mesma || ctx && os.every(o => o.t === 'ror')) continue;
     else if (os.some(o => o.u)) { // de outra unidade
       l = l.filter(x => x.para); if (!l.length) continue;
       const q = os.filter(o => o.u), cá = !ctx || q.some(o => ctx.us.includes(o.u)); if (!cá) continue;
       nota = q[0].n; sempre = !!ctx && !!l[0].au;
     } else if (ctx) { if (!ctx.ids.includes(id)) continue; if (os.some(o => o.t === 'melhoria') && !os.some(o => o.t === 'regra')) { l = l.filter(x => x.para); if (!l.length) continue; } nota = os.find(o => o.t === 'regra')?.n || ''; }
     else { // sem lista: regras da fação, e o resto à parte
-      const o = os.find(x => !x.A) || os.find(x => x.A.u.includes(u.id)); if (!o) continue;
+      const o = os.find(x => !x.A && x.t !== 'ror') || os.find(x => x.us?.includes(u.id) || x.A?.u.includes(u.id)); if (!o) continue;
       if (o.t === 'melhoria' && !R.podeReceber(u, o.tab)) { l = l.filter(x => x.para); if (!l.length) continue; } // a quem o portador ajuda
-      nota = o.n; extra = !!o.A || o.t === 'melhoria' || !!o.form; sempre = !extra;
+      nota = o.n; extra = !!o.A || o.t === 'ror' || o.t === 'melhoria' || !!o.form; sempre = !extra;
     }
     const b = l.find(x => x.q), al = l.find(x => x.se?.aliado);
     if (al) { const h = ha(al.se.aliado); if (h === false) continue; nota = al.se.aliado[0]; if (h === null) sempre = false; }

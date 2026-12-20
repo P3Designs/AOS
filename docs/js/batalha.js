@@ -67,7 +67,7 @@ export function emJogo(ix, L) {
   const r = R.entradas(L).map(x => ({ c: `${x.reg}:${x.heroi ? 'h' : x.j}`, u: ix.u.get(x.e.u), e: x.e })).filter(x => x.u);
   for (const x of r) if (x.e.m?.length) { x.ms = E.melhorias(ix, L, x.e); x.hv = E.vida(ix, x.u, x.ms); }
   const ror = L.ror && ix.ror.get(L.ror);
-  if (ror) ror.comp.forEach(([, q, id, m], i) => { const u = ix.u.get(id); for (let k = 0; u && k < q; k++) r.push({ c: `r:${i}.${k}`, u, e: { u: u.id }, ror: 1, m }); });
+  if (ror) ror.comp.forEach(([, q, id, m], i) => { const u = ix.u.get(id); for (let k = 0; u && k < q; k++) { const ms = (ror.h || []).filter(i => ix.D.ef?.[u.f]?.h[i]); r.push({ c: `r:${i}.${k}`, u, e: { u: u.id }, ror: 1, m, ms, hv: E.vida(ix, u, ms) }); } });
   return r;
 }
 export const contexto = (ix, L) => E.contexto(ix, L, emJogo(ix, L).map(x => ({ u: x.u.id, ror: x.ror, m: x.ms })));

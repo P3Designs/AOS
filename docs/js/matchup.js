@@ -8,10 +8,11 @@ import { importar } from './importar.js';
 import { esc, ic, bIc } from './ui.js';
 
 // ---------- forças ----------
+const doRor = (ix, r, u) => (r.h || []).filter(i => ix.D.ef?.[ix.u.get(u).f]?.h[i]);
 /** Reparte o custo de um Regiment of Renown pelas unidades dele. */
 function reparte(ix, r) {
   const l = r.comp.flatMap(([, q, id, m]) => ix.u.has(id) ? Array(q).fill({ u: id, m }) : []), peso = x => ix.u.get(x.u).c || 100, t = l.reduce((s, x) => s + peso(x), 0);
-  return l.map(x => ({ u: x.u, ...(x.m !== ix.u.get(x.u).t ? { tot: x.m } : {}), pts: Math.round(r.c * peso(x) / t), ror: r.id }));
+  return l.map(x => ({ u: x.u, ...(x.m !== ix.u.get(x.u).t ? { tot: x.m } : {}), ...(doRor(ix, r, x.u).length ? { m: doRor(ix, r, x.u) } : {}), pts: Math.round(r.c * peso(x) / t), ror: r.id }));
 }
 const melhor = (ix, L, e) => { const H = ix.D.ef?.[ix.u.get(e.u).f]?.h, m = H ? E.melhorias(ix, L, e).filter(i => H[i]) : []; return m.length ? { m } : {}; };
 /** Unidades de uma lista do jogador, na forma simples {u, r, tot, pts, m: melhorias que contam}. */
