@@ -57,9 +57,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .lc { position: relative; display: block; border-radius: 20px; overflow: hidden; color: #fff; background: linear-gradient(150deg, color-mix(in oklab, var(--f), white 9%), var(--f) 42%, color-mix(in oklab, var(--f), black 38%)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), 0 12px 26px -18px rgb(0 0 0 / .8); }
 .lc > .emb { position: absolute; right: -14px; top: -16px; width: 148px; height: 148px; opacity: .15; transform: rotate(-8deg); pointer-events: none; }
 .lc .ab1 { position: relative; display: block; width: 100%; padding: 16px 60px 12px 18px; } .lc .tt { font-size: 1.36rem; line-height: 1.16; overflow-wrap: anywhere; } .lc p { opacity: .85; font-size: .9rem; margin-top: 3px; } .lc .quem { opacity: .7; font-size: .84rem; }
-.lc .ic { position: absolute; right: 6px; top: 6px; z-index: 1; } .lc .pe { position: relative; display: flex; align-items: center; gap: 10px; padding: 0 12px 12px 18px; } .lc .pe > span { flex: 1; font-size: .88rem; line-height: 1.3; } .lc .pe > span b { font-size: 1.2rem; } .lc .pe small { display: flex; align-items: center; gap: 5px; opacity: .9; font-size: .84rem; } .lc .pe small svg { width: 15px; height: 15px; }
+.lc .ic { position: absolute; right: 6px; top: 6px; z-index: 1; } .lc .pe { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-right: -42px; padding-top: 14px; } .lc .pe > span { font-size: .88rem; line-height: 1.3; } .lc .pe > span b { font-size: 1.2rem; } .lc .pe small { display: flex; align-items: center; gap: 5px; opacity: .9; font-size: .84rem; } .lc .pe small svg { width: 15px; height: 15px; }
 .lc .jogar { min-height: 44px; padding: 0 1.1rem; border-radius: 22px; background: #fff; color: #17151a; font-weight: 700; display: inline-flex; align-items: center; gap: .45rem; } .jogar svg { width: 18px; height: 18px; }
-.lc.jog { box-shadow: 0 0 0 2px var(--au); }
+
 .sel { display: inline-block; font-size: .8rem; font-weight: 700; color: var(--au); } .lc .sel { color: #ffdf9c; }
 .ac { width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px; min-height: 72px; border-radius: var(--r); background: var(--card); box-shadow: var(--sombra); } .ac > span { flex: 1; } .ac b { display: block; font-weight: 680; } .ac small { display: block; color: var(--mut); font-size: .88rem; line-height: 1.35; } .ac > svg:last-child { width: 18px; height: 18px; color: var(--mut); }
 .ac .qi, .qi { width: 44px; height: 44px; border-radius: 13px; background: color-mix(in oklab, var(--au), transparent 84%); color: var(--au); display: grid; place-items: center; flex: none; } .qi svg { width: 23px; height: 23px; }
@@ -215,3 +215,5 @@ details > summary { list-style: none; cursor: pointer; display: flex; align-item
 .fx:has(.wr) { min-height: 116px; }
 .tira { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tiras .tira { max-width: 240px; } .acoes > .b { max-width: 100%; }
 .lc { display: flex; flex-direction: column; } .lc .pe { margin-top: auto; }
+.lc .ab1 { flex: 1; display: flex; flex-direction: column; padding-bottom: 15px; }
+.editor { padding-bottom: calc(32px + env(safe-area-inset-bottom)); } body:has(.base) .editor { padding-bottom: 120px; } .raiz .editor { padding-bottom: calc(96px + env(safe-area-inset-bottom)); } .raiz:has(.base) .editor { padding-bottom: 176px; }
