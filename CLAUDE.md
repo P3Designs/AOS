@@ -41,3 +41,5 @@
 - Suggested: cartões curtos por fação e uma página por lista (`#sugestoes/<fação>/<i>`) com List, Game plan e Match-ups.
 - Pontuação da batalha: as linhas do texto oficial do battleplan marcam-se com um toque (`pontuarLinha`, guardadas em `B.mk`); sem o ficheiro de regras ou sem battleplan ficam só os botões + e −.
 - Nomes compridos de listas alargavam o ecrã no telemóvel: ao mexer no desenho, confirmar que `document.documentElement.scrollWidth` não passa a largura a 340 px.
+- Jogadores: `docs/js/jogadores.js` e `docs/jogadores.json` (feito por `ferramentas/meta/jogadores.py` e `.mjs`, dentro de `correr.sh`). Classificação do Worlds 2026 com listas e jogos, mais os torneios dos relatórios semanais, só de The Generals Hub e só com nome, posição, resultado, lista e jogos. Mostra também os resultados por fação (Woehammer, copiados do artigo para `woehammer.mjs`) e os match-ups do Worlds com 8 ou mais jogos.
+- Fontes que não se podem recolher: BCP (os termos proíbem guardar e republicar sem acordo escrito), Listhammer, The Honest Wargamer e Stat Check (robots.txt exclui o Claude), painel do Woehammer (robots.txt fecha tudo). Só ligações para lá.
