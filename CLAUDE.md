@@ -35,6 +35,8 @@
 - Navegação: barra em baixo com Lists, Suggested, Rules, Damage e Games (`navegar` em `ui.js`). A app atualiza-se sozinha ao abrir ou em segundo plano; se já se mexeu, avisa em qualquer ecrã (`vigiarVersao`).
 - Visual (pedido do utilizador: extremamente estético e user friendly, com o Sigdex como referência de organização, sem os efeitos de Natal): escuro quente tingido pela cor da fação (`--f`), dourado (`--au`) só para ações, títulos em serifa do sistema (`--tit`, sem descarregar fontes). Emblemas próprios por fação em `docs/js/emblemas.js`; nunca usar os símbolos da GW.
 - Rules (`docs/js/biblioteca.js`): consultar qualquer fação, unidade, battleplan, carta ou Regiment of Renown sem lista, com pesquisa global.
+- A app é primeiro para fazer listas (pedido do utilizador: 90% das pessoas só a usam para isso). O modo de batalha é um extra: sem score nem botão de jogar nos cartões de Lists nem no editor; entra-se pelo menu da lista ou pelo separador Analysis.
+- Nomes das listas sugeridas: 2 a 4 palavras, como um jogador lhes chama (Vhordrai Monster Mash), nunca frases. Ao mudar um nome, juntar o antigo a `docs/js/nomes.js`, que corrige as listas já guardadas.
 - Editor em três separadores: Units, Army (com o número do que falta escolher) e Analysis. No seletor, tocar na unidade mostra o warscroll e o + junta logo.
 - Suggested: cartões curtos por fação e uma página por lista (`#sugestoes/<fação>/<i>`) com List, Game plan e Match-ups.
 - Pontuação da batalha: as linhas do texto oficial do battleplan marcam-se com um toque (`pontuarLinha`, guardadas em `B.mk`); sem o ficheiro de regras ou sem battleplan ficam só os botões + e −.
