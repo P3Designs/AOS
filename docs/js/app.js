@@ -10,12 +10,13 @@ import { importar } from './importar.js';
 import * as H from './historico.js';
 import * as C from './tacticas.js';
 import * as K from './biblioteca.js';
+import * as Q from './jogadores.js';
 import { ANTIGOS } from './nomes.js';
 import { esc, ic, bIc, CORES, habilidade, warscroll, avisoTextos, formatar, caracteristicas, armas, ligaUnidade, WAHA, navegar, emb, marca as logo, mini, papel as papelDe } from './ui.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), folha = $('#folha'), AV = $('#aviso');
 const CHAVE = 'muster.listas', CHAVE_B = 'muster.batalhas', CHAVE_D = 'muster.dano', CHAVE_A = 'muster.adversarios', CHAVE_H = 'muster.historico', ALIANCAS = ['Order', 'Chaos', 'Death', 'Destruction'];
-let ix, listas = [], batalhas = {}, atual = null, jogo = null, anteriorL = null, dano = null, noDano = false, advs = [], mu = null, pl = null, sg = null, historico = [], hi = null, fim = null, rg = null, abaE = 'u', ultimaL = null;
+let ix, listas = [], batalhas = {}, atual = null, jogo = null, anteriorL = null, dano = null, noDano = false, advs = [], mu = null, pl = null, sg = null, historico = [], hi = null, fim = null, rg = null, jo = null, abaE = 'u', ultimaL = null;
 
 // ---------- guardar ----------
 const lerJ = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
@@ -220,7 +221,7 @@ const fMani = n => () => { const m = Object.values(ix.D.mani).find(x => x.n === 
 const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const deb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
 const linkDe = L => `${location.origin}${location.pathname}#l=${b64(JSON.stringify(L))}`;
-let partilhada = null;
+let partilhada = null, filtroJ = null;
 const fPartilhar = (l = atual) => ({ t: 'Share list', c: `<div class="acoes"><button class="b f" data-a="copiar-texto">Copy text</button><button class="b" data-a="copiar-link">Copy link</button></div><p class="mut">The link carries a copy of the list to another device. Later changes do not sync.</p><pre>${esc(R.texto(ix, l))}</pre>` });
 const fMenu = () => ({ t: 'List options', c: `<div><h3 class="sub" style="margin:0 2px 8px">Points limit</h3><div class="acoes">${[2000, 1000].map(p => `<button class="tira" style="background:${atual.limite === p ? '' : 'var(--card)'}" data-a="limite" data-p="${p}" aria-pressed="${atual.limite === p}">${p}</button>`).join('')}</div></div><button class="b" data-a="duplicar-lista">Duplicate list</button><button class="b p" data-a="apagar-lista">Delete list</button>` });
 const fOpcoes = () => ({ t: 'Options', c: `<div class="grupo"><div class="linha"><span><b>Rules text</b><small>${T.tem() ? `Saved on this device. Version of ${esc(dataPt(T.data()))}` : 'Not on this device yet'}</small></span></div><button class="mais" data-a="carregar-regras">${T.tem() ? 'Load new version' : 'Load regras-muster.json'}</button></div>
@@ -282,8 +283,16 @@ function porAdv(id) { mu.adv = id; const o = lerJ('muster.mu', {}); escrever('mu
 // ---------- listas sugeridas ----------
 function sugestoes(topo) {
   const y = topo ? 0 : scrollY, f = sg.f && ix.f.has(sg.f) ? sg.f : null, d = f && sg.i != null && G.tem(); document.title = `${f ? ix.f.get(f).n : 'Suggested lists'} · Muster`; app.style.setProperty('--f', f ? CORES[f] : '#6b5426');
-  app.innerHTML = d ? G.detalhe(ix, f, sg.i, sg.aba) : f && G.tem() ? G.facao(ix, f) : G.inicio(ix); if (!f) app.insertAdjacentHTML('beforeend', navegar('sugestoes')); scrollTo(0, y);
+  app.innerHTML = d ? G.detalhe(ix, f, sg.i, sg.aba) : f && G.tem() ? G.facao(ix, f, Q.tem() ? Q.daFacao(ix, f) : '') : G.inicio(ix, Q.modos('sugestoes')); if (!f) app.insertAdjacentHTML('beforeend', navegar('sugestoes')); scrollTo(0, y);
+  if (f && !d && !Q.tem()) Q.carregar().then(() => { if (sg?.f === f && sg.i === null) sugestoes(); }).catch(() => {});
   if (!G.tem()) G.carregar().then(() => sg && sugestoes(true)).catch(() => { if (sg) app.querySelector('main').innerHTML = '<p>Could not open the suggested lists. Check your connection and try again.</p><button class="b f" data-a="sg-tentar">Try again</button>'; });
+}
+// ---------- listas por jogador ----------
+function verJogadores(topo) {
+  const y = topo ? 0 : scrollY, x = Q.tem() && jo.k !== null ? jo.i !== null ? Q.verLista(ix, jo.k, jo.i) : Q.jogador(ix, jo.k) : null, t = app.querySelector('.tiras')?.scrollLeft || 0;
+  document.title = `${x ? Q.nome(jo.k) : 'Players'} · Muster`; app.style.setProperty('--f', x ? CORES[x.f] : '#6b5426');
+  app.innerHTML = x ? x.h : Q.inicio(ix, jo) + navegar('sugestoes'); scrollTo(0, y); const n = app.querySelector('.tiras'); if (n && !x) { n.scrollLeft = t; if (topo) { const s = n.querySelector('[aria-pressed=true]'); n.scrollLeft = s.offsetLeft - n.offsetLeft - 16; } }
+  if (!Q.tem()) Q.carregar().then(() => jo && verJogadores(true)).catch(() => { if (jo) app.querySelector('main').innerHTML = '<p>Could not open the players. Check your connection and try again.</p><button class="b f" data-a="jo-tentar">Try again</button>'; });
 }
 // ---------- regras ----------
 function verRegras(topo) {
@@ -324,7 +333,7 @@ const ir = (h, e) => { history.pushState(e, '', h); rota(); scrollTo(0, 0); };
 const recuar = h => history.state ? history.back() : (history.replaceState(null, '', h || location.pathname), rota());
 const RAIZ = { listas: '', sugestoes: '#sugestoes', regras: '#regras', dano: '#dano', partidas: '#partidas' };
 const A = {
-  aba: b => { const v = b.dataset.v, eu = location.hash.slice(1) || 'listas'; if (v === eu) return scrollTo({ top: 0, behavior: 'smooth' }); if (v === 'listas') { if (history.state?.r === 1) return history.back(); history.replaceState(null, '', location.pathname); } else history[eu === 'listas' ? 'pushState' : 'replaceState']({ r: eu === 'listas' ? 1 : history.state?.r || 0 }, '', RAIZ[v]); rota(); scrollTo(0, 0); },
+  aba: b => { const v = b.dataset.v, eu = (location.hash.slice(1) || 'listas').replace('jogadores', 'sugestoes'); if (v === eu) return scrollTo({ top: 0, behavior: 'smooth' }); if (v === 'listas') { if (history.state?.r === 1) return history.back(); history.replaceState(null, '', location.pathname); } else history[eu === 'listas' ? 'pushState' : 'replaceState']({ r: eu === 'listas' ? 1 : history.state?.r || 0 }, '', RAIZ[v]); rota(); scrollTo(0, 0); },
   inicio: () => recuar(), nova: () => { limiteNovo = 2000; abaE = 'u'; abrir(fNova); }, 'limite-novo': b => { limiteNovo = +b.dataset.p; folhaRender(); },
   criar: b => { const l = R.novaLista(b.dataset.f, limiteNovo); l.nome = ix.f.get(l.f).n; listas.push(l); guardar(); fechar(); ir('#' + l.id, { l: 1 }); },
   abrir: b => ir('#' + b.dataset.id, { l: 1 }), fechar, 'voltar-folha': voltarFolha, opcoes: () => abrir(fOpcoes), menu: () => abrir(fMenu), partilhar: () => { partilhada = null; abrir(() => fPartilhar()); }, estado: () => abrir(fEstado),
@@ -359,6 +368,10 @@ const A = {
   'lm-partilhar': b => { const l = porId(b.dataset.id); abrir(() => fPartilhar(l)); partilhada = l; }, 'lm-duplicar': b => { const l = porId(b.dataset.id); listas.push({ ...structuredClone(l), id: R.novaLista(l.f).id, nome: (l.nome || 'List').slice(0, 70) + ' (copy)', mod: Date.now() }); guardar(); fechar(); inicio(); aviso('List duplicated'); },
   'lm-apagar': b => { apagada = porId(b.dataset.id); listas = listas.filter(l => l !== apagada); guardar(); fechar(); inicio(); aviso('List deleted', 'repor'); },
   'lm-fim': b => { const id = b.dataset.id, v = batalhas[id]; delete batalhas[id]; escrever(CHAVE_B, batalhas); fechar(); inicio(); A['repor-luta'] = () => { batalhas[id] = v; escrever(CHAVE_B, batalhas); inicio(); aviso('Battle restored'); }; aviso('Battle discarded', 'repor-luta'); },
+  // jogadores
+  'sg-modo': b => { history.replaceState({ r: history.state?.r || 0 }, '', '#' + b.dataset.v); rota(); scrollTo(0, 0); }, 'jo-tentar': () => verJogadores(true), 'jo-volta': () => recuar('#jogadores'), 'jo-volta2': () => recuar(`#jogadores/${jo.k}`),
+  'jo-ver': b => { if (jo.k === null) jo.y = scrollY; ir(`#jogadores/${b.dataset.k}`, { j: 1 }); }, 'jo-lista': b => ir(`#jogadores/${b.dataset.k}/${b.dataset.i}`, { j: 2 }), 'jo-mais': () => { jo.mx = (jo.mx || 40) + 80; verJogadores(); }, 'jo-fac': b => { jo.f = b.dataset.f; jo.mx = 0; verJogadores(); },
+  'jo-desta': b => { filtroJ = b.dataset.f; ir('#jogadores', { j: 0, r: 0 }); }, 'jo-usar': b => { const l = sanear(Q.usar(ix, +b.dataset.k, +b.dataset.i)); l.id = R.novaLista(l.f).id; l.mod = Date.now(); listas.push(l); guardar(); ir('#' + l.id, { l: 1 }); aviso('Saved to your lists'); },
   // regras
   'rg-ir': b => { rg.y = scrollY; ir(`#regras/${b.dataset.v}`, { r2: 1 }); }, 'rg-volta': () => recuar('#regras'), 'rg-tab': b => { rg.tab = b.dataset.v; verRegras(); }, 'rg-papel': b => { rg.papel = b.dataset.p; verRegras(); },
   unidade: b => abrir(fUnidade(b.dataset.o)), melhoria: b => abrir(fMelhoria(onde, b.dataset.t)),
@@ -457,6 +470,7 @@ document.addEventListener('input', e => {
   if (t.dataset.h && fim) { H.preencher(ix, fim, t.dataset.h, t.value, listas); return; }
   if (t.id === 'q') { busca.q = t.value; const g = $('#escolha'), r = g.dataset.reg; g.innerHTML = candidatos(r === 'heroi' ? r : +r); folha.querySelector('.fc').scrollTop = 0; }
   if (t.id === 'qd') { escD.q = t.value; if (t.value.trim().length > 1 && escD.f && !X.escolhas(ix, listas, escD.q, escD.f).includes('data-u')) { escD.f = ''; folha.querySelectorAll('[data-a=dano-filtro]').forEach(x => x.setAttribute('aria-pressed', 'false')); } $('#escolhaD').innerHTML = X.escolhas(ix, listas, escD.q, escD.f); folha.querySelector('.fc').scrollTop = 0; }
+  if (t.id === 'qj') { jo.q = t.value; jo.mx = 0; $('#jo-l').innerHTML = Q.resultados(ix, jo); }
   if (t.id === 'qg') { rg.q = t.value; const tem = t.value.trim().length > 1; $('#rg-a').innerHTML = K.procurar(ix, t.value); $('#rg-a').hidden = !tem; $('#rg-b').hidden = tem; }
   if (t.dataset.pick) { jogo.pick = { ...jogo.pick, [t.dataset.pick]: t.value }; escrever(CHAVE_B, batalhas); }
   if (t.id === 'colar') colado = t.value;
@@ -473,9 +487,9 @@ document.addEventListener('toggle', e => { const d = e.target.dataset?.d; if (d 
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'nome') e.target.blur(); });
 
 // ---------- rotas ----------
-const redesenhar = () => noDano ? calculadora() : rg ? verRegras() : hi ? verHistorico() : sg ? sugestoes() : pl ? planos() : mu ? matchup() : jogo ? batalha() : atual ? editor() : inicio();
+const redesenhar = () => noDano ? calculadora() : rg ? verRegras() : jo ? verJogadores() : hi ? verHistorico() : sg ? sugestoes() : pl ? planos() : mu ? matchup() : jogo ? batalha() : atual ? editor() : inicio();
 function rota() {
-  if (folha.open) fechar(); pilha = []; AV.innerHTML = ''; document.body.className = history.state?.r !== undefined || !location.hash || ['#sugestoes', '#partidas', '#regras'].includes(location.hash) ? 'raiz' : ''; if (esperando) aviso('New version ready', 'nova-versao', 'Update'); queueMicrotask(() => { if (!jogo) apagar(); });
+  if (folha.open) fechar(); pilha = []; AV.innerHTML = ''; document.body.className = history.state?.r !== undefined || !location.hash || ['#sugestoes', '#partidas', '#regras', '#jogadores'].includes(location.hash) ? 'raiz' : ''; if (esperando) aviso('New version ready', 'nova-versao', 'Update'); queueMicrotask(() => { if (!jogo) apagar(); });
   const h = location.hash.slice(1);
   if (h.startsWith('l=')) {
     let l = null; try { l = sanear(JSON.parse(deb64(h.slice(2)))); } catch { /* link estragado */ }
@@ -485,7 +499,9 @@ function rota() {
   }
   if (h === 'partidas' || h.startsWith('partidas/')) { const v = hi; mu = pl = sg = jogo = atual = null; noDano = false; hi = { id: h.split('/')[1] || null, y: v?.y }; if (hi.id && !partida(hi.id)) hi.id = null; verHistorico(true); if (!hi.id && v?.id && v.y) scrollTo(0, v.y); return; }
   hi = null;
-  if (h === 'regras' || h.startsWith('regras/')) { const v = rg, k = h.split('/')[1] || null; mu = pl = sg = jogo = atual = null; noDano = false; rg = { k, q: v?.q || '', tab: v?.k === k && v?.tab || 'u', papel: '', y: v?.y }; verRegras(true); if (!k && v?.k && v.y) scrollTo(0, v.y); return; }
+  if (h === 'jogadores' || h.startsWith('jogadores/')) { const v = jo, [, k, i] = h.split('/'); mu = pl = sg = rg = jogo = atual = null; noDano = false; jo = { k: k === undefined ? null : +k, i: i === undefined ? null : +i, q: filtroJ ? '' : v?.q || '', f: filtroJ || v?.f || '', mx: v?.mx, y: v?.y }; filtroJ = null; verJogadores(true); if (jo.k === null && v && v.k !== null && v.y) scrollTo(0, v.y); return; }
+  jo = null;
+  if (h === 'regras' || h.startsWith('regras/')) { const v = rg, k = h.split('/')[1] || null; jo = null; mu = pl = sg = jogo = atual = null; noDano = false; rg = { k, q: v?.q || '', tab: v?.k === k && v?.tab || 'u', papel: '', y: v?.y }; verRegras(true); if (!k && v?.k && v.y) scrollTo(0, v.y); return; }
   rg = null;
   if (h === 'sugestoes' || h.startsWith('sugestoes/')) { const v = sg, [, f = null, i] = h.split('/'); mu = pl = jogo = atual = null; noDano = false; sg = { f, i: i === undefined ? null : +i, aba: 'lista', y: v?.y, y2: v?.y2 }; sugestoes(true); if (!f && v?.f && v.y) scrollTo(0, v.y); else if (f && sg.i === null && v?.i != null && v.y2) scrollTo(0, v.y2); return; }
   sg = null;

@@ -14,8 +14,8 @@ const dia = s => { const d = new Date(s + 'T12:00'); return isNaN(d) ? s : d.toL
 const vai = m => m.ef >= 1 ? ['Up', 'bom'] : m.ef <= -1 ? ['Down', 'mau'] : ['Same', ''];
 const FONTES = `<p>Sources: <a href="https://www.thegeneralshub.com/en/age-of-sigmar-2026-world-championships-lists/" target="_blank" rel="noreferrer">The Generals Hub</a> (lists and results) and <a href="https://woehammer.com/2026/12/16/december-2026-age-of-sigmar-battlescroll-review/" target="_blank" rel="noreferrer">Woehammer</a> (win rates by faction).</p>`;
 
-export function inicio(ix) {
-  const cab = raizTopo('Suggested lists');
+export function inicio(ix, modos = '') {
+  const cab = raizTopo('Suggested lists') + modos;
   if (!S) return `<main class="col editor raizm">${cab}<p class="mut">Opening the lists…</p></main>`;
   const l = ix.D.fac.map(f => ({ f, m: S.meta[f.id], n: S.fac[f.id]?.length || 0 })).filter(x => x.n).sort((a, b) => b.m.v - a.m.v);
   return `<main class="col editor raizm"><div>${cab}<p class="mut">Real tournament lists, adjusted to the points of ${esc(dia(S.pontos))}. The number is each faction's expected win rate.</p></div>
@@ -37,19 +37,24 @@ function cartao(ix, x, i) {
   const us = R.entradas(x.L).map(y => ({ n: ix.u.get(y.e.u)?.n, p: R.custoUnidade(ix, y.e) })).sort((a, b) => b.p - a.p), ror = x.L.ror && ix.ror.get(x.L.ror), nomes = [...new Set(us.map(y => y.n))].slice(0, 4);
   return `<button class="sgc" data-a="sg-ver" data-i="${i}"><b class="tt">${esc(x.an.title)}</b>${selos(x, 0)}<p>${esc(nomes.join(', '))}${ror ? `, with ${esc(ror.n)}` : ''}</p><span class="vm">List and game plan ${ic('seta')}</span></button>`;
 }
-export function facao(ix, f) {
+export function facao(ix, f, extra = '') {
   const F = ix.f.get(f), l = S?.fac[f]; if (!l) return inicio(ix); const m = S.meta[f], v = vai(m), est = Object.keys(ESTILO).map(e => [e, l.map((x, i) => [x, i]).filter(([x]) => x.e === e)]).filter(x => x[1].length).sort((a, b) => a[1][0][1] - b[1][0][1]); for (const [, xs] of est) xs.sort(([a], [b]) => (b.tipo || 0) - (a.tipo || 0)); // primeiro as que mais se repetem
   return `${topo(F.n, 'sg-volta', { f, gr: 1, sub: `About ${Math.round(m.v)}% win rate${m.ef >= 1 ? ', going up' : m.ef <= -1 ? ', going down' : ''}` })}<main class="col editor">
     <p class="mut">${m.dif < 0 ? `Typical lists became ${-m.dif} pts cheaper in December.` : m.dif > 0 ? `Typical lists became ${m.dif} pts more expensive in December.` : f === 'SN' ? 'It has a new battletome, so old results say little.' : 'Typical lists cost the same as in October.'} ${m.n < 12 ? `Only ${m.n} lists found for this faction, so there is less to choose from.` : `Based on ${m.n} lists of this faction.`}</p>
-    ${est.map(([e, xs]) => sec(ESTILO[e][0], `<div class="sgs">${xs.map(([x, i]) => cartao(ix, x, i)).join('')}</div>`, ESTILO[e][1])).join('')}</main>`;
+    ${est.map(([e, xs]) => sec(ESTILO[e][0], `<div class="sgs">${xs.map(([x, i]) => cartao(ix, x, i)).join('')}</div>`, ESTILO[e][1])).join('')}${extra}</main>`;
+}
+/** Unidades e escolhas de uma lista, com os pontos entre parênteses. */
+export function corpoLista(ix, L) {
+  const F = R.base(ix, L), taxa = R.resumo(ix, L).taxa, cp = (l, n) => { const p = R.ptsDe(l, n); return `${esc(n)}${p ? ` (${p})` : ''}`; }, A = L.aor && ix.f.get(L.f).aor.find(y => y.id === L.aor), ror = L.ror && ix.ror.get(L.ror), o = L.regs.map((_, k) => k).sort((p, q) => (q === L.geral) - (p === L.geral)), lin = (t, v) => v ? `<tr><td class="mut">${t}</td><td>${v}</td></tr>` : '';
+  return `${sec('Units', `<div class="grupo unids">${o.map(k => `<p class="reg"><b>${linhaU(ix, L, L.regs[k].h)}</b>${k === L.geral ? ' <small class="mut">general</small>' : ''}${L.regs[k].us.map(e => `<span>${linhaU(ix, L, e)}</span>`).join('')}</p>`).join('')}${L.aux.length ? `<p class="reg"><b>Auxiliary units</b>${taxa ? ` <small class="mut">surcharge (${taxa})</small>` : ''}${L.aux.map(e => `<span>${linhaU(ix, L, e)}</span>`).join('')}</p>` : ''}${ror ? blocoRor(ror) : ''}</div>`, `${R.resumo(ix, L).total} pts, ${L.regs.length + L.aux.length + (ror ? 1 : 0)} drops`)}
+      ${sec('Army', `<div class="grupo"><table class="mini esq"><tbody>${lin(A ? 'Army of Renown' : 'Battle formation', A ? esc(A.n) : L.form ? cp(F.form, L.form) : '')}${lin('Lores', [[F.mag, L.mag], [F.ora, L.ora], [R.manifestacoes(ix, L), L.man]].filter(y => y[1]).map(y => cp(...y)).join('<br>'))}${lin('Terrain', L.terr ? cp(F.terr, L.terr) : '')}${lin('Battle tactics', L.cartas.map(esc).join('<br>'))}</tbody></table></div>`)}`;
 }
 export const ABAS = [['lista', 'List'], ['plano', 'Game plan'], ['contra', 'Match-ups']];
 /** Uma lista por inteiro: unidades, plano de jogo e match-ups em três separadores. */
 export function detalhe(ix, f, i, aba = 'lista') {
   const x = lista(f, i); if (!x) return facao(ix, f);
-  const L = x.L, F = R.base(ix, L), taxa = R.resumo(ix, L).taxa, cp = (l, n) => { const p = R.ptsDe(l, n); return `${esc(n)}${p ? ` (${p})` : ''}`; }, a = x.an, A = L.aor && ix.f.get(L.f).aor.find(y => y.id === L.aor), ror = L.ror && ix.ror.get(L.ror), o = L.regs.map((_, k) => k).sort((p, q) => (q === L.geral) - (p === L.geral)), q = x.real, lin = (t, v) => v ? `<tr><td class="mut">${t}</td><td>${v}</td></tr>` : '';
-  const c = { lista: () => `${sec('Units', `<div class="grupo unids">${o.map(k => `<p class="reg"><b>${linhaU(ix, L, L.regs[k].h)}</b>${k === L.geral ? ' <small class="mut">general</small>' : ''}${L.regs[k].us.map(e => `<span>${linhaU(ix, L, e)}</span>`).join('')}</p>`).join('')}${L.aux.length ? `<p class="reg"><b>Auxiliary units</b>${taxa ? ` <small class="mut">surcharge (${taxa})</small>` : ''}${L.aux.map(e => `<span>${linhaU(ix, L, e)}</span>`).join('')}</p>` : ''}${ror ? blocoRor(ror) : ''}</div>`, `${x.pts} pts, ${L.regs.length + L.aux.length + (ror ? 1 : 0)} drops`)}
-      ${sec('Army', `<div class="grupo"><table class="mini esq"><tbody>${lin(A ? 'Army of Renown' : 'Battle formation', A ? esc(A.n) : L.form ? cp(F.form, L.form) : '')}${lin('Lores', [[F.mag, L.mag], [F.ora, L.ora], [R.manifestacoes(ix, L), L.man]].filter(y => y[1]).map(y => cp(...y)).join('<br>'))}${lin('Terrain', L.terr ? cp(F.terr, L.terr) : '')}${lin('Battle tactics', L.cartas.map(esc).join('<br>'))}</tbody></table></div>`)}
+  const L = x.L, a = x.an, q = x.real;
+  const c = { lista: () => `${corpoLista(ix, L)}
       ${sec('Where it comes from', `<div class="grupo cruz"><p>${jogos(q.r)} at ${esc(q.ev)}, ${ordinal(q.pos)} place. ${x.nova ? 'Played with the current points.' : 'Played before the current points.'}</p><p>${x.muda.length ? `Changed to fit the new points (it was ${x.antes}): ${x.muda.map(([s, t]) => `${s === '+' ? 'added' : 'removed'} ${esc(t)}`).join(', ')}.` : 'Unchanged, and legal with the new points.'}</p>${x.tipo ? `<p>${x.tipo} tournament lists share at least 70% of their points with this one.</p>` : ''}${x.visto[0] > 1 ? `<p>${x.visto[0]} lists of this style found, with a ${x.visto[1]}% win rate.</p>` : ''}${FONTES}</div>`)}`,
     plano: () => `${sec('Why it wins', `<div class="grupo cruz ana-t">${itens(a.strengths)}</div>`)}
       ${sec('How to play it', `<div class="grupo pas2">${[['1-2', a.turns.early], ['2-3', a.turns.mid], ['4-5', a.turns.late]].map(([r, t]) => `<div><i>${r}</i><span><b>Rounds ${r}</b><p>${esc(t)}</p></span></div>`).join('')}</div>`)}
