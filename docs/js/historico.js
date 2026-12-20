@@ -80,7 +80,7 @@ const tab = (t, l, nome) => l.length ? sec(t, `<div class="grupo"><table class="
 
 export function inicio(ix, H) {
   const l = [...H].sort((a, b) => b.d.localeCompare(a.d) || b.id.localeCompare(a.id)), e = estatisticas(H), pd = padroes(ix, H), bt = `<button class="mais solta" data-a="hi-manual">${ic('mais')}Add a past game</button>`;
-  if (!H.length) return `${topo('Games', 'hi-sair')}<main class="col editor"><div class="vazio"><h2>No games saved yet</h2><p>At the end of a battle, open Score and choose Finish and save. The app shows where you won and lost points and builds up your stats.</p></div>${bt}</main>`;
+  if (!H.length) return `${topo('Games', 'hi-sair')}<main class="col editor"><div class="vazio"><h2>No games saved yet</h2><p>At the end of a battle, tap Finish and save the game. The app shows where you won and lost points and builds up your stats.</p></div>${bt}</main>`;
   return `${topo('Games', 'hi-sair')}<main class="col editor">
     <div class="grupo res placar"><span><b class="n">${e.w}-${e.d}-${e.l}</b><small>V-E-D</small></span><span><b class="n">${Math.round(e.w / e.n * 100)}%</b><small>wins</small></span><span><b class="n">${med(e.dif)}</b><small>average difference</small></span></div>
     ${pd.length ? sec('Patterns', `<div class="grupo cruz">${pd.map(x => `<p>${esc(x)}</p>`).join('')}</div>`) : H.length < MIN ? `<p class="mut">From ${MIN} games onwards, the app points out patterns in your games.</p>` : ''}
@@ -93,7 +93,7 @@ export function inicio(ix, H) {
 export function detalhe(ix, p) {
   const r = resultado(p), a = analisar(ix, p), A = p.eu.aor && ix.f.get(p.eu.f).aor.find(x => x.id === p.eu.aor), lista = us => M.agrupar(ix, us).map(x => `${x.q > 1 ? `${x.q}× ` : ''}${x.u.n}${x.r ? ' (reinforced)' : ''}`).join(', ');
   return `${topo(nomeAdv(ix, p), 'hi-volta')}<main class="col editor">
-    <div class="grupo"><div class="res placar"><span><b class="n">${r.tot[0]}</b><small>eu</small></span><span><b class="nota-mu ${TOM[r.v]}">${r.nome}</b><small>${esc(dia(p.d, 1))}</small></span><span><b class="n">${r.tot[1]}</b><small>opponent</small></span></div>
+    <div class="grupo"><div class="res placar"><span><b class="n">${r.tot[0]}</b><small>me</small></span><span><b class="nota-mu ${TOM[r.v]}">${r.nome}</b><small>${esc(dia(p.d, 1))}</small></span><span><b class="n">${r.tot[1]}</b><small>opponent</small></span></div>
       <div class="cruz"><p><b>${esc(p.eu.nome)}</b> (${esc(ix.f.get(p.eu.f).n)}${A ? `, ${esc(A.n)}` : ''})${p.ele.f ? ` contra ${esc(ix.f.get(p.ele.f).n)}` : ''}.${p.plano ? ` ${esc(p.plano)}.` : ''}${p.ev ? ` ${esc(p.ev)}.` : ''}</p></div></div>
     ${a.length ? sec('Analysis', `<div class="grupo cruz ana">${a.map(([t, x]) => `<p class="${TOM[t]}">${esc(x)}</p>`).join('')}</div>`) : p.tot ? '<p class="mut">This game only has the final result, so there is no round-by-round analysis.</p>' : ''}
     ${p.tot ? '' : sec('Points', `<div class="grupo"><table class="mini"><thead><tr><th>Round</th><th>Me</th><th>Opponent</th><th>First</th></tr></thead><tbody>${p.pv.slice(0, p.rondas).map((x, i) => `<tr><td><b>${i + 1}</b></td><td>${x[0]}</td><td>${x[1]}</td><td>${{ eu: 'Me', ele: 'Opponent' }[p.prims[i]] || '-'}</td></tr>`).join('')}<tr><td><b>Battle tactics</b></td><td>${r.tac[0]}</td><td>${r.tac[1]}</td><td></td></tr><tr><td><b>Total</b></td><td><b>${r.tot[0]}</b></td><td><b>${r.tot[1]}</b></td><td></td></tr></tbody></table></div>`)}
@@ -105,12 +105,12 @@ export function detalhe(ix, p) {
 /** Formulário de fim de jogo, de edição e de partida antiga. fim: {modo, p}. */
 export function formulario(ix, fim, listas) {
   const p = fim.p, m = fim.modo, r = resultado(p), campo = (k, t, c) => `<label class="campo-h"><span>${t}</span>${c}</label>`, opt = (v, t, s) => `<option value="${esc(v)}"${String(v) === String(s ?? '') ? ' selected' : ''}>${esc(t)}</option>`, sel = (k, l, s) => `<select class="proc" data-h="${k}">${l.map(([v, t]) => opt(v, t, s)).join('')}</select>`, ent = (k, v, x = '') => `<input class="proc" data-h="${k}" value="${esc(v ?? '')}" ${x}>`;
-  return { t: m === 'fim' ? 'Finish game' : m === 'manual' ? 'Past game' : 'Edit game', c: `${p.tot ? '' : `<div class="grupo res placar"><span><b class="n">${r.tot[0]}</b><small>eu</small></span><span><b class="nota-mu ${TOM[r.v]}">${r.nome}</b><small>by points</small></span><span><b class="n">${r.tot[1]}</b><small>opponent</small></span></div>${m === 'fim' ? '<p class="mut">If the points are wrong, close this and fix them in Score before saving.</p>' : ''}`}
+  return { t: m === 'fim' ? 'Finish game' : m === 'manual' ? 'Past game' : 'Edit game', c: `${p.tot ? '' : `<div class="grupo res placar"><span><b class="n">${r.tot[0]}</b><small>me</small></span><span><b class="nota-mu ${TOM[r.v]}">${r.nome}</b><small>by points</small></span><span><b class="n">${r.tot[1]}</b><small>opponent</small></span></div>${m === 'fim' ? '<p class="mut">If the points are wrong, close this and fix them in Score before saving.</p>' : ''}`}
     ${m === 'manual' ? campo('lista', 'My list', sel('lista', [...listas.map(l => ['l:' + l.id, l.nome || 'Unnamed list']), ...ix.D.fac.map(f => ['f:' + f.id, `Another ${f.n} list`])], fim.lista)) : ''}
     ${p.tot ? `<div class="duas">${campo('t0', 'My points', ent('t0', p.tot[0], 'type="number" inputmode="numeric" min="0" max="80"'))}${campo('t1', 'Opponent’s points', ent('t1', p.tot[1], 'type="number" inputmode="numeric" min="0" max="80"'))}</div>` : ''}
     ${campo('nome', 'Opponent', ent('nome', p.ele.nome, 'placeholder="Name" maxlength="80" autocomplete="off" data-1p-ignore data-lpignore="true"'))}${campo('fac', 'Opponent’s faction', sel('fac', [['', 'Not set'], ...ix.D.fac.map(f => [f.id, f.n])], p.ele.f))}
     ${campo('plano', 'Battleplan', sel('plano', [['', 'Not set'], ...ix.D.planos.map(x => [x[0], x[0]])], p.plano))}
-    <div class="duas">${campo('d', 'Data', ent('d', p.d, 'type="date"'))}${campo('res', 'Result', sel('res', [['', 'By points'], ['1', 'Win'], ['0', 'Draw'], ['-1', 'Loss']], p.res))}</div>
+    <div class="duas">${campo('d', 'Date', ent('d', p.d, 'type="date"'))}${campo('res', 'Result', sel('res', [['', 'By points'], ['1', 'Win'], ['0', 'Draw'], ['-1', 'Loss']], p.res))}</div>
     ${campo('ev', 'Event or place', ent('ev', p.ev, 'placeholder="Opcional" maxlength="80"'))}${campo('nota', 'Notes', `<textarea class="proc" data-h="nota" rows="4" placeholder="What went well, what you would do differently">${esc(p.nota)}</textarea>`)}
     <button class="b f" data-a="hi-guardar">Save game</button>` };
 }

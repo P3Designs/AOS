@@ -6,7 +6,8 @@ const I = {
   volta: 'M15 5l-7 7 7 7', seta: 'M9 5l7 7-7 7', mais: 'M12 5v14M5 12h14', menu: 'M5 12h.01M12 12h.01M19 12h.01', fechar: 'M6 6l12 12M18 6L6 18',
   certo: 'M5 13l4 4L19 7', espadas: 'M4 4l11 11M20 4L9 15M4 20l3-3M20 20l-3-3M5.5 14.5l4 4M18.5 14.5l-4 4', partilhar: 'M12 15V4M8 8l4-4 4 4M5 13v6h14v-6',
   troca: 'M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7',
-  lupa: 'M10.5 17a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM20 20l-4.6-4.6', livro: 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13', coroa: 'M4 8l4 4 4-7 4 7 4-4-2 10H6z',
+  lupa: 'M10.5 17a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM20 20l-4.6-4.6', livro: 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13', baixo: 'M6 9l6 6 6-6', camadas: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5', escudo: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z', taca: 'M7 4h10v6a5 5 0 01-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5M12 15v5M8 20h8', alvo: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8z', lista: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01', estrela: 'M12 4l2.500 5.200 5.500.700-4 3.900 1 5.600-5-2.700-5 2.700 1-5.600-4-3.900 5.500-.700z', dado: 'M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1zM9 9h.01M15 15h.01M15 9h.01M9 15h.01',
+  coroa: 'M4 8l4 4 4-7 4 7 4-4-2 10H6z',
 };
 export const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"${n === 'menu' ? ' stroke-width="3"' : ''}/></svg>`;
 export const bIc = (n, rot, a, x = '') => `<button class="ic" data-a="${a}" aria-label="${esc(rot)}" ${x}>${ic(n)}</button>`;
@@ -29,7 +30,12 @@ export function formatar(t) {
   return o.join('') + (lista ? '</ul>' : '');
 }
 
-const COR = new Set(['heroi', 'movimento', 'tiro', 'investida', 'combate', 'fim', 'defesa']);
+export const COR = new Set(['heroi', 'movimento', 'tiro', 'investida', 'combate', 'fim', 'defesa']);
+/** Só o texto oficial, com o momento por inteiro e as keywords. */
+export function textoHab(ix, id, liga) {
+  const h = ix.D.hab[id], t = T.texto(id);
+  return `<p class="qd">${esc(h[1])}</p>${t ? formatar(t) : `<p class="mut">${T.tem() ? 'No text in this rules file.' : 'Rules text not loaded.'}${liga ? ` <a href="${esc(liga)}" target="_blank" rel="noreferrer">View on Wahapedia</a>` : ''}</p>`}${h[4] ? `<p class="kw">${esc(h[4])}</p>` : ''}`;
+}
 /** Cartão de uma habilidade. usar: {chave, n, max} mostra o botão de marcar. */
 export function habilidade(ix, id, { usar, de, liga } = {}) {
   const h = ix.D.hab[id]; if (!h) return '';
@@ -52,9 +58,11 @@ export function oficial(ix, nome) {
 export const WAHA = 'https://wahapedia.ru/aos4/';
 export const ligaUnidade = (ix, u) => `${WAHA}factions/${ix.f.get(u.f).slug}/${u.l}`;
 
-export function armas(w) {
-  return w.length ? `<div>${w.map(a => `<div class="arma"><b>${esc(a[0])}${a[1] ? `<small>${esc(a[1])}</small>` : ''}</b><dl>${['Atk', 'Hit', 'Wnd', 'Rnd', 'Dmg'].map((c, i) => `<div><dt>${c}</dt><dd>${esc(a[i + 2] || '-')}</dd></div>`).join('')}</dl>${a[7] ? `<p>${esc(a[7])}</p>` : ''}</div>`).join('')}</div>` : '';
-}
+/** Armas em tabela: uma linha por arma, as habilidades da arma por baixo do nome. */
+export const tabelaArmas = w => w.length ? `<table class="ta"><thead><tr><th>${w.every(a => a[1]) ? 'Ranged' : w.some(a => a[1]) ? 'Weapon' : 'Melee'}</th>${['Atk', 'Hit', 'Wnd', 'Rnd', 'Dmg'].map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${w.map(a => `<tr><td><b>${esc(a[0])}${a[1] ? ` <span class="n">${esc(a[1])}</span>` : ''}</b>${a[7] ? `<small>${esc(a[7])}</small>` : ''}</td>${a.slice(2, 7).map(v => `<td>${esc(v || '-')}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+export const armas = w => w.length ? `<div class="grupo">${tabelaArmas(w.filter(a => a[1]))}${tabelaArmas(w.filter(a => !a[1]))}</div>` : '';
+/** Barra de baixo com os quatro sítios principais da app. */
+export const navegar = k => `<nav class="bb raiz" aria-label="Main"><div class="col">${[['listas', 'Lists', 'lista'], ['sugestoes', 'Suggested', 'estrela'], ['dano', 'Damage', 'dado'], ['partidas', 'Games', 'taca']].map(([a, n, i]) => `<button class="bn" data-a="aba" data-v="${a}"${a === k ? ' aria-current="page"' : ''}>${ic(i)}<span>${n}</span></button>`).join('')}</div></nav>`;
 export const caracteristicas = (s, controlo = 'Control') => `<div class="car">${['Move', 'Save', controlo, 'Health', 'Ward'].map((c, i) => `<div><b>${esc(s[i] || '-')}</b><span>${c}</span></div>`).join('')}</div>`;
 export const avisoTextos = () => T.tem() ? '' : `<div class="nota"><span><b>The rules text is not on this device yet.</b> Load the file <b>regras-muster.json</b> once and it stays saved, even offline.</span><button class="b f" data-a="carregar-regras">Load rules</button></div>`;
 
