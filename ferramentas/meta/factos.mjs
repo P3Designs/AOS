@@ -17,5 +17,5 @@ export function medir(L) {
 }
 const A = JSON.parse(readFile(globalThis.ENTRADA)), todas = torneios().map(t => medir(t.L).t), ch = Object.keys(todas[0]), ord = Object.fromEntries(ch.map(k => [k, todas.map(x => x[k]).sort((a, b) => a - b)])), pc = (k, v) => Math.round(ord[k].filter(x => x < v).length / ord[k].length * 100);
 const r1 = v => Math.round(v * 10) / 10, out = {};
-for (const f in A) out[f] = A[f].map(x => { const m = medir(x.L), av = P.avaliar(ix, M.deLista(ix, x.L)), o = [...av.planos].sort((a, b) => b.nota - a.nota); return { tot: Object.fromEntries(ch.map(k => [k, [r1(m.t[k]), pc(k, m.t[k])]])), us: m.us.map(y => ({ id: y.u.id, n: y.u.n, r: y.r, ror: y.ror, mini: y.n, cb: r1(y.cb), ti: r1(y.ti), alc: y.alc, hp: y.hp, ef: r1(y.ef), ctl: y.ctl, mv: y.u.s[0], sv: y.u.s[1], wd: y.u.s[4], ms: (y.ms || []).map(i => D.hab[i][0]) })), planos: [o.slice(0, 3).map(p => p.nome), o.slice(-3).map(p => p.nome)] }; });
+for (const f in A) out[f] = A[f].map(x => { const m = medir(x.L); return { tot: Object.fromEntries(ch.map(k => [k, [r1(m.t[k]), pc(k, m.t[k])]])), us: m.us.map(y => ({ id: y.u.id, n: y.u.n, r: y.r, ror: y.ror, mini: y.n, cb: r1(y.cb), ti: r1(y.ti), alc: y.alc, hp: y.hp, ef: r1(y.ef), ctl: y.ctl, mv: y.u.s[0], sv: y.u.s[1], wd: y.u.s[4], ms: (y.ms || []).map(i => D.hab[i][0]) })) }; });
 print(JSON.stringify(out));
