@@ -2,7 +2,7 @@
 import * as R from './regras.js';
 import * as T from './textos.js';
 import * as M from './matchup.js';
-import { esc, ic, bIc, habilidade, formatar, avisoTextos, WAHA } from './ui.js';
+import { esc, ic, bIc, habilidade, formatar, avisoTextos, WAHA, topo } from './ui.js';
 
 const NOMES = { GL: 'Golden Lions', SS: 'Sun Seekers', SC: 'Scions of the Comet', HH: 'Heldenhain' };
 /*
@@ -97,7 +97,7 @@ const sec = (t, c, x = '') => `<section class="sec"><header><h2>${t}</h2>${x ? `
 export const VER = [['Hard', 'mau'], ['Even', ''], ['Favourable', 'bom']];
 const px = v => v.toLocaleString('en-GB', { maximumFractionDigits: 1 }), dif = v => { const k = Math.round((v - 1) * 100); return Math.abs(k) < 5 ? 'same' : `${k > 0 ? '+' : '−'}${Math.abs(k)}%`; };
 const barras = (d, ref) => d.map((v, i) => `<div class="prob duo"><span>${DIM[i]}</span><i><u class="${v < .9 ? 'fr' : ''}" style="width:${v / 1.6 * 100}%"></u><s></s></i><b>${dif(v)}</b></div>`).join('') + `<p class="mut nt">The line marks ${ref}.</p>`;
-const faixa = (t, a) => `<header class="faixa"><div class="col"><div class="topo">${bIc('volta', 'Back', a)}<h1 class="tit">${esc(t)}</h1></div></div></header>`;
+const faixa = (t, a, f, gr) => topo(t, a, { f, gr });
 
 export function mapa(nome, l) {
   const p = PLANOS[nome];
@@ -105,10 +105,10 @@ export function mapa(nome, l) {
 }
 
 export function lista(ix, L, av, ref, adv) {
-  if (!av) return `${faixa('Battleplans', 'pl-sair')}<main class="col editor"><p class="mut">Add units to the list to see how it does in each battleplan.</p></main>`;
+  if (!av) return `${faixa('Battleplans', 'pl-sair', L.f)}<main class="col editor"><p class="mut">Add units to the list to see how it does in each battleplan.</p></main>`;
   const o = [...av.planos].sort((a, b) => b.nota - a.nota), i = ix.D.planos.map(p => p[0]);
   const f = av.fixo, fr = [f[0] < .85 ? 'You have few units able to hold an objective alone.' : f[0] > 1.2 ? 'You have units to cover many objectives.' : '', f[1] < .85 ? 'Your Control is low: you tend to lose contested objectives.' : f[1] > 1.2 ? 'Your Control is high: you win most contested objectives.' : '', f[2] < .85 ? 'The list is fragile. Avoid long trades in the centre.' : f[2] > 1.2 ? 'The list is durable: you can sit on objectives.' : ''].filter(Boolean);
-  return `${faixa('Battleplans', 'pl-sair')}<main class="col editor">
+  return `${faixa('Battleplans', 'pl-sair', L.f)}<main class="col editor">
     ${adv ? `<div class="duplo claro" role="group" aria-label="Compare with">${[['', 'Game average'], ['a', `Against ${adv.nome || 'opponent'}`]].map(([v, n]) => `<button data-a="pl-ref" data-v="${v}" data-k="pr${v}" aria-pressed="${ref === v}">${esc(n)}</button>`).join('')}</div>` : ''}
     ${sec('Your list', `<div class="grupo probs">${barras(f, ref ? 'the opponent’s list' : 'the average of all units in the game, for the same points')}</div>${fr.length ? `<div class="grupo cruz">${fr.map(x => `<p>${x}</p>`).join('')}</div>` : ''}<p class="mut nt">${av.a.seg} ${av.a.seg === 1 ? 'unit holds' : 'units hold'} an objective alone (Control ${SEGURA} or more), with ${av.a.ctl} total Control.</p>`.replace('1 unit holds an objective alone', '1 unit holds an objective alone'))}
     ${sec('Best to worst', `<div class="grupo">${o.map(p => `<button class="linha" data-a="pl-ver" data-v="${i.indexOf(p.nome)}" data-k="pl${i.indexOf(p.nome)}"><span><b>${esc(p.nome)}</b><small>${esc(razao(p))}</small></span><span class="n ${VER[p.v][1]}">${VER[p.v][0]}</span>${ic('seta')}</button>`).join('')}</div><p class="mut nt">Each battleplan weighs presence, Control, durability and reach differently. The weights are this app's estimate, not a game rule. Damage and unit abilities are not included.</p>`)}</main>`;
@@ -122,11 +122,11 @@ export function razao(p) {
 export function detalhe(ix, L, us, av, k, l, ref) {
   const [nome, hs] = ix.D.planos[k], p = PLANOS[nome], a = av?.planos.find(x => x.nome === nome), t = us.length ? primeiroTurno(ix, us, nome, l) : null, m = maioria(p), txt = T.plano(nome);
   const chega = z => z.run === 0 ? 'gets there without running' : `needs ${z.run === 1 ? 'to run' : `${z.run}+ on the run roll`}`;
-  return `${faixa(nome, 'pl-volta')}<main class="col editor">
+  return `${faixa(nome, 'pl-volta', L.f, 1)}<main class="col editor">
     <div><div class="duplo claro" role="group" aria-label="My side">${[['A', 'I am the attacker'], ['D', 'I am the defender']].map(([v, n]) => `<button data-a="pl-lado" data-v="${v}" data-k="ld${v}" aria-pressed="${l === v}">${n}</button>`).join('')}</div>
       ${mapa(nome, l)}<p class="mut nt"><span class="leg eu"></span>Your territory <span class="leg el"></span>Enemy territory <span class="leg pp"></span>Place of Power. North at the top, 60" × 44".</p></div>
     ${a ? sec('Your list here', `<div class="grupo probs"><p class="nota-mu ${VER[a.v][1]}">${VER[a.v][0]}</p>${barras(a.d, ref ? 'the opponent’s list' : 'the game average')}</div>`) : ''}
-    ${t ? sec('First turn', `<div class="grupo">${t.linhas.map(z => `<div class="cruz"><b>${esc(nomeObj(p, z.i))}</b><p>${z.bloq ? 'Out of reach in round 1.' : z.s === 'dele' ? `In enemy territory, ${px(z.d)}"away. Leave it for later.` : `${z.d <= 0 ? 'You can contest it from deployment.' : `${px(z.d)}" from your deployment area.`} ${z.quem ? `<button class="par" data-a="ver-unidade" data-u="${z.quem.u.id}">${esc(z.quem.u.n)}</button>${z.d <= 0 ? ' stays here' : ` ${chega(z)}`}, with ${z.quem.ctl} Control.` : z.chegam ? 'The units that can reach it are needed more at another objective.' : 'None of your units can reach it in the first turn.'}`}</p></div>`).join('')}</div>
+    ${t ? sec('First turn', `<div class="grupo">${t.linhas.map(z => `<div class="cruz"><b>${esc(nomeObj(p, z.i))}</b><p>${z.bloq ? 'Out of reach in round 1.' : z.s === 'dele' ? `In enemy territory, ${px(z.d)}" away. Leave it for later.` : `${z.d <= 0 ? 'You can contest it from deployment.' : `${px(z.d)}" from your deployment area.`} ${z.quem ? `<button class="par" data-a="ver-unidade" data-u="${z.quem.u.id}">${esc(z.quem.u.n)}</button>${z.d <= 0 ? ' stays here' : ` ${chega(z)}`}, with ${z.quem.ctl} Control.` : z.chegam ? 'The units that can reach it are needed more at another objective.' : 'None of your units can reach it in the first turn.'}`}</p></div>`).join('')}</div>
       <p class="mut nt">${t.n >= m ? `With this spread you contest ${t.n}, enough for a majority.` : `You contest ${t.n} in the first turn and need ${m} for a majority.`}${t.livres.length ? ` ${t.livres.length === 1 ? '1 unit is left' : `${t.livres.length} units are left`} to support or attack.` : ''}${t.res.length ? ` Can start in reserve: ${esc([...new Set(t.res.map(x => x.u.n))].join(', '))}.` : ''} Distances are measured from the nearest edge of the deployment area, ignoring terrain and enemies. Control assumes the whole unit.</p>`) : ''}
     ${sec('Scoring and twist', `${txt ? `<div class="hab"><div class="co">${formatar(txt)}</div></div>` : avisoTextos()}<div class="rq">${hs.map(i => habilidade(ix, i, { liga: WAHA + 'the-rules/general-s-handbook-2026-27/' })).join('')}</div>`)}
   </main>`;

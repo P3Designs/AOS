@@ -5,7 +5,7 @@ import * as B from './batalha.js';
 import * as X from './dano.js';
 import * as E from './efeitos.js';
 import { importar } from './importar.js';
-import { esc, ic, bIc } from './ui.js';
+import { esc, ic, bIc, topo as cabeca } from './ui.js';
 
 // ---------- forças ----------
 const doRor = (ix, r, u) => (r.h || []).filter(i => ix.D.ef?.[ix.u.get(u).f]?.h[i]);
@@ -84,8 +84,8 @@ const nomeDe = x => `${x.q > 1 ? `${x.q}× ` : ''}${x.n}`;
 const par = (i, j, lado, txt) => `<button class="par" data-a="mu-par" data-i="${i}" data-j="${j}" data-l="${lado}">${txt}</button>`;
 
 export function ecra(ix, L, adv, r, vista) {
-  const topo = `<header class="faixa"><div class="col"><div class="topo">${bIc('volta', 'Back to the list', 'mu-sair')}<h1 class="tit">Match-up</h1></div></div></header>`;
-  const quem = `<div class="grupo"><div class="linha"><span><small>Your list</small><b>${esc(L.nome || 'Unnamed list')}</b></span><span class="n">${total(ix, deLista(ix, L))}</span></div><button class="linha${adv ? '' : ' por'}" data-a="mu-escolher" data-k="adv"><span><small>Opponent${adv?.f ? `, ${esc(ix.f.get(adv.f).n)}` : ''}</small><b>${esc(adv ? adv.nome || 'Unnamed' : 'Choose list')}</b></span>${adv ? `<span class="n">${total(ix, adv.us)}</span>` : ''}${ic('seta')}</button>${adv && !adv.minha ? `<button class="mais" data-a="mu-editar">View and edit the opponent's units</button>` : ''}</div>`;
+  const topo = cabeca('Match-up', 'mu-sair', { f: L.f });
+  const quem = `<div class="grupo"><div class="linha"><span><small>Your list</small><b>${esc(L.nome || 'Unnamed list')}</b></span><span class="n">${R.resumo(ix, L).total}</span></div><button class="linha${adv ? '' : ' por'}" data-a="mu-escolher" data-k="adv"><span><small>Opponent${adv?.f ? `, ${esc(ix.f.get(adv.f).n)}` : ''}</small><b>${esc(adv ? adv.nome || 'Unnamed' : 'Choose list')}</b></span>${adv ? `<span class="n">${adv.pts || total(ix, adv.us)}</span>` : ''}${ic('seta')}</button>${adv && !adv.minha ? `<button class="mais" data-a="mu-editar">View and edit the opponent's units</button>` : ''}</div>`;
   if (!r) return `${topo}<main class="col editor">${quem}<p class="mut">${adv ? 'One of the lists has no units yet.' : 'Choose one of your lists or paste the opponent’s list text. The app compares every unit and shows threats, good targets and trades to avoid.'}</p></main>`;
   const n = NOTA[r.nota], p = x => X.pct(x), v = vista === 'ele', mx = Math.max(r.rm, r.re, 1);
   return `${topo}<main class="col editor">${quem}

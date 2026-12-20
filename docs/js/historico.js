@@ -3,7 +3,7 @@ import * as R from './regras.js';
 import * as M from './matchup.js';
 import * as P from './planos.js';
 import * as J from './jogadas.js';
-import { esc, ic, bIc, CORES } from './ui.js';
+import { esc, ic, bIc, CORES, topo, raizTopo, tile } from './ui.js';
 
 const PT = 5; // pontos de cada battle tactic
 export const hoje = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
@@ -73,18 +73,17 @@ export function sanear(ix, l) {
 
 // ---------- ecrã ----------
 const sec = (t, c, x = '') => `<section class="sec"><header><h2>${t}</h2>${x ? `<span>${x}</span>` : ''}</header>${c}</section>`;
-const topo = (t, a) => `<header class="faixa"><div class="col"><div class="topo">${bIc('volta', 'Back', a)}<h1 class="tit">${esc(t)}</h1></div></div></header>`;
 const dia = (s, a) => { const d = new Date(s + 'T12:00'); return isNaN(d) ? s : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(a ? { year: 'numeric' } : {}) }); }, TOM = { '-1': 'mau', 0: '', 1: 'bom' };
 const nomeAdv = (ix, p) => p.ele.nome || (p.ele.f ? ix.f.get(p.ele.f).n : 'Opponent'), med = v => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toLocaleString('en-GB', { maximumFractionDigits: 1 })}`;
-const tab = (t, l, nome) => l.length ? sec(t, `<div class="grupo"><table class="mini"><thead><tr><th></th><th>Games</th><th>V-E-D</th><th>Difference</th></tr></thead><tbody>${l.map(x => `<tr><td><b>${esc(nome(x.k))}</b></td><td>${x.n}</td><td>${x.w}-${x.d}-${x.l}</td><td class="${TOM[Math.sign(Math.round(x.dif))]}">${med(x.dif)}</td></tr>`).join('')}</tbody></table></div>`) : '';
+const tab = (t, l, nome) => l.length ? sec(t, `<div class="grupo"><table class="mini"><thead><tr><th></th><th>Games</th><th>W-D-L</th><th>Difference</th></tr></thead><tbody>${l.map(x => `<tr><td><b>${esc(nome(x.k))}</b></td><td>${x.n}</td><td>${x.w}-${x.d}-${x.l}</td><td class="${TOM[Math.sign(Math.round(x.dif))]}">${med(x.dif)}</td></tr>`).join('')}</tbody></table></div>`) : '';
 
 export function inicio(ix, H) {
   const l = [...H].sort((a, b) => b.d.localeCompare(a.d) || b.id.localeCompare(a.id)), e = estatisticas(H), pd = padroes(ix, H), bt = `<button class="mais solta" data-a="hi-manual">${ic('mais')}Add a past game</button>`;
-  if (!H.length) return `${topo('Games', 'hi-sair')}<main class="col editor"><div class="vazio"><h2>No games saved yet</h2><p>At the end of a battle, tap Finish and save the game. The app shows where you won and lost points and builds up your stats.</p></div>${bt}</main>`;
-  return `${topo('Games', 'hi-sair')}<main class="col editor">
-    <div class="grupo res placar"><span><b class="n">${e.w}-${e.d}-${e.l}</b><small>V-E-D</small></span><span><b class="n">${Math.round(e.w / e.n * 100)}%</b><small>wins</small></span><span><b class="n">${med(e.dif)}</b><small>average difference</small></span></div>
+  if (!H.length) return `<main class="col editor raizm">${raizTopo('Games', bIc('mais', 'Add a past game', 'hi-manual'))}<div class="vazio"><h2>No games saved yet</h2><p>At the end of a battle, tap Finish and save the game. The app shows where you won and lost points and builds up your stats.</p></div>${bt}</main>`;
+  return `<main class="col editor raizm">${raizTopo('Games', bIc('mais', 'Add a past game', 'hi-manual'))}
+    <div class="grupo res placar"><span><b class="n">${e.w}-${e.d}-${e.l}</b><small>won-drawn-lost</small></span><span><b class="n">${Math.round(e.w / e.n * 100)}%</b><small>wins</small></span><span><b class="n">${med(e.dif)}</b><small>average difference</small></span></div>
     ${pd.length ? sec('Patterns', `<div class="grupo cruz">${pd.map(x => `<p>${esc(x)}</p>`).join('')}</div>`) : H.length < MIN ? `<p class="mut">From ${MIN} games onwards, the app points out patterns in your games.</p>` : ''}
-    ${sec('Games', `<div class="grupo">${l.map(p => { const r = resultado(p); return `<button class="linha fac" style="--f:${CORES[p.eu.f]}" data-a="hi-ver" data-id="${esc(p.id)}" data-k="${esc(p.id)}"><i></i><span><b>${esc(nomeAdv(ix, p))}</b><small>${esc([dia(p.d), p.eu.nome, p.plano].filter(Boolean).join(', '))}</small></span><span class="n">${r.tot[0]}–${r.tot[1]}<small class="${TOM[r.v]}">${r.nome}</small></span>${ic('seta')}</button>`; }).join('')}</div>${bt}`)}
+    ${sec('Games', `<div class="grupo">${l.map(p => { const r = resultado(p); return `<button class="linha fac" style="--f:${CORES[p.eu.f]}" data-a="hi-ver" data-id="${esc(p.id)}" data-k="${esc(p.id)}">${tile(p.eu.f)}<span><b>${esc(nomeAdv(ix, p))}</b><small>${esc([dia(p.d), p.eu.nome, p.plano].filter(Boolean).join(', '))}</small></span><span class="n">${r.tot[0]}–${r.tot[1]}<small class="${TOM[r.v]}">${r.nome}</small></span>${ic('seta')}</button>`; }).join('')}</div>${bt}`)}
     ${e.completas ? sec('Average per round', `<div class="grupo"><table class="mini"><thead><tr><th>Round</th><th>Me</th><th>Opponent</th><th>Difference</th></tr></thead><tbody>${e.ronda.filter(x => x.n).map(x => `<tr><td><b>${x.r}</b></td><td>${x.eu.toLocaleString('en-GB', { maximumFractionDigits: 1 })}</td><td>${x.ele.toLocaleString('en-GB', { maximumFractionDigits: 1 })}</td><td class="${TOM[Math.sign(Math.round(x.eu - x.ele))]}">${med(x.eu - x.ele)}</td></tr>`).join('')}</tbody></table></div><p class="mut nt">Objective points only. On battle tactics you complete ${e.tac.toLocaleString('en-GB', { maximumFractionDigits: 1 })} per game, of 6.</p>`) : ''}
     ${tab('By list', e.listas, k => k)}${tab('Against each faction', e.facoes, k => ix.f.get(k)?.n || k)}${tab('By battleplan', e.planos, k => k)}
     ${e.cartas.length ? sec('Battle tactics', `<div class="grupo"><table class="mini"><thead><tr><th>Card</th><th>Games</th><th>Completed, of 3</th></tr></thead><tbody>${e.cartas.map(x => `<tr><td><b>${esc(x.k)}</b></td><td>${x.n}</td><td>${x.f.toLocaleString('en-GB', { maximumFractionDigits: 1 })}</td></tr>`).join('')}</tbody></table></div>`) : ''}
@@ -92,14 +91,14 @@ export function inicio(ix, H) {
 }
 export function detalhe(ix, p) {
   const r = resultado(p), a = analisar(ix, p), A = p.eu.aor && ix.f.get(p.eu.f).aor.find(x => x.id === p.eu.aor), lista = us => M.agrupar(ix, us).map(x => `${x.q > 1 ? `${x.q}× ` : ''}${x.u.n}${x.r ? ' (reinforced)' : ''}`).join(', ');
-  return `${topo(nomeAdv(ix, p), 'hi-volta')}<main class="col editor">
+  return `${topo(`vs ${nomeAdv(ix, p)}`, 'hi-volta', { f: p.eu.f })}<main class="col editor">
     <div class="grupo"><div class="res placar"><span><b class="n">${r.tot[0]}</b><small>me</small></span><span><b class="nota-mu ${TOM[r.v]}">${r.nome}</b><small>${esc(dia(p.d, 1))}</small></span><span><b class="n">${r.tot[1]}</b><small>opponent</small></span></div>
-      <div class="cruz"><p><b>${esc(p.eu.nome)}</b> (${esc(ix.f.get(p.eu.f).n)}${A ? `, ${esc(A.n)}` : ''})${p.ele.f ? ` contra ${esc(ix.f.get(p.ele.f).n)}` : ''}.${p.plano ? ` ${esc(p.plano)}.` : ''}${p.ev ? ` ${esc(p.ev)}.` : ''}</p></div></div>
+      <div class="cruz"><p><b>${esc(p.eu.nome)}</b> (${esc(ix.f.get(p.eu.f).n)}${A ? `, ${esc(A.n)}` : ''})${p.ele.f ? ` against ${esc(ix.f.get(p.ele.f).n)}` : ''}.${p.plano ? ` ${esc(p.plano)}.` : ''}${p.ev ? ` ${esc(p.ev)}.` : ''}</p></div></div>
     ${a.length ? sec('Analysis', `<div class="grupo cruz ana">${a.map(([t, x]) => `<p class="${TOM[t]}">${esc(x)}</p>`).join('')}</div>`) : p.tot ? '<p class="mut">This game only has the final result, so there is no round-by-round analysis.</p>' : ''}
     ${p.tot ? '' : sec('Points', `<div class="grupo"><table class="mini"><thead><tr><th>Round</th><th>Me</th><th>Opponent</th><th>First</th></tr></thead><tbody>${p.pv.slice(0, p.rondas).map((x, i) => `<tr><td><b>${i + 1}</b></td><td>${x[0]}</td><td>${x[1]}</td><td>${{ eu: 'Me', ele: 'Opponent' }[p.prims[i]] || '-'}</td></tr>`).join('')}<tr><td><b>Battle tactics</b></td><td>${r.tac[0]}</td><td>${r.tac[1]}</td><td></td></tr><tr><td><b>Total</b></td><td><b>${r.tot[0]}</b></td><td><b>${r.tot[1]}</b></td><td></td></tr></tbody></table></div>`)}
-    ${!p.tot && p.eu.cartas.length ? sec('My battle tactics', `<div class="grupo cruz">${p.eu.cartas.map(c => { const k = ix.D.cartas.find(x => x[0] === c), f = p.tact[c] || 0; return `<p><b>${esc(c)}:</b> ${f ? k[1].slice(0, f).map((x, i) => `${esc(x[1])}${p.trs[c]?.[i] ? ` (round ${p.trs[c][i]})` : ''}`).join(', ') : 'nenhuma'}.</p>`; }).join('')}</div>`) : ''}
+    ${!p.tot && p.eu.cartas.length ? sec('My battle tactics', `<div class="grupo cruz">${p.eu.cartas.map(c => { const k = ix.D.cartas.find(x => x[0] === c), f = p.tact[c] || 0; return `<p><b>${esc(c)}:</b> ${f ? k[1].slice(0, f).map((x, i) => `${esc(x[1])}${p.trs[c]?.[i] ? ` (round ${p.trs[c][i]})` : ''}`).join(', ') : 'none completed'}.</p>`; }).join('')}</div>`) : ''}
     ${p.nota ? sec('Notes', `<div class="grupo cruz"><p style="white-space:pre-wrap">${esc(p.nota)}</p></div>`) : ''}
-    ${p.eu.us.length || p.ele.us.length ? sec('Lists', `<div class="grupo cruz">${p.eu.us.length ? `<p><b>Eu:</b> ${esc(lista(p.eu.us))}.</p>` : ''}${p.ele.us.length ? `<p><b>Opponent:</b> ${esc(lista(p.ele.us))}.</p>` : ''}</div>`) : ''}
+    ${p.eu.us.length || p.ele.us.length ? sec('Lists', `<div class="grupo cruz">${p.eu.us.length ? `<p><b>Me:</b> ${esc(lista(p.eu.us))}.</p>` : ''}${p.ele.us.length ? `<p><b>Opponent:</b> ${esc(lista(p.ele.us))}.</p>` : ''}</div>`) : ''}
     <div class="acoes"><button class="b" data-a="hi-editar">Edit</button><button class="b p" data-a="hi-apagar">Delete game</button></div></main>`;
 }
 /** Formulário de fim de jogo, de edição e de partida antiga. fim: {modo, p}. */
@@ -111,7 +110,7 @@ export function formulario(ix, fim, listas) {
     ${campo('nome', 'Opponent', ent('nome', p.ele.nome, 'placeholder="Name" maxlength="80" autocomplete="off" data-1p-ignore data-lpignore="true"'))}${campo('fac', 'Opponent’s faction', sel('fac', [['', 'Not set'], ...ix.D.fac.map(f => [f.id, f.n])], p.ele.f))}
     ${campo('plano', 'Battleplan', sel('plano', [['', 'Not set'], ...ix.D.planos.map(x => [x[0], x[0]])], p.plano))}
     <div class="duas">${campo('d', 'Date', ent('d', p.d, 'type="date"'))}${campo('res', 'Result', sel('res', [['', 'By points'], ['1', 'Win'], ['0', 'Draw'], ['-1', 'Loss']], p.res))}</div>
-    ${campo('ev', 'Event or place', ent('ev', p.ev, 'placeholder="Opcional" maxlength="80"'))}${campo('nota', 'Notes', `<textarea class="proc" data-h="nota" rows="4" placeholder="What went well, what you would do differently">${esc(p.nota)}</textarea>`)}
+    ${campo('ev', 'Event or place', ent('ev', p.ev, 'placeholder="Optional" maxlength="80"'))}${campo('nota', 'Notes', `<textarea class="proc" data-h="nota" rows="4" placeholder="What went well, what you would do differently">${esc(p.nota)}</textarea>`)}
     <button class="b f" data-a="hi-guardar">Save game</button>` };
 }
 /** Aplica um campo do formulário à partida. */

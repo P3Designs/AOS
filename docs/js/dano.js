@@ -3,7 +3,7 @@
 import * as R from './regras.js';
 import * as B from './batalha.js';
 import * as E from './efeitos.js';
-import { esc, ic, bIc, habilidade, ligarHab, ligaUnidade, avisoTextos, CORES } from './ui.js';
+import { esc, ic, bIc, habilidade, ligarHab, ligaUnidade, avisoTextos, CORES, topo, raizTopo, tile } from './ui.js';
 
 // ---------- contas ----------
 /** "2D6+1" → probabilidades: índice = valor. */
@@ -207,7 +207,7 @@ function lado(ix, C, l) {
   const x = C[l], u = ix.u.get(x.u), rot = l === 'a' ? 'Attacker' : 'Target';
   if (!u) return `<div class="grupo"><button class="linha por" data-a="dano-escolher" data-l="${l}" data-k="esc${l}"><span><small>${rot}</small><b>Choose unit</b></span>${ic('seta')}</button></div>`;
   const tot = x.tot || tamanho(u, x.r), n = x.n ?? tot, s = u.s;
-  return `<div class="grupo"><button class="linha" data-a="dano-escolher" data-l="${l}" data-k="esc${l}"><span><small>${rot}, ${esc(ix.f.get(u.f).n)}</small><b>${esc(u.n)}</b>${l === 'd' ? `<small>Save ${esc(s[1])}, Health ${esc(s[3])}${s[4] ? `, Ward ${esc(s[4])}` : ''}</small>` : ''}</span>${ic('seta')}</button>
+  return `<div class="grupo"><button class="linha" data-a="dano-escolher" data-l="${l}" data-k="esc${l}">${tile(u.f)}<span><small>${rot}, ${esc(ix.f.get(u.f).n)}</small><b>${esc(u.n)}</b>${l === 'd' ? `<small>Save ${esc(s[1])}, Health ${esc(s[3])}${s[4] ? `, Ward ${esc(s[4])}` : ''}</small>` : ''}</span>${ic('seta')}</button>
     ${u.ref && !x.tot ? troca(l, 'r', x.r, 'Reinforced', `${u.t * 2} models`) : ''}${tot > 1 ? passo(l, 'n', n, l === 'a' ? 'Models attacking' : 'Models alive', 1, tot, v => `${v}`) : ''}
     ${l === 'd' && tot === 1 && parseInt(s[3]) > 1 ? passo('d', 'dano', x.dano || 0, 'Damage points already allocated', 0, parseInt(s[3]) - 1, v => `${v}`) : ''}</div>`;
 }
@@ -239,15 +239,15 @@ const quente = (v, mx) => `style="--q:${Math.round(v / (mx || 1) * 45)}%;--t:var
 const grelhaS = (cab, linhas, mx) => `<div class="grelha saves"><table><thead><tr>${cab.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${linhas.map(([t, v]) => `<tr><th scope="row">${t}</th>${v.map(x => `<td ${quente(x, mx)}>${num(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 
 /** A unidade escolhida contra cada Save e Ward é o resultado principal. Um alvo concreto é opcional. */
-export function ecra(ix, C, listas) {
+export function ecra(ix, C, listas, raiz) {
   const a = ix.u.get(C.a.u), d = ix.u.get(C.d.u), r = resultado(ix, C), A = C.a, D = C.d, sec = (t, c, x = '') => `<section class="sec"><header><h2>${t}</h2>${x ? `<span>${x}</span>` : ''}</header>${c}</section>`;
   const q = a && equipamento(a, { ...A, u: a }), doLado = i => !!a.w[i][1] === (C.fase === 'tiro'), tot = a && (A.tot || tamanho(a, A.r));
   const equip = a ? (a.alt ? `<div class="troca"><span><b>Weapon</b></span>${tiras('dano-alt', a.alt.map((o, i) => [String(i), a.w[o[0]][0].split(': ').pop()]), String(A.alt || 0))}</div>` : '')
     + (a.q ? a.w.map((w, i) => doLado(i) ? passo('a', `q${i}`, q[i], esc(w[0]), 0, Math.min(tot, A.n ?? tot), v => `${v}`) : '').join('') : '') : '';
   const L = listas.find(l => l.id === C.lista) || null, cmp = L && d && a ? comparar(ix, L, C) : [], ward = D.ward === undefined ? '' : String(D.ward);
   const m = a && porSave(ix, C), ls = a && L ? listaPorSave(ix, L, C) : [], us = [a, d].filter(Boolean), sem = [...new Set(us.filter(u => !E.tem(ix, u.f)).map(u => ix.f.get(u.f).n))];
-  return `<header class="faixa"><div class="col"><div class="topo">${bIc('volta', 'Back', 'dano-sair')}<h1 class="tit">Damage calculator</h1>${a && d ? bIc('troca', 'Swap attacker and target', 'dano-trocar') : ''}</div></div></header>
-  <main class="col editor">
+  const dir = a && d ? bIc('troca', 'Swap attacker and target', 'dano-trocar') : '';
+  return `${raiz ? '' : topo('Damage calculator', 'dano-sair', { f: a?.f, dir })}<main class="col editor${raiz ? ' raizm' : ''}">${raiz ? raizTopo('Damage', dir) : ''}
     <div>${lado(ix, C, 'a')}</div>
     ${a ? `<div class="duplo claro" role="group" aria-label="Attack type">${[['combate', 'Combat'], ['tiro', 'Shooting']].map(([k, n]) => `<button data-a="dano-fase" data-v="${k}" data-k="f${k}" aria-pressed="${C.fase === k}"${temFase(a, k) ? '' : ' disabled'}>${n}</button>`).join('')}</div>` : `<p class="mut">Choose a unit to see its average damage against each Save and Ward.</p>${L ? sec(esc(L.nome || 'Your list'), `<div class="grupo">${escolhas(ix, listas, '', 'l:' + L.id)}</div>`) : ''}`}
     ${a ? sec('Average damage', `${grelhaS(['Save', ...WARDS.map(w => w ? `Ward ${w}+` : 'No ward')], m.map((v, i) => [`${SAVES[i]}+`, v]), Math.max(...m.flat()))}

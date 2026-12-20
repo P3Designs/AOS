@@ -112,6 +112,7 @@ export const invoca = (ix, L, id) => { const n = ix.D.hab[id]?.[0].match(/^Summo
 export const chaveUso = (g, id) => `${g.u || g.t}|${id}`;
 
 const CURTO = { heroi: 'Hero', movimento: 'Move', tiro: 'Shoot', investida: 'Charge', combate: 'Combat', fim: 'End' };
+const ICF = { heroi: 'coroa', movimento: 'mover', tiro: 'arco', investida: 'raio', combate: 'espadas', fim: 'bandeira' };
 const FEZ = { movimento: 'Moved', tiro: 'Shot', investida: 'Charged', combate: 'Fought' };
 const faseDe = B => FASES[B.fase][0];
 /** Quando se usa, sem repetir a fase em que já estamos. */
@@ -123,7 +124,7 @@ function linhaHab(ix, B, g, i, o = {}) {
   const n = q.vezes ? gastas(B, c, q.vezes) : 0, usada = !cmd && q.vezes && n >= max, ab = !!B.ab?.[`${g.t}|${i}`], sub = [o.de, quando(h[1])].filter(Boolean).join(' · ');
   const btn = cmd ? `<button class="gasta" data-a="comando" data-c="${esc(c)}" data-n="${custo}" data-h="${esc(h[0])}"${B.pc[0] < custo ? ' disabled' : ''}>${n ? `${ic('certo')}` : ''}${custo} CP</button>`
     : !q.vezes || g.comum === 2 ? '' : `<button class="feito" data-a="usar" data-c="${esc(c)}" data-m="${max}" aria-pressed="${!!usada}" aria-label="${esc(h[0])}: ${usada ? 'used' : 'mark as used'}">${max > 1 && n && !usada ? `<b>${n}/${max}</b>` : ic('certo')}</button>`;
-  return `<div class="lh${usada ? ' usada' : ''}${q.passiva ? ' pas' : ''}" style="--p:var(--${CORH.has(h[2]) ? h[2] : 'geral'})"><div class="lt"><button class="ab" data-a="abrir-hab" data-v="${esc(`${g.t}|${i}`)}" aria-expanded="${ab}"><b>${esc(h[0])}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button>${!cmd && h[3] ? `<span class="val" aria-label="Value ${esc(h[3])}">${esc(h[3])}</span>` : ''}${btn}</div>${ab ? `<div class="lx">${textoHab(ix, i, g.liga)}</div>` : ''}</div>`;
+  return `<div class="lh${usada ? ' usada' : ''}${q.passiva ? ' pas' : ''}" style="--p:var(--${CORH.has(h[2]) ? h[2] : 'geral'})"><div class="lt"><i class="pto"></i><button class="ab" data-a="abrir-hab" data-v="${esc(`${g.t}|${i}`)}" aria-expanded="${ab}"><b>${esc(h[0])}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button>${!cmd && h[3] ? `<span class="val" aria-label="Value ${esc(h[3])}">${esc(h[3])}</span>` : ''}${btn}</div>${ab ? `<div class="lx">${textoHab(ix, i, g.liga)}</div>` : ''}</div>`;
 }
 const daFase = (ix, B, ids) => { const l = ids.filter(i => serveAgora(ix.D.hab[i], B)), p = i => quandoSeUsa(ix.D.hab[i]).passiva; return [...l.filter(i => !p(i)), ...l.filter(p)]; };
 
@@ -147,11 +148,16 @@ function cartaoU(ix, B, g, xs) {
     ${todos ? '' : (ws.length ? tabelaArmas(ws) : '') + ids.map(i => linhaHab(ix, B, g, i, { de: g.extra?.includes(i) ? 'Enhancement' : '' })).join('')}</article>`;
 }
 
+/** Linhas de pontuação do battleplan, com o texto oficial, as que valem nesta ronda. */
+export const linhasPlano = (B, r) => (B.plano && T.plano(B.plano) || '').split('\n').map(t => t.match(/^• (.*?score (\d+) victory points?.*)$/i)).filter(Boolean).map((m, l) => ({ l, t: m[1].replace(/ {2,}/g, ' '), v: +m[2] })).filter(x => r > 1 ? !/^In the first battle round/i.test(x.t) : !/^From the second battle round/i.test(x.t));
+/** Marca ou desmarca uma linha e acerta os pontos dessa ronda. */
+export function pontuarLinha(B, r, i, l, v) { const k = `${r}.${i}`, a = B.mk?.[k] || [], tem = a.includes(l); B.mk = { ...B.mk, [k]: tem ? a.filter(x => x !== l) : [...a, l] }; B.pv[r][i] = Math.max(0, B.pv[r][i] + (tem ? -v : v)); }
+const linhaP = (B, x, r, i) => { const s = !!B.mk?.[`${r}.${i}`]?.includes(x.l); return [s, `data-a="pl-linha" data-r="${r}" data-i="${i}" data-l="${x.l}" data-v="${x.v}" aria-pressed="${s}"`]; };
 /** Pontuar sem sair da fase: aparece no fim de cada turno. */
 function pontuar(ix, L, B) {
   const i = B.meu ? 0 : 1, r = B.ronda - 1;
   const tac = B.meu ? L.cartas.map(c => { const k = ix.D.cartas.find(x => x[0] === c), q = B.tact[c] || 0, ja = q > 0 && B.trs?.[c]?.[q - 1] === B.ronda, n = ja ? q - 1 : q; return n > 2 ? '' : `<button class="tq" data-a="tatica" data-c="${esc(c)}" data-i="${n}" aria-pressed="${ja}"><span class="cx">${ic('certo')}</span><span><b>${esc(k[1][n][1])}</b><small>${esc(c)}</small>${T.carta(c, n) && !ja ? `<small class="tx">${esc(T.carta(c, n))}</small>` : ''}</span><em>+5</em></button>`; }).join('') : `<div class="lin"><span><b>Battle tactics</b><small>Completed so far, 5 points each</small></span>${passo('te', B.te || 0, 'opponent’s battle tactics')}</div>`;
-  return `<section><h2>Score ${B.meu ? 'your' : 'the opponent’s'} turn</h2><div class="grupo"><div class="lin"><span><b>Objective points</b><small>Round ${B.ronda}</small></span>${passo('pv', B.pv[r][i], `round ${B.ronda} objective points`, `data-r="${r}" data-i="${i}"`)}</div>${tac}</div></section>`;
+  return `<section><h2>Score ${B.meu ? 'your' : 'the opponent’s'} turn</h2><div class="grupo">${linhasPlano(B, B.ronda).map(x => { const [, at] = linhaP(B, x, r, i); return `<button class="tq" ${at}><span class="cx">${ic('certo')}</span><span><b>${esc(x.t)}</b></span><em>+${x.v}</em></button>`; }).join('')}<div class="lin"><span><b>Objective points</b><small>${B.plano && T.tem() ? 'Adjust by hand if needed' : 'Choose the battleplan to score with taps'}</small></span>${passo('pv', B.pv[r][i], `round ${B.ronda} objective points`, `data-r="${r}" data-i="${i}"`)}</div>${tac}</div></section>`;
 }
 
 function vistaFases(ix, L, B) {
@@ -163,7 +169,7 @@ function vistaFases(ix, L, B) {
     const ids = daFase(ix, B, g.ids); if (ids.length) fora.push([g, ids]);
   }
   for (const x of new Map(vivas.filter(x => !x.u.h?.length && !gs.some(g => g.u === x.u.id)).map(x => [x.u.id, x])).values()) us.push(cartaoU(ix, B, { t: x.u.n, u: x.u.id, n: 1, ids: [] }, vivas.filter(y => y.u.id === x.u.id)));
-  const exe = fora.flatMap(([g, ids]) => ids.map(i => linhaHab(ix, B, g, i, { de: g.sub === 'Battle traits' ? '' : g.t })));
+  const exe = fora.flatMap(([g, ids]) => [`<div class="fnt">${esc(g.t)}</div>`, ...ids.map(i => linhaHab(ix, B, g, i))]);
   const cm = gs.find(g => g.t === 'Commands'), bs = gs.find(g => g.t === 'Basic abilities'), ci = daFase(ix, B, cm.ids), bi = daFase(ix, B, bs.ids);
   const sempre = gs.flatMap(g => g.comum === 2 ? [] : g.ids.filter(i => quandoSeUsa(ix.D.hab[i]).fases[0] === 'sempre').map(i => linhaHab(ix, B, g, i, { de: g.t })));
   const dob = (k, t, l) => l.length ? `<details${B.abertos?.[k] ? ' open' : ''} data-d="${k}"><summary><span>${t} <small class="mut">${l.length}</small></span>${ic('seta')}</summary><div><div class="grupo lista">${l.join('')}</div></div></details>` : '';
@@ -203,9 +209,9 @@ export const folhaTurno = (L, B) => ({ t: B.fase ? `Round ${B.ronda}` : 'Deploym
   <div class="grupo">${[['anterior', 'Go back one step', 'If you moved on too soon', !B.fase], ['escolher-plano', 'Battleplan', B.plano || 'Not chosen yet'], ['procurar-regra', 'Search rules', 'Everything in your list and the core rules'], ['terminar', 'Finish and save game', 'Goes to Games, with analysis'], ['recomecar', 'Restart battle', 'Clears damage, score and used abilities']].map(([a, t, d, x]) => `<button class="linha" data-a="${a}"${x ? ' disabled' : ''}><span><b>${t}</b><small>${esc(d)}</small></span>${ic('seta')}</button>`).join('')}</div>` });
 
 function vistaPlacar(ix, L, B) {
-  const t = total(B), tac = Object.values(B.tact).reduce((a, b) => a + b, 0), pl = B.plano && T.plano(B.plano), rv = Math.min(5, Math.max(1, B.rv?.[0] === B.ronda ? B.rv[1] : B.ronda));
-  return `<main class="col campo"><section class="marcador"><div><span>Me</span><b data-t="eu">${t[0]}</b></div><i>:</i><div><span>Opponent</span><b data-t="ele">${t[1]}</b></div></section>
-  <section><h2>Objective points</h2><div class="rds" role="tablist">${B.pv.map((p, r) => `<button role="tab" data-a="ronda-pv" data-r="${r + 1}" aria-selected="${rv === r + 1}"${r + 1 > B.ronda ? ' class="fut"' : ''}><small>Round ${r + 1}</small><b>${p[0]}:${p[1]}</b></button>`).join('')}</div><div class="grupo"><div class="par-r"><b>Round ${rv}</b>${[0, 1].map(i => `<div><small>${i ? 'Opponent' : 'Me'}</small>${passo('pv', B.pv[rv - 1][i], `round ${rv}, ${i ? 'opponent' : 'me'}`, `data-r="${rv - 1}" data-i="${i}"`)}</div>`).join('')}</div></div></section>
+  const t = total(B), tac = Object.values(B.tact).reduce((a, b) => a + b, 0), pl = B.plano && T.plano(B.plano), rv = Math.min(5, Math.max(1, B.rv?.[0] === B.ronda ? B.rv[1] : B.ronda)), ls = linhasPlano(B, rv);
+  return `<main class="col campo"><section class="marcador"><div><span>Me</span><b data-t="eu"${t[0] > t[1] ? ' class="frente"' : ''}>${t[0]}</b></div><i>:</i><div><span>Opponent</span><b data-t="ele"${t[1] > t[0] ? ' class="frente"' : ''}>${t[1]}</b></div></section>
+  <section><h2>Objective points</h2><div class="rds" role="tablist">${B.pv.map((p, r) => `<button role="tab" data-a="ronda-pv" data-r="${r + 1}" aria-selected="${rv === r + 1}"${r + 1 > B.ronda ? ' class="fut"' : ''}><small>Round ${r + 1}</small><b>${p[0]}:${p[1]}</b></button>`).join('')}</div><div class="grupo">${ls.length ? `<div class="pl cb"><span>End of turn, round ${rv}</span><b>Me</b><b>Opp.</b></div>${ls.map(x => `<div class="pl"><span>${esc(x.t)}</span>${[0, 1].map(i => `<button ${linhaP(B, x, rv - 1, i)[1]} aria-label="${i ? 'Opponent' : 'Me'}: ${esc(x.t)}"><span class="cx">${ic('certo')}</span></button>`).join('')}</div>`).join('')}` : ''}<div class="par-r"${ls.length ? ' style="border-top:1px solid var(--line)"' : ''}><b>${ls.length ? 'Adjust by hand' : `Round ${rv}`}</b>${[0, 1].map(i => `<div><small>${i ? 'Opponent' : 'Me'}</small>${passo('pv', B.pv[rv - 1][i], `round ${rv}, ${i ? 'opponent' : 'me'}`, `data-r="${rv - 1}" data-i="${i}"`)}</div>`).join('')}</div></div></section>
   <section><h2>Battle tactics <small>${tac * 5} points</small></h2>${L.cartas.length ? L.cartas.map(c => { const k = ix.D.cartas.find(x => x[0] === c), f = B.tact[c] || 0; return `<div class="grupo"><div class="cab"><span>${esc(c)}</span><span class="n">${f * 5} pts</span></div><div class="passos">${k[1].map(([t, n], i) => `<button data-a="tatica" data-c="${esc(c)}" data-i="${i}" aria-pressed="${i < f}"${i > f ? ' disabled' : ''}><span class="cx">${ic('certo')}</span><span><b>${t}: ${esc(n)}</b>${i === f ? `<small>${esc(T.carta(c, i) || '')}</small>` : ''}</span></button>`).join('')}</div></div>`; }).join('') : '<p class="mut">This list has no cards selected.</p>'}
   <div class="grupo"><div class="lin"><span><b>Opponent’s battle tactics</b><small>Completed, 5 points each</small></span>${passo('te', B.te || 0, 'opponent’s battle tactics')}</div></div></section>
   ${L.fases?.length ? `<section><h2>Great Plan</h2><div class="grupo passos">${L.fases.map(n => { const t = (T.intro(L.f) || '').match(new RegExp(`\\*\\*${n}:?\\*\\*:?([^\\n]*)`)); return `<button data-a="fase-feita" data-v="${esc(n)}" aria-pressed="${!!B.gp?.includes(n)}"><span class="cx">${ic('certo')}</span><span><b>${esc(n)}</b>${t ? `<small>${esc(t[1].replace(/\*\*/g, '').trim())}</small>` : ''}</span></button>`; }).join('')}</div></section>` : ''}
@@ -221,7 +227,7 @@ export function ecra(ix, L, B, jogadas = '') {
   const faixa = ['fases', 'jogadas'].includes(B.vista) && B.fase > 1;
   return `<div class="jogo${B.fase > 1 && !B.meu ? ' dele' : ''}"><header class="bt"><div class="col"><div class="bl">${bIc('volta', 'Leave battle mode', 'sair-batalha')}<button class="vez" data-a="turno"><small>${prep ? esc(L.nome || 'Battle') : `Round ${B.ronda} of 5`}</small><b>${prep ? 'Deployment' : f === 'ronda' ? 'New round' : B.meu ? 'My turn' : 'Opponent'}${ic('baixo')}</b></button>
     <button class="chip" data-a="recursos" aria-label="${B.pc[0]} command points. Open resources"><b>${B.pc[0]}</b><small>CP</small></button><button class="chip" data-a="vista" data-p="placar" aria-label="Score ${t[0]} to ${t[1]}"><b>${t[0]}:${t[1]}</b><small>VP</small></button></div>
-    ${faixa ? `<nav class="seg" aria-label="Phases">${Object.entries(CURTO).map(([k, n]) => { const i = FASES.findIndex(x => x[0] === k); return `<button data-a="fase" data-i="${i}" style="--p:var(--${k})"${i === B.fase ? ' aria-current="step"' : i < B.fase ? ' class="ja"' : ''}>${n}</button>`; }).join('')}</nav>` : ''}</div></header>
+    ${faixa ? `<nav class="seg" aria-label="Phases">${Object.entries(CURTO).map(([k, n]) => { const i = FASES.findIndex(x => x[0] === k); return `<button data-a="fase" data-i="${i}" style="--p:var(--${k})"${i === B.fase ? ' aria-current="step"' : i < B.fase ? ' class="ja"' : ''}>${ic(ICF[k])}${n}</button>`; }).join('')}</nav>` : ''}</div></header>
     ${B.vista === 'jogadas' ? jogadas : B.vista === 'unidades' ? vistaUnidades(ix, L, B) : B.vista === 'placar' ? vistaPlacar(ix, L, B) : vistaFases(ix, L, B)}
     <div class="bb"><div class="col">${ABAS.map(([k, n, i]) => `<button class="bn" data-a="vista" data-p="${k}"${B.vista === k ? ' aria-current="page"' : ''}>${ic(i)}<span>${n}</span></button>`).join('')}<button class="nx" data-a="${fim ? 'terminar' : 'seguinte'}"><span><small>${rot[0]}</small><b>${rot[1]}</b></span>${ic('seta')}</button></div></div></div>`;
 }
