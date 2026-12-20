@@ -17,6 +17,8 @@ export const tem = () => !!pacote;
 export const data = () => pacote?.data;
 export const texto = id => pacote?.t[id];
 export const carta = (nome, i) => pacote?.cartas[nome]?.[i];
+/** O que a carta pede fora dos três passos (hideout, fugitive, Set Ablaze). */
+export const cartaAntes = nome => pacote?.antes?.[nome];
 export const intro = f => pacote?.intro?.[f];
 export const plano = nome => pacote?.planos[nome];
 

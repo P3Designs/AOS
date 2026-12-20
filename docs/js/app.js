@@ -234,9 +234,9 @@ const ficheiro = fn => { const i = Object.assign(document.createElement('input')
 // ---------- batalha ----------
 function batalha(topo) {
   app.style.setProperty('--f', CORES[atual.f]); document.title = `Battle: ${atual.nome || 'List'} · Muster`;
-  if (jogo.fase === 2) jogo.fase = 3; acordado(); const y = scrollY, foco = document.activeElement?.closest?.('button'), sel = foco && app.contains(foco) ? Object.entries(foco.dataset).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`).join('') : '';
+  acordado(); const y = scrollY, foco = document.activeElement?.closest?.('button'), sel = foco && app.contains(foco) ? Object.entries(foco.dataset).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`).join('') : '';
   app.innerHTML = B.ecra(ix, atual, jogo, jogo.vista === 'jogadas' ? J.vista(ix, atual, jogo, advJ()) : '');
-  scrollTo(0, topo ? 0 : y);
+  scrollTo(0, topo ? 0 : y); { const t = app.querySelector('.seg'), k = t?.querySelector('[aria-current]'); if (k) t.scrollLeft = k.offsetLeft - (t.clientWidth - k.offsetWidth) / 2; }
   if (sel) try { app.querySelector(sel)?.focus({ preventScroll: true }); } catch { /* sem foco */ }
 }
 /** O ecrã não se apaga a meio do jogo. */
@@ -433,13 +433,10 @@ const A = {
     contaD(C => { C.fase = g.fase; X.por(ix, C, 'a', a.u.id, a.r, a.tot, { cx: ca, m: a.m }); X.por(ix, C, 'd', d.u.id, d.r, d.tot, { cx: cd, m: d.m }); if (g.fase === 'combate') { C.a.carga = 1; if (g.alt) C.a.alt = g.alt; } C.lista = l === 'ele' ? null : atual.id; });
     mu.y = scrollY; mu.x = app.querySelector('.grelha')?.scrollLeft; ir('#dano', { d: 1 }); },
   // batalha
-  vista: b => jogada(j => { j.vista = b.dataset.p; }, true), fase: b => jogada(j => { j.fase = +b.dataset.i; j.ab = {}; }, true),
-  'abrir-hab': b => jogada(j => { const v = b.dataset.v; j.ab = { ...j.ab }; if (j.ab[v]) delete j.ab[v]; else j.ab[v] = 1; }), fez: b => jogada(j => B.marcar(j, `feito:${b.dataset.c}|fase`, 'fase', 1)),
-  comando: b => { const { c, n, h } = b.dataset; jogada(j => { j.pc[0] = Math.max(0, j.pc[0] - n); j.usados[c] = [...(j.usados[c] || []), B.carimbo(j)]; }); A['anular-cmd'] = () => { jogada(j => { j.pc[0] += +n; j.usados[c] = (j.usados[c] || []).slice(0, -1); }); aviso('Undone'); }; aviso(`${h}: ${n} CP spent`, 'anular-cmd'); },
-  turno: () => abrir(() => B.folhaTurno(atual, jogo)), recursos: () => abrir(() => B.folhaRecursos(jogo)), vida: b => { const c = b.dataset.c; abrir(() => B.folhaVida(ix, atual, jogo, c)); }, 'ronda-pv': b => jogada(j => { j.rv = [j.ronda, +b.dataset.r]; }), seguinte: () => jogada(j => { B.avancar(j, R.resumo(ix, atual).pcExtra ? 5 : 4); j.ab = {}; j.vista = 'fases'; }, true), anterior: () => { jogada(j => { B.recuar(j); j.vista = 'fases'; }, true); folhaRender(); },
+  vista: b => jogada(j => { j.vista = b.dataset.p; }, true), fase: b => jogada(j => { B.saltar(j, +b.dataset.i); j.ab = {}; j.vista = 'fases'; }, true),
+  'abrir-hab': b => jogada(j => { const v = b.dataset.v; j.ab = { ...j.ab }; if (j.ab[v]) delete j.ab[v]; else j.ab[v] = 1; }),
+  turno: () => abrir(() => B.folhaTurno(atual, jogo)), vida: b => { const c = b.dataset.c; abrir(() => B.folhaVida(ix, atual, jogo, c)); }, 'ronda-pv': b => jogada(j => { j.rv = [j.ronda, +b.dataset.r]; }), seguinte: () => jogada(j => { B.seguinte(j, R.resumo(ix, atual).pcExtra ? 5 : 4); j.ab = {}; j.vista = 'fases'; }, true), anterior: () => { jogada(j => { B.anterior(j); j.vista = 'fases'; }, true); folhaRender(); },
   lado: b => marca(j => { j.meu = !!b.dataset.p; }), primeiro: b => jogada(j => { j.primeiro = b.dataset.p; }), 
-  usar: b => { const p = b.dataset.c.split('|'), m = B.invoca(ix, atual, p.at(-2)), liga = m && b.getAttribute('aria-pressed') !== 'true' && !jogo.mani?.[m]; jogada(j => { B.marcar(j, b.dataset.c, p.at(-1), +b.dataset.m); if (liga) j.mani = { ...j.mani, [m]: 1 }; });
-    if (liga) { A['anular-mani'] = () => { jogada(j => { delete j.mani[m]; }); aviso(`${m} is not in play`); }; aviso(`${m} is in play`, 'anular-mani', 'It failed'); } },
   mani: b => jogada(j => { const v = b.dataset.v; j.mani = { ...j.mani }; if (j.mani[v]) delete j.mani[v]; else j.mani[v] = 1; }),
   dano: b => marca(j => { const { c, u, n } = b.dataset, v = j.vida[c]?.u === u ? j.vida[c].d : 0, x = B.emJogo(ix, atual).find(y => y.c === c); j.vida[c] = { u, d: Math.min(x ? B.vidaMax(x) : 9999, Math.max(0, v + +n)) }; }),
   'pl-linha': b => jogada(j => B.pontuarLinha(j, +b.dataset.r, +b.dataset.i, +b.dataset.l, +b.dataset.v)),
@@ -461,6 +458,7 @@ document.addEventListener('input', e => {
   if (t.id === 'q') { busca.q = t.value; const g = $('#escolha'), r = g.dataset.reg; g.innerHTML = candidatos(r === 'heroi' ? r : +r); folha.querySelector('.fc').scrollTop = 0; }
   if (t.id === 'qd') { escD.q = t.value; if (t.value.trim().length > 1 && escD.f && !X.escolhas(ix, listas, escD.q, escD.f).includes('data-u')) { escD.f = ''; folha.querySelectorAll('[data-a=dano-filtro]').forEach(x => x.setAttribute('aria-pressed', 'false')); } $('#escolhaD').innerHTML = X.escolhas(ix, listas, escD.q, escD.f); folha.querySelector('.fc').scrollTop = 0; }
   if (t.id === 'qg') { rg.q = t.value; const tem = t.value.trim().length > 1; $('#rg-a').innerHTML = K.procurar(ix, t.value); $('#rg-a').hidden = !tem; $('#rg-b').hidden = tem; }
+  if (t.dataset.pick) { jogo.pick = { ...jogo.pick, [t.dataset.pick]: t.value }; escrever(CHAVE_B, batalhas); }
   if (t.id === 'colar') colado = t.value;
   if (t.id === 'adv-nome') { const a = advs.find(x => x.id === mu.adv); if (a) { a.nome = t.value; guardarA(); matchup(); } }
   if (t.id === 'qr') { procuraQ = t.value; $('#achadas').innerHTML = B.procurar(ix, atual, jogo, procuraQ); }
