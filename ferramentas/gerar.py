@@ -406,7 +406,11 @@ def main():
         if t:
             inc = re.search(r'INCLUSION(.*?)ORGANISATION', re.sub(r'<[^>]+>', ' ', t), re.S)
             if inc: x['f'] = sorted({i for i in facs if norm(facs[i]['name']) in norm(H._txt(inc[1]))} or set(x['f']))
-            x['h'] = [hab(w['id'], lista(e)) for e in H.eventos(t.split('tooltip_templates')[0]) if 'nome' in e]
+            evs, ja = [], set()   # a mesma habilidade vem repetida nalgumas páginas
+            for e in H.eventos(t):
+                k = norm(e.get('nome', '')).replace("'", '')
+                if 'nome' in e and k and k not in ja and e['nome'] != 'Battle Damaged': ja.add(k); evs.append(e)
+            x['h'] = [hab(w['id'], lista(e)) for e in evs]
         if not p.get('pts') or w['name'] in C.POR_CONFIRMAR: x['antigo'] = 1
         if not x['f'] or not x['comp']: avisos.append('RoR incompleto: %s %s %s' % (w['name'], x['f'], x['comp']))
         a = R.get(w['name'])
@@ -500,7 +504,7 @@ def main():
         for i in u['h']:
             if PUB[i][0] == 'Battle Damaged': Q.ferida(u, TXT[i], avisos)
             if 'Deployment' in PUB[i][1] and re.search(r'(?i)set up (?:this unit|th(?:ose|e target) units?|the targets?) in reserve', TXT[i]): u['res'] = 1
-    out['ef'] = EF.juntar(LF, U, PUB, TXT, avisos)
+    out['ef'] = EF.juntar(LF, U, PUB, TXT, avisos); EF.regimentos(out['ef'], out['ror'], U, PUB, avisos)
     usadas = set(re.findall(r'"([0-9a-f]{7})"', json.dumps(out)))
     out['hab'] = {k: v for k, v in PUB.items() if k in usadas}
     for nome, obj in (('docs/dados.json', out),

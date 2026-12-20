@@ -46,6 +46,11 @@ NUM = re.compile(r'(hit|wound|save|ward) rolls?|(Attacks|Rend|Damage|Save|Health
 n = lambda s: re.sub(r'\s+', ' ', s.replace('’', "'").replace('‑', '-')).strip().lower()
 
 
+def linha(lado, ef, o):
+    """Uma linha da tabela como vai para a app: sem as etiquetas nossas."""
+    return {'l': lado, 'e': {k: [round(x, 12) for x in v] if isinstance(v, list) and k in ('mortal', 'critx') else v for k, v in ef.items()}, **{k: v for k, v in o.items() if k != 'n'}, **({'aprox': 1} if re.search(r'\b(conta|média)\b', o.get('n', ''), re.I) else {})}
+
+
 def juntar(LF, U, PUB, TXT, avisos):
     """Liga cada linha ao código da habilidade. Devolve {fação: {h: {código: [efeitos]}, nc: [códigos com números que não contam]}}."""
     out = {}
@@ -62,7 +67,23 @@ def juntar(LF, U, PUB, TXT, avisos):
             if not ids: avisos.append('Efeito sem habilidade: %s / %s / %s' % (f, dono, nome)); continue
             for q in (o.get('para') or {}).get('nome', []) + (o.get('para') or {}).get('semnome', []) + (o.get('se') or {}).get('aliado', []):
                 if not any(n(u['n']) == n(q) for u in us): avisos.append('Efeito com unidade desconhecida: %s / %s' % (nome, q))
-            for i in ids: h.setdefault(i, []).append({'l': lado, 'e': {k: [round(x, 12) for x in v] if isinstance(v, list) and k in ('mortal', 'critx') else v for k, v in ef.items()}, **{k: v for k, v in o.items() if k != 'n'}, **({'aprox': 1} if re.search(r'\b(conta|média)\b', o.get('n', ''), re.I) else {})})
+            for i in ids: h.setdefault(i, []).append(linha(lado, ef, o))
         nc = sorted(i for i in (set(unid) | soltas) if i not in h and PUB[i][0] != 'Battle Damaged' and NUM.search(TXT[i]))
         out[f] = {'h': h, 'nc': nc}
     return out
+
+
+def regimentos(out, ror, U, PUB, avisos):
+    """Junta as habilidades dos Regiments of Renown à tabela da fação de cada unidade deles."""
+    a = dict(AMB); exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'regimentos.py'), encoding='utf8').read(), a); uid = {u['id']: u for u in U}
+    for nome, dono, lado, ef, o in a['LINHAS']:
+        r = next((x for x in ror if n(x['n']) == n(dono)), None); i = next((i for i in r['h'] if n(PUB[i][0]) == n(nome)), None) if r else None
+        if not i: avisos.append('Regimento sem habilidade: %s / %s' % (dono, nome)); continue
+        us = [uid[c[2]] for c in r['comp'] if c[2] in uid]; alvo = (o.get('para') or {}).get('nome')
+        for q in alvo or []:
+            if not any(n(u['n']) == n(q) for u in us): avisos.append('Regimento com unidade desconhecida: %s / %s' % (nome, q))
+        for w in [o['w']] if isinstance(o.get('w'), str) else o.get('w') or []:
+            if w not in ('sede',) and not any(n(x[0]) == n(w) for u in us for x in u['w']): avisos.append('Regimento com arma desconhecida: %s / %s' % (nome, w))
+        for f in sorted({u['f'] for u in us if not alvo or any(n(u['n']) == n(q) for q in alvo)}):
+            h = out.setdefault(f, {'h': {}, 'nc': []})['h'].setdefault(i, []); x = linha(lado, ef, o)
+            if x not in h: h.append(x)
