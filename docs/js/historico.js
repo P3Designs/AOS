@@ -1,7 +1,6 @@
 // Histórico de partidas: guardar, analisar uma partida e somar estatísticas. As funções de cima são puras, com testes.
 import * as R from './regras.js';
 import * as M from './matchup.js';
-import * as P from './planos.js';
 import * as J from './jogadas.js';
 import { esc, ic, bIc, CORES, topo, raizTopo, tile } from './ui.js';
 
@@ -14,10 +13,10 @@ export function pontosDe(j) { const tac = [soma(Object.values(j.tact || {})) * P
 /** Fotografia da batalha, para guardar mesmo que a lista mude depois. */
 export function registar(ix, L, j, adv) {
   const us = M.deLista(ix, L), S = adv?.us.length ? J.mesa(ix, L, j, adv) : null, perda = l => Math.round(soma(l.map(x => x.pts * (x.max - x.rest) / x.max))), tocou = Object.values(j.vida).some(v => v?.d) || Object.values(j.inim || {}).some(Boolean);
-  const mu = S && us.length ? M.analisar(ix, us, adv.us) : null, pl = j.plano && us.length ? P.avaliar(ix, us, S ? adv.us : null).planos.find(p => p.nome === j.plano) : null;
+  const mu = S && us.length ? M.analisar(ix, us, adv.us) : null;
   return { v: 1, id: 'p' + R.novaLista(L.f).id, d: hoje(), eu: { nome: L.nome || ix.f.get(L.f).n, f: L.f, aor: L.aor || null, pts: R.resumo(ix, L).total, us, cartas: [...L.cartas], lid: L.id }, ele: { nome: adv && !adv.minha ? adv.nome || '' : '', f: adv?.f || null, us: adv?.us || [] },
     plano: j.plano, rondas: Math.max(j.ronda, ...j.pv.map((p, i) => p[0] || p[1] ? i + 1 : 0)), // há quem marque pontos sem avançar a ronda
-    pv: j.pv.map(p => [...p]), tact: { ...j.tact }, trs: JSON.parse(JSON.stringify(j.trs || {})), te: j.te || 0, prims: [...(j.prims || [])], dano: S && tocou ? [perda(S.todos.ele), perda(S.todos.eu)] : null, prev: { mu: mu ? mu.nota : null, pl: pl ? pl.v : null }, res: null, nota: '', ev: '' };
+    pv: j.pv.map(p => [...p]), tact: { ...j.tact }, trs: JSON.parse(JSON.stringify(j.trs || {})), te: j.te || 0, prims: [...(j.prims || [])], dano: S && tocou ? [perda(S.todos.ele), perda(S.todos.eu)] : null, prev: { mu: mu ? mu.nota : null, pl: null }, res: null, nota: '', ev: '' };
 }
 export function resultado(p) {
   const t = p.tot ? { tot: p.tot, obj: null, tac: null } : pontosDe(p), dif = t.tot[0] - t.tot[1], auto = Math.sign(dif) || (t.tac ? Math.sign(t.tac[0] - t.tac[1]) : 0), fixo = p.res !== null && p.res !== undefined, v = fixo ? p.res : auto; // com pontos iguais ganha quem fez mais battle tactics
@@ -39,7 +38,7 @@ export function analisar(ix, p) {
   const falta = n * 10 - r.obj[0]; if (falta >= 15) { const z = [...rs].sort((a, b) => a.eu - b.eu).filter(x => x.eu <= 4).slice(0, 2).map(x => x.r).sort(); mais(0, `You scored ${r.obj[0]} of ${n * 10} possible objective points.${z.length ? ` Most were missed in${z.length > 1 ? ' rounds' : ' round'} ${z.join(' and ')}.` : ''}`); } else if (n === 5) mais(1, `You scored ${r.obj[0]} of 50 possible objective points, which is very good.`);
   for (const c of p.eu.cartas || []) { const k = ix.D.cartas.find(x => x[0] === c), f = p.tact?.[c] || 0; if (k && f < 3 && n >= 4) mais(0, f ? `On ${c} you stopped at ${k[1][f][1]} (${k[1][f][0]}). That cost ${(3 - f) * PT} points.` : `You completed no battle tactics from ${c}: ${3 * PT} points left unscored.`); }
   if (p.dano && p.dano[0] + p.dano[1] > 0) mais(Math.sign(p.dano[0] - p.dano[1]), `By the damage recorded, you destroyed ${p.dano[0]} pts and lost ${p.dano[1]} pts.${r.v < 0 && p.dano[0] > p.dano[1] + 200 ? ' You won the fights and lost the objectives: next game, keep units back to score.' : r.v > 0 && p.dano[1] > p.dano[0] + 200 ? ' You lost more models but played the objectives better.' : ''}`);
-  const V = ['unfavourable', 'even', 'favourable'], pm = p.prev?.mu, pb = p.prev?.pl;
+  const V = ['unfavourable', 'even', 'favourable'], pm = p.prev?.mu, pb = null; // a nota por battleplan saiu: não previa nada
   if (pm !== null && pm !== undefined || pb !== null && pb !== undefined) { const s = [pm !== null && pm !== undefined ? `a damage match-up that was ${V[pm]}` : '', pb !== null && pb !== undefined ? `a battleplan that was ${V[pb]}` : ''].filter(Boolean).join(' and '), e = [pm, pb].filter(x => x !== null && x !== undefined).map(x => x - 1), md = soma(e) / e.length; mais(0, `The app predicted ${s}.${md < 0 && r.v > 0 ? ' You beat the prediction.' : md > 0 && r.v < 0 ? ' It went worse than expected.' : ''}`); }
   return o;
 }
