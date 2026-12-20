@@ -7,4 +7,5 @@ J=/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/j
 $J -e "globalThis.HOJE='$(date +%Y-%m-%d)'" -m ferramentas/meta/sugerir.mjs > $D/previsao.json &&
 $J -m ferramentas/meta/reais.mjs > $D/reais.json &&
 $J -e "globalThis.ENTRADA='$D/reais.json'" -m ferramentas/meta/factos.mjs > $D/factos.json &&
-python3 ferramentas/meta/dossies.py > /dev/null && python3 ferramentas/meta/juntar.py
+python3 ferramentas/meta/dossies.py > /dev/null && python3 ferramentas/meta/juntar.py &&
+python3 ferramentas/meta/jogadores.py && $J -e "globalThis.HOJE='$(date +%Y-%m-%d)'" -m ferramentas/meta/jogadores.mjs > $D/jogadores.out && mv $D/jogadores.out docs/jogadores.json

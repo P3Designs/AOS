@@ -5,8 +5,7 @@ import { modelo, mudou } from './modelo.mjs';
 import { AJUSTES } from './ajustes.mjs';
 import { nm } from '../../docs/js/importar.js';
 const T = torneios(), facs = D.fac.map(f => f.id), lim = (v, a, b) => Math.min(b, Math.max(a, v)), arr = (v, n = 0) => Math.round(v * 10 ** n) / 10 ** n;
-// percentagem de vitórias em GTs na época de setembro a dezembro, publicada pela Woehammer a 16 de dezembro de 2026
-const WOE = { SY: [55.9, 1139], NT: [55.7, 414], DoK: [54.9, 488], DoT: [54.7, 490], ID: [54, 365], KH: [53.1, 178], KO: [52.8, 338], BoK: [52.6, 543], LRL: [52.5, 487], SG: [52, 763], OM: [51.2, 888], HoH: [50.9, 424], StD: [49.6, 787], ST: [49.5, 765], MoN: [48.8, 558], SN: [48.5, 687], SE: [47.9, 807], KB: [47.7, 392], IJ: [46.9, 541], CoS: [46.8, 631], FE: [46.7, 350], OB: [45, 402], GG: [43.9, 505], HS: [43.2, 222], SoB: [33.5, 264] };
+import { WOE } from './woehammer.mjs'; // vitórias em GTs, por fação
 const mods = Object.fromEntries(facs.map(f => [f, modelo(T, f)]));
 // uso das battle tactics: parte das listas de torneio que leva cada carta, e vitórias no Worlds puxadas para 50% quando há poucos jogos
 const usoDe = l => Object.fromEntries(D.cartas.map(([c]) => [c, arr(l.filter(t => t.L.cartas.includes(c)).length / (l.length || 1), 3)])), comCartas = T.filter(t => t.L.cartas.length === 2), ug = usoDe(comCartas);
