@@ -13,7 +13,7 @@ def ver(f):
         for c in('title','win','strengths','turns','tactics','weak','good','bad','fit','fitx'):
             if not a.get(c): er.append(q+'missing '+c)
         if a.get('k')!=k: er.append(q+'wrong k')
-        if len(a.get('title',''))>60: er.append(q+'title too long (%d)'%len(a['title']))
+        if len(a.get('title',''))>32: er.append(q+'title too long (%d)'%len(a['title']))
         for z in a['strengths']+a['weak']:
             if len(z['t'])>45: er.append(q+'heading too long: '+z['t'])
         if not 3<=len(a['strengths'])<=5 or not 2<=len(a['weak'])<=4: er.append(q+'wrong number of strengths/weak')

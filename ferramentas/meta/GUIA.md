@@ -5,7 +5,7 @@ The reader is a competitive player (matched play 2000 pts, GHB 2026-27). They co
 
 ## Schema
 {"k": list number,
- "title": "max 60 characters, the archetype in player language",
+ "title": "max 32 characters, 2 to 4 words: the short name a player would say (Vhordrai Monster Mash). A name, never a sentence or a description",
  "win": "2 to 3 sentences: the game plan and why it works",
  "strengths": [{"t": "max 45 characters", "x": "1 to 3 sentences: the mechanism, naming units and abilities, with numbers"}],   3 to 5 items
  "turns": {"early": "rounds 1-2", "mid": "rounds 2-3", "late": "rounds 4-5"},   1 to 2 sentences each, naming who does what
@@ -31,7 +31,7 @@ The reader is a competitive player (matched play 2000 pts, GHB 2026-27). They co
 Validate the JSON parses. Then reread each claim against the pack and fix mistakes. Run: python3 ferramentas/meta/verificar.py <ID> and fix every ERROR (it flags names that are not in the list). Final report: one line per faction plus anything you were unsure of.
 
 ## Example (Soulblight, list 1, quality to match)
-{"k":1,"title":"Barrow Guard anvil with a double Blood Knights hammer",
+{"k":1,"title":"Barrow Guard and Blood Knights",
 "win":"Two blocks of 20 Barrow Guard walk onto the middle objectives and refuse to leave, while two Blood Knights units wait behind them for the turn that decides the game. The list is tougher than 87% of tournament lists and hits harder than 97% of them, so opponents cannot safely ignore either half.",
 "strengths":[
 {"t":"Hard to lift off objectives","x":"Each Barrow Guard block brings 20 Control and about 45 effective wounds, and improves to a 5+ ward while the Wight King stands next to it. Deathly Invocation returns models every turn, so anything short of a full wipe is undone."},
