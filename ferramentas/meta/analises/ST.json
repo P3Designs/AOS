@@ -1,7 +1,7 @@
 [
  {
   "k": 0,
-  "title": "Twin Stormfiends blocks that fight twice",
+  "title": "Double Stormfiends",
   "win": "Two units of six Stormfiends are INFANTRY and MOULDER, so almost every Skaven buff works on them. They shoot for 9.5 damage each, charge for 15, and can be made to fight twice. They also travel between Gnawholes, which means a slow unit can threaten most of the table.",
   "strengths": [
    {
@@ -68,7 +68,7 @@
  },
  {
   "k": 1,
-  "title": "Plague Monks tide with an assassin strike",
+  "title": "Plague Monk Tide",
   "win": "A 40-model block of Plague Monks and the Plague Furnace fill the middle with 102 Control (96th percentile), while fast specialists pick off key units from the Gnawholes. Each half covers for the other: if the enemy fights the Monks, the Gutter Runners and Warpfire Throwers hit what is behind.",
   "strengths": [
    {

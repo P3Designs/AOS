@@ -1,7 +1,7 @@
 [
  {
   "k": 0,
-  "title": "Ironguts bodyguard, Maulbeasts and fifteen hunters",
+  "title": "Maulbeasts and Hunters",
   "win": "Two hammers do the killing: 6 Ironguts led by the Tyrant and 4 Maulbeast Cavalry. Two units of Hunters with Sabrefangs shoot the target first and hold the objectives, while the Butcher adds a spell and a ward. Both hammers can use Bull Charge in the same turn, so one enemy unit takes shooting, mortal damage and heavy melee before it can recover.",
   "strengths": [
    {
@@ -68,7 +68,7 @@
  },
  {
   "k": 1,
-  "title": "Twenty Gluttons and a Butcher on the middle",
+  "title": "Glutton Wall",
   "win": "Two blocks of 10 Gluttons take the middle, supported by a Butcher who reduces damage every phase. They have 181 total Health behind them, more than 96% of tournament lists, and heal when they bite. Three crossbow units and a Gorger Mawpack pull the enemy apart while the Gluttons hold 20 Control each.",
   "strengths": [
    {
@@ -131,7 +131,7 @@
  },
  {
   "k": 2,
-  "title": "Four giants, first-turn pressure behind Kragnos",
+  "title": "Kragnos and Redd",
   "win": "The whole army is four units, and three of them move 10\". Redd the Maw pushes or upgrades one, Kragnos, the End of Empires gives the rest three dice to charge, and the list can reach the enemy in the first turn. It wins by breaking the army in front of it early, because it has too few units to win slowly.",
   "strengths": [
    {
@@ -194,7 +194,7 @@
  },
  {
   "k": 3,
-  "title": "One-drop Maulbeast rush with Gorgers on the flanks",
+  "title": "Double Maulbeast Rush",
   "win": "Every unit is a hammer. Two units of 4 Maulbeast Cavalry and Tyrant on Glutthorn charge the front while two Gorger Mawpack arrive from the edges. The list averages 97.1 melee damage, more than 95% of tournament lists, and as a single drop it usually chooses who takes the first turn.",
   "strengths": [
    {
@@ -257,7 +257,7 @@
  },
  {
   "k": 4,
-  "title": "Redd's warded pack with Gorgers and crossbows",
+  "title": "Redd and Gorgers",
   "win": "Redd the Maw makes the whole infantry army hard to kill: his followers gain wards, small hits are ignored near a Bloodpelt Hunter, and units that bite heal afterwards. The list is tougher than 73% of tournament lists and still carries 14.2 shooting damage. It grinds out the middle and lets the Gorger Mawpack strike the flanks.",
   "strengths": [
    {

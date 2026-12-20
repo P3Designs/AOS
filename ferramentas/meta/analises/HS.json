@@ -1,7 +1,7 @@
 [
  {
   "k": 0,
-  "title": "Fast Slaanesh duellists led by Shalaxi and Sigvald",
+  "title": "Shalaxi and Sigvald",
   "win": "This is a precision list. It picks one fight per turn, stacks critical hits and STRIKE-FIRST on it, and uses annoying 4+ ward heroes to hold up everything else. The raw damage is low (29th percentile in melee), so the wins come from choosing the target and from reach: the average threat range is in the 93rd percentile.",
   "strengths": [
    {
@@ -68,7 +68,7 @@
  },
  {
   "k": 1,
-  "title": "Hidden Myrmidesh wall with Sigvald and Shalaxi",
+  "title": "Myrmidesh Wall",
   "win": "Twenty Myrmidesh Painbringers take the middle behind rules that make them hard to see, and a 5+ ward that works as long as they do not charge. The opponent has to walk in, and then Shalaxi, Sigvald and the Slickblade Seekers hit a target that has been stripped of its defences.",
   "strengths": [
    {

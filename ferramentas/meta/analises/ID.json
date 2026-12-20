@@ -1,7 +1,7 @@
 [
  {
   "k": 0,
-  "title": "Eels that charge every turn, with Reavers support",
+  "title": "Eels and Reavers",
   "win": "Akhelian Morrsarr Guard, Akhelian Ishlaen Guard and an Akhelian Leviadon fight as one pack around Mathaela and the Ikon of the Storm. Every buff touches their Companion weapons, and the Ikon lets them leave combat and charge again in the same turn. Threat range is higher than 99% of tournament lists and two drops usually give you the choice of first turn.",
   "strengths": [
    {
@@ -68,7 +68,7 @@
  },
  {
   "k": 1,
-  "title": "Three Ishlaen Guard walls around a Leviadon",
+  "title": "Ishlaen Eel Wall",
   "win": "Three units of 6 Akhelian Ishlaen Guard and an Akhelian Leviadon cross the board and lock the enemy in its own half. The eels are fast, take a 5+ ward when they charge and strip attacks from what they fight. They then retreat and charge again beside the Ikon of the Storm, so the ward returns each turn.",
   "strengths": [
    {
@@ -135,7 +135,7 @@
  },
  {
   "k": 2,
-  "title": "Reavers volleys behind Leviadon and eels",
+  "title": "Triple Reavers",
   "win": "Three units of 10 Namarti Reavers shoot behind an Akhelian Leviadon and a screen of eels. Shooting is above 90% of tournament lists, and the Isharann Tidecaster can stop enemies from shooting back at more than 12\". When the enemy finally charges, the Leviadon forces it to fight on bad terms.",
   "strengths": [
    {

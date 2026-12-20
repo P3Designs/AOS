@@ -1,7 +1,7 @@
 [
  {
   "k": 0,
-  "title": "Mortals and daemons that fight in pairs",
+  "title": "Khorne Mixed Arms",
   "win": "Two blocks of 20 hold the middle and four cavalry units with a Bloodthirster strike around them. The formation links the two halves: each time you fight first with a daemon, a nearby mortal unit can fight straight after. Toughness is at percentile 98 and melee damage at 93, a rare mix.",
   "strengths": [
    {
@@ -64,7 +64,7 @@
  },
  {
   "k": 1,
-  "title": "Sixty Blood Warriors on the objectives",
+  "title": "Blood Warrior Horde",
   "win": "Three blocks of 20 Blood Warriors walk onto three objectives and have to be killed there. They hit better against enemies on objectives you do not control, and they get stronger as models die. The army sits at percentile 98 for toughness and 96 for melee damage.",
   "strengths": [
    {
@@ -127,7 +127,7 @@
  },
  {
   "k": 2,
-  "title": "Seventeen Khorne heroes in one wave",
+  "title": "Khorne Hero Hammer",
   "win": "Seventeen single-model heroes advance as one mass and then have one huge combat phase, with every attack count raised together. Any hero can kill something, so there is no obvious target to remove first. It went 5-0-0 at Krampus Klash.",
   "strengths": [
    {
@@ -190,7 +190,7 @@
  },
  {
   "k": 3,
-  "title": "Five Bloodthirsters, five charges",
+  "title": "Five Bloodthirsters",
   "win": "Five flying MONSTER heroes choose one half of the table and arrive together, usually in round 2. The threat range is at percentile 99, so the opponent cannot hide valuable units. There are only five units, so every charge must count.",
   "strengths": [
    {
