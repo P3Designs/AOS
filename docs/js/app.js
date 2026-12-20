@@ -489,6 +489,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id
 // ---------- rotas ----------
 const redesenhar = () => noDano ? calculadora() : rg ? verRegras() : jo ? verJogadores() : hi ? verHistorico() : sg ? sugestoes() : pl ? planos() : mu ? matchup() : jogo ? batalha() : atual ? editor() : inicio();
 function rota() {
+  if (esperando && !folha.open && (!location.hash || ['#sugestoes', '#partidas', '#regras', '#jogadores', '#dano'].includes(location.hash))) mudarVersao();
   if (folha.open) fechar(); pilha = []; AV.innerHTML = ''; document.body.className = history.state?.r !== undefined || !location.hash || ['#sugestoes', '#partidas', '#regras', '#jogadores'].includes(location.hash) ? 'raiz' : ''; if (esperando) aviso('New version ready', 'nova-versao', 'Update'); queueMicrotask(() => { if (!jogo) apagar(); });
   const h = location.hash.slice(1);
   if (h.startsWith('l=')) {
@@ -519,17 +520,17 @@ addEventListener('storage', e => { if (e.key === CHAVE) { listas = ler(); rota()
 
 // ---------- arranque ----------
 let esperando = null, mexeu = false, muda = false;
-addEventListener('pointerdown', () => { mexeu = true; }, { once: true, capture: true }); addEventListener('keydown', () => { mexeu = true; }, { once: true, capture: true });
+for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => { mexeu = true; }, { capture: true, passive: true });
 /** Está tudo guardado a cada toque, por isso recarregar não perde nada. */
 function mudarVersao() { if (esperando && !muda) { muda = true; esperando.postMessage('mudar'); setTimeout(() => location.reload(), 4000); } }
 const novaVersao = () => esperando ? '<div class="nota nv"><span><b>New version ready.</b> Your lists and games stay as they are.</span><button class="b f" data-a="nova-versao">Update now</button></div>' : '';
-/** Procura versões ao abrir e ao voltar à app. Muda sozinha se ninguém mexeu ou quando a app fica em segundo plano; senão avisa em qualquer ecrã. */
+/** Procura versões ao abrir e ao voltar à app. Muda sozinha se ninguém mexeu desde que a abriu ou voltou a ela, quando fica em segundo plano e ao passar para um separador de baixo (em `rota`); até lá avisa em qualquer ecrã. */
 function vigiarVersao(reg) {
   const ver = w => { if (!w || !navigator.serviceWorker.controller) return; esperando = w; if (!mexeu || document.hidden) return mudarVersao(); aviso('New version ready', 'nova-versao', 'Update'); if (!location.hash && !folha.open) inicio(); };
   const segue = w => { if (w) w.addEventListener('statechange', () => { if (w.state === 'installed') ver(w); }); };
   ver(reg.waiting); segue(reg.installing); reg.addEventListener('updatefound', () => segue(reg.installing));
   let ultima = Date.now();
-  document.addEventListener('visibilitychange', () => { if (document.hidden) return mudarVersao(); acordado(); if (Date.now() - ultima > 60000) { ultima = Date.now(); reg.update().catch(() => {}); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) return mudarVersao(); acordado(); mexeu = false; if (Date.now() - ultima > 15000) { ultima = Date.now(); reg.update().catch(() => {}); } });
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (muda) location.reload(); });
 }
 try {
