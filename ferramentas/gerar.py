@@ -476,9 +476,12 @@ def main():
         if not m: avisos.append('Sem texto: ' + nome); return ''
         t = re.sub(r'(?i)<li[^>]*>', '\n• ', m[1]); t = re.sub(r'(?i)<(br|/p|/div|/tr|/li|/td|/ul)[^>]*>', '\n', t)
         return re.sub(r'\s*\n\s*', '\n', __import__('html').unescape(re.sub(r'<[^>]+>', '', t)).replace('\xa0', ' ')).strip()
-    cartas = {}
+    cartas, antes = {}, {}
     for c in CARTAS:
         t = seccao(c); p = []
+        # texto antes do primeiro passo, sem a frase de ambiente: escolhas de início de jogo ou uma habilidade da carta
+        pre = t[:t.find('AFFRAY:')].strip().split('\n')[1:]; pre = re.sub(r'\n(?=[a-z])', ' ', '\n'.join(pre)).replace('SET ABLAZEDeclare:', '**Set Ablaze**\n**Declare:**').replace('\nEffect:', '\n**Effect:**')
+        if pre: antes[c] = ['deploy' if 'Deployment Phase' in pre else 'fim', pre]
         for m in re.finditer(r'(AFFRAY|STRIKE|DOMINATION): ([^\n]+)\n(.*?)(?=\n\d+\nVICTORY|\n(?:AFFRAY|STRIKE|DOMINATION):|$)', t, re.S):
             linhas = m[3].split('\n'); k = next((i for i, l in enumerate(linhas) if 'complete this battle tactic' in l.lower()), 0)
             p.append([m[1].capitalize(), titulo(m[2]), '\n'.join(linhas[k:])])
@@ -492,7 +495,7 @@ def main():
 
     csv_data = F.tabela('Last_update')[0]['last_update'][:10]
     out = {'versao': {'pontos': quando, 'estrutura': csv_data},
-           'cartas': [[c, [[a, b] for a, b, _ in cartas[c]]] for c in CARTAS], 'planos': [[n, planos.get(norm(n), [])] for n in NP],
+           'cartas': [[c, [[a, b] for a, b, _ in cartas[c]], antes.get(c, [''])[0]] for c in CARTAS], 'planos': [[n, planos.get(norm(n), [])] for n in NP],
            'universais': [], 'core': core, 'mani': M,
            'fac': LF, 'ror': sorted((r for r in R.values() if r['f']), key=lambda x: x['n']), 'u': sorted(U, key=lambda u: (u['f'], u['n']))}
     ru = regras_da_facao('EnS')
@@ -509,7 +512,7 @@ def main():
     out['hab'] = {k: v for k, v in PUB.items() if k in usadas}
     for nome, obj in (('docs/dados.json', out),
                       ('regras-muster.json', {'muster-regras': 1, 'data': quando, 't': {k: v for k, v in TXT.items() if k in usadas},
-                                              'cartas': {c: [x[2] for x in cartas[c]] for c in CARTAS}, 'planos': pontos, 'intro': INTRO})):
+                                              'cartas': {c: [x[2] for x in cartas[c]] for c in CARTAS}, 'antes': {c: x[1] for c, x in antes.items()}, 'planos': pontos, 'intro': INTRO})):
         s = json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
         open(os.path.join(F.RAIZ, nome), 'w', encoding='utf8').write(s); print(nome, len(s.encode()) // 1024, 'KB')
     print(len(U), 'unidades;', len(out['ror']), 'Regiments of Renown;', len(LF), 'fações;', len(M), 'manifestações;', len(out['hab']), 'habilidades')
