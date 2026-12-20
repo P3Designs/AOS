@@ -28,3 +28,4 @@
 - Testado: pôr as habilidades na avaliação das unidades não melhora a previsão das listas do Worlds (correlação 0,17 com e sem), por isso `ferramentas/meta/` não as usa.
 - Battle tactics: `docs/js/tacticas.js`. Os pesos vêm do texto das cartas e de 604 listas de torneio. O par sugerido coincide com o do jogador em 42% das listas (31% dizendo sempre o par mais comum), mas não ganha mais: não o apresentar como vantagem.
 - Conferência externa: o Sigdex (robots.txt permite) tem uma calculadora por save só com o perfil das armas. Em 19 de dezembro de 2026, 85 de 87 unidades davam os mesmos valores; as outras duas (Mega-Gargants) diferem porque o Sigdex soma perfis que são de escolha. Wards de 6+ a 2+ conferidos em 7 unidades, iguais.
+- Regiments of Renown: as habilidades próprias vêm das páginas deles (79 de 80 têm; Gotrek não). As que mexem no dano estão em `ferramentas/regimentos.py` e só contam para as unidades do regimento.
