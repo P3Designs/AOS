@@ -12,7 +12,7 @@ j.ronda = 5; j.plano = 'Into the Fire'; j.pv = [[10, 3], [6, 7], [0, 10], [6, 10
 j.inim = { [`0|${li}`]: 10 }; j.vida = { '0:0': { u: cw, d: 5 } };
 eq('pontos', H.pontosDe(j), { obj: [32, 37], tac: [10, 25], tot: [42, 62] });
 const p = H.registar(ix, L, j, adv), r = H.resultado(p); eq('resultado', [r.dif, r.v, r.nome], [-20, -1, 'Major loss']); eq('adversário', [p.ele.nome, p.ele.f, p.ele.us.length], ['Rui', 'SE', 2]);
-const lv = ix.u.get(li), cv = ix.u.get(cw); eq('dano em pontos', p.dano, [Math.round(lv.c), Math.round(cv.c * 5 / (cv.s[3] * cv.t))]); eq('previsão guardada', [0, 1, 2].includes(p.prev.mu) && [0, 1, 2].includes(p.prev.pl), true);
+const lv = ix.u.get(li), cv = ix.u.get(cw); eq('dano em pontos', p.dano, [Math.round(lv.c), Math.round(cv.c * 5 / (cv.s[3] * cv.t))]); eq('previsão guardada', [[0, 1, 2].includes(p.prev.mu), p.prev.pl], [true, null]);
 j.pv[0][0] = 99; eq('não muda com a batalha', p.pv[0][0], 10); j.pv[0][0] = 10;
 const mk = (a, b, ta, tb, x = {}) => ({ ...p, pv: [[a, b], [0, 0], [0, 0], [0, 0], [0, 0]], tact: { [c1]: ta }, te: tb, ...x }), nm = q => H.resultado(q).nome;
 eq('nomes', [nm(mk(10, 5, 0, 0)), nm(mk(10, 6, 0, 0)), nm(mk(5, 10, 0, 0)), nm(mk(6, 10, 0, 0)), nm(mk(5, 5, 1, 1))], ['Major victory', 'Minor victory', 'Major loss', 'Minor loss', 'Draw']);
