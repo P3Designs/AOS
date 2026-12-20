@@ -88,5 +88,13 @@ for (const f of Object.keys(D.ef)) { const vistas = new Set();
   const r = X.resultado(ix, { ...C, d: { u: lib.id } }).media; perto('igual ao alvo real com o mesmo save', m[1][0], r);
   const bt = S('BoK', 'Bloodthirster of Insensate Rage'), q = t => X.porSave(ix, { v: 1, fase: 'combate', tipo: t, a: { u: bt.id }, d: { u: null } })[2][0]; sim('Anti-INFANTRY conta', q('INFANTRY') > q('MONSTER'));
 }
+{ // Regiments of Renown: as habilidades próprias só contam nas unidades do regimento
+  sim('quase todos têm habilidades', D.ror.filter(r => !r.h.length).map(r => r.n).join() === 'Gotrek Gurnisson'); sim('sem repetidas', D.ror.every(r => new Set(r.h.map(i => D.hab[i][0])).size === r.h.length));
+  const r = D.ror.find(x => x.n === 'The Summerking’s Entourage'), L = { ...R.novaLista('SG'), ror: r.id, regs: [{ h: { u: S('SG', 'Wight King').id }, us: [] }], aux: [] }, us = M.deLista(ix, L), cx = M.contexto(ix, L), gr = M.analisar(ix, us, us, cx, cx).M, un = x => gr.find(y => y.u.n.startsWith(x));
+  sim('aura dentro do regimento', un('Morbheg').fx.some(x => x.nome === 'Maddening Radiance')); sim('e não fora', !un('Wight King').fx.some(x => x.nome === 'Maddening Radiance'));
+  const mk = U('FE', 'Morbheg Knights'), fx = un('Morbheg').fx.filter(x => x.nome === 'Maddening Radiance'); perto('+1 Attacks', X.calcular({ u: mk, fx }, { u: lib }, 'combate').media, ses(mk, lib, { ataques: 1 }));
+  const dr = D.ror.find(x => x.n === 'Drekki’s Privateers'), L2 = { ...L, f: 'KO', ror: dr.id, regs: [] }, fr = B.emJogo(ix, L2).find(x => x.u.n === 'Arkanaut Frigate'); perto('Aelsling com 17 de Health', B.vidaMax(fr), 17);
+  sim('na calculadora sem lista, aparece desligada', E.possiveis(ix, mk, 'a', {}).some(x => x.n === 'Maddening Radiance' && !x.on && x.extra)); sim('nunca se duplica sem regimento', !E.possiveis(ix, mk, 'a', { ctx: { f: 'FE', ids: [], us: [mk.id] } }).some(x => x.n === 'Maddening Radiance'));
+}
 print(ok, 'testes de habilidades passaram,', mau, 'falharam');
 if (mau) throw new Error('falhou');
