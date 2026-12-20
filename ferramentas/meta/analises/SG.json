@@ -246,5 +246,135 @@
   "good": "Melee armies with moderate damage that must take the centre. They rarely clear a full block in one turn, and the models come back.",
   "bad": "Fast armies that avoid the blocks, and high Rend or mortal damage lists that can erase 20 models in a turn.",
   "id": "Siege of York V: A Fistmas Miracle|2|Deathmarch"
+ },
+ {
+  "k": 4,
+  "title": "Vhordrai's monster court with Askurgan Trueblades",
+  "win": "Prince Vhordrai, Radukar the Beast, Lauka Vai and the Vengorian Lord attack together while Askurgan Trueblades hold the ground beside them. Every one of those units is a VAMPIRE, so the formation and the healing cover almost the whole army. This is the most repeated Soulblight build in our data, and this version finished fourth at Worlds.",
+  "strengths": [
+   {
+    "t": "Almost every unit gets the formation",
+    "x": "All the units except Fell Bats and Deathrattle Skeletons are VAMPIRE. They add 1 to wound rolls on the charge, and the list hits harder in melee than 92% of tournament lists."
+   },
+   {
+    "t": "Real bodies next to the monsters",
+    "x": "The Askurgan Trueblades bring 24 models and 24 Control on 6\" Move. The unit of 16 averages 17.4 damage, about the same as Vhordrai, so the enemy cannot spend everything on the monsters."
+   },
+   {
+    "t": "Strong into other monsters",
+    "x": "Enemy MONSTERS subtract 1 from hit rolls against Askurgan Trueblades, while the Trueblades add 1 and gain a point of Rend against them. Gut-Wrenching Howl can also push one enemy they fight to STRIKE-LAST, on a 4+ before bonuses."
+   },
+   {
+    "t": "Fights the enemy on your terms",
+    "x": "Quickblood gives Vhordrai STRIKE-FIRST until your next turn and Prison of Grief puts a target within 12\" on STRIKE-LAST. Lauka Vai and the Vengorian Lord each take a point of Rend from enemies in combat with them."
+   },
+   {
+    "t": "Wins the long trades",
+    "x": "The Hunger heals every VAMPIRE that fought, by D3 or by 2D3 if it destroyed a unit. Festering Feast adds D3 for the Vengorian Lord and the monsters near him when his attacks do damage."
+   }
+  ],
+  "turns": {
+   "early": "Walk the Askurgan Trueblades to the middle objectives with the monsters a step behind them, out of charge range. Deathrattle Skeletons hold home, and Vargheists can jump to an open objective or a corner.",
+   "mid": "Pick one flank and send Vhordrai, Radukar and one Rend aura there, with the big Trueblades unit beside them. Cast Prison of Grief on the unit that hits hardest.",
+   "late": "Keep the healed monsters on the weaker objectives and use Trueblades for Control. Radukar can move D6\" at the end of any turn when out of combat, which threatens one more objective."
+  },
+  "tactics": [
+   {
+    "c": "Siege of Ashes",
+    "v": "good",
+    "x": "Form a Wall is easy with the two Askurgan Trueblades units side by side just outside your territory. Outpost Resupply is done with one Trueblades unit holding still on a captured enemy objective while a monster charges onto it, usually from round 3. Repel the Attackers is the hard step, as three units must be free of combat at the centre; two Trueblades units and a monster that has just won its fight are the natural trio."
+   },
+   {
+    "c": "Burning for Vengeance",
+    "v": "good",
+    "x": "Search Every Inch uses Deathrattle Skeletons at home, Fell Bats, Vargheists and any monster, with only one unit set up that turn. For Quick Pursuit, Vhordrai's 12\" Move is the best answer: choose a fugitive he can reach and kill it. Bring Them in is the hard step and fits the Trueblades plus one monster on an objective in the middle or beyond."
+   }
+  ],
+  "weak": [
+   {
+    "t": "No reserve of healing for dead units",
+    "x": "Only Deathrattle Skeletons and Fell Bats can be returned or replaced. A monster or Trueblades unit that dies is gone, so avoid half-supported charges."
+   },
+   {
+    "t": "Thin saves below the Prince",
+    "x": "Askurgan Trueblades have a 5+ save with 2 Health, and three of the monsters only a 4+. Volume shooting hurts the Trueblades and high Rend removes one monster per turn."
+   },
+   {
+    "t": "Vhordrai carries the most points",
+    "x": "He costs 450 of the 2000 points and is the biggest single hitter. At 10 damage his claws drop from 7 to 5 Attacks. Keep a Rend aura next to him and do not send him in alone."
+   },
+   {
+    "t": "Very little shooting",
+    "x": "Vhordrai's breath averages 2.6 damage at 10\". Screens must be charged, so use Fell Bats or the small Trueblades unit for that and save the monsters."
+   }
+  ],
+  "fit": "good",
+  "fitx": "Bacchanal of Blood, The Hunger and Festering Feast serve nearly everything here. Vhordrai's Saint of Slaughter also works, because Askurgan Trueblades, Vargheists and Kritza are VAMPIRE units that are not MONSTERS. Only Radukar's bonus for skeletons is mostly wasted.",
+  "good": "Monster and elite melee armies, which lose Rend, hit rolls and the first strike against this list.",
+  "bad": "Shooting armies that strip the Trueblades before contact, and hordes with more Control than the 62 here.",
+  "id": "Worlds 2026|4|Bacchanal of Blood"
+ },
+ {
+  "k": 5,
+  "title": "Prince Vhordrai and three more vampire hammers",
+  "win": "Four units each average 14 damage or more, and all of them benefit from the charge bonus of the formation. Most of the army moves 12\", so it chooses the flank and tries to break it in one or two turns. With only two drops it often decides who takes the first turn.",
+  "strengths": [
+   {
+    "t": "One of the hardest charges around",
+    "x": "Ten Blood Knights average 26.3 damage, Vhordrai 17.8, sixteen Askurgan Trueblades 17.4 and six Vargheists 14.1. Total melee damage is above 95% of tournament lists."
+   },
+   {
+    "t": "Linked charges with re-rolls",
+    "x": "The Vampire Lord on Nightmare Steed re-rolls his charge, then sends the Blood Knights within 12\" in straight after with re-rolls too. Strike at the Heart gives their Templar Weapons an extra point of Rend once they are in."
+   },
+   {
+    "t": "Vargheists appear where they hurt",
+    "x": "One Vargheists unit each turn can leave the table and return more than 9\" from the enemy with Death's Descent. From there it can charge a weak unit or sit on an empty objective."
+   },
+   {
+    "t": "Vhordrai rewards his killers",
+    "x": "Every VAMPIRE unit here that is not a MONSTER can benefit from Saint of Slaughter. A kill near Vhordrai lets one of them gain Move, Attacks or Damage for the rest of the battle."
+   },
+   {
+    "t": "Heavy cavalry that lasts",
+    "x": "The Blood Knights have 72 effective wounds on a 3+ save, and The Hunger heals them after each fight. They can also ride through enemy infantry and deal D3 mortal damage on a 2+."
+   }
+  ],
+  "turns": {
+   "early": "Stay out of range and let Fell Bats and Deathrattle Skeletons hold the first objectives. Set the Nightmare Steed close to the Blood Knights so the linked charge is ready.",
+   "mid": "Commit Blood Knights, Vampire Lord and Vhordrai on one flank in the same turn. The Askurgan Trueblades take the middle, and Vargheists drop behind the line.",
+   "late": "Use Saint of Slaughter on the Blood Knights or Trueblades and sweep the remaining objectives. The Amulet of Graves gives a forward point for returning Deathrattle Skeletons."
+  },
+  "tactics": [
+   {
+    "c": "Blazing Onslaught",
+    "v": "ok",
+    "x": "Master of Arms needs damage in three phases: Vile Transference in the hero phase, Vhordrai's breath in the shooting phase or Trampled to Dust in the charge phase, then combat. Break Their Defences suits the fast units, with the Askurgan Trueblades needed if the hideout is contested. No Survivors is the hard step, though four hammers make two kills in a turn realistic."
+   },
+   {
+    "c": "Smokescreen",
+    "v": "ok",
+    "x": "Keep the Enemy Close works when the Trueblades charge onto an objective and win it on 16 Control. Feign Weakness is the hard step: send Fell Bats into something deadly in a turn when you kill nothing. Execute the Plan fits an army that is already in enemy territory by round 3 or 4."
+   }
+  ],
+  "weak": [
+   {
+    "t": "Control is average at best",
+    "x": "Total Control is 58, and each Fell Bats unit counts as 1 at most. If the charge does not clear an objective, a larger infantry block keeps it."
+   },
+   {
+    "t": "Few units to trade",
+    "x": "There are nine units, and four of them hold most of the points. One failed charge leaves a hammer exposed with little behind it."
+   },
+   {
+    "t": "Light magic",
+    "x": "Two WIZARD levels must cover Quickblood, Prison of Grief and every unbind. Magic-heavy armies get most of their spells through."
+   }
+  ],
+  "fit": "good",
+  "fitx": "The formation, The Hunger, Saint of Slaughter and the Vampire Lord all work on the main units. Furious Endings is the weakest choice, since it only pays when manifestations are removed near the Vampire Lord.",
+  "good": "Slow armies and shooting castles with thin screens, which must take the whole charge at once.",
+  "bad": "Deep screens, STRIKE-FIRST infantry and tough hordes that survive the first charge and fight back.",
+  "id": "Realmshift Series 2026 – Chapter 3|7|Bacchanal of Blood"
  }
 ]
