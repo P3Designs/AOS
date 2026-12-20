@@ -22,8 +22,8 @@ eq('formato New Recruit', n("Nome 2000/2000 pts\nNighthaunt\nDeath Stalkers\nGen
 eq('formato da app oficial', n("Nome 2000/2000 pts\n-----\nGrand Alliance Death | Nighthaunt | Death Stalkers (20 Points)\n-----\nGeneral's Regiment\nReikenor the Grimhailer (180)\nSpirit Hosts (Scourge of Aqshy) (100)\nPyregheists (360)\n• Reinforced"), esp);
 eq('tudo numa linha', n("Nighthaunt\nDeath Stalkers\nGeneral's Regiment\nReikenor the Grimhailer (180) • General\nSoA Spirit Hosts (100)\nPyregheists (360) • Reinforced"), esp);
 eq('com traços e cardinal', n('Faction: Nighthaunt\nFormation: Death Stalkers\n--- Regiment #1 ---\nReikenor the Grimhailer (180 pts)\n  ~ General\nScourge of Aqshy Spirit Hosts (100 pts)\nPyregheists (360 pts)\n  ~ Reinforced'), esp);
-for (const f of D.fac) { const cs = G.facao(ix, f.id).split('<article').slice(1); cs.forEach(c => { // cada cartão mostra pontos que somam o total da lista
-  const x = S.fac[f.id].find(y => c.includes(`data-i="${S.fac[f.id].indexOf(y)}"`)), p = c.split('<details')[0].replace(/<p><b>Total.*/s, ''), soma = [...p.slice(p.indexOf('class="reg')).matchAll(/\((\d+)\)/g)].reduce((t, m) => t + +m[1], 0), n = f.n + ' ' + x.an.title;
+for (const f of D.fac) { const cs = S.fac[f.id].map((_, i) => G.detalhe(ix, f.id, i)); eq('abre em cada separador: ' + f.n, S.fac[f.id].every((_, i) => G.ABAS.every(([k]) => !/undefined|NaN|\[object/.test(G.detalhe(ix, f.id, i, k)))), true); cs.forEach(c => { // cada cartão mostra pontos que somam o total da lista
+  const x = S.fac[f.id].find(y => c.includes(`data-i="${S.fac[f.id].indexOf(y)}"`)), p = c.split('>Where it comes from<')[0].replace(/<tr><td class="mut">Battle tactics.*/s, ''), soma = [...p.slice(p.indexOf('class="reg')).matchAll(/\((\d+)\)/g)].reduce((t, m) => t + +m[1], 0), n = f.n + ' ' + x.an.title;
   eq('parcelas somam o total: ' + n, soma, x.pts); eq('reinforced: ' + n, p.split('>Reinforced<').length - 1, R.entradas(x.L).filter(y => y.e.r).length);
   if (x.L.ror) eq('nome do regimento: ' + n, p.includes('<small>Regiment of Renown</small><b>'), true); }); }
 eq('texto sem lista', importar(ix, 'olá mundo'), null);

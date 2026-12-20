@@ -28,5 +28,5 @@ eq('guardar e ler dá igual', H.sanear(ix, JSON.parse(JSON.stringify([p, m.p])))
 eq('lixo não entra', H.sanear(ix, [null, 3, {}, { v: 1, id: 'x', eu: { f: 'nada' } }]), []); eq('valores maus corrigidos', (x => [x.pv[0], x.te, x.res, x.d.length, x.plano])(H.sanear(ix, [{ v: 1, id: 'x', eu: { f: 'SE' }, pv: [[-3, 'a']], te: 99, res: 7, d: '<b>', plano: 'nada' }])[0]), [[0, 0], 6, null, 10, null]);
 const mal = { ...p, eu: { ...p.eu, nome: '<img src=x onerror=1>' }, ele: { ...p.ele, nome: '<b>x' }, nota: '<script>', ev: '<i>' };
 for (const [n, t] of [['início vazio', H.inicio(ix, [])], ['início', H.inicio(ix, [...h, w, m.p, mal])], ['detalhe', H.detalhe(ix, mal)], ['detalhe antigo', H.detalhe(ix, m.p)], ...['fim', 'editar'].map(x => [x, H.formulario(ix, { modo: x, p: mal }, [L]).c]), ['manual', H.formulario(ix, m, [L]).c]]) { eq('ecrã ' + n, t.match(/.{40}(undefined|NaN|Infinity|\[object|null).{20}/)?.[0] || null, null); eq('texto escapado ' + n, /<img|<script|<b>x|<i>(?!<\/i>)/.test(t.replace(/<i><\/i>/g, '')), false); }
-eq('placar soma as tactics', /data-t="eu">42<.*data-t="ele">62</s.test(B.ecra(ix, L, { ...j, vista: 'placar' })), true);
+eq('placar soma as tactics', /data-t="eu"[^>]*>42<.*data-t="ele"[^>]*>62</s.test(B.ecra(ix, L, { ...j, vista: 'placar' })), true);
 print(`${ok} testes de histórico passaram, ${mau} falharam`);
