@@ -10,6 +10,7 @@ import { importar } from './importar.js';
 import * as H from './historico.js';
 import * as C from './tacticas.js';
 import * as K from './biblioteca.js';
+import { ANTIGOS } from './nomes.js';
 import { esc, ic, bIc, CORES, habilidade, warscroll, avisoTextos, formatar, caracteristicas, armas, ligaUnidade, WAHA, navegar, emb, marca as logo, mini, papel as papelDe } from './ui.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), folha = $('#folha'), AV = $('#aviso');
@@ -72,16 +73,16 @@ const emCurso = id => batalhas[id] && (batalhas[id].fase > 0 || batalhas[id].ron
 const PRIMEIROS = [['nova', 'mais', 'Build a list', 'Pick a faction and the app shows only what fits'], ['sugestoes', 'estrela', 'Start from a tournament list', 'Real lists with results and a game plan'], ['colar-lista', 'colar', 'Paste a list', 'From the official app, New Recruit or another app']];
 const atalhos = l => `<div class="acs">${l.map(([a, i, t, d]) => `<button class="ac" data-a="${a}"><i class="qi">${ic(i)}</i><span><b>${t}</b><small>${d}</small></span>${ic('seta')}</button>`).join('')}</div>`;
 function cartaoL(x) {
-  const r = R.resumo(ix, x), e = nErros(x), b = emCurso(x.id), A = R.aorDe(ix, x), us = [...new Set(R.entradas(x).map(y => [ix.u.get(y.e.u)?.n, R.custoUnidade(ix, y.e)]).sort((p, q) => q[1] - p[1]).map(y => y[0]))].filter(Boolean), t = b && B.total(b);
-  return `<li class="lc${b ? ' jog' : ''}" style="--f:${CORES[x.f]}">${emb(x.f)}<button class="ab1" data-a="abrir" data-id="${esc(x.id)}">${b ? '<span class="sel">Battle in progress</span>' : ''}<h2 class="tt">${esc(x.nome || 'Unnamed list')}</h2><p>${esc(ix.f.get(x.f).n)}${A ? `, ${esc(A.n)}` : ''}</p>${us.length ? `<p class="quem">${esc(us.slice(0, 3).join(', '))}${us.length > 3 ? ` +${us.length - 3}` : ''}</p>` : ''}</button>${bIc('menu', 'List options', 'lista-menu', `data-id="${esc(x.id)}"`)}
-    <div class="pe"><span>${b ? `<b class="n">${t[0]} : ${t[1]}</b> VP<small>${b.fase ? `Round ${b.ronda} of 5` : 'Deployment'}</small>` : `<b class="n">${r.total}</b> / ${x.limite} pts<small>${ic(e ? 'aviso' : 'certo')}${e ? plErros(e) : 'Legal list'}</small>`}</span><button class="jogar" data-a="jogar" data-id="${esc(x.id)}">${ic('espadas')}${b ? 'Continue' : 'Play'}</button></div></li>`;
+  const r = R.resumo(ix, x), e = nErros(x), A = R.aorDe(ix, x), us = [...new Set(R.entradas(x).map(y => [ix.u.get(y.e.u)?.n, R.custoUnidade(ix, y.e)]).sort((p, q) => q[1] - p[1]).map(y => y[0]))].filter(Boolean);
+  return `<li class="lc" style="--f:${CORES[x.f]}">${emb(x.f)}<button class="ab1" data-a="abrir" data-id="${esc(x.id)}"><h2 class="tt">${esc(x.nome || 'Unnamed list')}</h2><p>${esc(ix.f.get(x.f).n)}${A ? `, ${esc(A.n)}` : ''}</p>${us.length ? `<p class="quem">${esc(us.slice(0, 3).join(', '))}${us.length > 3 ? ` +${us.length - 3}` : ''}</p>` : ''}
+    <span class="pe"><span><b class="n">${r.total}</b> / ${x.limite} pts</span><small>${ic(e ? 'aviso' : 'certo')}${e ? plErros(e) : 'Legal list'}</small></span></button>${bIc('menu', 'List options', 'lista-menu', `data-id="${esc(x.id)}"`)}</li>`;
 }
 function inicio() {
   atual = jogo = null; document.title = 'Muster: Age of Sigmar lists'; app.style.setProperty('--f', '#6b5426');
-  const l = [...listas].sort((a, b) => !!emCurso(b.id) - !!emCurso(a.id) || b.mod - a.mod);
+  const l = [...listas].sort((a, b) => b.mod - a.mod);
   app.innerHTML = `<main class="col inicio"><header class="raiz-t">${logo()}<h1>Muster</h1>${l.length ? bIc('mais', 'New list', 'nova') : ''}${bIc('opcoes', 'Options', 'opcoes')}</header>
     ${novaVersao()}${l.length ? `${avisoTextos()}<ul class="listas">${l.map(cartaoL).join('')}</ul><button class="mais solta" data-a="nova">${ic('mais')}New list</button>`
-    : `<div class="ola">${logo()}<h2 class="tt">Muster your army</h2><p>Build a legal 2000-point list and play it phase by phase.</p></div>${atalhos(PRIMEIROS)}<div style="height:16px"></div>${avisoTextos()}`}
+    : `<div class="ola">${logo()}<h2 class="tt">Muster your army</h2><p>Build a legal 2000-point list, or start from one that did well at a tournament.</p></div>${atalhos(PRIMEIROS)}<div style="height:16px"></div>${avisoTextos()}`}
     <div class="rodape"><span>General's Handbook 2026-27. Points of ${esc(dataPt(ix.D.versao.pontos))}.</span>
     <span>Data <a href="${WAHA}" rel="noreferrer" target="_blank">powered by Wahapedia</a>. Personal project, not affiliated with Games Workshop.</span></div></main>
     ${navegar('listas')}`;
@@ -113,7 +114,8 @@ function sepAnalise(L, r) {
   const mod = x => x.ror ? x.m : x.u.t * (x.e.r ? 2 : 1), n = es.reduce((s, x) => s + mod(x), 0), hp = es.reduce((s, x) => s + B.vidaMax(x), 0), ct = es.reduce((s, x) => s + P.medir(x.u, x.e.r, x.ror ? x.m : 0).ctl, 0), niv = k => es.reduce((s, x) => { const m = x.u.k.find(y => y.startsWith(k)); return s + (m ? +(m.match(/\((\d+)/)?.[1] || 1) : 0); }, 0);
   const pt = {}; for (const { e } of R.entradas(L)) { const u = ix.u.get(e.u); const k = u && papelDe(u); if (u) pt[k] = (pt[k] || 0) + R.custoUnidade(ix, e); } const tt = Object.values(pt).reduce((a, b) => a + b, 0) || 1, ks = Object.keys(TIPOS).filter(k => pt[k]);
   return `${sec('At a glance', '', `<div class="kpi">${[[es.length, 'units'], [n, 'models'], [hp, 'total Health'], [ct, 'total Control'], [r.drops, 'drops'], [`${niv('WIZARD')} / ${niv('PRIEST')}`, 'wizard / priest']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div><div class="grupo comp" style="margin-top:10px"><div aria-hidden="true">${ks.map(k => `<i style="--c:${TIPOS[k][1]};flex:${pt[k]}"></i>`).join('')}</div><ul>${ks.map(k => `<li style="--c:${TIPOS[k][1]}">${TIPOS[k][0]} <b>${Math.round(pt[k] / tt * 100)}%</b></li>`).join('')}</ul></div>`)}
-    ${sec('Go deeper', '', atalhos([['planos', 'mapa', 'Battleplans', 'How the list does in all 12, and who goes to each objective'], ['matchup', 'espadas', 'Match-up', 'Threats, targets and trades against one opponent’s list'], ['abrir-dano', 'dado', 'Damage', 'Average damage of each unit by Save and Ward']]))}`;
+    ${sec('Go deeper', '', atalhos([['planos', 'mapa', 'Battleplans', 'How the list does in all 12, and who goes to each objective'], ['matchup', 'espadas', 'Match-up', 'Threats, targets and trades against one opponent’s list'], ['abrir-dano', 'dado', 'Damage', 'Average damage of each unit by Save and Ward']]))}
+    ${sec('At the table', '', atalhos([['jogar', 'espadas', emCurso(L.id) ? 'Continue battle' : 'Battle mode', emCurso(L.id) ? `Round ${emCurso(L.id).ronda} of 5` : 'Your rules phase by phase, with damage and score']]))}`;
 }
 function editor() {
   const L = atual, F = R.base(ix, L), r = R.resumo(ix, L), ms = R.validar(ix, L), er = ms.filter(m => m.t === 'erro'), fa = faltas(L, F);
@@ -132,8 +134,7 @@ function editor() {
   app.innerHTML = `<header class="faixa">${emb(L.f)}<div class="col"><div class="topo">${bIc('volta', 'Back to lists', 'inicio')}<input class="nome" id="nome" data-k="nome" value="${esc(L.nome)}" placeholder="List name" aria-label="List name" maxlength="80">${bIc('partilhar', 'Share list', 'partilhar')}${bIc('menu', 'List options', 'menu')}</div>
     <p class="sb">${esc(F.A?.n || ix.f.get(L.f).n)}</p><div class="pontos"><b class="n">${r.total}</b><span>of ${L.limite} pts<br>${r.resto < 0 ? `${-r.resto} over` : `${r.resto} left`}</span><button class="estado${er.length ? ' er' : ' ok'}" data-a="estado" data-k="es">${ic(er.length ? 'aviso' : 'certo')}${er.length ? plErros(er.length) : 'Legal'}</button></div><div class="barra${r.resto < 0 ? ' mais2' : ''}"><i style="width:${Math.min(100, r.total / L.limite * 100)}%"></i></div></div></header>
   <div class="tabs"><div class="col"><div class="duplo claro" role="tablist">${[['u', 'Units', 0], ['e', 'Army', fa], ['a', 'Analysis', 0]].map(([k, n, q]) => `<button role="tab" data-a="aba-e" data-v="${k}" data-k="tb${k}" aria-selected="${abaE === k}">${n}${q ? `<span class="ct" aria-label="${q} still to choose">${q}</span>` : ''}</button>`).join('')}</div></div></div>
-  <main class="col editor" style="padding-top:10px">${c[abaE]()}</main>
-  <div class="base"><div><button class="b f" data-a="jogar">${ic('espadas')}${emCurso(L.id) ? 'Continue battle' : 'Play this list'}</button></div></div>`;
+  <main class="col editor" style="padding-top:10px">${c[abaE]()}</main>`;
   if (foco) app.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
 }
 const compor = r => r.comp.map(c => (c[1] > 1 ? c[1] + '× ' : '') + c[0] + (c[3] > 1 ? ` ×${c[3]}` : '')).join(', ');
@@ -354,7 +355,7 @@ const A = {
   },
   espreitar: b => abrir(fEspreitar(b.dataset.u, b.closest('[data-reg]').dataset.reg)), 'aba-e': b => { abaE = b.dataset.v; editor(); const t = app.querySelector('.faixa').offsetHeight; if (scrollY > t) scrollTo(0, t); },
   reforcar: b => mudar(() => { const x = achar(b.dataset.o).e; if (x.r) delete x.r; else x.r = 1; }),
-  'lista-menu': b => { const id = b.dataset.id; abrir(() => { const l = porId(id); return l ? { cor: CORES[l.f], t: l.nome || 'Unnamed list', c: `<div class="grupo">${[['abrir', 'Edit list'], ['lm-partilhar', 'Share'], ['lm-duplicar', 'Duplicate'], ...(batalhas[id] ? [['lm-fim', 'Discard battle in progress']] : []), ['lm-apagar', 'Delete']].map(([a, n]) => `<button class="linha" data-a="${a}" data-id="${esc(id)}"><span><b class="${/apagar|fim/.test(a) ? 'mau' : ''}">${n}</b></span></button>`).join('')}</div>` } : null; }); },
+  'lista-menu': b => { const id = b.dataset.id; abrir(() => { const l = porId(id); return l ? { cor: CORES[l.f], t: l.nome || 'Unnamed list', c: `<div class="grupo">${[['abrir', 'Edit list'], ['lm-partilhar', 'Share'], ['lm-duplicar', 'Duplicate'], ['jogar', emCurso(id) ? `Continue battle, round ${emCurso(id).ronda}` : 'Battle mode'], ...(emCurso(id) ? [['lm-fim', 'Discard battle in progress']] : []), ['lm-apagar', 'Delete']].map(([a, n]) => `<button class="linha" data-a="${a}" data-id="${esc(id)}"><span><b class="${/apagar|fim/.test(a) ? 'mau' : ''}">${n}</b></span></button>`).join('')}</div>` } : null; }); },
   'lm-partilhar': b => { const l = porId(b.dataset.id); abrir(() => fPartilhar(l)); partilhada = l; }, 'lm-duplicar': b => { const l = porId(b.dataset.id); listas.push({ ...structuredClone(l), id: R.novaLista(l.f).id, nome: (l.nome || 'List').slice(0, 70) + ' (copy)', mod: Date.now() }); guardar(); fechar(); inicio(); aviso('List duplicated'); },
   'lm-apagar': b => { apagada = porId(b.dataset.id); listas = listas.filter(l => l !== apagada); guardar(); fechar(); inicio(); aviso('List deleted', 'repor'); },
   'lm-fim': b => { const id = b.dataset.id, v = batalhas[id]; delete batalhas[id]; escrever(CHAVE_B, batalhas); fechar(); inicio(); A['repor-luta'] = () => { batalhas[id] = v; escrever(CHAVE_B, batalhas); inicio(); aviso('Battle restored'); }; aviso('Battle discarded', 'repor-luta'); },
@@ -519,7 +520,7 @@ function vigiarVersao(reg) {
 }
 try {
   const [r] = await Promise.all([fetch('dados.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }), T.iniciar()]);
-  ix = R.indexar(r); listas = ler(); batalhas = lerJ(CHAVE_B, {}) || {}; for (const k in batalhas) if (batalhas[k]?.v !== 1 || !porId(k)) delete batalhas[k];
+  ix = R.indexar(r); listas = ler(); { const v = listas.filter(l => ANTIGOS[l.nome]); for (const l of v) l.nome = ANTIGOS[l.nome]; if (v.length) guardar(); } batalhas = lerJ(CHAVE_B, {}) || {}; for (const k in batalhas) if (batalhas[k]?.v !== 1 || !porId(k)) delete batalhas[k];
   advs = M.sanear(ix, lerJ(CHAVE_A, [])); historico = H.sanear(ix, lerJ(CHAVE_H, [])); dano = X.sanear(ix, lerJ(CHAVE_D, null));
   rota();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(vigiarVersao).catch(() => {});

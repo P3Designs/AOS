@@ -31,11 +31,11 @@ const ordinal = n => `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : { 1: 'st', 2: 
 const FACIL = { good: ['Good fit', 'bom'], ok: ['Doable', ''], hard: ['Hard', 'mau'] }, itens = l => l.map(z => `<p><b>${esc(z.t)}.</b> ${esc(z.x)}</p>`).join('');
 const jogos = ([w, d, l]) => `${w} ${w === 1 ? 'win' : 'wins'}, ${l} ${l === 1 ? 'loss' : 'losses'}${d ? `, ${d} ${d === 1 ? 'draw' : 'draws'}` : ''}`;
 
-const selos = x => { const q = x.real; return `<div class="tags"><span class="rec">${ordinal(q.pos)} place, ${q.r[0]}-${q.r[2]}${q.r[1] ? `-${q.r[1]}` : ''}</span><span>${ESTILO[x.e][0]}</span>${x.tipo ? `<span>${x.tipo} similar lists</span>` : ''}${x.eq ? '<span>Better for team events</span>' : ''}</div>`; };
+const selos = (x, est = 1) => { const q = x.real; return `<div class="tags"><span class="rec">${ordinal(q.pos)} place, ${q.r[0]}-${q.r[2]}${q.r[1] ? `-${q.r[1]}` : ''}</span>${est ? `<span>${ESTILO[x.e][0]}</span>` : ''}${x.tipo ? `<span>${x.tipo} similar lists</span>` : ''}${x.eq ? '<span>Better for team events</span>' : ''}</div>`; };
 /** Cartão curto: o plano numa frase e as unidades principais. */
 function cartao(ix, x, i) {
   const us = R.entradas(x.L).map(y => ({ n: ix.u.get(y.e.u)?.n, p: R.custoUnidade(ix, y.e) })).sort((a, b) => b.p - a.p), ror = x.L.ror && ix.ror.get(x.L.ror), nomes = [...new Set(us.map(y => y.n))].slice(0, 4);
-  return `<button class="sgc" data-a="sg-ver" data-i="${i}"><b class="tt">${esc(x.an.title)}</b>${selos(x)}<p>${esc(nomes.join(', '))}${ror ? `, with ${esc(ror.n)}` : ''}</p><span class="vm">List and game plan ${ic('seta')}</span></button>`;
+  return `<button class="sgc" data-a="sg-ver" data-i="${i}"><b class="tt">${esc(x.an.title)}</b>${selos(x, 0)}<p>${esc(nomes.join(', '))}${ror ? `, with ${esc(ror.n)}` : ''}</p><span class="vm">List and game plan ${ic('seta')}</span></button>`;
 }
 export function facao(ix, f) {
   const F = ix.f.get(f), l = S?.fac[f]; if (!l) return inicio(ix); const m = S.meta[f], v = vai(m), est = Object.keys(ESTILO).map(e => [e, l.map((x, i) => [x, i]).filter(([x]) => x.e === e)]).filter(x => x[1].length).sort((a, b) => a[1][0][1] - b[1][0][1]); for (const [, xs] of est) xs.sort(([a], [b]) => (b.tipo || 0) - (a.tipo || 0)); // primeiro as que mais se repetem
