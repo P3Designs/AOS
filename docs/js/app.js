@@ -524,7 +524,7 @@ const A = {
   'abrir-hab': b => jogada(j => { const v = b.dataset.v; j.ab = { ...j.ab }; if (j.ab[v]) delete j.ab[v]; else j.ab[v] = 1; }),
   turno: () => abrir(() => B.folhaTurno(atual, jogo)), vida: b => { const c = b.dataset.c; abrir(() => B.folhaVida(ix, atual, jogo, c)); }, 'ronda-pv': b => jogada(j => { j.rv = [j.ronda, +b.dataset.r]; }), seguinte: () => jogada(j => { B.seguinte(j, R.resumo(ix, atual).pcExtra ? 5 : 4); j.ab = {}; j.vista = 'fases'; }, true), anterior: () => { jogada(j => { B.anterior(j); j.vista = 'fases'; }, true); folhaRender(); },
   lado: b => marca(j => { j.meu = !!b.dataset.p; }), primeiro: b => jogada(j => { j.primeiro = b.dataset.p; }), 
-  mani: b => jogada(j => { const v = b.dataset.v; j.mani = { ...j.mani }; if (j.mani[v]) delete j.mani[v]; else j.mani[v] = 1; }),
+  mani: b => { const v = b.dataset.v, entra = !jogo.mani?.[v]; jogada(j => { j.mani = { ...j.mani }; if (j.mani[v]) delete j.mani[v]; else j.mani[v] = 1; }); aviso(entra ? `${v} is in play: its abilities show in each phase and its profile in Units` : `${v} removed`); },
   dano: b => marca(j => { const { c, u, n } = b.dataset, v = j.vida[c]?.u === u ? j.vida[c].d : 0, x = B.emJogo(ix, atual).find(y => y.c === c); j.vida[c] = { u, d: Math.min(x ? B.vidaMax(x) : 9999, Math.max(0, v + +n)) }; }),
   'pl-linha': b => jogada(j => B.pontuarLinha(j, +b.dataset.r, +b.dataset.i, +b.dataset.l, +b.dataset.v)),
   pv: b => jogada(j => { const { r, i, n } = b.dataset; j.pv[r][i] = Math.max(0, j.pv[r][i] + +n); }),
