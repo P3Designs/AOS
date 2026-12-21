@@ -34,21 +34,35 @@ export function juntar(base, local, remoto) {
   for (const id of R.keys()) if (!fora.has(id)) { const x = escolher(id); if (x) res.push(x); }
   return res;
 }
-export function juntarTudo(base, local, remoto) {
-  return Object.fromEntries(COLECOES.map(k => [k, juntar(base?.[k], local?.[k], remoto?.[k])]));
+/** `ap`: os aparelhos que já usaram este código ({id: quando entrou}). Só cresce; serve para saber se há outro aparelho junto. */
+export function juntarAp(...l) {
+  const t = Object.assign({}, ...l.map(x => x && typeof x === 'object' && !Array.isArray(x) ? x : {}));
+  return Object.fromEntries(Object.entries(t).filter(([k, v]) => /^[a-z0-9]{6,24}$/.test(k) && Number.isFinite(v)).sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0])).slice(0, 30));
 }
+export function juntarTudo(base, local, remoto) {
+  return { ...Object.fromEntries(COLECOES.map(k => [k, juntar(base?.[k], local?.[k], remoto?.[k])])), ap: juntarAp(remoto?.ap, local?.ap) };
+}
+const iguais = (a, b) => COLECOES.every(k => igual(a[k], b?.[k] || [])) && igual(a.ap, juntarAp(b?.ap));
 
-async function rpc(fn, corpo, chave = CHAVE_PUBLICA) {
+export async function rpc(fn, corpo, chave = CHAVE_PUBLICA) {
   const r = await fetch(`${SERVIDOR}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { apikey: chave, Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
   if (!r.ok) throw Error(`sync ${r.status}`);
   return r.json();
 }
-/** Lê, junta e grava até o servidor aceitar (outro dispositivo pode ter gravado entretanto). Devolve o estado junto. */
-export async function sincronizar(codigo, base, local, limpar = x => x) {
+/** Lê, junta e grava até o servidor aceitar (outro dispositivo pode ter gravado entretanto). Devolve o estado junto.
+ * Com `conhecida` (a versão da última sincronização) pergunta primeiro só o número: se ninguém gravou desde então, o servidor
+ * tem a `base` e não é preciso descarregar nada; só se envia o que mudou aqui, ou nada. */
+export async function sincronizar(codigo, base, local, limpar = x => x, conhecida = 0) {
+  if (base && conhecida > 0 && await rpc('muster_versao', { p_codigo: codigo }) === conhecida) {
+    const junto = juntarTudo(base, local, base);
+    if (iguais(junto, base)) return { junto, versao: conhecida, igual: true };
+    const v = await rpc('muster_gravar', { p_codigo: codigo, p_dados: junto, p_versao: conhecida });
+    if (v > 0) return { junto, versao: v };
+  }
   for (let i = 0; i < 4; i++) {
     const s = await rpc('muster_ler', { p_codigo: codigo }), versao = s?.versao || 0, remoto = limpar(s?.dados || {});
     const junto = juntarTudo(base, local, remoto);
-    if (versao && COLECOES.every(k => igual(junto[k], remoto[k]))) return { junto, versao };
+    if (versao && iguais(junto, remoto)) return { junto, versao };
     const v = await rpc('muster_gravar', { p_codigo: codigo, p_dados: junto, p_versao: versao });
     if (v > 0) return { junto, versao: v };
   }

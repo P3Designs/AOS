@@ -45,41 +45,73 @@ function mudar(fn, txt) {
 
 // ---------- sincronização ----------
 const SINC_K = ['muster.listas', 'muster.historico', 'muster.adversarios'];
+/** Cada aparelho tem um código desde a primeira abertura (sem nada para ligar); juntar outro aparelho é escrever lá esse código. */
 let sinc = lerJ('muster.sync', null), aSincronizar = false, depois = false, tSync = 0;
+const EU = (() => { let x = localStorage.getItem('muster.aparelho'); if (!/^[a-z0-9]{6,24}$/.test(x || '')) { x = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem('muster.aparelho', x); } return x; })();
+const gravarSinc = () => localStorage.setItem('muster.sync', JSON.stringify(sinc));
+if (!sinc && S.CHAVE_PUBLICA) { sinc = { c: S.novoCodigo(), base: null, t0: Date.now(), auto: 1 }; gravarSinc(); }
 const sincLigada = () => !!(sinc?.c && S.CHAVE_PUBLICA);
-const limparSync = d => ({ listas: (Array.isArray(d.listas) ? d.listas : []).map(sanear).filter(Boolean), historico: H.sanear(ix, d.historico), adversarios: M.sanear(ix, d.adversarios) });
+const outros = () => Object.keys(sinc?.base?.ap || {}).filter(k => k !== EU).length, vazio = () => !listas.length && !historico.length && !advs.length;
+const limparSync = d => ({ ap: S.juntarAp(d.ap), listas: (Array.isArray(d.listas) ? d.listas : []).map(sanear).filter(Boolean), historico: H.sanear(ix, d.historico), adversarios: M.sanear(ix, d.adversarios) });
 function agendarSync(ms = 2500) { if (!sincLigada()) return; if (aSincronizar) { depois = true; return; } clearTimeout(tSync); tSync = setTimeout(sincronizarJa, ms); }
 /** Lê o que está no servidor, junta com o que está aqui e grava os dois lados. Só redesenha se veio algo de fora e ninguém está a escrever. */
 async function sincronizarJa() {
   if (!sincLigada() || !ix || aSincronizar || !navigator.onLine) return;
+  if (sinc.auto && !sinc.v && vazio()) return; // aparelho novo e sem nada: não cria linha no servidor
   aSincronizar = true; depois = false;
-  const antes = { listas, historico, adversarios: advs }, txt = JSON.stringify(antes);
+  const agora = () => JSON.stringify({ listas, historico, adversarios: advs }), txt = agora();
+  const antes = { listas, historico, adversarios: advs, ap: S.juntarAp(sinc.base?.ap, { [EU]: sinc.t0 || Date.now() }) };
   try {
-    const { junto, versao } = await S.sincronizar(sinc.c, sinc.base, antes, limparSync);
-    if (JSON.stringify({ listas, historico, adversarios: advs }) !== txt) { depois = true; return; } // mexeu-se entretanto: volta a juntar
-    const veio = JSON.stringify(junto) !== txt;
-    sinc = { ...sinc, v: versao, base: structuredClone(junto), ult: Date.now(), erro: 0 }; localStorage.setItem('muster.sync', JSON.stringify(sinc)); // base é cópia: as listas abertas mudam no lugar
+    const { junto, versao } = await S.sincronizar(sinc.c, sinc.base, antes, limparSync, sinc.v);
+    if (agora() !== txt) { depois = true; return; } // mexeu-se entretanto: volta a juntar
+    const veio = JSON.stringify({ listas: junto.listas, historico: junto.historico, adversarios: junto.adversarios }) !== txt, antesOutros = outros();
+    sinc = { ...sinc, v: versao, base: structuredClone(junto), ult: Date.now(), erro: 0 }; gravarSinc(); // base é cópia: as listas abertas mudam no lugar
+    if (!antesOutros && outros() && !veio && !location.hash && !folha.open) inicio(); // juntou-se outro aparelho: tira o aviso
     if (veio) {
       listas = junto.listas; historico = junto.historico; advs = junto.adversarios;
       for (const [k, v] of [['muster.listas', listas], ['muster.historico', historico], ['muster.adversarios', advs]]) localStorage.setItem(k, JSON.stringify(v));
       if (atual) { const n = porId(atual.id); if (n !== atual) { atual = n; if (!n) { history.replaceState(null, '', location.pathname); rota(); } } }
       const t = document.activeElement?.tagName; if (t !== 'INPUT' && t !== 'TEXTAREA' && !folha.open) redesenhar();
     }
-  } catch (e) { console.warn(e); sinc = { ...sinc, erro: Date.now() }; localStorage.setItem('muster.sync', JSON.stringify(sinc)); }
+  } catch (e) { console.warn(e); sinc = { ...sinc, erro: Date.now() }; gravarSinc(); }
   finally { aSincronizar = false; if (folha.open && pilha.at(-1)?.fn === fOpcoes) folhaRender(); if (depois) agendarSync(1000); }
 }
-async function ligarSync(c) {
-  sinc = { c, base: null }; localStorage.setItem('muster.sync', JSON.stringify(sinc)); folhaRender();
+async function ligarSync(c, junta) {
+  sinc = { c, base: null, t0: Date.now() }; gravarSinc(); folhaRender();
   await sincronizarJa(); if (sinc.erro) return aviso('Could not reach the sync server. It will try again.');
-  redesenhar(); folhaRender(); aviso('Sync is on on this device');
+  redesenhar(); folhaRender(); aviso(junta ? 'Joined. Both devices now have the same lists.' : 'Sync is on on this device');
 }
+/** Aviso no início enquanto este aparelho está sozinho: mostra o código e deixa escrever o do outro. */
+const pedirJuntar = () => !sincLigada() || outros() || Date.now() - (sinc.so || 0) < 14 * 864e5 ? ''
+  : vazio() ? `<div class="nota"><span><b>Already use Muster on another device?</b> Type its code here to bring your lists.</span><button class="b f" data-a="sync-codigo">Enter code</button></div>`
+  : `<div class="nota sync"><span><b>Use Muster on your phone or computer too?</b> On the other device, open Options and type this code: <b class="codigo">${esc(sinc.c)}</b></span><div class="acoes"><button class="b f" data-a="sync-copiar">Copy code</button><button class="b" data-a="sync-codigo">Enter a code</button><button class="b" data-a="sync-depois">Not now</button></div></div>`;
 const horaPt = t => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-const fSync = () => sincLigada() ? `<div class="grupo"><div class="linha"><span><b>Sync is on</b><small>${aSincronizar ? 'Syncing…' : sinc.erro && sinc.erro > (sinc.ult || 0) ? 'Could not reach the server. It tries again by itself.' : sinc.ult ? `Last synced at ${horaPt(sinc.ult)}` : 'Not synced yet'}</small></span></div>
+const fSync = () => sincLigada() ? `<div class="grupo"><div class="linha"><span><b>Your devices</b><small>${aSincronizar ? 'Syncing…' : sinc.erro && sinc.erro > (sinc.ult || 0) ? 'Could not reach the server. It tries again by itself.' : outros() ? `Synced with ${outros() === 1 ? 'another device' : `${outros()} other devices`}${sinc.ult ? `, last at ${horaPt(sinc.ult)}` : ''}` : sinc.v ? 'Only this device so far' : 'Saved on this device only until you add a list'}</small></span></div>
   <div class="linha"><span><b class="codigo">${esc(sinc.c)}</b><small>Type this code on your other devices</small></span></div>
-  <button class="mais" data-a="sync-copiar">Copy code</button><button class="mais" data-a="sync-ja">Sync now</button><button class="mais" data-a="sync-sair">Stop syncing on this device</button></div>
+  <button class="mais" data-a="sync-copiar">Copy code</button><button class="mais" data-a="sync-codigo">Use a code from another device</button><button class="mais" data-a="sync-ja">Sync now</button><button class="mais" data-a="sync-sair">Stop syncing on this device</button></div>
   <p class="mut">Lists, games and opponents are the same on every device with this code. Anyone who has the code can see and change them, so keep it to yourself.</p>`
   : `<div class="grupo"><div class="linha"><span><b>Sync between devices</b><small>Have the same lists and games on your phone and computer</small></span></div><button class="mais" data-a="sync-novo">Turn on sync</button><button class="mais" data-a="sync-codigo">I already have a code</button></div>`;
-const fCodigo = () => ({ t: 'Sync code', c: `<p class="mut">Type the code shown on your other device, in Options. What is here joins what is there.</p><input class="proc" id="codigo-sync" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" aria-label="Sync code" autocomplete="off" autocapitalize="characters" spellcheck="false" data-1p-ignore data-lpignore="true"><button class="b f" data-a="sync-entrar">Sync with this code</button>` });
+const fCodigo = () => ({ t: 'Sync code', c: `<p class="mut">Type the code shown on your other device, in Options. What is here joins what is there, and from then on both stay the same.</p><input class="proc" id="codigo-sync" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" aria-label="Sync code" autocomplete="off" autocapitalize="characters" spellcheck="false" data-1p-ignore data-lpignore="true"><button class="b f" data-a="sync-entrar">Sync with this code</button>` });
+
+// ---------- regras da equipa ----------
+/** Os textos das regras vêm do servidor com o código de equipa (o link de convite traz-no). Só descarrega quando a versão muda. */
+let equipa = localStorage.getItem('muster.equipa') || '', aBuscar = false, ultRegras = 0;
+const limparEquipa = t => { const s = String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return s.length === 16 ? s.match(/.{4}/g).join('-') : null; };
+async function regrasEquipa(forcar) {
+  if (!equipa || aBuscar || !navigator.onLine || !forcar && Date.now() - ultRegras < 6e5) return;
+  aBuscar = true; ultRegras = Date.now();
+  try {
+    const v = await S.rpc('muster_regras_versao', { p_equipa: equipa });
+    if (!v) { if (forcar) aviso('That team code is not right.'); if (forcar || !T.tem()) { equipa = ''; localStorage.removeItem('muster.equipa'); } return false; }
+    if (v === localStorage.getItem('muster.regras.v') && T.tem()) return true;
+    const r = await S.rpc('muster_regras_ler', { p_equipa: equipa });
+    await T.guardar(r.dados); localStorage.setItem('muster.regras.v', r.versao);
+    if (!folha.open) redesenhar(); else folhaRender();
+    aviso('Rules text updated'); return true;
+  } catch (e) { console.warn(e); if (forcar) aviso('Could not reach the server. Try again with a connection.'); }
+  finally { aBuscar = false; }
+}
+const fEquipa = () => ({ t: 'Team code', c: `<p class="mut">The team code comes in the invite link. With it, the rules text downloads by itself and stays up to date.</p><input class="proc" id="codigo-equipa" placeholder="XXXX-XXXX-XXXX-XXXX" aria-label="Team code" autocomplete="off" autocapitalize="characters" spellcheck="false" data-1p-ignore data-lpignore="true"><button class="b f" data-a="equipa-entrar">Get the rules</button>` });
 
 // ---------- avisos e folhas ----------
 let rel;
@@ -121,7 +153,7 @@ function inicio() {
   atual = jogo = null; document.title = 'Muster: Age of Sigmar lists'; app.style.setProperty('--f', '#6b5426');
   const l = [...listas].sort((a, b) => b.mod - a.mod);
   app.innerHTML = `<main class="col inicio"><header class="raiz-t">${logo()}<h1>Muster</h1>${l.length ? bIc('mais', 'New list', 'nova') : ''}${bIc('opcoes', 'Options', 'opcoes')}</header>
-    ${novaVersao()}${l.length ? `${avisoTextos()}<ul class="listas">${l.map(cartaoL).join('')}</ul><button class="mais solta" data-a="nova">${ic('mais')}New list</button>`
+    ${novaVersao()}${pedirJuntar()}${l.length ? `${avisoTextos()}<ul class="listas">${l.map(cartaoL).join('')}</ul><button class="mais solta" data-a="nova">${ic('mais')}New list</button>`
     : `<div class="ola">${logo()}<h2 class="tt">Muster your army</h2><p>Build a legal 2000-point list, or start from one that did well at a tournament.</p></div>${atalhos(PRIMEIROS)}<div style="height:16px"></div>${avisoTextos()}`}
     <div class="rodape"><span>General's Handbook 2026-27. Points of ${esc(dataPt(ix.D.versao.pontos))}.</span>
     <span>Data <a href="${WAHA}" rel="noreferrer" target="_blank">powered by Wahapedia</a>. Personal project, not affiliated with Games Workshop.</span></div></main>
@@ -263,7 +295,7 @@ const linkDe = L => `${location.origin}${location.pathname}#l=${b64(JSON.stringi
 let partilhada = null, filtroJ = null;
 const fPartilhar = (l = atual) => ({ t: 'Share list', c: `<div class="acoes"><button class="b f" data-a="copiar-texto">Copy text</button><button class="b" data-a="copiar-link">Copy link</button></div><p class="mut">The link carries a copy of the list to another device. Later changes do not sync.</p><pre>${esc(R.texto(ix, l))}</pre>` });
 const fMenu = () => ({ t: 'List options', c: `<div><h3 class="sub" style="margin:0 2px 8px">Points limit</h3><div class="acoes">${[2000, 1000].map(p => `<button class="tira" style="background:${atual.limite === p ? '' : 'var(--card)'}" data-a="limite" data-p="${p}" aria-pressed="${atual.limite === p}">${p}</button>`).join('')}</div></div><button class="b" data-a="duplicar-lista">Duplicate list</button><button class="b p" data-a="apagar-lista">Delete list</button>` });
-const fOpcoes = () => ({ t: 'Options', c: `<div class="grupo"><div class="linha"><span><b>Rules text</b><small>${T.tem() ? `Saved on this device. Version of ${esc(dataPt(T.data()))}` : 'Not on this device yet'}</small></span></div><button class="mais" data-a="carregar-regras">${T.tem() ? 'Load new version' : 'Load regras-muster.json'}</button></div>
+const fOpcoes = () => ({ t: 'Options', c: `<div class="grupo"><div class="linha"><span><b>Rules text</b><small>${equipa && T.tem() ? 'Comes from the team and updates by itself' : T.tem() ? 'Saved on this device' : 'Not on this device yet'}</small></span></div>${equipa ? '<button class="mais" data-a="equipa-ja">Check for new rules</button>' : '<button class="mais" data-a="equipa">Enter team code</button>'}<button class="mais" data-a="carregar-regras">Load from a file</button></div>
   <div class="grupo"><button class="linha" data-a="backup"><span><b>Save backup</b><small>A file with your lists, games and opponents</small></span>${ic('seta')}</button><button class="linha" data-a="importar"><span><b>Open a backup</b><small>Adds the file contents to what you have</small></span>${ic('seta')}</button></div>${S.CHAVE_PUBLICA ? fSync() : '<p class="mut">Lists and games stay on this device only. To move a list to another, open it and use Share.</p>'}` });
 let limiteNovo = 2000;
 const fNova = () => ({ t: 'New list', fil: `<div class="tiras">${[2000, 1000].map(p => `<button class="tira" data-a="limite-novo" data-p="${p}" aria-pressed="${p === limiteNovo}">${p} pts</button>`).join('')}</div>`,
@@ -502,9 +534,11 @@ const A = {
   'ver-unidade': b => abrir(fVer(b.dataset.u)), 'ver-mani': b => abrir(fMani(b.dataset.m)), 'procurar-regra': () => { procuraQ = ''; abrir(fProcurar); folha.querySelector('#qr').focus(); },
   recomecar: () => { if (folha.open) fechar(); const v = structuredClone(jogo); batalhas[atual.id] = jogo = B.nova(atual); jogada(() => {}, true); A['repor-batalha'] = () => { batalhas[atual.id] = jogo = v; jogada(() => {}); aviso('Battle restored'); }; aviso('Battle restarted', 'repor-batalha'); },
   'nova-versao': () => mudarVersao(),
-  'sync-novo': () => ligarSync(S.novoCodigo()), 'sync-codigo': () => abrir(fCodigo), 'sync-ja': () => { sincronizarJa(); folhaRender(); }, 'sync-copiar': () => copiar(sinc.c, 'Code copied'),
-  'sync-entrar': () => { const c = S.limparCodigo($('#codigo-sync')?.value); if (!c) return aviso('That code is not complete. It has 20 letters and numbers.'); voltarFolha(); ligarSync(c); },
-  'sync-sair': () => { sinc = null; localStorage.removeItem('muster.sync'); folhaRender(); aviso('Sync is off here. Your lists stay on this device.'); },
+  equipa: () => abrir(fEquipa), 'equipa-ja': () => regrasEquipa(true).then(ok => { if (ok) aviso('The rules are up to date'); }),
+  'equipa-entrar': async () => { const c = limparEquipa($('#codigo-equipa')?.value); if (!c) return aviso('That code is not complete. It has 16 letters and numbers.'); equipa = c; localStorage.setItem('muster.equipa', c); if (await regrasEquipa(true)) { voltarFolha(); folhaRender(); } },
+  'sync-novo': () => ligarSync(S.novoCodigo()), 'sync-depois': () => { sinc = { ...sinc, so: Date.now() }; gravarSinc(); inicio(); aviso('You can find the code in Options'); }, 'sync-codigo': () => abrir(fCodigo), 'sync-ja': () => { sincronizarJa(); folhaRender(); }, 'sync-copiar': () => copiar(sinc.c, 'Code copied'),
+  'sync-entrar': () => { const c = S.limparCodigo($('#codigo-sync')?.value); if (!c) return aviso('That code is not complete. It has 20 letters and numbers.'); if (c === sinc?.c) return aviso('That is the code of this device. Type the one shown on the other device.'); voltarFolha(); ligarSync(c, 1); },
+  'sync-sair': () => { sinc = { off: 1 }; gravarSinc(); folhaRender(); aviso('Sync is off here. Your lists stay on this device.'); },
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a]?.(b); });
 document.addEventListener('input', e => {
@@ -579,7 +613,8 @@ try {
   const [r] = await Promise.all([fetch('dados.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }), T.iniciar()]);
   ix = R.indexar(r); listas = ler(); { const v = listas.filter(l => ANTIGOS[l.nome]); for (const l of v) l.nome = ANTIGOS[l.nome]; if (v.length) guardar(); } batalhas = lerJ(CHAVE_B, {}) || {}; for (const k in batalhas) if (batalhas[k]?.v !== 1 || !porId(k)) delete batalhas[k];
   advs = M.sanear(ix, lerJ(CHAVE_A, [])); historico = H.sanear(ix, lerJ(CHAVE_H, [])); dano = X.sanear(ix, lerJ(CHAVE_D, null));
-  rota(); agendarSync(300); addEventListener('online', () => agendarSync(300)); document.addEventListener('visibilitychange', () => { if (!document.hidden) agendarSync(300); });
+  { const m = location.hash.match(/^#equipa=([A-Za-z0-9-]+)/), c = m && limparEquipa(m[1]); if (m) history.replaceState(null, '', location.pathname); if (c) { equipa = c; localStorage.setItem('muster.equipa', c); } }
+  rota(); agendarSync(300); regrasEquipa(true && !T.tem()); document.addEventListener('visibilitychange', () => { if (!document.hidden) regrasEquipa(); }); addEventListener('online', () => agendarSync(300)); document.addEventListener('visibilitychange', () => { if (!document.hidden) agendarSync(300); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(vigiarVersao).catch(() => {});
   navigator.storage?.persist?.();
 } catch (e) { console.error(e); app.innerHTML = '<p class="espera">Could not load the data. Check your connection and reopen the page.</p>'; }

@@ -27,4 +27,9 @@ export async function carregar(ficheiro) {
   if (!p || p['muster-regras'] !== 1 || typeof p.t !== 'object') throw Error('formato');
   await pedir('readwrite', s => s.put(p, 'pacote')); pacote = p;
 }
+/** Pacote que veio do servidor da equipa (já lido). */
+export async function guardar(p) {
+  if (!p || p['muster-regras'] !== 1 || typeof p.t !== 'object') throw Error('formato');
+  await pedir('readwrite', s => s.put(p, 'pacote')); pacote = p;
+}
 export async function esquecer() { await pedir('readwrite', s => s.delete('pacote')); pacote = null; }
