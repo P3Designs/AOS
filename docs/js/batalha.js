@@ -75,7 +75,8 @@ export function emJogo(ix, L) {
 export const contexto = (ix, L) => E.contexto(ix, L, emJogo(ix, L).map(x => ({ u: x.u.id, ror: x.ror, m: x.ms })));
 export const vidaMini = x => (parseInt(x.u.s[3]) || 1) + (x.hv || 0);
 export const vidaMax = x => vidaMini(x) * (x.ror ? x.m : x.u.t * (x.e.r ? 2 : 1));
-export const estaMorta = (B, x) => { const v = B.vida[x.c]; return v?.u === x.u.id && v.d >= vidaMax(x); };
+/** A vida deixou de se marcar (pedido do utilizador, 21 de dezembro de 2026): nenhuma unidade sai de jogo, nem nas batalhas antigas. */
+export const estaMorta = () => false;
 
 
 /** Todas as regras da lista, por grupo. */
@@ -179,11 +180,9 @@ function vistaFases(ix, L, B) {
 }
 
 function vistaUnidades(ix, L, B) {
-  const es = emJogo(ix, L), man = [...new Map(grupos(ix, L, B).filter(g => g.mani).map(g => [g.mani.n, g.mani])).values()], lin = x => { const e = estado(B, x);
-    return `<div class="vida${e.morta ? ' morta' : ''}"><button class="vn" data-a="ver-unidade" data-u="${x.u.id}"><b>${esc(x.u.n)}</b><small>${e.txt}${x.ror ? ' · Regiment of Renown' : ''}</small><span class="m"><i style="width:${e.resta / e.mx * 100}%"></i></span></button><button class="rd" data-a="dano" data-c="${x.c}" data-u="${x.u.id}" data-n="1" aria-label="1 damage point on ${esc(x.u.n)}"${e.morta ? ' disabled' : ''}>−1</button><button class="rd" data-a="vida" data-c="${esc(x.c)}" aria-label="More damage options for ${esc(x.u.n)}">${ic('menu')}</button></div>`; };
-  const vv = es.filter(x => !estaMorta(B, x)), mm = es.filter(x => estaMorta(B, x));
-  return `<main class="col campo"><section><h2>In play <small>${vv.length} of ${es.length}</small></h2><div class="grupo">${vv.map(lin).join('') || '<p class="cruz mut">No units left.</p>'}</div></section>
-  ${mm.length ? `<section><h2>Destroyed</h2><div class="grupo">${mm.map(lin).join('')}</div></section>` : ''}
+  const es = emJogo(ix, L), man = [...new Map(grupos(ix, L, B).filter(g => g.mani).map(g => [g.mani.n, g.mani])).values()];
+  const lin = x => { const s = x.u.s, n = x.ror ? x.m : x.u.t * (x.e.r ? 2 : 1); return `<button class="linha" data-a="ver-unidade" data-u="${x.u.id}"><span><b>${esc(x.u.n)}${n > 1 ? ` <small class="mut">×${n}</small>` : ''}</b><small>Move ${esc(s[0] || '-')} · Save ${esc(s[1] || '-')} · Health ${esc(s[3] || '-')} · Control ${esc(s[2] || '-')}${x.ror ? ' · Regiment of Renown' : ''}</small></span>${ic('seta')}</button>`; };
+  return `<main class="col campo"><section><h2>Units <small>${es.length}</small></h2><div class="grupo">${es.map(lin).join('')}</div><p class="mut nt">Tap a unit to see its warscroll.</p></section>
   ${man.length ? `<section><h2>Manifestations</h2><div class="grupo">${man.map(m => `<div class="lin"><button class="vn" data-a="ver-mani" data-m="${esc(m.n)}"><b>${esc(m.n)}</b><small>Move ${esc(m.s[0])}, Health ${esc(m.s[3])}, banishment ${esc(m.s[2] || '-')}</small></button><button class="tira" data-a="mani" data-v="${esc(m.n)}" aria-pressed="${!!B.mani?.[m.n]}">${B.mani?.[m.n] ? 'In play' : 'Not in play'}</button></div>`).join('')}</div><p class="mut nt">Their abilities show up in each phase while they are in play.</p></section>` : ''}</main>`;
 }
 /** Folha para mudar a vida de uma unidade sem sair da fase. */
@@ -200,7 +199,7 @@ const passo = (a, v, rot, x = '') => `<div class="passo"><button data-a="${a}" d
 export const total = B => [0, 1].map(i => B.pv.reduce((s, p) => s + p[i], 0) + (i ? B.te || 0 : Object.values(B.tact).reduce((a, b) => a + b, 0)) * 5);
 const recursos = B => `<div class="grupo">${[['Fury level', 'furia']].map(([n, k]) => `<div class="par-r"><b>${n}</b>${[0, 1].map(i => `<div><small>${i ? 'Opponent' : 'Me'}</small>${passo('conta', B[k][i], `${i ? 'opponent’s' : 'my'} ${n.toLowerCase()}`, `data-k2="${k}" data-i="${i}"`)}</div>`).join('')}</div>`).join('')}<div class="par-r"><b>Rage dice</b><div><small>Me</small>${passo('conta', B.dados, 'my rage dice', 'data-k2="dados" data-i="0"')}</div></div></div>`;
 export const folhaTurno = (L, B) => ({ t: B.fase ? `Round ${B.ronda}` : 'Battle', c: `${B.fase > 1 ? `<div class="duplo claro" role="group" aria-label="Whose turn it is"><button data-a="lado" data-p="1" aria-pressed="${B.meu}">My turn</button><button data-a="lado" data-p="" aria-pressed="${!B.meu}">Opponent’s turn</button></div>` : ''}
-  <div class="grupo">${[['anterior', 'Go back one step', 'If you moved on too soon', !B.fase], ['escolher-plano', 'Battleplan', B.plano || 'Not chosen yet'], ['procurar-regra', 'Search rules', 'Everything in your list and the core rules'], ['terminar', 'Finish and save game', 'Goes to Games, with analysis'], ['recomecar', 'Restart battle', 'Clears damage and score']].map(([a, t, d, x]) => `<button class="linha" data-a="${a}"${x ? ' disabled' : ''}><span><b>${t}</b><small>${esc(d)}</small></span>${ic('seta')}</button>`).join('')}</div>` });
+  <div class="grupo">${[['anterior', 'Go back one step', 'If you moved on too soon', !B.fase], ['escolher-plano', 'Battleplan', B.plano || 'Not chosen yet'], ['procurar-regra', 'Search rules', 'Everything in your list and the core rules'], ['terminar', 'Finish and save game', 'Goes to Games, with analysis'], ['recomecar', 'Restart battle', 'Clears the score']].map(([a, t, d, x]) => `<button class="linha" data-a="${a}"${x ? ' disabled' : ''}><span><b>${t}</b><small>${esc(d)}</small></span>${ic('seta')}</button>`).join('')}</div>` });
 
 function vistaPlacar(ix, L, B) {
   const t = total(B), tac = Object.values(B.tact).reduce((a, b) => a + b, 0), pl = B.plano && T.plano(B.plano), rv = Math.min(5, Math.max(1, B.rv?.[0] === B.ronda ? B.rv[1] : B.ronda)), ls = linhasPlano(B, rv);
