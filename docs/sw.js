@@ -1,5 +1,5 @@
 // Abre logo da cópia guardada. Uma versão nova instala-se por trás e a app muda sozinha assim que não incomoda.
-const CACHE = 'muster-37';
+const CACHE = 'muster-38';
 const BASE = ['./', 'index.html', 'estilo.css', 'dados.json', 'js/app.js', 'js/regras.js', 'js/textos.js', 'js/batalha.js', 'js/efeitos.js', 'js/dano.js', 'js/matchup.js', 'js/planos.js', 'js/jogadas.js', 'js/sugestoes.js', 'js/importar.js', 'js/historico.js', 'js/tacticas.js', 'js/jogadores.js', 'sugestoes.json', 'jogadores.json', 'js/ui.js', 'js/emblemas.js', 'js/nomes.js', 'js/biblioteca.js', 'js/sync.js', 'js/plano.js', 'manifest.webmanifest', 'icones/192.png', 'icones/180.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE.map(u => new Request(u, { cache: 'reload' }))))));
 self.addEventListener('activate', e => e.waitUntil(

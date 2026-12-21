@@ -224,3 +224,10 @@ details > summary { list-style: none; cursor: pointer; display: flex; align-item
 .codigo { font-family: ui-monospace, Menlo, monospace; letter-spacing: .06em; user-select: all; -webkit-user-select: all; } #codigo-sync { font-family: ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; }
 .pcts { display: grid; gap: 7px; margin: 4px 0 2px; } .pcts > div { display: grid; grid-template-columns: 7.5em 1fr 6.5em; align-items: center; gap: 10px; font-size: .9rem; } .pcts i { height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; display: block; } .pcts b { display: block; height: 100%; background: var(--mut); border-radius: 4px; } .pcts b.bom { background: var(--bom); } .pcts b.mau { background: var(--mau); } .pcts small { color: var(--mut); text-align: right; }
 .lc .lcp { position: relative; padding: 0 18px 15px; margin-top: -4px; } .lc .lcp .jogar { min-height: 40px; font-size: .92rem; } .lc .lcp .jogar svg { width: 17px; height: 17px; } .pontos .jogar-e { margin-left: auto; min-height: 38px; padding: 0 .95rem; border-radius: 19px; background: var(--au); color: #17151a; font-weight: 700; display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; } .pontos .jogar-e svg { width: 16px; height: 16px; }
+
+/* arrastar para mudar a ordem */
+.pega { flex: none; display: grid; place-items: center; width: 30px; min-height: 44px; color: var(--mut); touch-action: none; cursor: grab; } .pega svg { width: 20px; height: 20px; }
+.un > button.pega:first-child { flex: none; min-height: 66px; padding: 0 0 0 6px; width: 34px; } .un > .pega + button { flex: 1; min-height: 66px; padding: 11px 6px 11px 0; }
+.cab > .pega { margin-left: -9px; min-height: 40px; padding: 0; } .cab > .pega + span { flex: 1; font-weight: 650; display: flex; align-items: center; gap: 7px; }
+.ordem { transition: transform .16s ease; } .ordem.arr { transition: none; position: relative; z-index: 5; background: var(--card2); box-shadow: 0 10px 28px rgb(0 0 0 / .45); border-radius: 12px; }
+body.arrastando, body.arrastando * { user-select: none; -webkit-user-select: none; cursor: grabbing; }
