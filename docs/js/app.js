@@ -12,6 +12,7 @@ import * as C from './tacticas.js';
 import * as K from './biblioteca.js';
 import * as Q from './jogadores.js';
 import { ANTIGOS } from './nomes.js';
+import * as S from './sync.js';
 import { esc, ic, bIc, CORES, habilidade, warscroll, avisoTextos, formatar, caracteristicas, armas, ligaUnidade, WAHA, navegar, emb, marca as logo, mini, papel as papelDe } from './ui.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), folha = $('#folha'), AV = $('#aviso');
@@ -20,7 +21,7 @@ let ix, listas = [], batalhas = {}, atual = null, jogo = null, anteriorL = null,
 
 // ---------- guardar ----------
 const lerJ = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch { return v; } };
-function escrever(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { aviso('Could not save. The browser storage is full or blocked.'); } }
+function escrever(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { aviso('Could not save. The browser storage is full or blocked.'); } if (SINC_K.includes(k)) agendarSync(); }
 const guardar = () => escrever(CHAVE, listas);
 const ler = () => { const x = lerJ(CHAVE, []); return Array.isArray(x) ? x.map(sanear).filter(Boolean) : []; };
 /** Aceita só a forma esperada: as listas também chegam por link ou ficheiro. */
@@ -41,6 +42,44 @@ function mudar(fn, txt) {
   anteriorL = JSON.stringify(atual); fn(atual); atual.mod = Date.now(); guardar(); editor(); folhaRender();
   if (txt) aviso(txt, 'anular');
 }
+
+// ---------- sincronização ----------
+const SINC_K = ['muster.listas', 'muster.historico', 'muster.adversarios'];
+let sinc = lerJ('muster.sync', null), aSincronizar = false, depois = false, tSync = 0;
+const sincLigada = () => !!(sinc?.c && S.CHAVE_PUBLICA);
+const limparSync = d => ({ listas: (Array.isArray(d.listas) ? d.listas : []).map(sanear).filter(Boolean), historico: H.sanear(ix, d.historico), adversarios: M.sanear(ix, d.adversarios) });
+function agendarSync(ms = 2500) { if (!sincLigada()) return; if (aSincronizar) { depois = true; return; } clearTimeout(tSync); tSync = setTimeout(sincronizarJa, ms); }
+/** Lê o que está no servidor, junta com o que está aqui e grava os dois lados. Só redesenha se veio algo de fora e ninguém está a escrever. */
+async function sincronizarJa() {
+  if (!sincLigada() || !ix || aSincronizar || !navigator.onLine) return;
+  aSincronizar = true; depois = false;
+  const antes = { listas, historico, adversarios: advs }, txt = JSON.stringify(antes);
+  try {
+    const { junto, versao } = await S.sincronizar(sinc.c, sinc.base, antes, limparSync);
+    if (JSON.stringify({ listas, historico, adversarios: advs }) !== txt) { depois = true; return; } // mexeu-se entretanto: volta a juntar
+    const veio = JSON.stringify(junto) !== txt;
+    sinc = { ...sinc, v: versao, base: structuredClone(junto), ult: Date.now(), erro: 0 }; localStorage.setItem('muster.sync', JSON.stringify(sinc)); // base é cópia: as listas abertas mudam no lugar
+    if (veio) {
+      listas = junto.listas; historico = junto.historico; advs = junto.adversarios;
+      for (const [k, v] of [['muster.listas', listas], ['muster.historico', historico], ['muster.adversarios', advs]]) localStorage.setItem(k, JSON.stringify(v));
+      if (atual) { const n = porId(atual.id); if (n !== atual) { atual = n; if (!n) { history.replaceState(null, '', location.pathname); rota(); } } }
+      const t = document.activeElement?.tagName; if (t !== 'INPUT' && t !== 'TEXTAREA' && !folha.open) redesenhar();
+    }
+  } catch (e) { console.warn(e); sinc = { ...sinc, erro: Date.now() }; localStorage.setItem('muster.sync', JSON.stringify(sinc)); }
+  finally { aSincronizar = false; if (folha.open && pilha.at(-1)?.fn === fOpcoes) folhaRender(); if (depois) agendarSync(1000); }
+}
+async function ligarSync(c) {
+  sinc = { c, base: null }; localStorage.setItem('muster.sync', JSON.stringify(sinc)); folhaRender();
+  await sincronizarJa(); if (sinc.erro) return aviso('Could not reach the sync server. It will try again.');
+  redesenhar(); folhaRender(); aviso('Sync is on on this device');
+}
+const horaPt = t => new Date(t).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+const fSync = () => sincLigada() ? `<div class="grupo"><div class="linha"><span><b>Sync is on</b><small>${aSincronizar ? 'Syncing…' : sinc.erro && sinc.erro > (sinc.ult || 0) ? 'Could not reach the server. It tries again by itself.' : sinc.ult ? `Last synced at ${horaPt(sinc.ult)}` : 'Not synced yet'}</small></span></div>
+  <div class="linha"><span><b class="codigo">${esc(sinc.c)}</b><small>Type this code on your other devices</small></span></div>
+  <button class="mais" data-a="sync-copiar">Copy code</button><button class="mais" data-a="sync-ja">Sync now</button><button class="mais" data-a="sync-sair">Stop syncing on this device</button></div>
+  <p class="mut">Lists, games and opponents are the same on every device with this code. Anyone who has the code can see and change them, so keep it to yourself.</p>`
+  : `<div class="grupo"><div class="linha"><span><b>Sync between devices</b><small>Have the same lists and games on your phone and computer</small></span></div><button class="mais" data-a="sync-novo">Turn on sync</button><button class="mais" data-a="sync-codigo">I already have a code</button></div>`;
+const fCodigo = () => ({ t: 'Sync code', c: `<p class="mut">Type the code shown on your other device, in Options. What is here joins what is there.</p><input class="proc" id="codigo-sync" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" aria-label="Sync code" autocomplete="off" autocapitalize="characters" spellcheck="false" data-1p-ignore data-lpignore="true"><button class="b f" data-a="sync-entrar">Sync with this code</button>` });
 
 // ---------- avisos e folhas ----------
 let rel;
@@ -225,7 +264,7 @@ let partilhada = null, filtroJ = null;
 const fPartilhar = (l = atual) => ({ t: 'Share list', c: `<div class="acoes"><button class="b f" data-a="copiar-texto">Copy text</button><button class="b" data-a="copiar-link">Copy link</button></div><p class="mut">The link carries a copy of the list to another device. Later changes do not sync.</p><pre>${esc(R.texto(ix, l))}</pre>` });
 const fMenu = () => ({ t: 'List options', c: `<div><h3 class="sub" style="margin:0 2px 8px">Points limit</h3><div class="acoes">${[2000, 1000].map(p => `<button class="tira" style="background:${atual.limite === p ? '' : 'var(--card)'}" data-a="limite" data-p="${p}" aria-pressed="${atual.limite === p}">${p}</button>`).join('')}</div></div><button class="b" data-a="duplicar-lista">Duplicate list</button><button class="b p" data-a="apagar-lista">Delete list</button>` });
 const fOpcoes = () => ({ t: 'Options', c: `<div class="grupo"><div class="linha"><span><b>Rules text</b><small>${T.tem() ? `Saved on this device. Version of ${esc(dataPt(T.data()))}` : 'Not on this device yet'}</small></span></div><button class="mais" data-a="carregar-regras">${T.tem() ? 'Load new version' : 'Load regras-muster.json'}</button></div>
-  <div class="grupo"><button class="linha" data-a="backup"><span><b>Save backup</b><small>A file with your lists, games and opponents</small></span>${ic('seta')}</button><button class="linha" data-a="importar"><span><b>Open a backup</b><small>Adds the file contents to what you have</small></span>${ic('seta')}</button></div><p class="mut">Lists and games stay on this device only. To move a list to another, open it and use Share.</p>` });
+  <div class="grupo"><button class="linha" data-a="backup"><span><b>Save backup</b><small>A file with your lists, games and opponents</small></span>${ic('seta')}</button><button class="linha" data-a="importar"><span><b>Open a backup</b><small>Adds the file contents to what you have</small></span>${ic('seta')}</button></div>${S.CHAVE_PUBLICA ? fSync() : '<p class="mut">Lists and games stay on this device only. To move a list to another, open it and use Share.</p>'}` });
 let limiteNovo = 2000;
 const fNova = () => ({ t: 'New list', fil: `<div class="tiras">${[2000, 1000].map(p => `<button class="tira" data-a="limite-novo" data-p="${p}" aria-pressed="${p === limiteNovo}">${p} pts</button>`).join('')}</div>`,
   c: ALIANCAS.map(a => `<h3 class="sub">${a}</h3><div class="fxs">${ix.D.fac.filter(f => f.a === a).sort((x, y) => x.n.localeCompare(y.n)).map(f => `<button class="fx" style="--f:${CORES[f.id]}" data-a="criar" data-f="${f.id}">${emb(f.id)}<b>${esc(f.n)}</b></button>`).join('')}</div>`).join('') + `<h3 class="sub">Or start from something</h3>${atalhos(PRIMEIROS.slice(1))}` });
@@ -463,6 +502,9 @@ const A = {
   'ver-unidade': b => abrir(fVer(b.dataset.u)), 'ver-mani': b => abrir(fMani(b.dataset.m)), 'procurar-regra': () => { procuraQ = ''; abrir(fProcurar); folha.querySelector('#qr').focus(); },
   recomecar: () => { if (folha.open) fechar(); const v = structuredClone(jogo); batalhas[atual.id] = jogo = B.nova(atual); jogada(() => {}, true); A['repor-batalha'] = () => { batalhas[atual.id] = jogo = v; jogada(() => {}); aviso('Battle restored'); }; aviso('Battle restarted', 'repor-batalha'); },
   'nova-versao': () => mudarVersao(),
+  'sync-novo': () => ligarSync(S.novoCodigo()), 'sync-codigo': () => abrir(fCodigo), 'sync-ja': () => { sincronizarJa(); folhaRender(); }, 'sync-copiar': () => copiar(sinc.c, 'Code copied'),
+  'sync-entrar': () => { const c = S.limparCodigo($('#codigo-sync')?.value); if (!c) return aviso('That code is not complete. It has 20 letters and numbers.'); voltarFolha(); ligarSync(c); },
+  'sync-sair': () => { sinc = null; localStorage.removeItem('muster.sync'); folhaRender(); aviso('Sync is off here. Your lists stay on this device.'); },
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) A[b.dataset.a]?.(b); });
 document.addEventListener('input', e => {
@@ -537,7 +579,7 @@ try {
   const [r] = await Promise.all([fetch('dados.json').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }), T.iniciar()]);
   ix = R.indexar(r); listas = ler(); { const v = listas.filter(l => ANTIGOS[l.nome]); for (const l of v) l.nome = ANTIGOS[l.nome]; if (v.length) guardar(); } batalhas = lerJ(CHAVE_B, {}) || {}; for (const k in batalhas) if (batalhas[k]?.v !== 1 || !porId(k)) delete batalhas[k];
   advs = M.sanear(ix, lerJ(CHAVE_A, [])); historico = H.sanear(ix, lerJ(CHAVE_H, [])); dano = X.sanear(ix, lerJ(CHAVE_D, null));
-  rota();
+  rota(); agendarSync(300); addEventListener('online', () => agendarSync(300)); document.addEventListener('visibilitychange', () => { if (!document.hidden) agendarSync(300); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(vigiarVersao).catch(() => {});
   navigator.storage?.persist?.();
 } catch (e) { console.error(e); app.innerHTML = '<p class="espera">Could not load the data. Check your connection and reopen the page.</p>'; }
