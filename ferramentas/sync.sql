@@ -15,6 +15,12 @@ language sql stable security definer set search_path = public as $$
   select jsonb_build_object('dados', dados, 'versao', versao) from muster_sync where codigo = p_codigo
 $$;
 
+-- Só o número da versão (0 se não houver): a app pergunta isto primeiro e só descarrega tudo quando mudou.
+create or replace function public.muster_versao(p_codigo text) returns int
+language sql stable security definer set search_path = public as $$
+  select coalesce((select versao from muster_sync where codigo = p_codigo), 0)
+$$;
+
 -- Grava só se a versão for a que o dispositivo leu; senão devolve -1 e ele volta a ler e a juntar.
 create or replace function public.muster_gravar(p_codigo text, p_dados jsonb, p_versao int) returns int
 language plpgsql security definer set search_path = public as $$
@@ -33,5 +39,7 @@ end $$;
 
 revoke all on function public.muster_ler(text) from public;
 revoke all on function public.muster_gravar(text, jsonb, int) from public;
+revoke all on function public.muster_versao(text) from public;
 grant execute on function public.muster_ler(text) to anon;
 grant execute on function public.muster_gravar(text, jsonb, int) to anon;
+grant execute on function public.muster_versao(text) to anon;
