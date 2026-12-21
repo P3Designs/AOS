@@ -10,6 +10,7 @@ import equipamento as Q
 import efeitos as EF
 import fontes as F
 import habilidades as H
+import universais as UV
 
 ALIANCA = {'Order': 'CoS DoK ID KH KO LRL SE SN SY', 'Chaos': 'BoK DoT HS HoH MoN ST StD',
            'Death': 'FE NT OB SG', 'Destruction': 'GG IJ KB OM SoB'}
@@ -51,6 +52,7 @@ CSVF = {'Hero Phase': 'heroi', 'Movement Phase': 'movimento', 'Shooting Phase': 
 VARIAS = {'Realm-Shaking Rampages'}
 avisos = []
 INTRO = {}
+OFICIAL, ENS = UV.textos(), set()   # textos do PDF das manifestações universais; warscrolls delas
 PUB, TXT = {}, {}                 # habilidades: índice público e textos privados
 FIXAS = {'Battle Traits', 'Battle Formations', 'Heroic Traits', 'Artefacts of Power', 'Spell Lore', 'Prayer Lore', 'Manifestation Lore',
          'Other Enhancements'}
@@ -61,6 +63,8 @@ def hab(dono, h):
     nome, quando, fase, valor, kw, texto = h
     for n, a, b in C.TEXTOS:
         if n == nome: texto = texto.replace(a, b) if b not in texto else texto
+    if dono.startswith('EnS') or dono in ENS or UV.letras(nome) in ('tinderboxcharge', 'magmatunnelmap', 'ragerunes'):   # manifestações universais e Sparks of Aqshy: texto oficial do PDF da GW
+        texto = OFICIAL.get(UV.letras(nome), texto)
     i = hashlib.md5('|'.join((dono, nome, quando)).encode()).hexdigest()[:7]
     if i in TXT and TXT[i] != texto: i = hashlib.md5('|'.join((dono, nome, quando, texto)).encode()).hexdigest()[:7]
     PUB[i] = [titulo(nome), quando, fase] + ([valor, kw] if kw else [valor] if valor else [])
@@ -437,6 +441,7 @@ def main():
     M = {}
     for w in necessarias:
         if F.manifestacao(w) and w['id'] in pags:
+            if w['faction_id'] == 'EnS': ENS.add(w['id'])
             pg = H.pagina(pags[w['id']])
             M[w['faction_id'] + '|' + norm(w['name'])] = {'n': w['name'], 's': pg['s'], 'w': pg['w'], 'k': [k.upper() for k in pg['k']],
                                                           'h': [hab(w['id'], h) for h in pg['hab']], 'lk': w['link'].split('/aos4/')[-1]}
