@@ -34,7 +34,7 @@ B.seguinte(j); eq('no herói dele', [nomes().includes('Enfeeble Foe'), nomes().i
 B.marcar(j, 'b|batalha', 'batalha', 1); eq('desmarcar', B.gastas(j, 'b|batalha', 'batalha'), 0);
 const a = JSON.stringify([j.ronda, j.fase, j.metade, j.meu]); for (let i = 0; i < 9; i++) B.seguinte(j); for (let i = 0; i < 9; i++) B.anterior(j); eq('avançar e recuar', JSON.stringify([j.ronda, j.fase, j.metade, j.meu]), a);
 let n = 0; while (B.seguinte(j) && n++ < 200); eq('acaba na ronda 5', [j.ronda, j.metade, B.FASES[j.fase][0]], [5, 1, 'fim']);
-const x = B.emJogo(ix, L)[0]; j.vida[x.c] = { u: x.u.id, d: 14 }; eq('destruída sai das regras', [B.estaMorta(j, x), B.grupos(ix, L, j).some(g => g.t.startsWith('Be’lakor'))], [true, false]);
+const x = B.emJogo(ix, L)[0]; j.vida[x.c] = { u: x.u.id, d: 14 }; eq('a vida não se marca: nenhuma unidade sai das regras', [B.estaMorta(j, x), B.grupos(ix, L, j).some(g => g.t.startsWith('Be’lakor'))], [false, true]);
 for (const v of ['fases', 'unidades', 'placar']) for (let f = 0; f < 9; f++) { const h = B.ecra(ix, L, { ...B.nova(L), vista: v, fase: f }); if (/undefined|NaN|\[object/.test(h)) { mau++; print('FALHOU ecrã', v, f, h.match(/.{60}(undefined|NaN|\[object).{40}/)?.[0]); } else ok++; }
 { const b = B.nova(L), v = []; do v.push(B.FASES[b.fase][0] + b.ronda + +b.meu); while (B.seguinte(b) && v.length < 99); eq('76 passos, com início de ronda e de turno', [v.length, v.filter(x => x.startsWith('turno')).length, v.filter(x => x.startsWith('ronda')).length], [76, 10, 5]);
   const w = [v.at(-1)]; while (B.anterior(b)) w.push(B.FASES[b.fase][0] + b.ronda + +b.meu); eq('recuar faz o mesmo caminho', w.reverse().filter(x => !/ronda|deploy/.test(x)).join(), v.filter(x => !/ronda|deploy/.test(x)).join()); }
