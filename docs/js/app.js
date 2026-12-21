@@ -176,9 +176,10 @@ function slot(L, F, c) {
 function linhaU(e, reg, j, maus, chefe) {
   const u = ix.u.get(e.u), o = `${reg}:${j ?? 'h'}`, mau = maus.has(o) ? ' erro' : '';
   if (!u) return `<button class="linha erro" data-a="unidade" data-o="${o}"><span><b>Unit no longer in the data</b></span></button>`;
-  const n = u.t * (e.r ? 2 : 1);
-  return `<div class="un${chefe ? ' chefe' : ''}${mau}"><button data-a="unidade" data-o="${o}" data-k="u${o}"><b class="nm">${esc(u.n)}${n > 1 ? ` <span class="mut">×${n}</span>` : ''}</b>${mini(u)}${e.m?.length ? `<span class="enh">${esc(e.m.map(m => m[1]).join(', '))}</span>` : ''}</button>${u.ref || e.r ? `<button class="rfc" data-a="reforcar" data-o="${o}" data-k="r${o}" aria-pressed="${!!e.r}" aria-label="${esc(u.n)}: ${e.r ? 'reinforced' : 'normal size'}. Tap to change">${e.r ? 'Reinforced' : 'Reinforce'}</button>` : ''}<span class="n pts">${R.custoUnidade(ix, e)}</span></div>`;
+  const n = u.t * (e.r ? 2 : 1), l = j === undefined ? null : reg < 0 ? atual.aux : atual.regs[reg].us;
+  return `<div class="un${chefe ? ' chefe' : ''}${mau}"${l ? ` data-ord="${reg}" data-i="${j}"` : ''}>${l?.length > 1 ? pega(u.n, reg, j) : ''}<button data-a="unidade" data-o="${o}" data-k="u${o}"><b class="nm">${esc(u.n)}${n > 1 ? ` <span class="mut">×${n}</span>` : ''}</b>${mini(u)}${e.m?.length ? `<span class="enh">${esc(e.m.map(m => m[1]).join(', '))}</span>` : ''}</button>${u.ref || e.r ? `<button class="rfc" data-a="reforcar" data-o="${o}" data-k="r${o}" aria-pressed="${!!e.r}" aria-label="${esc(u.n)}: ${e.r ? 'reinforced' : 'normal size'}. Tap to change">${e.r ? 'Reinforced' : 'Reinforce'}</button>` : ''}<span class="n pts">${R.custoUnidade(ix, e)}</span></div>`;
 }
+const pega = (n, k, i) => `<button class="pega" data-pega data-k="p${k}:${i}" aria-label="Move ${esc(n)}. Drag it, or use the up and down arrow keys">${ic('pega')}</button>`;
 const sec = (t, x, c) => `<section class="sec"><header><h2>${t}</h2>${x ? `<span>${x}</span>` : ''}</header>${c}</section>`;
 /** O que falta escolher no separador Army. */
 const faltas = (L, F) => Object.keys(SLOTS).filter(c => !L[c] && SLOTS[c].l(F).length && (!SLOTS[c].k || tem(L, SLOTS[c].k))).length + (L.cartas.length < 2) + (F.fases && L.fases.length < 3 ? 1 : 0);
@@ -198,7 +199,7 @@ function editor() {
   const maus = new Set(er.filter(m => m.onde && (m.onde.e || m.onde.j !== undefined)).map(m => `${m.onde.reg}:${m.onde.heroi ? 'h' : m.onde.j}`));
   const foco = document.activeElement?.dataset?.k, rr = L.ror && ix.ror.get(L.ror);
   const c = { u: () => `${L.regs.length ? '' : '<p class="mut">Every regiment starts with a hero. Choose the first one and the app shows which units can follow it.</p>'}${sec('Regiments', L.regs.length ? `${L.regs.length} of 5` : '', `${L.regs.map((g, i) => { const o = R.ocupados(ix, g), mx = R.maxUnidades(L, i), ha = R.lugares(F.A, ix.u.get(g.h.u)).length;
-      return `<div class="grupo"><div class="cab"><span>${L.geral === i ? `${ic('coroa')}General's regiment` : `Regiment ${i + 1}`}</span>${L.geral === i ? '' : `<button data-a="general" data-i="${i}">Make general</button>`}<span class="n">${r.regs[i]} pts</span></div>${linhaU(g.h, i, undefined, maus, true)}${g.us.map((e, j) => linhaU(e, i, j, maus)).join('')}
+      return `<div class="grupo" data-ord="regs" data-i="${i}"><div class="cab">${L.regs.length > 1 ? pega(`regiment ${i + 1}`, 'regs', i) : ''}<span>${L.geral === i ? `${ic('coroa')}General's regiment` : `Regiment ${i + 1}`}</span>${L.geral === i ? '' : `<button data-a="general" data-i="${i}">Make general</button>`}<span class="n">${r.regs[i]} pts</span></div>${linhaU(g.h, i, undefined, maus, true)}${g.us.map((e, j) => linhaU(e, i, j, maus)).join('')}
         ${ha ? `<button class="mais" data-a="juntar" data-i="${i}" data-k="j${i}"${o >= mx ? ' disabled' : ''}>${o >= mx ? `Regiment full (${mx} of ${mx})` : `${ic('mais')}Add unit<span class="mut">${o} of ${mx}</span>`}</button>` : ''}</div>`; }).join('')}
       ${L.regs.length < 5 ? `<button class="mais solta" data-a="novo-reg" data-k="nr">${ic('mais')}${L.regs.length ? 'New regiment' : 'Choose the first hero'}</button>` : ''}`)}
     ${F.A && !F.A.ror && !L.ror ? '' : sec('Regiment of Renown', '', rr ? `<div class="grupo"><button class="linha" data-a="ror" data-k="rr"><span><b>${esc(rr.n)}</b><small>${esc(compor(rr))}</small></span><span class="n">${rr.c}</span></button></div>` : `<button class="mais solta" style="margin:0" data-a="ror" data-k="rr">${ic('mais')}Add a Regiment of Renown</button>`)}
@@ -251,21 +252,25 @@ const fEstado = () => { const L = atual, r = R.resumo(ix, L), ms = R.validar(ix,
 let busca = { q: '', papel: '' };
 function fEscolher(reg) {
   busca = { q: '', papel: '' };
-  return () => { const h = reg >= 0 ? ix.u.get(atual.regs[reg]?.h.u) : null; if (reg >= 0 && !h) return null;
-    const tipos = [...new Set(R.candidatos(ix, atual, reg).map(papelDe))].sort();
-    return { t: reg === 'heroi' ? 'Choose hero' : reg < 0 ? 'Add auxiliary unit' : `Add to ${h.n}`, d: `<span class="n mut">${R.resumo(ix, atual).resto} pts left</span>`,
+  return () => { const h = reg >= 0 ? ix.u.get(atual.regs[reg]?.h.u) : reg === 'troca' ? ix.u.get(atual.regs[trocaR]?.h.u) : null; if ((reg >= 0 || reg === 'troca') && !h) return null;
+    const tipos = [...new Set(cands(reg).map(papelDe))].sort();
+    return { t: reg === 'heroi' ? 'Choose hero' : reg === 'troca' ? `Replace ${h.n}` : reg < 0 ? 'Add auxiliary unit' : `Add to ${h.n}`, d: `<span class="n mut">${R.resumo(ix, atual).resto} pts left</span>`,
       fil: `<input class="proc" id="q" type="search" value="${esc(busca.q)}" placeholder="Search name or keyword" aria-label="Search" autocomplete="off" data-1p-ignore data-lpignore="true">${tipos.length > 1 ? `<div class="tiras">${['', ...tipos].map(t => `<button class="tira" data-a="papel" data-p="${t}" aria-pressed="${t === busca.papel}">${t || 'All'}</button>`).join('')}</div>` : ''}`,
       c: `<div class="grupo" id="escolha" data-reg="${reg}">${candidatos(reg)}</div>` }; };
 }
+/** Quem pode entrar. 'troca' = outro herói para chefiar o regimento trocaR, que fica com as unidades. */
+let trocaR = 0;
+const cands = reg => reg === 'troca' ? R.candidatos(ix, atual, 'heroi').filter(u => u.id !== atual.regs[trocaR]?.h.u) : R.candidatos(ix, atual, reg);
+const impede = (reg, id) => { const p = R.impedimento(ix, atual, reg === 'heroi' || reg === 'troca' ? -1 : +reg, id); return (reg === 'heroi' || reg === 'troca') && p === 'Has required companions' ? null : p; };
 function candidatos(reg) {
   const resto = R.resumo(ix, atual).resto, nm = s => s.toLowerCase().replace(/’/g, "'"), t = nm(busca.q).trim();
-  const l = R.candidatos(ix, atual, reg).filter(u => (!busca.papel || papelDe(u) === busca.papel) && (!t || nm(u.n).includes(t) || u.k.some(k => k.toLowerCase().includes(t))))
-    .map(u => { let p = R.impedimento(ix, atual, reg === 'heroi' ? -1 : reg, u.id); if (reg === 'heroi' && p === 'Has required companions') p = null; return { u, p }; })
+  const l = cands(reg).filter(u => (!busca.papel || papelDe(u) === busca.papel) && (!t || nm(u.n).includes(t) || u.k.some(k => k.toLowerCase().includes(t))))
+    .map(u => ({ u, p: impede(reg, u.id) }))
     .sort((a, b) => !!a.p - !!b.p || (a.u.c > resto) - (b.u.c > resto) || a.u.n.localeCompare(b.u.n));
   return l.map(({ u, p }) => { const n = reg >= 0 ? atual.regs[reg].us.filter(e => e.u === u.id).length : reg < 0 ? atual.aux.filter(e => e.u === u.id).length : 0, pq = p || (u.c > resto ? `Over the limit by ${u.c - resto} pts` : '');
     return `<div class="un${p ? ' fora' : ''}"><button data-a="espreitar" data-u="${u.id}" data-k="v${u.id}"><b class="nm">${esc(u.n)}${u.t > 1 ? ` <span class="mut">×${u.t}</span>` : ''}${n ? ` <span class="qt">${n} in</span>` : ''}</b>${mini(u)}${pq || u.leg ? `<span class="pq">${esc(pq || 'Legends in June 2027')}</span>` : ''}</button><span class="n pts">${u.c}</span><button class="add" data-a="escolher" data-u="${u.id}" data-k="e${u.id}" aria-label="Add ${esc(u.n)}"${p ? ' disabled' : ''}>${ic('mais')}</button></div>`; }).join('') || '<p class="linha mut">No units match that search.</p>';
 }
-const fEspreitar = (id, reg) => () => { const u = ix.u.get(id), p = R.impedimento(ix, atual, reg === 'heroi' ? -1 : +reg, id), nao = p && !(reg === 'heroi' && p === 'Has required companions'); return { t: u.n, c: warscroll(ix, u), p: `<button class="b f" data-a="escolher" data-u="${id}" data-r="${reg}"${nao ? ' disabled' : ''}>${nao ? esc(p) : `${ic('mais')}Add for ${u.c} pts`}</button>` }; };
+const fEspreitar = (id, reg) => () => { const u = ix.u.get(id), nao = impede(reg, id), p = nao; return { t: u.n, c: warscroll(ix, u), p: `<button class="b f" data-a="escolher" data-u="${id}" data-r="${reg}"${nao ? ' disabled' : ''}>${nao ? esc(p) : `${ic('mais')}Add for ${u.c} pts`}</button>` }; };
 
 // unidade na lista
 const achar = o => { const [r, j] = o.split(':'), g = r === '-1' ? null : atual.regs[+r]; return { r: +r, j: j === 'h' ? 'h' : +j, e: g ? (j === 'h' ? g.h : g.us[+j]) : r === '-1' ? atual.aux[+j] : null }; };
@@ -278,7 +283,7 @@ function fUnidade(o) {
     const tipos = [...new Set(R.base(ix, atual).tab.filter(t => R.podeReceber(u, t)).map(t => t.t))], dup = !R.unico(u) && x.j !== 'h' && !R.impedimento(ix, atual, x.r, u.id);
     const op = (u.ref || e.r ? `<label class="troca"><span><b>Reinforce</b><small>${u.t * 2} models, ${u.c * 2} pts</small></span><input type="checkbox" data-reforco data-k="ref"${e.r ? ' checked' : ''}></label>` : '')
       + tipos.map(t => { const m = (e.m || []).find(y => y[0].startsWith(t + '|')); return `<button class="linha${m ? '' : ' por'}" data-a="melhoria" data-t="${esc(t)}" data-k="m${esc(t)}"><span><small>${esc(NT[t] || t)}</small><b>${esc(m ? m[1] : 'Choose')}</b></span>${ic('seta')}</button>`; }).join('');
-    return { t: u.n, d: `<span class="n">${R.custoUnidade(ix, e)} pts</span>`, p: `<button class="b q p" data-a="remover">${x.j === 'h' ? 'Remove regiment' : 'Remove'}</button><button class="b f" data-a="fechar">Done</button>`, c: (op ? `<div class="grupo">${op}</div>` : R.unico(u) ? '<p class="mut">UNIQUE units cannot be given enhancements.</p>' : '') + warscroll(ix, u, extras(e), false)
+    return { t: u.n, d: `<span class="n">${R.custoUnidade(ix, e)} pts</span>`, p: x.j === 'h' ? `<button class="b q p" data-a="remover">Remove regiment</button><button class="b" data-a="trocar-heroi">Change hero</button>` : `<button class="b q p" data-a="remover">Remove</button><button class="b f" data-a="fechar">Done</button>`, c: (op ? `<div class="grupo">${op}</div>` : R.unico(u) ? '<p class="mut">UNIQUE units cannot be given enhancements.</p>' : '') + warscroll(ix, u, extras(e), false)
       + `<div class="acoes">${dup ? '<button class="b" data-a="duplicar">Add another</button>' : ''}<button class="b" data-a="dano-de" data-u="${u.id}" data-r="${e.r || ''}" data-c="${o}">Calculate damage</button><a class="b" target="_blank" rel="noreferrer" href="${ligaUnidade(ix, u)}">View on Wahapedia</a></div>` }; };
 }
 function fMelhoria(o, t) {
@@ -422,11 +427,16 @@ const A = {
   carta: b => { const c = b.dataset.v, s = atual.cartas.includes(c); if (!s && atual.cartas.length > 1) return aviso('You already chose 2. Remove one first.'); mudar(L => { L.cartas = s ? L.cartas.filter(x => x !== c) : [...L.cartas, c]; }); },
   'cartas-sugeridas': () => { const c = C.recomendar(ix, usL(), G.uso(atual.f)); mudar(L => { L.cartas = c; }, 'Cards selected'); }, 'fases-sugeridas': () => { const f = C.fases(ix, usL(), !!atual.terr).slice(0, 3).map(x => x.f); mudar(L => { L.fases = f; }, 'Phases selected'); },
   'plano-mestre': () => abrir(fFases), 'fase-plano': b => { const v = b.dataset.v, s = atual.fases.includes(v); if (!s && atual.fases.length > 2) return aviso('You already chose 3. Remove one first.'); mudar(L => { L.fases = s ? L.fases.filter(x => x !== v) : [...L.fases, v]; }); },
-  'novo-reg': () => abrir(fEscolher('heroi')), juntar: b => abrir(fEscolher(+b.dataset.i)),
+  'novo-reg': () => abrir(fEscolher('heroi')), 'trocar-heroi': () => { trocaR = achar(onde).r; abrir(fEscolher('troca')); }, juntar: b => abrir(fEscolher(+b.dataset.i)),
   papel: b => { busca.papel = b.dataset.p; folhaRender(); },
   escolher: b => {
     if (b.getAttribute('aria-disabled')) return;
     const u = ix.u.get(b.dataset.u), r = b.dataset.r || b.closest('[data-reg]').dataset.reg, ver = !!b.dataset.r, heroi = r === 'heroi', reg = +r; if (heroi) pilha = [];
+    if (r === 'troca') { const g0 = atual.regs[trocaR], velho = ix.u.get(g0.h.u)?.n || 'Hero'; pilha = []; fechar();
+      return mudar(L => { const g = L.regs[trocaR]; g.h = { u: u.id };
+        for (const l of R.obrigatorias(u)) if (l.u.length === 1 && !g.us.some(e => e.u === l.u[0])) g.us.push({ u: l.u[0] });
+        const Ar = R.aorDe(ix, L), chefe = x => x && (R.eWarmaster(Ar, x) || Ar?.geral?.[1].includes(x.id) || Ar?.geralSe?.[1].includes(x.id));
+        if (chefe(u) && !chefe(ix.u.get(L.regs[L.geral]?.h.u))) L.geral = trocaR; }, `${velho} replaced by ${u.n}`); }
     mudar(L => {
       if (heroi) {
         L.regs.push({ h: { u: u.id }, us: R.obrigatorias(u).filter(l => l.u.length === 1).map(l => ({ u: l.u[0] })) });
@@ -564,6 +574,43 @@ document.addEventListener('change', e => { if ('reforco' in e.target.dataset) { 
   if (e.target.dataset.dano) { const [l, k] = e.target.dataset.dano.split('.'), v = e.target.checked; contaD(C => { const x = C[l]; if (k === 'r') { delete x.n; delete x.q; } if (v) x[k] = l === 'd' && (k === 'acerto' || k === 'ferir') ? -1 : 1; else delete x[k]; }); } });
 document.addEventListener('toggle', e => { const d = e.target.dataset?.d; if (d && noDano) { dano.abertos = { ...dano.abertos, [d]: e.target.open }; escrever(CHAVE_D, dano); } else if (d && jogo) { jogo.abertos = { ...jogo.abertos, [d]: e.target.open }; escrever(CHAVE_B, batalhas); } }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'nome') e.target.blur(); });
+
+// ---------- arrastar para mudar a ordem (regimentos, unidades de um regimento, auxiliares) ----------
+/** k = 'regs', o número do regimento, ou '-1' para as auxiliares. */
+function mover(k, de, para) {
+  if (de === para) return;
+  mudar(L => { const l = k === 'regs' ? L.regs : k === '-1' ? L.aux : L.regs[+k].us, g = L.regs[L.geral]; l.splice(para, 0, l.splice(de, 1)[0]); if (k === 'regs') L.geral = L.regs.indexOf(g); });
+}
+let arr = null;
+function arrastar() {
+  const a = arr; if (!a) return;
+  const bx = innerHeight - (document.querySelector('.nav')?.offsetHeight || 0) - 50;
+  if (a.y < 70) scrollBy(0, -Math.ceil((70 - a.y) / 6)); else if (a.y > bx) scrollBy(0, Math.ceil((a.y - bx) / 6));
+  const dy = a.y - a.y0 + scrollY - a.s0, r = a.rs[a.de], c = r.top + r.height / 2 + dy, h = r.height + a.gap;
+  a.para = a.de; a.rs.forEach((q, i) => { const m = q.top + q.height / 2; if (i > a.de && c > m) a.para = i; if (i < a.de && c < m && a.para >= a.de) a.para = i; });
+  a.rs.forEach((q, i) => { const m = q.top + q.height / 2; if (i < a.de && c < m && i < a.para) a.para = i; });
+  a.irmaos.forEach((x, i) => { x.style.transform = i === a.de ? `translateY(${dy}px)` : i > a.de && i <= a.para ? `translateY(${-h}px)` : i < a.de && i >= a.para ? `translateY(${h}px)` : ''; });
+  a.raf = requestAnimationFrame(arrastar);
+}
+document.addEventListener('pointerdown', e => {
+  const p = e.target.closest('[data-pega]'); if (!p || e.button > 0) return;
+  const it = p.closest('[data-ord]'), k = it.dataset.ord, irmaos = [...it.parentElement.children].filter(x => x.dataset.ord === k), rs = irmaos.map(x => x.getBoundingClientRect());
+  e.preventDefault(); p.setPointerCapture(e.pointerId);
+  arr = { p, k, irmaos, rs, de: irmaos.indexOf(it), para: irmaos.indexOf(it), y0: e.clientY, y: e.clientY, s0: scrollY, gap: rs.length > 1 ? rs[1].top - rs[0].bottom : 0 };
+  irmaos.forEach(x => x.classList.add('ordem')); it.classList.add('arr'); document.body.classList.add('arrastando'); arrastar();
+});
+document.addEventListener('pointermove', e => { if (arr) arr.y = e.clientY; });
+for (const t of ['pointerup', 'pointercancel']) document.addEventListener(t, () => {
+  const a = arr; if (!a) return; arr = null; cancelAnimationFrame(a.raf);
+  a.irmaos.forEach(x => { x.style.transform = ''; x.classList.remove('ordem', 'arr'); }); document.body.classList.remove('arrastando');
+  mover(a.k, a.de, a.para);
+});
+document.addEventListener('keydown', e => {
+  const p = e.target.closest?.('[data-pega]'), d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (!p || !d) return;
+  const it = p.closest('[data-ord]'), k = it.dataset.ord, i = +it.dataset.i, n = [...it.parentElement.children].filter(x => x.dataset.ord === k).length;
+  e.preventDefault(); if (i + d < 0 || i + d >= n) return;
+  mover(k, i, i + d); app.querySelector(`[data-k="p${CSS.escape(k)}:${i + d}"]`)?.focus();
+});
 
 // ---------- rotas ----------
 const redesenhar = () => noDano ? calculadora() : rg ? verRegras() : jo ? verJogadores() : hi ? verHistorico() : sg ? sugestoes() : pl ? planos() : mu ? matchup() : jogo ? batalha() : atual ? editor() : inicio();

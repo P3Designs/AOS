@@ -10,10 +10,10 @@ const I = {
   troca: 'M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7',
   lupa: 'M10.5 17a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM20 20l-4.6-4.6', livro: 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13', baixo: 'M6 9l6 6 6-6', camadas: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5', escudo: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z', taca: 'M7 4h10v6a5 5 0 01-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5M12 15v5M8 20h8', alvo: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8z', lista: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01', estrela: 'M12 4l2.500 5.200 5.500.700-4 3.900 1 5.600-5-2.700-5 2.700 1-5.600-4-3.900 5.500-.700z', dado: 'M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1zM9 9h.01M15 15h.01M15 9h.01M9 15h.01',
   opcoes: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 9a2 2 0 100-4 2 2 0 000 4zM9 19a2 2 0 100-4 2 2 0 000 4z', arco: 'M12 19a7 7 0 100-14 7 7 0 000 14zM12 2v6M12 16v6M2 12h6M16 12h6',
-  coroa: 'M4 8l4 4 4-7 4 7 4-4-2 10H6z', mover: 'M4 12h15M13 6l6 6-6 6', raio: 'M13 3L5 14h6l-1 7 8-11h-6z', bandeira: 'M6 21V4M6 5h12l-3 4 3 4H6', aviso: 'M12 8v5M12 16.5h.01M12 21a9 9 0 100-18 9 9 0 000 18z',
+  pega: 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01', coroa: 'M4 8l4 4 4-7 4 7 4-4-2 10H6z', mover: 'M4 12h15M13 6l6 6-6 6', raio: 'M13 3L5 14h6l-1 7 8-11h-6z', bandeira: 'M6 21V4M6 5h12l-3 4 3 4H6', aviso: 'M12 8v5M12 16.5h.01M12 21a9 9 0 100-18 9 9 0 000 18z',
   vida: 'M12 20C5 15 3 11.5 3 8.5A4.5 4.5 0 0112 7a4.5 4.5 0 019 1.5c0 3-2 6.5-9 11.5z', colar: 'M9 4h6v3H9zM9 5H6v15h12V5h-3M9 12h6M9 16h4', pergaminho: 'M7 4h11v13a3 3 0 01-3 3H6a3 3 0 003-3V4a2 2 0 00-4 0v3h4M12 9h3M12 13h3', mapa: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14', lixo: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13', chama: 'M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-2 1-5 1-8z', pessoas: 'M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-4 2-6 6-6s6 2 6 6M16 4.5a3.5 3.5 0 010 6.5M18 14.5c2 .8 3 2.5 3 5.5',
 };
-export const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"${n === 'menu' ? ' stroke-width="3"' : ''}/></svg>`;
+export const ic = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"${n === 'menu' || n === 'pega' ? ' stroke-width="3"' : ''}/></svg>`;
 export const bIc = (n, rot, a, x = '') => `<button class="ic" data-a="${a}" aria-label="${esc(rot)}" ${x}>${ic(n)}</button>`;
 
 /** Topo de um ecrã interior: a cor da fação com o emblema por trás. */
