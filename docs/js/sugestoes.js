@@ -56,14 +56,40 @@ export function detalhe(ix, f, i, aba = 'lista') {
   const L = x.L, a = x.an, q = x.real;
   const c = { lista: () => `${corpoLista(ix, L)}
       ${sec('Where it comes from', `<div class="grupo cruz"><p>${jogos(q.r)} at ${esc(q.ev)}, ${ordinal(q.pos)} place. ${x.nova ? 'Played with the current points.' : 'Played before the current points.'}</p><p>${x.muda.length ? `Changed to fit the new points (it was ${x.antes}): ${x.muda.map(([s, t]) => `${s === '+' ? 'added' : 'removed'} ${esc(t)}`).join(', ')}.` : 'Unchanged, and legal with the new points.'}</p>${x.tipo ? `<p>${x.tipo} tournament lists share at least 70% of their points with this one.</p>` : ''}${x.visto[0] > 1 ? `<p>${x.visto[0]} lists of this style found, with a ${x.visto[1]}% win rate.</p>` : ''}${FONTES}</div>`)}`,
-    plano: () => `${sec('Why it wins', `<div class="grupo cruz ana-t">${itens(a.strengths)}</div>`)}
-      ${sec('How to play it', `<div class="grupo pas2">${[['1-2', a.turns.early], ['2-3', a.turns.mid], ['4-5', a.turns.late]].map(([r, t]) => `<div><i>${r}</i><span><b>Rounds ${r}</b><p>${esc(t)}</p></span></div>`).join('')}</div>`)}
-      ${sec('Battle tactics', `<div class="grupo">${a.tactics.map(z => `<div class="cruz"><b>${esc(z.c)}</b> <small class="${FACIL[z.v][1]}">${FACIL[z.v][0]}</small><p>${esc(z.x)}</p></div>`).join('')}</div>`)}
-      ${sec('Synergy', `<div class="grupo cruz"><p>${esc(a.fitx)}</p></div>`)}`,
-    contra: () => `${sec('Likes to face', `<div class="grupo cruz"><p>${esc(a.good)}</p></div>`)}${sec('Struggles into', `<div class="grupo cruz"><p>${esc(a.bad)}</p></div>`)}${sec('Weaknesses', `<div class="grupo cruz ana-t">${itens(a.weak)}</div>`)}` };
+    plano: () => secPlano(a),
+    contra: () => secContra(a) };
   return `${topo(a.title, 'sg-volta2', { f, gr: 1, sub: esc(ix.f.get(f).n) })}<main class="col editor">${selos(x)}<p>${esc(a.win)}</p>
     <div class="duplo claro" role="tablist">${ABAS.map(([k, n]) => `<button role="tab" data-a="sg-aba" data-v="${k}" aria-selected="${aba === k}">${n}</button>`).join('')}</div>${(c[aba] || c.lista)()}</main>
     <div class="base"><div><button class="b f" data-a="sg-usar" data-i="${i}">${ic('mais')}Add to my lists</button></div></div>`;
 }
+const secPlano = a => `${sec('Why it wins', `<div class="grupo cruz ana-t">${itens(a.strengths)}</div>`)}
+      ${sec('How to play it', `<div class="grupo pas2">${[['1-2', a.turns.early], ['2-3', a.turns.mid], ['4-5', a.turns.late]].map(([r, t]) => `<div><i>${r}</i><span><b>Rounds ${r}</b><p>${esc(t)}</p></span></div>`).join('')}</div>`)}
+      ${sec('Battle tactics', `<div class="grupo">${a.tactics.map(z => `<div class="cruz"><b>${esc(z.c)}</b> <small class="${FACIL[z.v][1]}">${FACIL[z.v][0]}</small><p>${esc(z.x)}</p></div>`).join('')}</div>`)}
+      ${sec('Synergy', `<div class="grupo cruz"><p>${esc(a.fitx)}</p></div>`)}`;
+const secContra = a => `${sec('Likes to face', `<div class="grupo cruz"><p>${esc(a.good)}</p></div>`)}${sec('Struggles into', `<div class="grupo cruz"><p>${esc(a.bad)}</p></div>`)}${sec('Weaknesses', `<div class="grupo cruz ana-t">${itens(a.weak)}</div>`)}`;
+
+// ---------- plano guardado na lista do jogador ----------
+/** As unidades da lista, por ordem, para saber se mudou desde que veio das sugestões. */
+export const assinatura = L => [...(L.regs || []).flatMap(g => [g.h, ...g.us]), ...(L.aux || [])].filter(Boolean).map(e => e.u + (e.r ? 'r' : '')).sort().join(',') + '|' + (L.ror || '');
+/** Cópia do plano de jogo para a lista guardada: assim fica mesmo quando as sugestões mudarem de semana. */
+const planoDe = x => ({ an: x.an, real: x.real, u: assinatura(x.L) });
+const tx = (x, n = 4000) => typeof x === 'string' ? x.slice(0, n) : '', pares = (l, a, b) => (Array.isArray(l) ? l : []).slice(0, 12).map(z => ({ [a]: tx(z?.[a], 200), [b]: tx(z?.[b]) })).filter(z => z[a] && z[b]);
+/** Aceita só a forma esperada (as listas também chegam por sincronização, link ou ficheiro). */
+export function sanearPlano(p) {
+  const a = p?.an; if (!a || typeof a !== 'object' || !tx(a.title) || !tx(a.win)) return null;
+  const q = p.real || {}, n = x => Number.isFinite(+x) ? Math.max(0, Math.min(999, Math.round(+x))) : 0;
+  return { an: { title: tx(a.title, 120), win: tx(a.win), strengths: pares(a.strengths, 't', 'x'), weak: pares(a.weak, 't', 'x'),
+      turns: { early: tx(a.turns?.early), mid: tx(a.turns?.mid), late: tx(a.turns?.late) },
+      tactics: (Array.isArray(a.tactics) ? a.tactics : []).slice(0, 6).map(z => ({ c: tx(z?.c, 120), v: FACIL[z?.v] ? z.v : 'ok', x: tx(z?.x) })).filter(z => z.c),
+      fitx: tx(a.fitx), good: tx(a.good), bad: tx(a.bad) },
+    real: { ev: tx(q.ev, 200), dia: tx(q.dia, 10), pos: n(q.pos), r: [0, 1, 2].map(i => n(q.r?.[i])) }, u: tx(p.u, 4000) };
+}
+/** O plano no separador Analysis da lista do jogador, com um aviso se a lista já não é a original. */
+export function planoGuardado(L) {
+  const p = L.plano; if (!p) return '';
+  const q = p.real, mudou = assinatura(L) !== p.u;
+  return `${sec('Game plan', '', `<div class="grupo cruz"><p><b>${esc(p.an.title)}.</b> ${esc(p.an.win)}</p><p class="mut">Written for the list that went ${jogos(q.r)} at ${esc(q.ev)}${q.pos ? `, ${ordinal(q.pos)} place` : ''}.${mudou ? ' <b>You have changed the units since, so parts of this plan may no longer apply.</b>' : ''}</p></div>`)}
+    ${secPlano(p.an)}${secContra(p.an)}`;
+}
 /** Lista pronta a guardar nas do jogador. */
-export function usar(ix, f, i) { const x = lista(f, i), L = { ...R.novaLista(f), ...JSON.parse(JSON.stringify(x.L)) }; L.nome = x.an.title; return L; }
+export function usar(ix, f, i) { const x = lista(f, i), L = { ...R.novaLista(f), ...JSON.parse(JSON.stringify(x.L)) }; L.nome = x.an.title; L.plano = JSON.parse(JSON.stringify(planoDe(x))); return L; }

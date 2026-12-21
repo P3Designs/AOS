@@ -36,7 +36,7 @@ function sanear(l) {
   return { ...n, aor: ix.f.get(l.f).aor.some(a => a.id === l.aor) ? l.aor : null, id: t(l.id)?.replace(/\W/g, '') || n.id, nome: t(l.nome) || '', form: t(l.form), mag: t(l.mag), ora: t(l.ora), man: t(l.man), terr: t(l.terr), ror: t(l.ror),
     fases: (Array.isArray(l.fases) ? l.fases : []).filter(x => ix.f.get(l.f).fases?.includes(x)),
     cartas: (Array.isArray(l.cartas) ? l.cartas : []).filter(c => ix.D.cartas.some(x => x[0] === c)), regs, aux: ents(l.aux),
-    geral: Number.isInteger(l.geral) && l.geral >= 0 && l.geral < Math.max(1, regs.length) ? l.geral : 0, mod: +l.mod || Date.now() };
+    geral: Number.isInteger(l.geral) && l.geral >= 0 && l.geral < Math.max(1, regs.length) ? l.geral : 0, mod: +l.mod || Date.now(), ...(G.sanearPlano(l.plano) ? { plano: G.sanearPlano(l.plano) } : {}) };
 }
 function mudar(fn, txt) {
   anteriorL = JSON.stringify(atual); fn(atual); atual.mod = Date.now(); guardar(); editor(); folhaRender();
@@ -186,6 +186,7 @@ function sepAnalise(L, r) {
   const mod = x => x.ror ? x.m : x.u.t * (x.e.r ? 2 : 1), n = es.reduce((s, x) => s + mod(x), 0), hp = es.reduce((s, x) => s + B.vidaMax(x), 0), ct = es.reduce((s, x) => s + P.medir(x.u, x.e.r, x.ror ? x.m : 0).ctl, 0), niv = k => es.reduce((s, x) => { const m = x.u.k.find(y => y.startsWith(k)); return s + (m ? +(m.match(/\((\d+)/)?.[1] || 1) : 0); }, 0);
   const pt = {}; for (const { e } of R.entradas(L)) { const u = ix.u.get(e.u); const k = u && papelDe(u); if (u) pt[k] = (pt[k] || 0) + R.custoUnidade(ix, e); } const tt = Object.values(pt).reduce((a, b) => a + b, 0) || 1, ks = Object.keys(TIPOS).filter(k => pt[k]);
   return `${sec('At a glance', '', `<div class="kpi">${[[es.length, 'units'], [n, 'models'], [hp, 'total Health'], [ct, 'total Control'], [r.drops, 'drops'], [`${niv('WIZARD')} / ${niv('PRIEST')}`, 'wizard / priest']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div><div class="grupo comp" style="margin-top:10px"><div aria-hidden="true">${ks.map(k => `<i style="--c:${TIPOS[k][1]};flex:${pt[k]}"></i>`).join('')}</div><ul>${ks.map(k => `<li style="--c:${TIPOS[k][1]}">${TIPOS[k][0]} <b>${Math.round(pt[k] / tt * 100)}%</b></li>`).join('')}</ul></div>`)}
+    ${G.planoGuardado(L)}
     ${sec('Go deeper', '', atalhos([['planos', 'mapa', 'Battleplans', 'What the list reaches in round 1 on each map, and who goes where'], ['matchup', 'espadas', 'Match-up', 'Threats, targets and trades against one opponent’s list'], ['abrir-dano', 'dado', 'Damage', 'Average damage of each unit by Save and Ward']]))}
     ${sec('At the table', '', atalhos([['jogar', 'espadas', emCurso(L.id) ? 'Continue battle' : 'Battle mode', emCurso(L.id) ? `Round ${emCurso(L.id).ronda} of 5` : 'Your rules phase by phase, with damage and score']]))}`;
 }
@@ -291,7 +292,7 @@ const fMani = n => () => { const m = Object.values(ix.D.mani).find(x => x.n === 
 // partilha e opções
 const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const deb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
-const linkDe = L => `${location.origin}${location.pathname}#l=${b64(JSON.stringify(L))}`;
+const linkDe = ({ plano, ...L }) => `${location.origin}${location.pathname}#l=${b64(JSON.stringify(L))}`; // o plano fica de fora: o link ficava enorme
 let partilhada = null, filtroJ = null;
 const fPartilhar = (l = atual) => ({ t: 'Share list', c: `<div class="acoes"><button class="b f" data-a="copiar-texto">Copy text</button><button class="b" data-a="copiar-link">Copy link</button></div><p class="mut">The link carries a copy of the list to another device. Later changes do not sync.</p><pre>${esc(R.texto(ix, l))}</pre>` });
 const fMenu = () => ({ t: 'List options', c: `<div><h3 class="sub" style="margin:0 2px 8px">Points limit</h3><div class="acoes">${[2000, 1000].map(p => `<button class="tira" style="background:${atual.limite === p ? '' : 'var(--card)'}" data-a="limite" data-p="${p}" aria-pressed="${atual.limite === p}">${p}</button>`).join('')}</div></div><button class="b" data-a="duplicar-lista">Duplicate list</button><button class="b p" data-a="apagar-lista">Delete list</button>` });
