@@ -231,3 +231,4 @@ details > summary { list-style: none; cursor: pointer; display: flex; align-item
 .cab > .pega { margin-left: -9px; min-height: 40px; padding: 0; } .cab > .pega + span { flex: 1; font-weight: 650; display: flex; align-items: center; gap: 7px; }
 .ordem { transition: transform .16s ease; } .ordem.arr { transition: none; position: relative; z-index: 5; background: var(--card2); box-shadow: 0 10px 28px rgb(0 0 0 / .45); border-radius: 12px; }
 body.arrastando, body.arrastando * { user-select: none; -webkit-user-select: none; cursor: grabbing; }
+.cruz.minha { box-shadow: inset 3px 0 0 var(--au); }
