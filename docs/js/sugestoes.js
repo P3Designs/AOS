@@ -88,7 +88,7 @@ export function sanearPlano(p) {
 export function planoGuardado(L) {
   const p = L.plano; if (!p) return '';
   const q = p.real, mudou = assinatura(L) !== p.u;
-  return `${sec('Game plan', '', `<div class="grupo cruz"><p><b>${esc(p.an.title)}.</b> ${esc(p.an.win)}</p><p class="mut">Written for the list that went ${jogos(q.r)} at ${esc(q.ev)}${q.pos ? `, ${ordinal(q.pos)} place` : ''}.${mudou ? ' <b>You have changed the units since, so parts of this plan may no longer apply.</b>' : ''}</p></div>`)}
+  return `${sec('Game plan', `<div class="grupo cruz"><p><b>${esc(p.an.title)}.</b> ${esc(p.an.win)}</p><p class="mut">Written for the list that went ${jogos(q.r)} at ${esc(q.ev)}${q.pos ? `, ${ordinal(q.pos)} place` : ''}.${mudou ? ' <b>You have changed the units since, so parts of this plan may no longer apply.</b>' : ''}</p></div>`)}
     ${secPlano(p.an)}${secContra(p.an)}`;
 }
 /** Lista pronta a guardar nas do jogador. */

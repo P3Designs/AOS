@@ -4,7 +4,7 @@ import * as P from './planos.js';
 
 const cacheD = new Map();
 /** Parte do alvo que a unidade destrói, em pontos por cada 100: combate e tiro. */
-function dano(ix, u) {
+export function dano(ix, u) {
   if (cacheD.has(u.id)) return cacheD.get(u.id); const alvos = ['Chaos Warriors', 'Liberators', 'Gluttons'].map(n => ix.D.u.find(x => x.n === n)), c = Math.max(40, u.c || 100);
   const f = (ph, carga) => !X.temFase(u, ph) ? 0 : alvos.reduce((s, a) => s + Math.max(...(u.alt || [0]).map((_, alt) => { const r = X.calcular({ u, alt, carga }, { u: a }, ph); return r.pmf.reduce((t, p, i) => t + p * i, 0) / r.max * a.c; })), 0) / alvos.length;
   const r = { cb: f('combate', 1) / c * 100, ti: f('tiro', 0) / c * 100 }; cacheD.set(u.id, r); return r;
@@ -16,7 +16,7 @@ export function medir(ix, us) {
 }
 
 // média e desvio-padrão em 604 listas de torneio do fim de 2026
-const NORMA = { n: [9.4, 2.13], rap: [2.99, 1.85], leves: [2.05, 1.74], ctl: [63.9, 19.6], vida: [220, 43.3], cb: [28.7, 7.14], ti: [5.38, 5], mag: [1.51, 1], her: [4.23, 2.2], chefe: [.73, .274], mv: [7.87, 1.65] };
+export const NORMA = { n: [9.4, 2.13], rap: [2.99, 1.85], leves: [2.05, 1.74], ctl: [63.9, 19.6], vida: [220, 43.3], cb: [28.7, 7.14], ti: [5.38, 5], mag: [1.51, 1], her: [4.23, 2.2], chefe: [.73, .274], mv: [7.87, 1.65] };
 // o que cada carta pede: [medida, peso, se a lista tem, se lhe falta]
 const PEDE = {
   'Blazing Onslaught': [['ti', .35, 'strong shooting', 'little shooting'], ['mv', .2, 'a fast list', 'a slow list'], ['cb', .12, 'high damage', 'low damage'], ['n', -.2, '', '']],
