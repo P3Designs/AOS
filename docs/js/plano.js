@@ -78,6 +78,13 @@ export function textos(a) {
 const sec = (t, x, c) => `<section class="sec"><header><h2>${t}</h2>${x ? `<span>${x}</span>` : ''}</header>${c}</section>`;
 const itens = l => l.map(z => `<p><b>${esc(z.t)}.</b> ${esc(z.x)}</p>`).join('');
 const FACIL = [['Poor fit', 'mau'], ['Fits', ''], ['Good fit', 'bom']];
+const motivo = z => z.favor.length ? `For: ${z.favor.slice(0, 3).join(', ')}.` : z.contra.length ? `Watch out: ${z.contra[0]}.` : 'One of the most played, with no major weakness for this list.';
+/** Todas as battle tactics, da que mais encaixa para a que menos; as escolhidas na lista ficam em cima. notas = texto escrito à mão por carta. */
+export function secCartas(ix, L, us, uso, notas = {}) {
+  const todas = us.length ? C.avaliar(ix, us, uso) : []; if (!todas.length) return '';
+  const minhas = new Set(L.cartas || []), l = [...todas].sort((a, b) => minhas.has(b.c) - minhas.has(a.c) || b.v - a.v); // estável: dentro da mesma nota fica a ordem de avaliar
+  return sec('Battle tactics', minhas.size ? `${minhas.size} of 2 chosen` : 'None chosen yet', `<div class="grupo">${l.map(z => `<div class="cruz${minhas.has(z.c) ? ' minha' : ''}"><b>${esc(z.c)}</b> <small class="${FACIL[z.v][1]}">${minhas.has(z.c) ? 'Your card · ' : ''}${FACIL[z.v][0]}</small><p>${esc(notas[z.c] || motivo(z))}</p></div>`).join('')}</div><p class="mut" style="margin-top:8px">Every card, from the best fit for this list to the worst, with yours on top. It does not promise wins: at Worlds, players with the suggested pair won as often as everyone else.</p>`);
+}
 /** O plano feito pela app, no separador Analysis de uma lista sem plano escrito à mão. */
 export function html(ix, L, us, uso) {
   const a = analisar(ix, L, us, uso); if (!a) return '';
@@ -85,7 +92,7 @@ export function html(ix, L, us, uso) {
   return `${sec('Game plan', 'from the numbers', `<div class="grupo cruz"><p>${esc(t.resumo)}</p><div class="pcts">${DIMS.map(([k, n]) => `<div><span>${n}</span><i><b style="width:${a.pc[k]}%" class="${a.pc[k] >= 70 ? 'bom' : a.pc[k] <= 30 ? 'mau' : ''}"></b></i><small>${a.pc[k] >= 50 ? `Beats ${a.pc[k]}%` : `Behind ${100 - a.pc[k]}%`}</small></div>`).join('')}</div><p class="mut">Compared with 604 tournament lists from the end of 2026. Worked out by the app from the list's numbers, so it is shorter than the plans of the suggested lists.</p></div>`)}
     ${t.forcas.length ? sec('Why it can win', '', `<div class="grupo cruz ana-t">${itens(t.forcas)}</div>`) : ''}
     ${sec('How to play it', '', `<div class="grupo pas2">${[['1-2', t.rondas.early], ['2-3', t.rondas.mid], ['4-5', t.rondas.late]].map(([r, x]) => `<div><i>${r}</i><span><b>Rounds ${r}</b><p>${esc(x)}</p></span></div>`).join('')}</div>`)}
-    ${sec('Battle tactics', '', `<div class="grupo">${a.cartas.map(z => `<div class="cruz"><b>${esc(z.c)}</b> <small class="${FACIL[z.v][1]}">${FACIL[z.v][0]}</small><p>${esc(z.favor.length ? `For: ${z.favor.slice(0, 3).join(', ')}.` : z.contra.length ? `Watch out: ${z.contra[0]}.` : 'One of the most played, with no major weakness for this list.')}</p></div>`).join('')}</div>`)}
+    ${secCartas(ix, L, us, uso)}
     ${sec('Match-ups', '', `<div class="grupo cruz"><p>${esc(t.gosta)}</p><p>${esc(t.sofre)}</p></div>`)}
     ${sec('Weaknesses', '', `<div class="grupo cruz ana-t">${itens(t.fraquezas)}</div>`)}`;
 }

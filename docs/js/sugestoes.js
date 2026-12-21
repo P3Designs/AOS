@@ -62,9 +62,9 @@ export function detalhe(ix, f, i, aba = 'lista') {
     <div class="duplo claro" role="tablist">${ABAS.map(([k, n]) => `<button role="tab" data-a="sg-aba" data-v="${k}" aria-selected="${aba === k}">${n}</button>`).join('')}</div>${(c[aba] || c.lista)()}</main>
     <div class="base"><div><button class="b f" data-a="sg-usar" data-i="${i}">${ic('mais')}Add to my lists</button></div></div>`;
 }
-const secPlano = a => `${sec('Why it wins', `<div class="grupo cruz ana-t">${itens(a.strengths)}</div>`)}
+const secPlano = (a, cartas) => `${sec('Why it wins', `<div class="grupo cruz ana-t">${itens(a.strengths)}</div>`)}
       ${sec('How to play it', `<div class="grupo pas2">${[['1-2', a.turns.early], ['2-3', a.turns.mid], ['4-5', a.turns.late]].map(([r, t]) => `<div><i>${r}</i><span><b>Rounds ${r}</b><p>${esc(t)}</p></span></div>`).join('')}</div>`)}
-      ${sec('Battle tactics', `<div class="grupo">${a.tactics.map(z => `<div class="cruz"><b>${esc(z.c)}</b> <small class="${FACIL[z.v][1]}">${FACIL[z.v][0]}</small><p>${esc(z.x)}</p></div>`).join('')}</div>`)}
+      ${cartas ?? sec('Battle tactics', `<div class="grupo">${a.tactics.map(z => `<div class="cruz"><b>${esc(z.c)}</b> <small class="${FACIL[z.v][1]}">${FACIL[z.v][0]}</small><p>${esc(z.x)}</p></div>`).join('')}</div>`)}
       ${sec('Synergy', `<div class="grupo cruz"><p>${esc(a.fitx)}</p></div>`)}`;
 const secContra = a => `${sec('Likes to face', `<div class="grupo cruz"><p>${esc(a.good)}</p></div>`)}${sec('Struggles into', `<div class="grupo cruz"><p>${esc(a.bad)}</p></div>`)}${sec('Weaknesses', `<div class="grupo cruz ana-t">${itens(a.weak)}</div>`)}`;
 
@@ -85,11 +85,12 @@ export function sanearPlano(p) {
     real: { ev: tx(q.ev, 200), dia: tx(q.dia, 10), pos: n(q.pos), r: [0, 1, 2].map(i => n(q.r?.[i])) }, u: tx(p.u, 4000) };
 }
 /** O plano no separador Analysis da lista do jogador, com um aviso se a lista já não é a original. */
-export function planoGuardado(L) {
+/** cartas: a secção de battle tactics feita com as cartas que a lista tem agora (as do plano eram as da lista original). */
+export function planoGuardado(L, cartas) {
   const p = L.plano; if (!p) return '';
   const q = p.real, mudou = assinatura(L) !== p.u;
   return `${sec('Game plan', `<div class="grupo cruz"><p><b>${esc(p.an.title)}.</b> ${esc(p.an.win)}</p><p class="mut">Written for the list that went ${jogos(q.r)} at ${esc(q.ev)}${q.pos ? `, ${ordinal(q.pos)} place` : ''}.${mudou ? ' <b>You have changed the units since, so parts of this plan may no longer apply.</b>' : ''}</p></div>`)}
-    ${secPlano(p.an)}${secContra(p.an)}`;
+    ${secPlano(p.an, cartas)}${secContra(p.an)}`;
 }
 /** Lista pronta a guardar nas do jogador. */
 export function usar(ix, f, i) { const x = lista(f, i), L = { ...R.novaLista(f), ...JSON.parse(JSON.stringify(x.L)) }; L.nome = x.an.title; L.plano = JSON.parse(JSON.stringify(planoDe(x))); return L; }
