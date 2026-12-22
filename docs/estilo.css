@@ -232,3 +232,18 @@ details > summary { list-style: none; cursor: pointer; display: flex; align-item
 .ordem { transition: transform .16s ease; } .ordem.arr { transition: none; position: relative; z-index: 5; background: var(--card2); box-shadow: 0 10px 28px rgb(0 0 0 / .45); border-radius: 12px; }
 body.arrastando, body.arrastando * { user-select: none; -webkit-user-select: none; cursor: grabbing; }
 .cruz.minha { box-shadow: inset 3px 0 0 var(--au); }
+/* modo de batalha: painéis laterais (passivas à direita, oponente à esquerda) */
+.bl .gb { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 44px; height: 46px; border-radius: 12px; font-size: .62rem; font-weight: 650; line-height: 1; } .bl .gb svg { width: 20px; height: 20px; } .bl .gb[aria-pressed=true] { background: rgb(0 0 0 / .28); }
+.veu { position: fixed; inset: 0; z-index: 20; background: rgb(0 0 0 / .5); }
+.gav { --gw: min(440px, 90vw); position: fixed; top: 0; bottom: 0; right: 0; width: var(--gw); z-index: 21; display: flex; flex-direction: column; background: var(--bg); box-shadow: -18px 0 40px rgb(0 0 0 / .5); padding-top: env(safe-area-inset-top); }
+.gv-adv .gav { right: auto; left: 0; box-shadow: 18px 0 40px rgb(0 0 0 / .5); }
+.gav > header { display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 18px; min-height: 58px; border-bottom: 1px solid var(--line); } .gav > header h2 { flex: 1; margin: 0; font-family: var(--tit); font-size: 1.3rem; }
+.gav .gc { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 14px 14px calc(24px + env(safe-area-inset-bottom)); } .gav .gc > section { margin-top: 20px; } .gav .gc > section:first-child { margin-top: 0; } .gav .gc h2 small { font-weight: 500; color: var(--mut); font-size: .8rem; margin-left: 6px; }
+.gav.entra { animation: gav-d .22s ease-out; } .gv-adv .gav.entra { animation-name: gav-e; } .veu { animation: veu .2s; }
+@keyframes gav-d { from { transform: translateX(100%); } } @keyframes gav-e { from { transform: translateX(-100%); } } @keyframes veu { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .gav.entra, .veu { animation: none; } }
+.fnt.fb { width: 100%; text-align: left; color: var(--ft); } .fnt.fb svg { width: 15px; height: 15px; margin-left: auto; color: var(--mut); }
+.volta-f { margin: 0 0 12px; } .volta-f svg { width: 18px; height: 18px; }
+/* ecrã largo: o painel fica ao lado, sem tapar as fases */
+@media (min-width: 1100px) { .jogo.gv .veu { display: none; } .jogo.gv-pas { padding-right: 440px; } .jogo.gv-adv { padding-left: 440px; } .jogo.gv-pas .bb { right: 440px; } .jogo.gv-adv .bb { left: 440px; } .jogo.gv .gav { --gw: 440px; z-index: 7; box-shadow: none; border-left: 1px solid var(--line); } .jogo.gv-adv .gav { border-left: 0; border-right: 1px solid var(--line); } .jogo.gv .bt { z-index: 6; } }
+@media (max-width: 430px) { .vez b { font-size: clamp(1rem, 4.6vw, 1.3rem); } .bl .chip { min-width: 0; padding: 0 10px; } .bl .chip small { display: none; } .bl { gap: 4px; } }
