@@ -167,9 +167,11 @@ const passiva = (ix, i) => quandoSeUsa(ix.D.hab[i]).passiva;
 const nomeFase = B => `${LONGO[faseDe(B)] || FASES[B.fase][1] + ' phase'}${B.fase > 1 ? `, ${B.meu ? 'your' : 'their'} turn` : ''}`;
 /** Painel das passivas (pedido do utilizador): as deste passo e as que estão sempre ativas. */
 function painelPassivas(ix, L, B) {
-  const gs = grupos(ix, L, B).filter(g => g.comum !== 2 && (!g.mani || B.mani?.[g.mani.n])), agora = [], todas = [];
-  for (const g of gs) { const p = [...new Set(g.ids.filter(i => passiva(ix, i)))], a = p.filter(i => serveAgora(ix.D.hab[i], B)), s = p.filter(i => sempre(ix, i)); if (a.length) agora.push([g, a]); if (s.length) todas.push([g, s]); }
-  return `<section><h2>This step <small>${esc(nomeFase(B))}</small></h2>${agora.length ? blocos(ix, B, L, agora) : '<p class="mut">No passive abilities for this step.</p>'}</section><section><h2>Always on</h2>${todas.length ? blocos(ix, B, L, todas) : '<p class="mut">None.</p>'}</section>`;
+  const gs = grupos(ix, L, B).filter(g => g.comum !== 2 && (!g.mani || B.mani?.[g.mani.n])), agora = [], todas = [], outras = [];
+  for (const g of gs) { const p = [...new Set(g.ids.filter(i => passiva(ix, i)))], a = p.filter(i => serveAgora(ix.D.hab[i], B)), s = p.filter(i => sempre(ix, i)), o = p.filter(i => !a.includes(i) && !s.includes(i)); if (a.length) agora.push([g, a]); if (s.length) todas.push([g, s]); if (o.length) outras.push([g, o, i => FASES.filter(f => quandoSeUsa(ix.D.hab[i]).fases.includes(f[0])).map(f => CURTO[f[0]]).join(', ')]); }
+  // Todas as passivas têm de se encontrar a qualquer momento (pedido do utilizador: não encontrou as do Cursed Sepulchre fora da fase delas).
+  const resto = outras.length ? `<section><h2>Other steps</h2><div class="grupo lista">${outras.flatMap(([g, ids, qd]) => [fonte(g), ...ids.map(i => linhaHab(ix, B, g, i, { L, de: qd(i) }))]).join('')}</div></section>` : '';
+  return `<section><h2>This step <small>${esc(nomeFase(B))}</small></h2>${agora.length ? blocos(ix, B, L, agora) : '<p class="mut">No passive abilities for this step.</p>'}</section><section><h2>Always on</h2>${todas.length ? blocos(ix, B, L, todas) : '<p class="mut">None.</p>'}</section>${resto}`;
 }
 /** Painel do oponente: a lista dele, com as habilidades que servem a ele neste passo (o turno visto do lado dele). */
 function painelOponente(ix, L, B, adv) {
