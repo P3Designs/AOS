@@ -315,7 +315,9 @@ const ficheiro = fn => { const i = Object.assign(document.createElement('input')
 function batalha(topo) {
   app.style.setProperty('--f', CORES[atual.f]); document.title = `Battle: ${atual.nome || 'List'} · Muster`;
   acordado(); const y = scrollY, foco = document.activeElement?.closest?.('button'), sel = foco && app.contains(foco) ? Object.entries(foco.dataset).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`).join('') : '';
-  app.innerHTML = B.ecra(ix, atual, jogo, jogo.vista === 'jogadas' ? J.vista(ix, atual, jogo, advJ()) : '');
+  const gy = app.querySelector('.gav .gc')?.scrollTop || 0;
+  app.innerHTML = B.ecra(ix, atual, jogo, jogo.vista === 'jogadas' ? J.vista(ix, atual, jogo, advJ()) : '', jogo.gav === 'adv' ? advJ() : null);
+  const gc = app.querySelector('.gav .gc'); if (gc) gc.scrollTop = gy;
   scrollTo(0, topo ? 0 : y); { const t = app.querySelector('.seg'), k = t?.querySelector('[aria-current]'); if (k) t.scrollLeft = k.offsetLeft - (t.clientWidth - k.offsetWidth) / 2; }
   if (sel) try { app.querySelector(sel)?.focus({ preventScroll: true }); } catch { /* sem foco */ }
 }
@@ -531,6 +533,7 @@ const A = {
     mu.y = scrollY; mu.x = app.querySelector('.grelha')?.scrollLeft; ir('#dano', { d: 1 }); },
   // batalha
   vista: b => jogada(j => { j.vista = b.dataset.p; }, true), fase: b => jogada(j => { B.saltar(j, +b.dataset.i); j.ab = {}; j.vista = 'fases'; }, true),
+  gav: b => { const p = b.dataset.p || null, abre = p && jogo.gav !== p; jogada(j => { j.gav = abre ? p : null; }); if (abre) app.querySelector('.gav')?.classList.add('entra'); },
   'abrir-hab': b => jogada(j => { const v = b.dataset.v; j.ab = { ...j.ab }; if (j.ab[v]) delete j.ab[v]; else j.ab[v] = 1; }),
   turno: () => abrir(() => B.folhaTurno(atual, jogo)), vida: b => { const c = b.dataset.c; abrir(() => B.folhaVida(ix, atual, jogo, c)); }, 'ronda-pv': b => jogada(j => { j.rv = [j.ronda, +b.dataset.r]; }), seguinte: () => jogada(j => { B.seguinte(j, R.resumo(ix, atual).pcExtra ? 5 : 4); j.ab = {}; j.vista = 'fases'; }, true), anterior: () => { jogada(j => { B.anterior(j); j.vista = 'fases'; }, true); folhaRender(); },
   lado: b => marca(j => { j.meu = !!b.dataset.p; }), primeiro: b => jogada(j => { j.primeiro = b.dataset.p; }), 
