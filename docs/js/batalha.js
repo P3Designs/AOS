@@ -165,12 +165,17 @@ const blocos = (ix, B, L, l) => `<div class="grupo lista">${l.flatMap(([g, ids])
 const sempre = (ix, i) => quandoSeUsa(ix.D.hab[i]).fases[0] === 'sempre';
 const passiva = (ix, i) => quandoSeUsa(ix.D.hab[i]).passiva;
 const nomeFase = B => `${LONGO[faseDe(B)] || FASES[B.fase][1] + ' phase'}${B.fase > 1 ? `, ${B.meu ? 'your' : 'their'} turn` : ''}`;
+/** Passivas que não são deste passo nem estão sempre ativas, com a fase delas: todas as passivas têm de se encontrar a qualquer momento (pedido do utilizador: não encontrou as do Cursed Sepulchre fora da fase delas). Bv é o passo visto do lado de quem as usa. */
+function outrosPassos(ix, L, B, Bv, gs) {
+  const qd = i => FASES.filter(f => quandoSeUsa(ix.D.hab[i]).fases.includes(f[0])).map(f => CURTO[f[0]]).join(', ');
+  const l = gs.map(g => [g, [...new Set(g.ids)].filter(i => passiva(ix, i) && !sempre(ix, i) && !serveAgora(ix.D.hab[i], Bv))]).filter(x => x[1].length);
+  return l.length ? `<section><h2>Other steps</h2><div class="grupo lista">${l.flatMap(([g, ids]) => [fonte(g), ...ids.map(i => linhaHab(ix, B, g, i, { L, de: qd(i) }))]).join('')}</div></section>` : '';
+}
 /** Painel das passivas (pedido do utilizador): as deste passo e as que estão sempre ativas. */
 function painelPassivas(ix, L, B) {
-  const gs = grupos(ix, L, B).filter(g => g.comum !== 2 && (!g.mani || B.mani?.[g.mani.n])), agora = [], todas = [], outras = [];
-  for (const g of gs) { const p = [...new Set(g.ids.filter(i => passiva(ix, i)))], a = p.filter(i => serveAgora(ix.D.hab[i], B)), s = p.filter(i => sempre(ix, i)), o = p.filter(i => !a.includes(i) && !s.includes(i)); if (a.length) agora.push([g, a]); if (s.length) todas.push([g, s]); if (o.length) outras.push([g, o, i => FASES.filter(f => quandoSeUsa(ix.D.hab[i]).fases.includes(f[0])).map(f => CURTO[f[0]]).join(', ')]); }
-  // Todas as passivas têm de se encontrar a qualquer momento (pedido do utilizador: não encontrou as do Cursed Sepulchre fora da fase delas).
-  const resto = outras.length ? `<section><h2>Other steps</h2><div class="grupo lista">${outras.flatMap(([g, ids, qd]) => [fonte(g), ...ids.map(i => linhaHab(ix, B, g, i, { L, de: qd(i) }))]).join('')}</div></section>` : '';
+  const gs = grupos(ix, L, B).filter(g => g.comum !== 2 && (!g.mani || B.mani?.[g.mani.n])), agora = [], todas = [];
+  for (const g of gs) { const p = [...new Set(g.ids.filter(i => passiva(ix, i)))], a = p.filter(i => serveAgora(ix.D.hab[i], B)), s = p.filter(i => sempre(ix, i)); if (a.length) agora.push([g, a]); if (s.length) todas.push([g, s]); }
+  const resto = outrosPassos(ix, L, B, B, gs);
   return `<section><h2>This step <small>${esc(nomeFase(B))}</small></h2>${agora.length ? blocos(ix, B, L, agora) : '<p class="mut">No passive abilities for this step.</p>'}</section><section><h2>Always on</h2>${todas.length ? blocos(ix, B, L, todas) : '<p class="mut">None.</p>'}</section>${resto}`;
 }
 /** Painel do oponente: a lista dele, com as habilidades que servem a ele neste passo (o turno visto do lado dele). */
@@ -184,7 +189,7 @@ function painelOponente(ix, L, B, adv) {
   return `<div class="grupo"><div class="lin"><span><b>${esc(adv.nome || 'Opponent')}</b><small>${esc(F?.n || '')}</small></span><button class="tira" data-a="matchup">Change</button></div></div>
     <section><h2>This step <small>${esc(nomeFase(B))}</small></h2>${agora.length ? blocos(ix, B, L, agora) : '<p class="mut">Nothing in their list is used in this step.</p>'}</section>
     <section><h2>Units <small>${adv.us.length}</small></h2><div class="grupo">${[...us.values()].map(lin).join('')}</div><p class="mut nt">Tap a unit to see its warscroll. Lores and enhancements are not in a pasted list.</p></section>
-    ${todas.length ? `<section><h2>Always on</h2>${blocos(ix, B, L, todas)}</section>` : ''}`;
+    ${todas.length ? `<section><h2>Always on</h2>${blocos(ix, B, L, todas)}</section>` : ''}${outrosPassos(ix, L, B, Bo, gs)}`;
 }
 /** Manifestation em jogo: perfil de armas na fase certa e as habilidades deste passo e as que estão sempre ativas. */
 function cartaoM(ix, L, B, g) {
