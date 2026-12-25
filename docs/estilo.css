@@ -254,3 +254,6 @@ body.arrastando, body.arrastando * { user-select: none; -webkit-user-select: non
 .linha[aria-pressed="true"] { background: color-mix(in srgb, var(--au) 12%, transparent); }
 /* Pontos da partida: total da ronda e, por baixo, objetivos mais battle tactics */
 .mini.pts td b, .mini.pts td small { display: block; } .mini.pts td small { font-size: .74rem; font-weight: 500; white-space: nowrap; }
+/* Corrigir os pontos de cada ronda no formulário da partida */
+.mini.edita th, .mini.edita td { padding: 6px 4px; text-align: center; } .mini.edita td:first-child { text-align: left; padding-left: 12px; }
+.mini.edita input.num { width: 100%; max-width: 58px; min-height: 40px; padding: 6px 4px; text-align: center; font-variant-numeric: tabular-nums; }
