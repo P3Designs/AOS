@@ -252,3 +252,5 @@ body.arrastando, body.arrastando * { user-select: none; -webkit-user-select: non
 .pl > span b { display: block; font-weight: 650; } .pl > span small { display: block; color: var(--mut); font-size: .82rem; }
 .pl.cb.sep, .par-r + .pl.cb { border-top: 1px solid var(--line); }
 .linha[aria-pressed="true"] { background: color-mix(in srgb, var(--au) 12%, transparent); }
+/* Pontos da partida: total da ronda e, por baixo, objetivos mais battle tactics */
+.mini.pts td b, .mini.pts td small { display: block; } .mini.pts td small { font-size: .74rem; font-weight: 500; white-space: nowrap; }
