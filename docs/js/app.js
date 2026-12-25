@@ -316,7 +316,7 @@ function batalha(topo) {
   app.style.setProperty('--f', CORES[atual.f]); document.title = `Battle: ${atual.nome || 'List'} · Muster`;
   acordado(); const y = scrollY, foco = document.activeElement?.closest?.('button'), sel = foco && app.contains(foco) ? Object.entries(foco.dataset).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`).join('') : '';
   const gy = app.querySelector('.gav .gc')?.scrollTop || 0;
-  app.innerHTML = B.ecra(ix, atual, jogo, jogo.vista === 'jogadas' ? J.vista(ix, atual, jogo, advJ()) : '', jogo.gav === 'adv' ? advJ() : null);
+  app.innerHTML = B.ecra(ix, atual, jogo, '', jogo.gav === 'adv' ? advJ() : null);
   const gc = app.querySelector('.gav .gc'); if (gc) gc.scrollTop = gy;
   scrollTo(0, topo ? 0 : y); { const t = app.querySelector('.seg'), k = t?.querySelector('[aria-current]'); if (k) t.scrollLeft = k.offsetLeft - (t.clientWidth - k.offsetWidth) / 2; }
   if (sel) try { app.querySelector(sel)?.focus({ preventScroll: true }); } catch { /* sem foco */ }
@@ -542,7 +542,13 @@ const A = {
   'pl-linha': b => jogada(j => B.pontuarLinha(j, +b.dataset.r, +b.dataset.i, +b.dataset.l, +b.dataset.v)),
   pv: b => jogada(j => { const { r, i, n } = b.dataset; j.pv[r][i] = Math.max(0, j.pv[r][i] + +n); }),
   conta: b => marca(j => { const { k2: k, i, n } = b.dataset; if (k === 'dados') j.dados = Math.max(0, j.dados + +n); else j[k][i] = Math.min(k === 'furia' ? 7 : 99, Math.max(0, j[k][i] + +n)); }),
-  tatica: b => jogada(j => { const { c, i } = b.dataset, f = j.tact[c] || 0, n = +i < f ? +i : +i + 1, t = [...(j.trs?.[c] || [])].slice(0, n); if (n > f) t[n - 1] = j.ronda; j.trs = { ...j.trs, [c]: t }; j.tact[c] = n; }),
+  tatica: b => jogada(j => { const { c, i } = b.dataset, f = j.tact[c] || 0, n = +i < f ? +i : +i + 1, t = [...(j.trs?.[c] || [])].slice(0, n); if (n > f) t[n - 1] = +b.dataset.r || j.ronda; j.trs = { ...j.trs, [c]: t }; j.tact[c] = n; }),
+  // battle tactics do oponente: um tick por passo e ronda; te continua a ser o total, com o que já havia nas batalhas antigas
+  'te-t': b => jogada(j => { const r = +b.dataset.r, t = +b.dataset.t; if (j.te0 === undefined) j.te0 = j.tos ? 0 : j.te || 0; const a = [...(j.tos?.[r] || [0, 0, 0])]; a[t] = a[t] ? 0 : 1; j.tos = { ...j.tos, [r]: a }; j.te = Math.min(6, j.te0 + Object.values(j.tos).flat().filter(Boolean).length); }),
+  dar: b => { const h = b.dataset.h; jogo.darU = null; abrir(() => B.folhaDar(ix, atual, jogo, h)); },
+  'dar-u': b => { jogada(j => { j.darU = b.dataset.c; }); folhaRender(); },
+  'por-dar': b => { const { h, c, k, o } = b.dataset; fechar(); jogada(j => { j.dep = [...(j.dep || []), { h, c, k, o }]; }); aviso(`${o} given`); },
+  'dar-x': b => { const { h, c, o } = b.dataset; jogada(j => { j.dep = (j.dep || []).filter(x => !(x.h === h && x.c === c && x.o === o)); }); },
   'fase-feita': b => jogada(j => { const v = b.dataset.v, g = j.gp || []; j.gp = g.includes(v) ? g.filter(x => x !== v) : [...g, v]; }),
   'jg-obj': b => marca(j => J.acoes.obj(j, b.dataset.i)), 'jg-dist': b => abrir(() => J.folhaDist(ix, atual, jogo, advJ(), b.dataset.c)), 'jg-por': b => marca(j => J.acoes.dist(j, b.dataset.c, b.dataset.e, +b.dataset.d)),
   'jg-feito': b => marca(j => J.acoes.feito(j, b.dataset.c)), 'jg-entrou': b => { marca(j => J.acoes.entrou(j, b.dataset.c, b.dataset.e)); aviso('Marked for the combat phase'); }, 'jg-refazer': () => marca(j => J.acoes.refazer(j)), 'jg-dano': b => marca(j => J.acoes.dano(j, b.dataset.c, +b.dataset.n)),
