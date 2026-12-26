@@ -257,3 +257,5 @@ body.arrastando, body.arrastando * { user-select: none; -webkit-user-select: non
 /* Corrigir os pontos de cada ronda no formulário da partida */
 .mini.edita th, .mini.edita td { padding: 6px 4px; text-align: center; } .mini.edita td:first-child { text-align: left; padding-left: 12px; }
 .mini.edita input.num { width: 100%; max-width: 58px; min-height: 40px; padding: 6px 4px; text-align: center; font-variant-numeric: tabular-nums; }
+/* Notas da equipa */
+.nt-e + .nt-e { border-top: 1px solid var(--line); } .nt-c { margin-bottom: 4px; } .grupo.adm { margin-bottom: 12px; } .grupo.adm .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 15px 14px; }
