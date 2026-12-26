@@ -14,6 +14,7 @@ import * as Q from './jogadores.js';
 import { ANTIGOS } from './nomes.js';
 import * as S from './sync.js';
 import * as PJ from './plano.js';
+import * as E from './equipa.js';
 import { esc, ic, bIc, CORES, habilidade, warscroll, avisoTextos, formatar, caracteristicas, armas, ligaUnidade, WAHA, navegar, emb, marca as logo, mini, papel as papelDe } from './ui.js';
 
 const $ = s => document.querySelector(s), app = $('#app'), folha = $('#folha'), AV = $('#aviso');
@@ -97,6 +98,14 @@ const fCodigo = () => ({ t: 'Sync code', c: `<p class="mut">Type the code shown 
 // ---------- regras da equipa ----------
 /** Os textos das regras vêm do servidor com o código de equipa (o link de convite traz-no). Só descarrega quando a versão muda. */
 let equipa = localStorage.getItem('muster.equipa') || '', aBuscar = false, ultRegras = 0;
+// notas da equipa: a que se está a escrever, as que a pessoa enviou e, para o administrador, o que espera revisão
+let notaNova = null, notasMinhas = null, admDados = null, admPend = 0, admAvisado = false;
+async function lerAdmin() { const k = E.chaveAdmin(); if (!k) return; try { admDados = await E.adminLer(k); admPend = admDados.pendentes?.length || 0; if (folha.open) folhaRender(); } catch { if (folha.open) folhaRender(); } }
+/** Notas aprovadas e, para o administrador, quantas esperam (um aviso por sessão). */
+async function notasEquipa() {
+  if (!equipa) return; try { if (await E.carregar(equipa) && !folha.open) redesenhar(); } catch {}
+  if (E.chaveAdmin()) { await lerAdmin(); if (admPend && !admAvisado) { admAvisado = true; aviso(`${admPend} team ${admPend === 1 ? 'note is' : 'notes are'} waiting for your review, in Options`); } }
+}
 const limparEquipa = t => { const s = String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); return s.length === 16 ? s.match(/.{4}/g).join('-') : null; };
 async function regrasEquipa(forcar) {
   if (!equipa || aBuscar || !navigator.onLine || !forcar && Date.now() - ultRegras < 6e5) return;
@@ -191,6 +200,7 @@ function sepAnalise(L, r) {
   return `${sec('At a glance', '', `<div class="kpi">${[[es.length, 'units'], [n, 'models'], [hp, 'total Health'], [ct, 'total Control'], [r.drops, 'drops'], [`${niv('WIZARD')} / ${niv('PRIEST')}`, 'wizard / priest']].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div><div class="grupo comp" style="margin-top:10px"><div aria-hidden="true">${ks.map(k => `<i style="--c:${TIPOS[k][1]};flex:${pt[k]}"></i>`).join('')}</div><ul>${ks.map(k => `<li style="--c:${TIPOS[k][1]}">${TIPOS[k][0]} <b>${Math.round(pt[k] / tt * 100)}%</b></li>`).join('')}</ul>${hm ? `<p class="mut" style="margin:8px 0 0">Share of points. Heroes that are monsters count as Monsters (${Math.round(hm / tt * 100)}% of the list).</p>` : ''}</div>`)}
     ${L.plano ? G.planoGuardado(L, PJ.secCartas(ix, L, M.deLista(ix, L), G.uso(L.f), Object.fromEntries((L.plano.an.tactics || []).map(z => [z.c, z.x])))) : PJ.html(ix, L, M.deLista(ix, L), G.uso(L.f))}
     ${sec('Go deeper', '', atalhos([['planos', 'mapa', 'Battleplans', 'What the list reaches in round 1 on each map, and who goes where'], ['matchup', 'espadas', 'Match-up', 'Threats, targets and trades against one opponent’s list'], ['abrir-dano', 'dado', 'Damage', 'Average damage of each unit by Save and Ward']]))}
+    ${equipa ? sec('Something wrong here?', '', `<div class="grupo">${E.botaoCorrecao(`analise:${L.f}`, `Analysis of “${L.nome || 'Unnamed list'}” (${ix.f.get(L.f).n})\n${R.texto(ix, L)}`, 'Suggest a correction to this analysis')}</div>`) : ''}
     ${sec('At the table', '', atalhos([['jogar', 'espadas', emCurso(L.id) ? 'Continue battle' : 'Battle mode', emCurso(L.id) ? `Round ${emCurso(L.id).ronda} of 5` : 'Your rules phase by phase, with damage and score']]))}`;
 }
 function editor() {
@@ -293,7 +303,7 @@ function fMelhoria(o, t) {
     return { t: NT[t] || t, c: avisoTextos() + (outra ? `<div class="nota">${esc(ix.u.get(outra.e.u)?.n)} already has one of these. Choosing here moves it.</div>` : '') + (m ? '<button class="b p" data-a="por-melhoria" data-v="">Remove this enhancement</button>' : '')
       + tabs.map(y => `<h3 class="sub">${esc(y.n)}${y.aq ? ' (Scourge of Aqshy)' : ''}</h3>${y.i.map(i => opcao(m && m[0] === R.chaveTab(y) && m[1] === i[0], 'por-melhoria', `data-t="${esc(t)}" data-v="${esc(JSON.stringify([R.chaveTab(y), i[0]]))}"`, i[0], '', i[1], i[2])).join('')}`).join('') }; };
 }
-const fVer = id => () => { const u = ix.u.get(id); return u ? { t: u.n, c: warscroll(ix, u, jogo ? B.grupos(ix, atual).find(g => g.u === id)?.extra : []) + `<div class="acoes"><button class="b" data-a="dano-de" data-u="${u.id}">Calculate damage</button></div>` } : null; };
+const fVer = id => () => { const u = ix.u.get(id); return u ? { t: u.n, c: warscroll(ix, u, jogo ? B.grupos(ix, atual).find(g => g.u === id)?.extra : []) + `<div class="acoes"><button class="b" data-a="dano-de" data-u="${u.id}">Calculate damage</button></div>${equipa ? E.botaoErro(`u:${u.id}`, `Warscroll: ${u.n} (${ix.f.get(u.f).n})`) : ''}` } : null; };
 const fMani = n => () => { const m = Object.values(ix.D.mani).find(x => x.n === n); return { t: n, c: caracteristicas(m.s, 'Banishment') + armas(m.w) + avisoTextos() + `<div>${regrasDe(m.h, WAHA + m.lk)}</div><p class="mut">${esc(m.k.join(', '))}</p>` }; };
 
 // partilha e opções
@@ -304,6 +314,7 @@ let partilhada = null, filtroJ = null;
 const fPartilhar = (l = atual) => ({ t: 'Share list', c: `<div class="acoes"><button class="b f" data-a="copiar-texto">Copy text</button><button class="b" data-a="copiar-link">Copy link</button></div><p class="mut">The link carries a copy of the list to another device. Later changes do not sync.</p><pre>${esc(R.texto(ix, l))}</pre>` });
 const fMenu = () => ({ t: 'List options', c: `<div><h3 class="sub" style="margin:0 2px 8px">Points limit</h3><div class="acoes">${[2000, 1000].map(p => `<button class="tira" style="background:${atual.limite === p ? '' : 'var(--card)'}" data-a="limite" data-p="${p}" aria-pressed="${atual.limite === p}">${p}</button>`).join('')}</div></div><button class="b" data-a="duplicar-lista">Duplicate list</button><button class="b p" data-a="apagar-lista">Delete list</button>` });
 const fOpcoes = () => ({ t: 'Options', c: `<div class="grupo"><div class="linha"><span><b>Rules text</b><small>${equipa && T.tem() ? 'Comes from the team and updates by itself' : T.tem() ? 'Saved on this device' : 'Not on this device yet'}</small></span></div>${equipa ? '<button class="mais" data-a="equipa-ja">Check for new rules</button>' : '<button class="mais" data-a="equipa">Enter team code</button>'}<button class="mais" data-a="carregar-regras">Load from a file</button></div>
+  ${equipa ? `<div class="grupo"><button class="linha" data-a="equipa-notas"><span><b>Team notes</b><small>${admPend ? `${admPend} waiting for your review` : 'What you sent, and the team admin'}</small></span>${ic('seta')}</button></div>` : ''}
   <div class="grupo"><button class="linha" data-a="backup"><span><b>Save backup</b><small>A file with your lists, games and opponents</small></span>${ic('seta')}</button><button class="linha" data-a="importar"><span><b>Open a backup</b><small>Adds the file contents to what you have</small></span>${ic('seta')}</button></div>${S.CHAVE_PUBLICA ? fSync() : '<p class="mut">Lists and games stay on this device only. To move a list to another, open it and use Share.</p>'}` });
 let limiteNovo = 2000;
 const fNova = () => ({ t: 'New list', fil: `<div class="tiras">${[2000, 1000].map(p => `<button class="tira" data-a="limite-novo" data-p="${p}" aria-pressed="${p === limiteNovo}">${p} pts</button>`).join('')}</div>`,
@@ -316,7 +327,7 @@ function batalha(topo) {
   app.style.setProperty('--f', CORES[atual.f]); document.title = `Battle: ${atual.nome || 'List'} · Muster`;
   acordado(); const y = scrollY, foco = document.activeElement?.closest?.('button'), sel = foco && app.contains(foco) ? Object.entries(foco.dataset).map(([k, v]) => `[data-${k}="${CSS.escape(v)}"]`).join('') : '';
   const gy = app.querySelector('.gav .gc')?.scrollTop || 0;
-  app.innerHTML = B.ecra(ix, atual, jogo, '', jogo.gav === 'adv' ? advJ() : null);
+  { const a = jogo.gav === 'adv' ? advJ() : null; app.innerHTML = B.ecra(ix, atual, jogo, '', a, equipa && a?.f ? E.secDicas(atual.f, a.f, ix.f.get(atual.f).n, ix.f.get(a.f).n, false) : ''); }
   const gc = app.querySelector('.gav .gc'); if (gc) gc.scrollTop = gy;
   scrollTo(0, topo ? 0 : y); { const t = app.querySelector('.seg'), k = t?.querySelector('[aria-current]'); if (k) t.scrollLeft = k.offsetLeft - (t.clientWidth - k.offsetWidth) / 2; }
   if (sel) try { app.querySelector(sel)?.focus({ preventScroll: true }); } catch { /* sem foco */ }
@@ -357,14 +368,19 @@ function matchup() {
   const y = scrollY, gx = app.querySelector('.grelha')?.scrollLeft || 0, foco = document.activeElement?.dataset?.k, a = advDe(), m = M.deLista(ix, atual);
   document.title = `Match-up: ${atual.nome || 'List'} · Muster`; app.style.setProperty('--f', CORES[atual.f]);
   muR = a && m.length && a.us.length ? M.analisar(ix, m, a.us, M.contexto(ix, atual), M.contextoAdv(ix, a)) : null;
-  app.innerHTML = M.ecra(ix, atual, a, muR, mu.vista); scrollTo(0, y); const g = app.querySelector('.grelha'); if (g) g.scrollLeft = gx;
+  app.innerHTML = M.ecra(ix, atual, a, muR, mu.vista); if (equipa && a?.f) app.querySelector('main')?.insertAdjacentHTML('beforeend', E.secDicas(atual.f, a.f, ix.f.get(atual.f).n, ix.f.get(a.f).n)); scrollTo(0, y); const g = app.querySelector('.grelha'); if (g) g.scrollLeft = gx;
   if (foco) app.querySelector(`[data-k="${CSS.escape(foco)}"]`)?.focus({ preventScroll: true });
 }
 function porAdv(id) { mu.adv = id; const o = lerJ('muster.mu', {}); escrever('muster.mu', { ...o, [atual.id]: id }); matchup(); }
 // ---------- listas sugeridas ----------
+/** Uma lista sugerida pelo torneio e lugar, que não mudam quando as sugestões se refazem. */
+const alvoSug = (f, x) => `sug:${f}:${x.real?.ev || x.an.title}:${x.real?.pos ?? ''}`.slice(0, 110);
 function sugestoes(topo) {
   const y = topo ? 0 : scrollY, f = sg.f && ix.f.has(sg.f) ? sg.f : null, d = f && sg.i != null && G.tem(); document.title = `${f ? ix.f.get(f).n : 'Suggested lists'} · Muster`; app.style.setProperty('--f', f ? CORES[f] : '#6b5426');
-  app.innerHTML = d ? G.detalhe(ix, f, sg.i, sg.aba) : f && G.tem() ? G.facao(ix, f, Q.tem() ? Q.daFacao(ix, f) : '') : G.inicio(ix, Q.modos('sugestoes')); if (!f) app.insertAdjacentHTML('beforeend', navegar('sugestoes')); scrollTo(0, y);
+  app.innerHTML = d ? G.detalhe(ix, f, sg.i, sg.aba) : f && G.tem() ? G.facao(ix, f, Q.tem() ? Q.daFacao(ix, f) : '') : G.inicio(ix, Q.modos('sugestoes')); if (!f) app.insertAdjacentHTML('beforeend', navegar('sugestoes'));
+  if (equipa && d) { const x = G.lista(f, sg.i); if (x) app.querySelector('main')?.insertAdjacentHTML('beforeend', E.secSugerida(alvoSug(f, x), `Suggested: ${x.an.title} (${ix.f.get(f).n})`, { plano: 'game plan', contra: 'match-ups' }[sg.aba] || '')); }
+  else if (equipa && f && G.tem()) app.querySelector('main')?.insertAdjacentHTML('beforeend', E.secListas(f, l => { const c = sanear(l); return c ? R.resumo(ix, c).total : '?'; }));
+  scrollTo(0, y);
   if (f && !d && !Q.tem()) Q.carregar().then(() => { if (sg?.f === f && sg.i === null) sugestoes(); }).catch(() => {});
   if (!G.tem()) G.carregar().then(() => sg && sugestoes(true)).catch(() => { if (sg) app.querySelector('main').innerHTML = '<p>Could not open the suggested lists. Check your connection and try again.</p><button class="b f" data-a="sg-tentar">Try again</button>'; });
 }
@@ -450,7 +466,7 @@ const A = {
   },
   espreitar: b => abrir(fEspreitar(b.dataset.u, b.closest('[data-reg]').dataset.reg)), 'aba-e': b => { abaE = b.dataset.v; editor(); const t = app.querySelector('.faixa').offsetHeight; if (scrollY > t) scrollTo(0, t); },
   reforcar: b => mudar(() => { const x = achar(b.dataset.o).e; if (x.r) delete x.r; else x.r = 1; }),
-  'lista-menu': b => { const id = b.dataset.id; abrir(() => { const l = porId(id); return l ? { cor: CORES[l.f], t: l.nome || 'Unnamed list', c: `<div class="grupo">${[['abrir', 'Edit list'], ['lm-partilhar', 'Share'], ['lm-duplicar', 'Duplicate'], ['jogar', emCurso(id) ? `Continue battle, round ${emCurso(id).ronda}` : 'Battle mode'], ...(emCurso(id) ? [['lm-fim', 'Discard battle in progress']] : []), ['lm-apagar', 'Delete']].map(([a, n]) => `<button class="linha" data-a="${a}" data-id="${esc(id)}"><span><b class="${/apagar|fim/.test(a) ? 'mau' : ''}">${n}</b></span></button>`).join('')}</div>` } : null; }); },
+  'lista-menu': b => { const id = b.dataset.id; abrir(() => { const l = porId(id); return l ? { cor: CORES[l.f], t: l.nome || 'Unnamed list', c: `<div class="grupo">${[['abrir', 'Edit list'], ['lm-partilhar', 'Share'], ['lm-duplicar', 'Duplicate'], ...(equipa ? [['nota-lista', 'Send to the team']] : []), ['jogar', emCurso(id) ? `Continue battle, round ${emCurso(id).ronda}` : 'Battle mode'], ...(emCurso(id) ? [['lm-fim', 'Discard battle in progress']] : []), ['lm-apagar', 'Delete']].map(([a, n]) => `<button class="linha" data-a="${a}" data-id="${esc(id)}"><span><b class="${/apagar|fim/.test(a) ? 'mau' : ''}">${n}</b></span></button>`).join('')}</div>` } : null; }); },
   'lm-partilhar': b => { const l = porId(b.dataset.id); abrir(() => fPartilhar(l)); partilhada = l; }, 'lm-duplicar': b => { const l = porId(b.dataset.id); listas.push({ ...structuredClone(l), id: R.novaLista(l.f).id, nome: (l.nome || 'List').slice(0, 70) + ' (copy)', mod: Date.now() }); guardar(); fechar(); inicio(); aviso('List duplicated'); },
   'lm-apagar': b => { apagada = porId(b.dataset.id); listas = listas.filter(l => l !== apagada); guardar(); fechar(); inicio(); aviso('List deleted', 'repor'); },
   'lm-fim': b => { const id = b.dataset.id, v = batalhas[id]; delete batalhas[id]; escrever(CHAVE_B, batalhas); fechar(); inicio(); A['repor-luta'] = () => { batalhas[id] = v; escrever(CHAVE_B, batalhas); inicio(); aviso('Battle restored'); }; aviso('Battle discarded', 'repor-luta'); },
@@ -545,6 +561,26 @@ const A = {
   tatica: b => jogada(j => { const { c, i } = b.dataset, f = j.tact[c] || 0, n = +i < f ? +i : +i + 1, t = [...(j.trs?.[c] || [])].slice(0, n); if (n > f) t[n - 1] = +b.dataset.r || j.ronda; j.trs = { ...j.trs, [c]: t }; j.tact[c] = n; }),
   // battle tactics do oponente: um tick por passo e ronda; te continua a ser o total, com o que já havia nas batalhas antigas
   'te-t': b => jogada(j => { const r = +b.dataset.r, t = +b.dataset.t; if (j.te0 === undefined) j.te0 = j.tos ? 0 : j.te || 0; const a = [...(j.tos?.[r] || [0, 0, 0])]; a[t] = a[t] ? 0 : 1; j.tos = { ...j.tos, [r]: a }; j.te = Math.min(6, j.te0 + Object.values(j.tos).flat().filter(Boolean).length); }),
+  'nota-nova': b => { notaNova = { tipo: b.dataset.t, alvo: b.dataset.alvo, ctx: b.dataset.ctx, titulo: b.dataset.tit }; abrir(() => E.folhaNova(notaNova)); },
+  'nota-lista': b => { notaNova = { tipo: 'lista', alvo: '', ctx: '', titulo: 'Send a list to the team', lid: b.dataset.id }; abrir(() => E.folhaNova(notaNova, listas)); },
+  'nota-enviar': async b => {
+    const nome = $('#nota-nome')?.value.trim(), texto = ($('#nota-texto')?.value || '').trim(), p = { ...notaNova };
+    if (nome !== undefined) { if (nome.length < 2) return aviso('Write your name first'); E.nomear(nome); }
+    if (p.tipo === 'lista') { const l = porId($('#nota-lista')?.value); if (!l) return aviso('Choose a list'); p.lista = { ...structuredClone(l), mod: undefined }; p.alvo = `f:${l.f}`; p.ctx = `${l.nome || 'Unnamed list'} (${ix.f.get(l.f).n}, ${R.resumo(ix, l).total} pts)`; }
+    else if (texto.length < 3) return aviso('Write something first');
+    b.disabled = true;
+    try { const e = await E.enviar(equipa, { ...p, texto }); fechar(); aviso(e === 'aprovada' ? 'Published for the team' : 'Sent. The team admin will review it.'); if (e === 'aprovada' && await E.carregar(equipa)) redesenhar(); }
+    catch { b.disabled = false; aviso('Could not send. Check your connection and try again.'); }
+  },
+  'nota-usar': b => { const n = E.notaPorId(b.dataset.id), c = n && sanear({ ...structuredClone(n.lista), id: R.novaLista(n.lista.f).id, mod: Date.now() }); if (!c) return aviso('That list could not be opened'); c.nome = (n.lista.nome || 'Team list').slice(0, 70); listas.push(c); guardar(); aviso(`${c.nome} added to your lists`); },
+  'equipa-notas': () => { notasMinhas = null; abrir(() => E.folhaEquipa(notasMinhas, !!E.chaveAdmin())); E.minhas(equipa).then(l => { notasMinhas = Array.isArray(l) ? l : []; folhaRender(); }).catch(() => { notasMinhas = []; folhaRender(); }); },
+  'nota-nomear': () => { const n = $('#nota-nome')?.value.trim() || ''; if (n.length < 2) return aviso('Write at least 2 letters'); E.nomear(n); aviso('Name saved'); },
+  'adm-chave': () => abrir(E.folhaChave),
+  'adm-entrar': async () => { const k = ($('#adm-chave')?.value || '').trim(); if (!k) return; try { admDados = await E.adminLer(k); E.guardarAdmin(k); voltarFolha(); A['adm-abrir'](); } catch { aviso('That admin key is not right'); } },
+  'adm-sair': () => { E.guardarAdmin(''); admPend = 0; folhaRender(); aviso('Admin key removed from this device'); },
+  'adm-abrir': () => { admDados = null; abrir(() => E.folhaAdmin(admDados, l => { const c = sanear(l); return c ? `${ix.f.get(c.f).n}, ${R.resumo(ix, c).total} pts` : ''; })); lerAdmin(); },
+  'adm-rever': async b => { b.disabled = true; try { await E.rever(E.chaveAdmin(), b.dataset.id, b.dataset.e); await lerAdmin(); E.carregar(equipa).catch(() => {}); } catch { b.disabled = false; aviso('Could not save. Check your connection.'); } },
+  'adm-conf': async b => { const sim = b.getAttribute('aria-pressed') !== 'true'; b.disabled = true; try { await E.confiar(E.chaveAdmin(), b.dataset.au, b.dataset.n, sim); await lerAdmin(); aviso(sim ? `${b.dataset.n} now publishes without review` : `${b.dataset.n} goes through review again`); } catch { b.disabled = false; aviso('Could not save. Check your connection.'); } },
   dar: b => { const h = b.dataset.h; jogo.darU = null; abrir(() => B.folhaDar(ix, atual, jogo, h)); },
   'dar-u': b => { jogada(j => { j.darU = b.dataset.c; }); folhaRender(); },
   'por-dar': b => { const { h, c, k, o } = b.dataset; fechar(); jogada(j => { j.dep = [...(j.dep || []), { h, c, k, o }]; }); aviso(`${o} given`); },
@@ -673,7 +709,7 @@ try {
   ix = R.indexar(r); listas = ler(); { const v = listas.filter(l => ANTIGOS[l.nome]); for (const l of v) l.nome = ANTIGOS[l.nome]; if (v.length) guardar(); } batalhas = lerJ(CHAVE_B, {}) || {}; for (const k in batalhas) if (batalhas[k]?.v !== 1 || !porId(k)) delete batalhas[k];
   advs = M.sanear(ix, lerJ(CHAVE_A, [])); historico = H.sanear(ix, lerJ(CHAVE_H, [])); dano = X.sanear(ix, lerJ(CHAVE_D, null));
   { const m = location.hash.match(/^#equipa=([A-Za-z0-9-]+)/), c = m && limparEquipa(m[1]); if (m) history.replaceState(null, '', location.pathname); if (c) { equipa = c; localStorage.setItem('muster.equipa', c); } }
-  rota(); agendarSync(300); regrasEquipa(true && !T.tem()); document.addEventListener('visibilitychange', () => { if (!document.hidden) regrasEquipa(); }); addEventListener('online', () => agendarSync(300)); document.addEventListener('visibilitychange', () => { if (!document.hidden) agendarSync(300); });
+  rota(); agendarSync(300); regrasEquipa(true && !T.tem()); notasEquipa(); document.addEventListener('visibilitychange', () => { if (!document.hidden) { regrasEquipa(); notasEquipa(); } }); addEventListener('online', () => agendarSync(300)); document.addEventListener('visibilitychange', () => { if (!document.hidden) agendarSync(300); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(vigiarVersao).catch(() => {});
   navigator.storage?.persist?.();
 } catch (e) { console.error(e); app.innerHTML = '<p class="espera">Could not load the data. Check your connection and reopen the page.</p>'; }

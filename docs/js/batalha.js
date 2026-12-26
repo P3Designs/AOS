@@ -200,7 +200,7 @@ function painelPassivas(ix, L, B) {
   return `<section><h2>This step <small>${esc(nomeFase(B))}</small></h2>${agora.length ? blocos(ix, B, L, agora) : '<p class="mut">No passive abilities for this step.</p>'}</section><section><h2>Always on</h2>${todas.length ? blocos(ix, B, L, todas) : '<p class="mut">None.</p>'}</section>${resto}`;
 }
 /** Painel do oponente: a lista dele, com as habilidades que servem a ele neste passo (o turno visto do lado dele). */
-function painelOponente(ix, L, B, adv) {
+function painelOponente(ix, L, B, adv, dicas = '') {
   if (!adv?.us?.length) return `<p class="mut">Add the opponent’s list to see their units and the abilities they can use in each step.</p><button class="b f" data-a="matchup">Choose the opponent’s list</button><p class="mut nt">Paste it from any app in Match-up, then come back to the battle.</p>`;
   const Bo = { ...B, meu: !B.meu }, F = adv.f && ix.f.get(adv.f), us = new Map();
   for (const x of adv.us) { const u = ix.u.get(x.u); if (!u) continue; if (!us.has(u.id)) us.set(u.id, { u, n: 0, m: 0 }); const a = us.get(u.id); a.n++; a.m += x.m || u.t * (x.r ? 2 : 1); }
@@ -209,7 +209,7 @@ function painelOponente(ix, L, B, adv) {
   const lin = ({ u, n, m }) => `<button class="linha" data-a="ver-unidade" data-u="${u.id}"><span><b>${esc(u.n)}${n > 1 ? ` <small class="mut">${n} units, ${m} models</small>` : m > 1 ? ` <small class="mut">×${m}</small>` : ''}</b><small>Move ${esc(u.s[0] || '-')} · Save ${esc(u.s[1] || '-')} · Health ${esc(u.s[3] || '-')} · Control ${esc(u.s[2] || '-')}</small></span>${ic('seta')}</button>`;
   return `<div class="grupo"><div class="lin"><span><b>${esc(adv.nome || 'Opponent')}</b><small>${esc(F?.n || '')}</small></span><button class="tira" data-a="matchup">Change</button></div></div>
     <section><h2>This step <small>${esc(nomeFase(B))}</small></h2>${agora.length ? blocos(ix, B, L, agora) : '<p class="mut">Nothing in their list is used in this step.</p>'}</section>
-    <section><h2>Units <small>${adv.us.length}</small></h2><div class="grupo">${[...us.values()].map(lin).join('')}</div><p class="mut nt">Tap a unit to see its warscroll. Lores and enhancements are not in a pasted list.</p></section>
+    <section><h2>Units <small>${adv.us.length}</small></h2><div class="grupo">${[...us.values()].map(lin).join('')}</div><p class="mut nt">Tap a unit to see its warscroll. Lores and enhancements are not in a pasted list.</p></section>${dicas}
     ${todas.length ? `<section><h2>Always on</h2>${blocos(ix, B, L, todas)}</section>` : ''}${outrosPassos(ix, L, B, Bo, gs)}`;
 }
 /** Manifestation em jogo: perfil de armas na fase certa e as habilidades deste passo e as que estão sempre ativas. */
@@ -292,11 +292,11 @@ export function acabou(B) {
   return B.ronda < 5 ? r5[0] || r5[1] : r5[0] && r5[1];
 }
 const ABAS = [['fases', 'Phase', 'camadas'], ['unidades', 'Units', 'escudo'], ['placar', 'Score', 'taca']];
-export function ecra(ix, L, B, jogadas = '', adv = null) {
+export function ecra(ix, L, B, jogadas = '', adv = null, dicas = '') {
   const f = faseDe(B), fim = B.fase === 8 && B.metade === 1 && B.ronda === 5 || acabou(B), prep = !B.fase, t = total(B), prox = { ...B, pc: [...B.pc], prims: [...B.prims || []] }; seguinte(prox);
   const pf = faseDe(prox), rot = fim ? ['End of game', 'Finish game'] : pf === 'turno' ? ['Next turn', prox.meu ? 'My turn' : 'Opponent'] : pf === 'ronda' ? ['Next', `Round ${prox.ronda}`] : ['Next', FASES[prox.fase][1]];
   const faixa = !['unidades', 'placar'].includes(B.vista), passos = Object.keys(CURTO).filter(k => k === 'deploy' ? B.ronda === 1 && !B.metade : k !== 'ronda' || !B.metade);
-  const gav = B.gav === 'pas' ? ['Passive abilities', painelPassivas(ix, L, B)] : B.gav === 'adv' ? ['Opponent', painelOponente(ix, L, B, adv)] : null;
+  const gav = B.gav === 'pas' ? ['Passive abilities', painelPassivas(ix, L, B)] : B.gav === 'adv' ? ['Opponent', painelOponente(ix, L, B, adv, dicas)] : null;
   return `<div class="jogo${B.fase > 1 && !B.meu ? ' dele' : ''}${gav ? ` gv gv-${B.gav}` : ''}"><header class="bt"><div class="col"><div class="bl">${bIc('volta', 'Leave battle mode', 'sair-batalha')}<button class="vez" data-a="turno"><small>${prep ? esc(L.nome || 'Battle') : `Round ${B.ronda} of 5${LONGO[f] && f !== 'ronda' ? `, ${LONGO[f].toLowerCase()}` : ''}`}</small><b>${prep ? 'Deployment' : f === 'ronda' ? 'New round' : B.meu ? 'My turn' : 'Opponent'}${ic('baixo')}</b></button>
     <button class="gb" data-a="gav" data-p="adv" aria-label="Opponent’s list" aria-pressed="${B.gav === 'adv'}">${ic('alvo')}<span>Opp.</span></button><button class="gb" data-a="gav" data-p="pas" aria-pressed="${B.gav === 'pas'}">${ic('livro')}<span>Passive</span></button>
     <button class="chip" data-a="vista" data-p="${B.vista === 'placar' ? 'fases' : 'placar'}" aria-label="Score ${t[0]} to ${t[1]}${B.vista === 'placar' ? '. Back to the phase' : ''}"><b>${t[0]}:${t[1]}</b><small>VP</small></button></div>
