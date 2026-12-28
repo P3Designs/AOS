@@ -259,3 +259,8 @@ body.arrastando, body.arrastando * { user-select: none; -webkit-user-select: non
 .mini.edita input.num { width: 100%; max-width: 58px; min-height: 40px; padding: 6px 4px; text-align: center; font-variant-numeric: tabular-nums; }
 /* Notas da equipa */
 .nt-e + .nt-e { border-top: 1px solid var(--line); } .nt-c { margin-bottom: 4px; } .grupo.adm { margin-bottom: 12px; } .grupo.adm .dois { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 15px 14px; }
+/* Botão fixo das notas da equipa, em todos os ecrãs, por cima das barras de baixo (posição em posFab). */
+.fab { position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 5; display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 11px; border-radius: 20px; background: color-mix(in oklab, var(--card2), transparent 8%); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: var(--sombra), inset 0 0 0 1px var(--line); color: var(--ink); font-size: .88rem; font-weight: 650; }
+.fab svg { width: 18px; height: 18px; color: var(--au); fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; } .fab[hidden] { display: none; }
+@media print { .fab { display: none; } }
+body:has(.fab:not([hidden])) #app { padding-bottom: 56px; }
