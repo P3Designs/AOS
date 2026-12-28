@@ -132,6 +132,26 @@ function aviso(txt, acao, rot = 'Undo') {
 }
 let pilha = [];
 /** Cada folha é uma função que devolve {t, d, fil, c}. Assim pode voltar atrás e redesenhar-se. */
+/** O que se pode enviar à equipa a partir do ecrã aberto: os botões de notas que lá estão, uma lista e uma nota sobre o ecrã. */
+function notasAqui() {
+  const r = [], vistos = new Set();
+  for (const b of app.querySelectorAll('[data-a="nota-nova"]')) { const d = b.dataset, k = `${d.t}|${d.alvo}`; if (vistos.has(k)) continue; vistos.add(k); r.push({ a: 'nota-nova', t: d.t, alvo: d.alvo, ctx: d.ctx, tit: d.tit, nome: b.textContent.trim() || d.tit, sub: d.ctx }); }
+  const l = app.querySelector('[data-a="nota-lista"]');
+  if (l || listas.length) r.push({ a: 'nota-lista', id: l?.dataset.id || atual?.id || '', nome: 'Send a list to the team', sub: 'One of your lists, with how it went' });
+  const tit = document.title.replace(/ · Muster$|^Muster: .*/, '').trim().slice(0, 80) || 'Home';
+  r.push({ a: 'nota-nova', t: 'corr', alvo: `app:${location.hash || '#'}`.slice(0, 120), ctx: `Screen: ${tit}${location.hash ? ` (${location.hash.slice(0, 60)})` : ''}`, tit: 'About this screen', nome: 'Something about this screen', sub: 'A mistake, a missing rule or an idea' });
+  return r;
+}
+/** Botão fixo das notas, em todos os ecrãs, por cima das barras de baixo. */
+const fab = Object.assign(document.createElement('button'), { id: 'fab-nota', className: 'fab', innerHTML: `${ic('balao')}<span>Note</span>` });
+fab.dataset.a = 'equipa-notas'; fab.setAttribute('aria-label', 'Team notes'); fab.hidden = true; document.body.append(fab);
+function posFab() {
+  fab.hidden = !equipa || !app.firstElementChild || !!app.querySelector('.espera'); if (fab.hidden) return;
+  const h = innerHeight; let topo = h;
+  for (const e of document.querySelectorAll('.bb, .base')) { const r = e.getBoundingClientRect(); if (r.height && r.bottom >= h - 2) topo = Math.min(topo, r.top); }
+  fab.style.bottom = topo < h ? `${h - topo + 12}px` : '';
+}
+new MutationObserver(posFab).observe(app, { childList: true }); addEventListener('resize', posFab);
 function abrir(fn) { AV.innerHTML = ''; if (pilha.length) pilha.at(-1).y = folha.querySelector('.fc')?.scrollTop; pilha.push({ fn }); folhaRender(true); if (!folha.open) folha.showModal(); if (AV.innerHTML) folha.append(AV); }
 function voltarFolha() { pilha.pop(); if (!pilha.length) folha.close(); else { folhaRender(true); const c = folha.querySelector('.fc'); if (c) c.scrollTop = pilha.at(-1).y || 0; } }
 function folhaRender(nova) {
@@ -573,7 +593,7 @@ const A = {
     catch { b.disabled = false; aviso('Could not send. Check your connection and try again.'); }
   },
   'nota-usar': b => { const n = E.notaPorId(b.dataset.id), c = n && sanear({ ...structuredClone(n.lista), id: R.novaLista(n.lista.f).id, mod: Date.now() }); if (!c) return aviso('That list could not be opened'); c.nome = (n.lista.nome || 'Team list').slice(0, 70); listas.push(c); guardar(); aviso(`${c.nome} added to your lists`); },
-  'equipa-notas': () => { notasMinhas = null; abrir(() => E.folhaEquipa(notasMinhas, !!E.chaveAdmin())); E.minhas(equipa).then(l => { notasMinhas = Array.isArray(l) ? l : []; folhaRender(); }).catch(() => { notasMinhas = []; folhaRender(); }); },
+  'equipa-notas': () => { notasMinhas = null; const aqui = notasAqui(); abrir(() => E.folhaEquipa(notasMinhas, !!E.chaveAdmin(), aqui)); E.minhas(equipa).then(l => { notasMinhas = Array.isArray(l) ? l : []; folhaRender(); }).catch(() => { notasMinhas = []; folhaRender(); }); },
   'nota-nomear': () => { const n = $('#nota-nome')?.value.trim() || ''; if (n.length < 2) return aviso('Write at least 2 letters'); E.nomear(n); aviso('Name saved'); },
   'adm-chave': () => abrir(E.folhaChave),
   'adm-entrar': async () => { const k = ($('#adm-chave')?.value || '').trim(); if (!k) return; try { admDados = await E.adminLer(k); E.guardarAdmin(k); voltarFolha(); A['adm-abrir'](); } catch { aviso('That admin key is not right'); } },

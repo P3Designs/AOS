@@ -77,9 +77,10 @@ export function folhaNova(p, listas = []) {
 }
 const ESTADO = { pendente: ['Waiting', ''], aprovada: ['Approved', 'bom'], rejeitada: ['Not approved', 'mau'] };
 /** Em Options: o nome, o que a pessoa enviou e a entrada do administrador. */
-export function folhaEquipa(env, adm) {
+export function folhaEquipa(env, adm, aqui = []) {
   const a = autor();
-  return { t: 'Team notes', c: `<p class="mut">Notes, corrections and match-up tips go to the team admin, who approves what everyone sees. Look for “From the team” in suggested lists, “Team tips” in Match-up and “Report an error” in each warscroll.</p>
+  return { t: 'Team notes', c: `${aqui.length ? `<h3 class="sub">Send to the team</h3><div class="grupo">${aqui.map(x => `<button class="linha" data-a="${x.a}"${x.id ? ` data-id="${esc(x.id)}"` : ''}${x.t ? ` data-t="${x.t}" data-alvo="${esc(x.alvo)}" data-ctx="${esc(x.ctx)}" data-tit="${esc(x.tit)}"` : ''}><span><b>${esc(x.nome)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span>${ic('seta')}</button>`).join('')}</div>` : ''}
+    <p class="mut">Notes, corrections and match-up tips go to the team admin, who approves what everyone sees.</p>
     <label class="campo-h"><span>Your name</span><input class="proc" id="nota-nome" value="${esc(a.nome)}" maxlength="40" placeholder="So the team knows who wrote it" autocomplete="off" data-1p-ignore data-lpignore="true"></label><button class="b" data-a="nota-nomear">Save name</button>
     <h3 class="sub">What you sent</h3>${env === null ? '<p class="mut">Loading…</p>' : env.length ? `<div class="grupo">${env.map(n => `<div class="linha"><span><b>${esc(TIPOS[n.tipo] || n.tipo)}</b><small>${esc(n.texto || n.alvo)}</small></span><small class="${ESTADO[n.estado]?.[1] || ''}">${ESTADO[n.estado]?.[0] || ''}</small></div>`).join('')}</div>` : '<p class="mut">Nothing yet.</p>'}
     <h3 class="sub">Team admin</h3>${adm ? `<button class="linha" data-a="adm-abrir"><span><b>Review team notes</b><small>Approve, reject and choose trusted people</small></span>${ic('seta')}</button><button class="mais" data-a="adm-sair">Remove the admin key from this device</button>` : '<button class="mais" data-a="adm-chave">I am the team admin</button>'}` };
