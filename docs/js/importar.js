@@ -38,8 +38,8 @@ export function importar(ix, texto, fac) {
   const pedacos = cab.flatMap(l => l.split(/\s*[|]\s*|, (?=[^,]*\(army of renown\))/i)).map(l => semPts(l.replace(/^(battle )?formation\s*[:-]\s*|^army of renown\s*[:-]\s*/i, '')));
   const A = Fa.aor.find(a => pedacos.some(p => p === nm(a.n) || p === nm(a.n).replace(/^the /, '') || p.startsWith(nm(a.n) + ' ('))); // há um Army of Renown e uma battle formation com o mesmo nome: só é o primeiro se a lista o disser
   if (A && (!Fa.form.some(x => nm(x[0]) === nm(A.n)) || cab.some(l => /army of renown/i.test(l)))) L.aor = A.id;
-  const B = R.base(ix, L), igual = (l, s) => l.find(x => nm(x[0]) === s || nm(x[0]).replace(/^the /, '') === s.replace(/^the /, ''))?.[0];
-  L.form = pedacos.map(p => igual(B.form, p)).find(Boolean) || null;
+  const B = R.base(ix, L), palavras = s => s.replace(/[^a-z0-9 ]/g, ' ').split(' ').filter(Boolean).map(w => w.replace(/s$/, '')).join(' '), solto = s => palavras(s.replace(/^the /, '')).replace(/ /g, ''), igual = (l, s) => (l.find(x => nm(x[0]) === s || nm(x[0]).replace(/^the /, '') === s.replace(/^the /, '')) || l.find(x => solto(nm(x[0])) === solto(s)))?.[0]; // singular ou plural, pontuação (Sentinels of the Bleak Citadel)
+  L.form = pedacos.map(p => igual(B.form, p)).find(Boolean) || B.form.map(x => x[0]).filter(n => F0.some(l => ` ${palavras(l)} `.includes(` ${palavras(nm(n))} `))).sort((a, b) => b.length - a.length)[0] || null; // também no meio de uma linha do cabeçalho (Stormcast Eternals Thunderhead Host General's Handbook)
   const formLida = !!(L.form || L.aor);
   const campo = re => { for (const l of linhas) { const m = nm(l).match(re); if (m) return semPts(m[1]); } return null; };
   const lores = [['mag', /^spell lore\s*[-:]\s*(.+)$/, B.mag], ['ora', /^prayer lore\s*[-:]\s*(.+)$/, B.ora], ['man', /^manifestation lore\s*[-:]\s*(.+)$/, R.manifestacoes(ix, L)]];
