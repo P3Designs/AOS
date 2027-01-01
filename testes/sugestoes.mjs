@@ -27,4 +27,6 @@ for (const f of D.fac) { const cs = S.fac[f.id].map((_, i) => G.detalhe(ix, f.id
   eq('parcelas somam o total: ' + n, soma, x.pts); eq('reinforced: ' + n, p.split('>Reinforced<').length - 1, R.entradas(x.L).filter(y => y.e.r).length);
   if (x.L.ror) eq('nome do regimento: ' + n, p.includes('<small>Regiment of Renown</small><b>'), true); }); }
 eq('texto sem lista', importar(ix, 'olá mundo'), null);
+{ const r = importar(ix, 'Stormcast Eternals\nBattle Formation: Sentinels of the Bleak Citadel\nGeneral\'s Regiment\nKnight-Questor (100)'); eq('formação no singular', r && r.L.form, 'Sentinels of the Bleak Citadels'); eq('sem aviso de formação', r && r.falhas.includes('Battle formation not recognised'), false); }
+{ const f = t => importar(ix, t)?.L.form; eq('formação com espaço a mais', f("Scarificator 2000/2000 pts\n\nBlades of Khorne\nMurder host\nGeneral's Regiment\nBloodthirster of Insensate Rage (300)"), 'Murderhost'); eq('formação no meio da linha', f("Lista 2000/2000 pts\nStormcast Eternals Thunderhead Host General's Handbook 2026-27 Drops: 5\nGeneral's Regiment\nKnight-Questor (100)"), 'Thunderhead Host'); }
 print(`${ok} testes de listas sugeridas passaram, ${mau} falharam`);
